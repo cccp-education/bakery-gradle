@@ -78,9 +78,9 @@ dependencies {
     api(libs.commons.io)
     implementation(libs.node.gradle)
 
-    implementation(libs.graphify.plugin)
-    implementation(libs.codebase.contracts)
-    implementation(libs.codebase.plugin)
+    implementation(ws.graphify.plugin)
+    implementation(ws.codebase.contracts)
+    implementation(ws.codebase.plugin)
     // GBL-014 — cross-borough N2/N0 artefacts are read from the channel-projected
     // `ws` catalogue: JitPack relabels them as `com.github.cccp-education...`,
     // Central keeps `education.cccp...`. Never a literal coordinate here.
@@ -396,8 +396,8 @@ dependencies {
     add(e2eTest.implementationConfigurationName, libs.bundles.cucumber)
     add(e2eTest.implementationConfigurationName, libs.langchain4j.ollama)
     add(e2eTest.implementationConfigurationName, libs.node.gradle)
-    add(e2eTest.implementationConfigurationName, libs.graphify.plugin)
-    add(e2eTest.implementationConfigurationName, libs.codebase.contracts)
+    add(e2eTest.implementationConfigurationName, ws.graphify.plugin)
+    add(e2eTest.implementationConfigurationName, ws.codebase.contracts)
     add(e2eTest.implementationConfigurationName, libs.bundles.coroutines)
     add(e2eTest.implementationConfigurationName, libs.kotlinx.coroutines.test)
     add(e2eTest.implementationConfigurationName, libs.slf4j.api)
