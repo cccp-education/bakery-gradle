@@ -31,16 +31,31 @@ object ImageProviderResolver {
                 if (account.isBlank() || token.isBlank()) {
                     null
                 } else {
-                    CloudflareFluxProvider(account, token, config.cloudflareModel, config.cloudflareSteps, http)
+                    CloudflareFluxProvider(
+                        account,
+                        token,
+                        config.cloudflareModel,
+                        config.cloudflareSteps,
+                        http,
+                        config.cloudflareBaseUrl,
+                    )
                 }
             }
             "huggingface" -> {
                 val token = env(config.huggingFaceTokenEnv).orEmpty()
-                if (token.isBlank()) null else HuggingFaceImageProvider(token, config.huggingFaceModel, http)
+                if (token.isBlank()) {
+                    null
+                } else {
+                    HuggingFaceImageProvider(token, config.huggingFaceModel, http, config.huggingFaceBaseUrl)
+                }
             }
             "gemini" -> {
                 val key = firstKey(config.geminiApiKeyEnv, env)
-                if (key.isBlank()) null else GeminiImageProvider(key, config.geminiModel, http)
+                if (key.isBlank()) {
+                    null
+                } else {
+                    GeminiImageProvider(key, config.geminiModel, http, config.geminiBaseUrl)
+                }
             }
             "pollinations" -> PollinationsImageProvider(config.pollinationsModel, http, config.pollinationsBaseUrl)
             else -> null

@@ -87,6 +87,42 @@ object ImagesConfigResolver {
                     base.height,
                     defaults.height,
                 ),
+            cloudflareBaseUrl =
+                ConfigResolver.resolveString(
+                    props,
+                    PREFIX,
+                    "cloudflareBaseUrl",
+                    "",
+                    base.cloudflareBaseUrl,
+                    defaults.cloudflareBaseUrl,
+                ),
+            huggingFaceBaseUrl =
+                ConfigResolver.resolveString(
+                    props,
+                    PREFIX,
+                    "huggingFaceBaseUrl",
+                    "",
+                    base.huggingFaceBaseUrl,
+                    defaults.huggingFaceBaseUrl,
+                ),
+            geminiBaseUrl =
+                ConfigResolver.resolveString(
+                    props,
+                    PREFIX,
+                    "geminiBaseUrl",
+                    "",
+                    base.geminiBaseUrl,
+                    defaults.geminiBaseUrl,
+                ),
+            pollinationsBaseUrl =
+                ConfigResolver.resolveString(
+                    props,
+                    PREFIX,
+                    "pollinationsBaseUrl",
+                    "",
+                    base.pollinationsBaseUrl,
+                    defaults.pollinationsBaseUrl,
+                ),
             force =
                 ConfigResolver.resolveBoolean(
                     props,

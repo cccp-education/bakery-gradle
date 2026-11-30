@@ -759,6 +759,7 @@ val functionalTestShardE =
         includeTestsMatching("bakery.ProvisionDnsFunctionalTest")
         includeTestsMatching("bakery.NetlifyFunctionalTest")
         includeTestsMatching("bakery.InjectLangSwitchFunctionalTest")
+        includeTestsMatching("bakery.GenerateArticleImagesFunctionalTest")
     }
 
 val functionalTestShardF =

@@ -25,12 +25,14 @@ import org.junit.platform.suite.api.Suite
 @SelectClasspathResource("features/12_firebase_auth_comments.feature")
 @SelectClasspathResource("features/13_layouts.feature")
 @SelectClasspathResource("features/14_theme_system.feature")
+@SelectClasspathResource("features/article_images.feature")
 @ConfigurationParameter(
     key = FEATURES_PROPERTY_NAME,
     value =
         "src/test/features/9_generate_article.feature,src/test/features/10_thymeleaf_components.feature," +
             "src/test/features/11_google_forms_embed.feature,src/test/features/12_firebase_auth_comments.feature," +
-            "src/test/features/13_layouts.feature,src/test/features/14_theme_system.feature",
+            "src/test/features/13_layouts.feature,src/test/features/14_theme_system.feature," +
+            "src/test/features/article_images.feature",
 )
 @ConfigurationParameter(key = GLUE_PROPERTY_NAME, value = "bakery.scenarios")
 @ConfigurationParameter(
