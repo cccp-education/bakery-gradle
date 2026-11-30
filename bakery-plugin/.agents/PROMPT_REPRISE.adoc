@@ -1,5 +1,5 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin
-:session: 282
+:session: 283
 :date: 2026-11-15
 :etat: ✅ S-282 — **BKY-NETLIFY US-1→7 livrées** (EPIC 7/9). US-8 bloquée par un jeton + `siteId` réels.
 :epic_actif: BKY-NETLIFY 7/9 (US-8 🟡 BLOQUÉE)
@@ -55,3 +55,6 @@
 * Ne pas modifier les tests gelés hors permission explicite.
 * Toute extension Netlify (création de site, DNS, HTTPS, fonctions) = EPIC
   séparé — la frontière est actée dans `.agents/CADRAGE_EPIC_BKY_NETLIFY.adoc`.
+
+== Canal dual (2026-11-30, S-283)
+Publication Maven Central + Gradle Plugin Portal ; JitPack desactive (implementation conservee), defaut de resolution `central`. Detail : `.agents/sessions/283-canal-dual-*.adoc`.
