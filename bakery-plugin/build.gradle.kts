@@ -19,7 +19,7 @@ val workspaceBomVersion: String =
 // platform. The JitPack BOM POM is never imported as a platform (its relabel
 // loses `dependencyManagement` and the module metadata).
 val publicationChannel: String =
-    providers.gradleProperty("channel").getOrElse("jitpack")
+    providers.gradleProperty("channel").getOrElse("central")
 val centralChannel = publicationChannel == "central"
 
 plugins {
