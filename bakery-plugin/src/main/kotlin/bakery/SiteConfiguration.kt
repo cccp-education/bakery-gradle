@@ -2,6 +2,7 @@ package bakery
 
 import bakery.contact.ContactSecConfig
 import bakery.dns.DnsConfig
+import bakery.image.ImagesConfig
 import bakery.netlify.NetlifyConfig
 import bakery.seo.SeoConfig
 import bakery.tree.SiteNodeDto
@@ -72,6 +73,8 @@ data class SiteConfiguration(
     val seo: SeoConfig? = null,
     /** Contact form security scaffold — null means no scaffold (BKY-CONTACT-SEC). */
     val contact: ContactSecConfig? = null,
+    /** AI article images — null means no image generation (BKY-ARTICLE-IMAGES). */
+    val images: ImagesConfig? = null,
 )
 
 data class BakeConfiguration(

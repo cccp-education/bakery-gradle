@@ -1,0 +1,407 @@
+= Cadrage — EPIC BKY-ARTICLE-IMAGES
+:toc: left
+:toclevels: 3
+:icons: font
+:session: 284
+:date: 2026-11-30
+:statut: 🟡 CADRÉ — aucune US implémentée (révision 4 : multi-provider Gemini / Hugging Face / Cloudflare / Pollinations)
+:type: cadrage / gouvernance pure (zéro code)
+
+== 1. Vision
+
+Offrir à chaque **carte d'article de la page d'accueil** une image unique
+**générée par un modèle d'image IA**, au lieu du placeholder générique actuel
+(`bi-lightbulb` bleu, identique pour tous).
+
+La même image sert de **carte Open Graph** (`og:image`), ce qui supprime un
+angle mort existant : `SeoPageMeta.ogImage()` calcule déjà une URL
+`/og-images/{lang}/{uri}.png`, mais **aucun producteur** n'écrit ce fichier.
+
+.Historique des révisions
+* **Rév. 1** : Gemini image (`GoogleAiGeminiImageModel`) — **abandonnée** (pas
+  d'abonnement, freemium insuffisant).
+* **Rév. 2** : direction artistique LLM + renderer Java2D déterministe —
+  **abandonnée** (trop de travail d'affinement, le pilote préfère une vraie
+  génération IA).
+* **Rév. 3** : **modèle d'image IA externe**, provider-agnostique, défaut
+  Cloudflare Workers AI (FLUX.1 schnell). Pas de renderer procédural.
+* **Rév. 4 (ce document)** : **multi-provider** — Gemini, Hugging Face,
+  Cloudflare Workers AI, Pollinations (et Qwen-Image en option), sélectionnables
+  et chaînés par `provider=auto`. Les sections « direction artistique » (§1.1) et
+  l'option B (SVG par LLM) sont **historiales / abandonnées**.
+
+.Objectifs
+* Une image par article publié, générée par IA (FLUX / Qwen-Image / autre),
+  pertinente (titre + résumé + tags + voisinage graphify).
+* **Une seule image** par article : carte d'accueil **et** `og:image`.
+* **Provider-agnostique** : un port `ImageGenerationProvider` ; le provider est
+  un détail d'adaptateur HTTP. Ajouter Qwen-Image plus tard = un adaptateur.
+* **Gratuit par défaut** : Cloudflare Workers AI offre **10 000 neurons/jour**
+  (Workers Free), soit ≈ **170 images/jour** en FLUX.1 schnell 1024² 4 steps.
+* **Économie d'encre** : hash du prompt + modèle + dimensions + seed ; image
+  valide ⇒ `Skipped` (zéro appel réseau, zéro coût).
+* **Dégradation propre** : provider indisponible / quota dépassé / pas de
+  token ⇒ warning + placeholder existant conservé ; build vert.
+
+.Non-objectifs
+* Renderer procédural / direction artistique (abandonnés, rév. 2).
+* Gemini (interdit pilote).
+* Génération par langue (MVP = une image par article, langue par défaut).
+* Pages hors articles, formations, slides, capsules.
+
+== 1bis. Révision 4 — multi-provider (décision d'implémentation)
+
+Le pilote dispose d'Ollama Cloud + opencode, mais accepte les **free tiers**
+Gemini / Hugging Face et les services gratuits (Cloudflare, Pollinations). On
+implémente donc **plusieurs providers** derrière le même port.
+
+[cols="2,3,2,3,2"]
+|===
+| Provider (`id`) | Modèle | Coût | Auth (env) | Statut
+| `cloudflare-flux` | FLUX.1 schnell | 10 000 neurons/jour gratuits | `CLOUDFLARE_ACCOUNT_ID` + `CLOUDFLARE_API_TOKEN` | ✅ défaut privilégié
+| `huggingface` | FLUX.1-schnell / SDXL | crédits gratuits limités | `HF_TOKEN` | ✅
+| `gemini` | `gemini-2.5-flash-image` | free tier rate-limited | `GEMINI_API_KEY` | ✅ opt-in
+| `pollinations` | flux | gratuit, sans clé | — | ✅ zéro-config
+| `qwen-image` | Qwen-Image | payant | token (Alibaba/fal/Replicate) | 🟡 option
+|===
+
+* `provider = "auto"` (défaut) : essaie `cloudflare-flux → huggingface →
+  gemini → pollinations`, **saute** un provider sans credentials, s'arrête au
+  premier succès. Un provider explicite (`provider = "gemini"`, etc.)
+  court-circuite la chaîne.
+* Aucune clé dans `site.yml` : uniquement des **noms de variables d'env**.
+  Gemini : clé en header `x-goog-api-key` (jamais dans l'URL/logs).
+* Le port `ImageGenerationProvider` reste N2 bakery ; ajouter Qwen-Image = un
+  adaptateur, zéro changement de tâche.
+* Chaque adaptateur est testable avec un **fake HTTP** (zéro réseau).
+
+.Nouveau découpage
+[cols="1,5,1"]
+|===
+| US | Contenu | Pts
+| BKY-IMG-0 | Cadrage (ce document, rév. 4) | 1 ✅
+| BKY-IMG-1 | Domaine pur : planner, prompt builder, cache key, manifeste, asset | 4
+| BKY-IMG-2 | Port + adaptateurs **Cloudflare, Hugging Face, Gemini, Pollinations** + resolver `auto` | 5
+| BKY-IMG-3 | Tâche `generateArticleImages` + manifeste + cache/force/dryRun + fallback + config/CLI | 4
+| BKY-IMG-4 | Templates cartes + `og:image` + FT | 3
+| BKY-IMG-5 | BDD + gardes + dogfooding + release `0.0.41` | 2
+| *Option* | Adaptateur Qwen-Image | +3
+|===
+
+*Total* : 18 pts (+3 option). *DAG* : `0 → 1 → 2 → 3 → 4 → 5`.
+
+NOTE: les sections « direction artistique » et « SVG par LLM » des révisions
+précédentes sont **abandonnées** par la rév. 4.
+
+== 2. Audit — ce qui existe déjà (vérifié 2026-11-30)
+
+=== 2.1 Le placeholder d'accueil est en dur
+
+[source]
+----
+src/main/resources/site/templates/blog_section.thyme   (cards accueil, 3 premiers posts)
+src/main/resources/site/templates/blog.thyme           (liste complète)
+CSS : src/main/resources/site/assets/css/styles.css    (.blog-image { height: 200px })
+----
+
+Les deux templates rendent un `placeholder-image bg-primary` + icône
+`bi-lightbulb`. Aucun champ image n'est lu sur `post` (JBake expose `title`,
+`summary`, `date`, `uri`, `tags`).
+
+=== 2.2 Le chemin OG existe, le producteur manque
+
+* `bakery.seo.SeoPageMeta.ogImage()` dérive
+  `/{site_host}/og-images/{lang}/{uri sans .html}.png`.
+* `bakery.seo.LocalizeSeoHeadTask` (`ogImagesRelativePath = "assets/og-images"`)
+  sonde les répertoires de langue (`OgImageLanguage.resolve` : variante si le
+  dossier existe, sinon langue par défaut).
+* **Aucune tâche n'écrit** `assets/og-images/**`.
+
+=== 2.3 Ce que bakery a déjà pour l'HTTP et les tâches IA
+
+[source]
+----
+bakery/netlify/NetlifyHttp.kt + JavaNetlifyHttp.kt   (java.net.http, pattern port/adapter)
+bakery/dns/OvhHttp.kt + JavaOvhHttp.kt               (idem, HMAC)
+bakery/article/GenerateArticleTask.kt                (patron tâche IA + LlmService)
+bakery/lens/SubgraphExtractor.kt                     (graphify → contexte)
+SiteConfiguration + ConfigResolver (cascade 5 couches)
+----
+
+Donc : adapter HTTP testable (stub loopback / fake), configuration en cascade,
+manifeste, Économie d'encre — tout est déjà outillé.
+
+=== 2.4 Aucun modèle Ollama Cloud ne génère d'image
+
+Vérifié modèle par modèle (`gemma4`, `gpt-oss`, `deepseek`, `glm`, `beam`,
+`clef`, `hy4`, `kimi`, `mimo`, `minimax`, `mistral`, `muse-spark`, `nemotron`) :
+tous **texte en sortie** ; certains acceptent l'image en entrée (vision).
+`https://ollama.com/search` n'expose aucune capacité « image generation ».
+
+=== 2.5 Qwen-Image existe, mais pas sur Ollama
+
+**Qwen-Image** (20B, Apache 2.0, text-to-image + édition, excellent rendu de
+texte) existe : `https://huggingface.co/Qwen/Qwen-Image`. Mais
+`https://ollama.com/library/qwen-image` = **404** ; la recherche Qwen sur Ollama
+ne liste que des LLM/VLM. C'est un modèle de **diffusion** (Diffusers/PyTorch,
+GPU), servi par des providers externes (Alibaba Model Studio, Hugging Face
+Inference/fal, Replicate). Il est donc **éligible comme provider externe**,
+pas via Ollama.
+
+=== 2.6 Fournisseurs d'image IA cloud (sans Gemini)
+
+[cols="2,3,2,3,2"]
+|===
+| Provider | Modèle | Coût | Auth | Verdict
+| **Cloudflare Workers AI** | `@cf/black-forest-labs/flux-1-schnell` | **10 000 neurons/jour gratuit** ; ~4,80 neurons/tile 512² + 9,60/step ⇒ ≈ **58 neurons/image** (1024², 4 steps) ⇒ ≈ **170 images/jour** | `CLOUDFLARE_ACCOUNT_ID` + `CLOUDFLARE_API_TOKEN` | ✅ **défaut**
+| Pollinations.ai | `flux`, `turbo`… | Gratuit, sans clé (rate-limité) | aucune | 🟡 prototype / fallback zéro-config
+| Alibaba Model Studio | **Qwen-Image** | Payant (quota d'essai variable) | token | 🟡 option Qwen
+| Hugging Face Inference / fal / Replicate | Qwen-Image, FLUX | Payant (crédits) | token | 🟡 option
+| Gemini | — | — | — | ❌ interdit pilote
+| Ollama Cloud | — | — | — | ❌ pas de modèle image
+|===
+
+== 3. Architecture cible
+
+[source]
+----
+Article (JBake : title, summary, tags, uri)
+        │
+        ▼
+┌──────────────────────────── bakery N2 (domaine pur) ───────────────────────────┐
+│ ArticleImagePlanner   : sélection (scope, maxPerRun, cache)                    │
+│ ImagePromptBuilder    : prompt déterministe (titre + résumé + tags + style)    │
+│ ImageCacheKey         : SHA-256(prompt + modèle + taille + seed)               │
+│ ImageManifest         : provider, modèle, hash prompt, seed, octets, fallback  │
+└───────────────────────────────────┬───────────────────────────────────────────┘
+                                    │ ImageGenerationRequest(prompt, seed)
+                                    ▼
+┌──────────────────── bakery N2 (port + adapters HTTP) ─────────────────────────┐
+│ ImageGenerationProvider (fun interface / interface)                           │
+│   ├ CloudflareFluxImageProvider  (api.cloudflare.com/client/v4/.../ai/run)    │
+│   ├ PollinationsImageProvider    (image.pollinations.ai, zéro clé, option)    │
+│   └ QwenImageProvider            (Alibaba/fal/Replicate, option future)       │
+└───────────────────────────────────┬───────────────────────────────────────────┘
+                                    │ bytes (JPEG/PNG)
+                                    ▼
+      assets/og-images/{lang}/{uri}.png  +  build/bakery/article-images/manifest.json
+                                    │
+                                    ▼
+      blog_section.thyme / blog.thyme  ←→  og:image (même fichier)
+----
+
+* **Pas de renderer Java2D**, pas d'`ArtDirection`, pas de validateur de
+  palette. Le prompt est un simple template déterministe.
+* **Prompt enrichi optionnel** (US ultérieure) : un LLM Ollama Cloud réécrit le
+  prompt (`promptLlm=ollama|none`) ; par défaut `none` (zéro dépendance LLM).
+* **Crop** : FLUX.1 schnell sur Cloudflare ne prend que `prompt` + `steps`
+  (sortie carrée). On décode l'image et on la **recadre en 16:9** (1024×576)
+  via `BufferedImage.getSubimage`, puis on écrit un PNG (le chemin OG attend
+  `.png`). ~10 lignes.
+
+=== Modèle de domaine (esquisse)
+
+[source,kotlin]
+----
+// bakery.image — pur, sans Gradle, sans réseau
+data class ArticleImageRequest(
+    val uri: String,
+    val title: String,
+    val summary: String,
+    val tags: List<String>,
+    val language: String,
+)
+
+data class ImageGenerationRequest(
+    val prompt: String,
+    val seed: Long,          // déterministe (hash) → même image sur retry
+    val width: Int = 1024,
+    val height: Int = 1024,
+)
+
+data class GeneratedImageAsset(
+    val uri: String,
+    val relativePath: String,   // og-images/fr/blog/2026/foo.png
+    val promptHash: String,
+    val seed: Long,
+    val provider: String,
+    val model: String,
+    val bytes: Long,
+    val fallback: Boolean,
+)
+----
+
+== 4. Décisions (D1 → D14)
+
+. **D1 — Image générée par IA externe** ; pas de renderer procédural, pas de
+   direction artistique à affiner.
+. **D2 — Provider par défaut = Cloudflare Workers AI, FLUX.1 schnell** :
+   `@cf/black-forest-labs/flux-1-schnell`, free tier 10 000 neurons/jour.
+. **D3 — Port `ImageGenerationProvider`** en N2 bakery (un seul consommateur ;
+   promotion N1 codebase seulement si un 2e consommateur apparaît).
+. **D4 — Prompt déterministe** : titre + résumé + tags + suffixe de style
+   (`"editorial illustration, flat, 16:9, no text"`). Enrichissement LLM
+   Ollama **optionnel** plus tard (`promptLlm=none` par défaut).
+. **D5 — Un artefact, deux usages** :
+   `site/assets/og-images/{lang}/{uri}.png` = carte **et** `og:image`.
+   L'image du provider (JPEG) est décodée puis ré-encodée en PNG.
+. **D6 — Économie d'encre** : clé = SHA-256(prompt + modèle + width/height +
+   seed). Manifeste `build/bakery/article-images/manifest.json` ; clé + fichier
+   identiques ⇒ `Skipped` (zéro réseau, zéro neuron). `force` explicite.
+. **D7 — Fallback** : provider indisponible / quota / token absent ⇒ warning +
+   **placeholder existant conservé** (pas d'image cassée) ; `fallback=true` au
+   manifeste. Aucune génération locale.
+. **D8 — Une image par article, langue par défaut** ; les variantes la
+   réutilisent (`OgImageLanguage.resolve`).
+. **D9 — Périmètre** : `scope=homepage` (3 premières cartes), `maxPerRun=25`,
+   `dailyImageBudget` (garde-fou neurons/jour).
+. **D10 — Sécurité** : tokens uniquement en env
+   (`CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN`), jamais `site.yml` ;
+   `verifyConfigurationMapping` rejette les champs secrets.
+. **D11 — Pas de graphe koog** : pipeline linéaire (sélection → prompt →
+   provider → écriture). Retry borné via `Either` fold.
+. **D12 — Accessibilité / CLS** : `alt` = titre, `loading="lazy"`,
+   `width`/`height` 16:9, `decoding="async"`, `onerror` → placeholder.
+. **D13 — Défaut `enabled=false`** (opt-in par site) : aucune surprise de coût.
+. **D14 — Traçabilité** : manifeste provider/modèle/hash prompt/seed/octets/
+   `fallback` ; même prompt + même seed ⇒ même image (le provider est seedé).
+
+== 5. Configuration (cascade 5 couches)
+
+[source,kotlin]
+----
+bakery {
+    images {
+        enabled = false                     // opt-in
+        provider = "cloudflare-flux"        // cloudflare-flux | pollinations | qwen-image (futur)
+        model = "flux-1-schnell"
+        steps = 4                           // FLUX schnell : 1..8
+        width = 1024
+        height = 1024                       // provider carré ; crop 16:9 ensuite
+        style = "editorial illustration, flat, clean, no text"
+        scope = "homepage"                  // homepage | all
+        maxPerRun = 25
+        dailyImageBudget = 150              // garde-fou neurons/jour (free tier)
+        seed = "auto"                       // auto = dérivé du hash article
+        force = false
+        dryRun = false
+        promptLlm = "none"                  // none | ollama (enrichissement futur)
+        accountIdEnv = "CLOUDFLARE_ACCOUNT_ID"
+        tokenEnv = "CLOUDFLARE_API_TOKEN"
+        timeoutSeconds = 60
+    }
+}
+----
+
+* CLI : `-Pbakery.images.enabled=true -Pbakery.images.scope=all`
+* `site.yml` : section `images:` (mêmes champs, **aucun secret**)
+* Priorité : CLI > `gradle.properties` > DSL > `site.yml` > défauts
+* `verifyConfigurationMapping` : garde de mapping `images` (rejet de tout champ
+  secret).
+
+== 6. Contrat de sortie
+
+|===
+| Élément | Valeur
+| Chemin source | `site/assets/og-images/{defaultLang}/{uri sans .html}.png`
+| URL servie | `/og-images/{defaultLang}/{uri sans .html}.png`
+| Dimensions | 1024×576 (16:9, recadré depuis le carré du provider)
+| `og:image` | déjà dérivé par `SeoPageMeta.ogImage()` → même fichier
+| Carte accueil | `blog_section.thyme` (3 premiers) + `blog.thyme` (tous)
+| `alt` | titre de l'article
+| Fallback | placeholder existant conservé (`fallback=true`)
+| Manifeste | `build/bakery/article-images/manifest.json`
+|===
+
+.Expression Thymeleaf (carte), à tester fonctionnellement
+[source,html]
+----
+<img th:src="${content.rootpath}
+  + #strings.replace(
+      #strings.replace('og-images/' + ${config.site_language} + post.uri, '.html', '.png'),
+      '//', '/')"
+     th:alt="${post.title}" width="1024" height="576"
+     loading="lazy" decoding="async" />
+----
+
+== 7. Découpage en US (US-0 → US-6)
+
+|===
+| US | Contenu | Pts | Dépend de | Statut
+| **BKY-IMG-0** | Cadrage (ce document, rév. 3) | 1 | — | ✅ S-284
+| **BKY-IMG-1** | Domaine pur `bakery.image` : planner, prompt builder déterministe, cache key, manifeste, `GeneratedImageAsset` | 4 | 0 | 🟡
+| **BKY-IMG-2** | Port `ImageGenerationProvider` + adaptateur **Cloudflare FLUX.1 schnell** (JDK HttpClient, account/token env, base64 → PNG, crop 16:9, erreurs typées) + fake provider | 4 | 0 | 🟡
+| **BKY-IMG-3** | Tâche `generateArticleImages` + manifeste + Économie d'encre (`skip`/`force`/`dryRun`) + budget quotidien + DSL/CLI + garde config | 4 | 1,2 | 🟡
+| **BKY-IMG-4** | Templates : cartes accueil/blog + `alt`/lazy/CLS + alignement `og:image` ; FT TestKit (provider fake, zéro réseau) | 4 | 3 | 🟡
+| **BKY-IMG-5** | BDD `article_images.feature` + gardes (secret, HTTP seulement dans l'adaptateur, skip) + dogfooding cheroliv.com + release `bakery-plugin 0.0.41` | 2 | 4 | 🟡
+| *Option* | Adaptateur **Qwen-Image** (Alibaba/fal/Replicate) derrière le même port | +3 | 2 | 🟡 futur
+|===
+
+*Total* : 5 US livrables ≈ **18 pts** (+3 pts option Qwen-Image).
+*DAG* : `0 → {1,2} ; {1,2} → 3 → 4 → 5 ; 2 → option Qwen`.
+
+== 8. Stratégie de tests (Local = Build, Tests = CI)
+
+* **Unitaires (domaine pur)** : sélection (`homepage`/`all`, `maxPerRun`) ;
+  prompt déterministe (titre/résumé/tags/style, aucun secret) ; cache key
+  stable/sensible ; manifeste round-trip ; budget quotidien.
+* **Unitaires (adaptateur Cloudflare)** : response JSON `{result:{image}}` →
+  octets décodés ; crop 16:9 ; erreurs `401/429/5xx` typées ; timeout ; token
+  absent → erreur explicite ; **fake HTTP loopback** (pattern Netlify/OVH).
+* **Fonctionnels TestKit** : tâche avec provider fake (zéro réseau) → PNG +
+  manifeste ; 2e run = `Skipped` (zéro appel) ; `force` régénère ; token absent
+  → fallback + warning ; mapping DSL/CLI/site.yml.
+* **BDD** (`article_images.feature`, runner dédié pattern S-082) : carte avec
+  image ; `og:image` identique au fichier ; provider en échec → fallback ;
+  contenu inchangé → skip ; `force` → régénération ; `alt` = titre.
+* **Gardes** : aucun token dans `site.yml` ; HTTP uniquement dans l'adaptateur ;
+  aucun `ProcessBuilder` ; déterminisme (même prompt + seed ⇒ même hash de
+  requête).
+
+== 9. Risques et parades
+
+|===
+| Risque | Parade
+| Quota Cloudflare (10k neurons/jour) | `dailyImageBudget`, `scope=homepage`, cache par hash ; ≈170 images/jour gratuites
+| Qualité FLUX schnell | `steps` 4→8, style prompt, seed stable ; option Qwen-Image/FLUX.2 si besoin
+| Sortie carrée | crop 16:9 (ImageIO) ; `object-fit: cover` côté CSS
+| Panne/timeout provider | fallback placeholder + warning ; build vert
+| Token absent | `enabled=false` par défaut ; erreur explicite seulement si activé
+| Secret commité | token par **nom** d'env, `@Internal`, garde `verifyConfigurationMapping`
+| Coût au-delà du free tier | Workers Paid $0.011/1k neurons (facultatif) ; budget
+| Qwen-Image indisponible sur Ollama | adaptateur externe (Alibaba/fal/Replicate), pas Ollama
+| Latence | génération parallèle bornée, timeout 60 s, cache
+| Multi-langue coûteuse | D8 : une image/article (langue par défaut)
+| `og:image` non PNG | décodage + ré-encodage PNG garanti
+|===
+
+== 10. Definition of Done
+
+. `generateArticleImages` écrit une image par article sélectionné +
+   manifeste, et **skipe** un contenu inchangé (preuve 2e run).
+. Les cartes d'accueil et la liste blog affichent l'image, `alt` = titre,
+   `og:image` pointe le **même** fichier.
+. Provider en échec / token absent : build vert, placeholder conservé,
+   warning explicite, zéro secret.
+. `publishToMavenLocal` VERT ; CI verte (Local = Build, Tests = CI).
+. Release `bakery-plugin 0.0.41` (Central + Portal) au même tag.
+. Doc consommateur : config, provider, free tier, token, fallback.
+
+== 11. Références
+
+* `src/main/resources/site/templates/blog_section.thyme`, `blog.thyme`
+* `src/main/kotlin/bakery/seo/SeoPageMeta.kt` (`ogImage`),
+  `LocalizeSeoHeadTask.kt` (`ogImagesRelativePath`)
+* Patrons HTTP : `bakery/netlify/JavaNetlifyHttp.kt`, `bakery/dns/JavaOvhHttp.kt`
+* Patron tâche IA : `bakery/article/GenerateArticleTask.kt`
+* `graphify` : `bakery/lens/SubgraphExtractor.kt`
+* Cloudflare Workers AI :
+  `https://developers.cloudflare.com/workers-ai/models/flux-1-schnell/` +
+  `https://developers.cloudflare.com/workers-ai/platform/pricing/`
+  (10 000 neurons/jour gratuits ; FLUX.1 schnell 4,80 neurons/512² tile +
+  9,60 neurons/step)
+* Qwen-Image (existe, hors Ollama) : `https://huggingface.co/Qwen/Qwen-Image`
+* Ollama : `https://ollama.com/search` (aucune génération d'image) ;
+  `https://ollama.com/library/qwen-image` (**404**)
+* Providers optionnels : Pollinations, Alibaba Model Studio, Hugging Face
+  Inference/fal, Replicate — **jamais Gemini**

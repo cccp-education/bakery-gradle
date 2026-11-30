@@ -1,0 +1,69 @@
+= Session 285 — BKY-ARTICLE-IMAGES US-1→US-4
+:session: 285
+:date: 2026-11-30
+:type: implémentation (code) — Local = Build, Tests = CI
+:statut: TERMINEE (US-1/US-2 ✅ ; US-3/US-4 implémentées, FT/BDD US-5 à faire)
+
+== Mission
+
+Implémenter l'EPIC `BKY-ARTICLE-IMAGES` (cadré S-284, rév. 4 multi-provider) :
+générer une image IA par article, réutilisée pour la carte d'accueil et
+l'`og:image`.
+
+== Livré
+
+Domaine pur `bakery.image` :
+* `ArticleImage`, `ImageGenerationRequest`, `GeneratedImage`,
+  `ImageGenerationProvider`, `ImageGenerationException`, `GeneratedImageAsset`.
+* `ArticleImagePlanner` (`homepage` = 3, `all`, `maxPerRun`).
+* `ImagePromptBuilder` (titre + résumé + tags + style, déterministe).
+* `ImageCacheKey` (SHA-256 prompt + modèle + dimensions + seed).
+* `ImageManifest` + `ImageManifestStore` (JSON).
+* `ArticleScanner` (frontmatter AsciiDoc : titre, summary/description, tags ;
+  exclut index/about/contact/archive/tags/404/search).
+* `ImageGenerator` (essaie les providers dans l'ordre, premier succès).
+
+Providers (`bakery.image.provider`) :
+* `ImageHttp` / `JavaImageHttp` (JDK HttpClient, GET + POST JSON).
+* `CloudflareFluxProvider` (`@cf/black-forest-labs/flux-1-schnell`, base64).
+* `HuggingFaceImageProvider` (HF Inference, réponse binaire image).
+* `GeminiImageProvider` (`gemini-2.5-flash-image`, `inlineData`, clé en header
+  `x-goog-api-key` — jamais dans l'URL).
+* `PollinationsImageProvider` (sans clé, URL encodée).
+* `ImageProviderResolver` (`provider=auto` : cloudflare → huggingface → gemini
+  → pollinations, saute les providers sans credentials).
+
+Configuration et tâche :
+* `ImagesConfig`, `ImagesDsl`, `ImagesConfigResolver` (cascade CLI >
+  gradle.properties > DSL > site.yml > défauts).
+* `GenerateArticleImagesTask` : scan → plan → cache manifeste → génération →
+  crop 16:9 + PNG (`ImageIO`) → `site/assets/og-images/{lang}/{uri}.png` ;
+  `skip`/`force`/`dryRun` ; fallback = placeholder conservé.
+* `ImageTaskRegistrar` + wiring `BakeryPlugin`, `BakeryExtension.images`,
+  `SiteConfiguration.images`.
+* Templates `blog_section.thyme` + `blog.thyme` : `<img>` (alt = titre, lazy,
+  16:9, `object-fit: cover`) avec placeholder en repli (`onerror`).
+
+== Tests écrits
+
+* `ImageDomainTest` : planner, prompt, cache key, manifeste, generator,
+  resolver.
+* `ImageProvidersTest` : 4 adaptateurs avec fake HTTP (succès + erreurs).
+* `ImageConfigAndScannerTest` : cascade config, scanner frontmatter.
+
+== Gates locaux
+
+* `compileKotlin` + `compileTestKotlin` **VERTS**.
+* `ktlintMainSourceSetCheck` + `ktlintTestSourceSetCheck` **VERTS**.
+* `publishToMavenLocal` **VERT** (règle INDEX 0).
+* Zéro test local (Local = Build, Tests = CI), zéro secret.
+* **CI non encore déclenchée** (aucun push) — preuve de validité = prochain run
+  CI après commit/push.
+
+== Reste (US-5)
+
+* FT TestKit (provider fake, 2e run `Skipped`, `force`, fallback sans token).
+* BDD `article_images.feature` + runner dédié.
+* Gardes (secrets, HTTP confined aux adaptateurs).
+* Dogfooding réel cheroliv.com + release `bakery-plugin 0.0.41`.
+* Option Qwen-Image (+3 pts).

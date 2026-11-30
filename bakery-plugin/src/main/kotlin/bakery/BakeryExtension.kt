@@ -5,6 +5,7 @@ import bakery.article.ArticleIntentionDsl
 import bakery.i18n.ContentMigrationIntentionDsl
 import bakery.i18n.I18nMigrationIntentionDsl
 import bakery.i18n.js.I18nClientMigrationIntentionDsl
+import bakery.image.ImagesDsl
 import bakery.lens.AugmentedContextDsl
 import bakery.llm.IaConfig
 import bakery.netlify.NetlifyDsl
@@ -100,6 +101,9 @@ open class BakeryExtension
         /** Configuration Netlify (siteId, tokenEnv, deploy, toml) — BKY-NETLIFY */
         val netlify: NetlifyDsl = NetlifyDsl()
 
+        /** Configuration AI article images (provider, scope, style) — BKY-ARTICLE-IMAGES */
+        val images: ImagesDsl = ImagesDsl()
+
         /** Langue active du site (code ISO 639-1, ex: "fr", "en", "ar") — BKY-I18N */
         val language: Property<String> = objects.property(String::class.java)
 
@@ -189,5 +193,10 @@ open class BakeryExtension
         /** DSL : bakery { netlify { ... } } — BKY-NETLIFY */
         fun netlify(action: Action<NetlifyDsl>) {
             action.execute(netlify)
+        }
+
+        /** DSL : bakery { images { ... } } — BKY-ARTICLE-IMAGES */
+        fun images(action: Action<ImagesDsl>) {
+            action.execute(images)
         }
     }

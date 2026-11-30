@@ -1,0 +1,76 @@
+= Session 284 — Cadrage EPIC BKY-ARTICLE-IMAGES
+:session: 284
+:date: 2026-11-30
+:type: cadrage / gouvernance pure (zéro code)
+:statut: TERMINEE (cadrage, révision 3)
+
+== Demande pilote
+
+« J'ai besoin d'ajouter une nouvelle EPIC à la vision : créer une image pour
+les cartes d'article sur la page d'accueil. Cette image sera créée par IA ;
+voir ce qui est disponible pour la génération d'image assistée par IA et
+réutiliser le code existant avec koog / langchain4j / codebase / graphify /
+RAG / modèles disponibles sur Ollama Cloud. Cadrer l'EPIC dans la
+documentation agentique roadmap/backlog/vision/todo. »
+
+Itérations : (1) « je ne veux pas Gemini (freemium insuffisant) » ;
+(2) « y a-t-il un Qwen image cloud ? » ; (3) « la direction artistique, c'est
+trop de travail d'affinement, je préfère une solution par IA ».
+
+== Constats (vérifiés)
+
+* Placeholder en dur dans `blog_section.thyme` (accueil) et `blog.thyme` :
+  `placeholder-image bg-primary` + icône `bi-lightbulb`. Aucun champ image lu
+  sur `post`.
+* Le chemin Open Graph existe (`SeoPageMeta.ogImage()` →
+  `/og-images/{lang}/{uri}.png` ; `LocalizeSeoHeadTask` sonde
+  `assets/og-images`) mais **aucune tâche n'écrit** le fichier.
+* **Aucun modèle Ollama Cloud ne génère d'image** (texte en sortie ; vision en
+  entrée). `https://ollama.com/search` n'expose pas de capacité image.
+* **Qwen-Image** existe (20B, Apache 2.0, text-to-image + édition) mais
+  **n'est pas sur Ollama** (`/library/qwen-image` = 404) ; c'est un modèle de
+  diffusion servi par Alibaba Model Studio / Hugging Face Inference-fal /
+  Replicate.
+* **Cloudflare Workers AI** : `@cf/black-forest-labs/flux-1-schnell`,
+  **10 000 neurons/jour gratuits** (Workers Free), ≈58 neurons/image (1024²,
+  4 steps) ⇒ ≈170 images/jour. API REST, base64, JDK HttpClient.
+* Patrons HTTP déjà là (`JavaNetlifyHttp`, `JavaOvhHttp`) ; aucun code image.
+
+== Décisions (révision 3)
+
+* **Image générée par un modèle d'image IA externe** ; pas de renderer
+  procédural, pas de direction artistique.
+* Port `ImageGenerationProvider` (N2 bakery) ; **défaut Cloudflare FLUX.1
+  schnell**. Providers optionnels : Pollinations (zéro clé), **Qwen-Image**
+  (Alibaba/fal/Replicate).
+* Prompt **déterministe** : titre + résumé + tags + style (`editorial
+  illustration, flat, no text`). Enrichissement LLM Ollama optionnel plus tard.
+* Un artefact `assets/og-images/{lang}/{uri}.png` = carte **et** `og:image` ;
+  image carrée du provider → crop 16:9 → PNG.
+* Économie d'encre : hash(prompt + modèle + dimensions + seed) + manifeste ;
+  `Skipped` si inchangé ; `force` explicite.
+* Fallback = placeholder existant conservé (pas d'image cassée).
+* `enabled=false`, `provider=cloudflare-flux`, `scope=homepage`,
+  `maxPerRun=25`, `dailyImageBudget=150`.
+* Tokens en env (`CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN`), jamais
+  `site.yml` ; garde `verifyConfigurationMapping`.
+* Pas de graphe koog (pipeline linéaire). Pas de Gemini.
+* **5 US ≈ 18 pts** (+3 pts option Qwen-Image).
+
+== Livrables de la session (documentation uniquement)
+
+* `.agents/CADRAGE_EPIC_BKY_ARTICLE_IMAGES.adoc` — vision, audit, providers,
+  architecture, 14 décisions, config, contrat, 5 US, tests, risques.
+* `BACKLOG.adoc` — section 🟡 `BKY-ARTICLE-IMAGES` (rév. 3).
+* `.agents/INDEX.adoc` — en-tête S-284 + ligne roadmap + prochaine session.
+* `PROMPT_REPRISE.adoc` — mission S-285 (US-1).
+* `TODO.adoc` — checklist de mise en œuvre.
+* `.agents/BAKERY_ROADMAP_JBake.adoc` — ligne roadmap (axe IA).
+
+== Preuves
+
+Lecture seule : pages Ollama (`gemma4`, `beam`, `clef`, `hy4`, `minimax-m3`,
+`glm-5.3`, `muse-spark-open`, `search?q=qwen`, `/library/qwen-image` = 404),
+Hugging Face Qwen-Image, Cloudflare Workers AI (modèle FLUX.1 schnell + pricing
+10 000 neurons/jour). Zéro code modifié, zéro test lancé (Local = Build,
+Tests = CI), zéro secret.

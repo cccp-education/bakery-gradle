@@ -63,10 +63,13 @@
 				<div class="col-lg-4 col-md-6"
 					 th:each="post : ${published_posts}">
 					<div class="blog-card h-100 d-flex flex-column">
-						<div class="blog-image">
-							<div class="placeholder-image bg-primary d-flex align-items-center justify-content-center">
+						<div class="blog-image position-relative">
+							<div class="placeholder-image bg-primary d-flex align-items-center justify-content-center position-absolute top-0 start-0 w-100 h-100">
 								<i class="bi bi-lightbulb display-4 text-white"></i>
 							</div>
+							<img th:src="${content.rootpath + #strings.replace(#strings.replace('og-images/' + config.site_language + post.uri, '.html', '.png'), '//', '/')}"
+							     th:alt="${post.title}" width="1024" height="576" loading="lazy" decoding="async"
+							     class="position-relative w-100 h-100" style="object-fit:cover;" onerror="this.remove()" />
 						</div>
 						<div class="card-body d-flex flex-column">
 							<div>

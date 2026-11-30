@@ -82,14 +82,15 @@ HORS domaine :
 | EPIC | Description | Pts | Prio | Dépend de |
 |---|---|---|---|---|
 | **BKY-JB-8** | Génération d'article assistée IA : bakery appelle codebase → RAG pgvector (AFNOR/REAC) → génération → injection JBake. Dépile BKY-IA-0. | 13 | P0 | BKY-JB-0 → 3, codebase RAG seed |
+| **BKY-ARTICLE-IMAGES** | Cartes d'article illustrées par IA (accueil + blog) et réutilisées comme `og:image` : port `ImageGenerationProvider`, **défaut Cloudflare Workers AI FLUX.1 schnell** (10 000 neurons/jour gratuits, ≈170 img/jour), prompt déterministe, cache par hash, fallback placeholder. **Qwen-Image** = adaptateur externe optionnel (pas Ollama). **Cadré S-284 (rév. 3), 0/5 US** — `.agents/CADRAGE_EPIC_BKY_ARTICLE_IMAGES.adoc`. Pas de Gemini, pas de renderer procédural. | 18 | P1/P2 | — (provider HTTP externe) |
 
 ---
 
-**Total** : 8 EPICs, ~39 pts (JB-1 déplacé vers training-gradle).
+**Total** : 9 EPICs, ~65 pts (JB-1 déplacé vers training-gradle ; BKY-ARTICLE-IMAGES cadré S-284).
 **Phase A (JB-0, JB-2)** : ~10 pts — le strict nécessaire (scaffolding + composants).
 **Phase B (JB-3→5)** : ~13 pts — services.
 **Phase C (JB-6→7)** : ~8 pts — identité visuelle.
-**Phase D (JB-8)** : ~13 pts — IA.
+**Phase D (JB-8 + BKY-ARTICLE-IMAGES)** : ~39 pts — IA (texte + images de cartes).
 
 NOTE : BKY-JB-1 (templates formation-landing, session-landing, module-landing) a été déplacé vers training-gradle (EPIC TRN-TEMP). La formation est du domaine métier de training, pas du domaine technique JBake.
 

@@ -37,6 +37,8 @@ import bakery.SiteTaskRegistrar.registerPagefindTask
 import bakery.SiteTaskRegistrar.registerServeTask
 import bakery.SiteTaskRegistrar.registerValidateSearchIndexTask
 import bakery.a11y.AccessibilityTaskRegistrar.registerAccessibilityAuditTask
+import bakery.image.ImageTaskRegistrar.registerGenerateArticleImagesTask
+import bakery.image.ImagesConfigResolver
 import bakery.netlify.NetlifyConfigResolver
 import bakery.netlify.NetlifyTaskRegistrar.registerNetlifyTasks
 import bakery.pivot.PivotTaskRegistrar.registerGeneratePivotYamlTask
@@ -245,6 +247,15 @@ class BakeryPlugin : Plugin<Project> {
         project.registerInjectSeoTask(resolvedSite)
         project.registerLocalizeSeoHeadTask(resolvedSite)
         project.registerScaffoldContactSecTask(resolvedSite)
+        val imagesConfig =
+            ImagesConfigResolver.resolve(
+                ConfigResolver.loadProperties(project),
+                bakeryExtension.images,
+                site.images,
+            )
+        if (site.images != null || imagesConfig.enabled) {
+            project.registerGenerateArticleImagesTask(resolvedSite, imagesConfig)
+        }
         wireI18nDeployTaskOrdering(project)
     }
 

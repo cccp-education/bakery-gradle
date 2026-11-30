@@ -146,6 +146,63 @@ local (Local = Build, Tests = CI) : **CI verte** `44226716284` (18/18) +
 variables d'environnement Netlify, fonctions/edge, DNS Netlify (`dns:` reste
 OVH), remplacement de GitHub Pages.
 
+== 🟡 EPIC BKY-ARTICLE-IMAGES — Cartes d'article illustrées par IA (CADRÉ S-284, révision 4 : multi-provider)
+
+*Source* : demande pilote S-284 — image IA pour les cartes d'article de la page
+d'accueil. Contraintes : pas de renderer procédural ; pas de dépendance à un
+seul provider. Le pilote accepte les **free tiers** Gemini / Hugging Face et les
+services gratuits (Cloudflare, Pollinations). Cadrage :
+`.agents/CADRAGE_EPIC_BKY_ARTICLE_IMAGES.adoc` (§1bis, rév. 4).
+
+*Constat* : les cartes `blog_section.thyme` (accueil) et `blog.thyme` rendent un
+placeholder statique (`bi-lightbulb`). Le chemin Open Graph existe déjà
+(`SeoPageMeta.ogImage()` → `/og-images/{lang}/{uri}.png`) mais **aucune tâche
+ne produit le fichier**. Aucun modèle Ollama Cloud ne génère d'image.
+
+*Décision* : port `ImageGenerationProvider`, **4 adaptateurs** :
+`cloudflare-flux` (FLUX.1 schnell, 10k neurons/jour gratuits),
+`huggingface` (FLUX/SDXL, crédits gratuits), `gemini`
+(`gemini-2.5-flash-image`, free tier), `pollinations` (sans clé).
+`provider="auto"` (défaut) essaie `cloudflare → huggingface → gemini →
+pollinations`, saute les providers sans credentials, s'arrête au premier
+succès. **Qwen-Image** (20B, Apache 2.0) n'est **pas sur Ollama** → option
+d'adaptateur (Alibaba/fal/Replicate). Prompt déterministe (titre + résumé +
+tags + style) ; pas de direction artistique ni de renderer.
+
+[cols="1,5,1,1,3"]
+|===
+| US | Contenu | Pts | Dépend | Statut
+| BKY-IMG-0 | Cadrage + vision + audit (ce document, rév. 4) | 1 | — | ✅ S-284
+| BKY-IMG-1 | Domaine pur `bakery.image` : planner, prompt builder, cache key, manifeste, asset | 4 | 0 | ✅ S-285 (tests unitaires)
+| BKY-IMG-2 | Port `ImageGenerationProvider` + adaptateurs **Cloudflare, Hugging Face, Gemini, Pollinations** + resolver `auto` + fake HTTP | 5 | 0 | ✅ S-285 (tests unitaires)
+| BKY-IMG-3 | Tâche `generateArticleImages` + manifeste + Économie d'encre (`skip`/`force`/`dryRun`) + fallback placeholder + DSL/CLI + garde config | 4 | 1,2 | 🟡 S-285 implémenté — FT/BDD à faire
+| BKY-IMG-4 | Templates : cartes accueil/blog + `alt`/lazy/CLS + alignement `og:image` ; FT TestKit | 3 | 3 | 🟡 S-285 templates faits — FT à faire
+| BKY-IMG-5 | BDD `article_images.feature` + gardes (secrets, HTTP confined) + dogfooding cheroliv.com + release `0.0.41` | 2 | 4 | 🟡 À FAIRE
+| *Option* | Adaptateur **Qwen-Image** (Alibaba/fal/Replicate) derrière le même port | +3 | 2 | 🟡 futur
+|===
+
+*Avancement S-285* : **US-1/US-2 ✅** (domaine + 4 adaptateurs + resolver `auto`, tests unitaires) ; **US-3/US-4 🟡 implémentées** (tâche `generateArticleImages`, config/DSL/wiring, templates) — `compileKotlin`/`compileTestKotlin`, `ktlintCheck`, `publishToMavenLocal` **VERTS** ; FT/BDD et release **US-5** à faire. CI à valider après push.
+
+*Total* : 5 US livrables ≈ **18 pts** (+3 pts option Qwen-Image). *DAG* :
+`0 → 1 → 2 → 3 → 4 → 5 ; 2 → option Qwen`.
+
+*Contrat de sortie* : `site/assets/og-images/{langue par défaut}/{uri sans .html}.png`
+(16:9), réutilisé par la carte et par `og:image`. L'image provider (JPEG/PNG)
+est décodée, recadrée 16:9, ré-encodée PNG. Une image par article, toutes
+langues servies par la langue par défaut (`OgImageLanguage.resolve`).
+*Économie d'encre* : hash du prompt + modèle + dimensions + seed ; image valide
+= `Skipped` (zéro réseau) ; `force` explicite. *Dégradation* : tout provider en
+échec / aucun credential ⇒ warning + **placeholder existant conservé**
+(`fallback=true`, build vert). *Sécurité* : credentials uniquement en env
+(`CLOUDFLARE_ACCOUNT_ID` + `CLOUDFLARE_API_TOKEN`, `HF_TOKEN`,
+`GEMINI_API_KEY` en header `x-goog-api-key`, Pollinations sans clé), jamais
+`site.yml` ; HTTP uniquement dans les adaptateurs. *Défaut* : `enabled=false`
+(opt-in), `provider="auto"`, `scope=homepage`, `maxPerRun=25`.
+
+*Hors périmètre* : renderer procédural/direction artistique, génération par
+langue, graphe koog. *Option future* : **Qwen-Image** (Alibaba Model Studio /
+Hugging Face Inference-fal / Replicate) — même port, autre adaptateur.
+
 == ✅ EPIC BKY-CI-MIRROR — publication de la source vers un repo runner (TERMINÉ 4/4, 2026-11-10)
 
 *Source* : décision pilote 2026-11-10 — les dépôts runners

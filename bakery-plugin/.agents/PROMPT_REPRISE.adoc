@@ -1,60 +1,58 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin
-:session: 283
-:date: 2026-11-15
-:etat: ✅ S-282 — **BKY-NETLIFY US-1→7 livrées** (EPIC 7/9). US-8 bloquée par un jeton + `siteId` réels.
-:epic_actif: BKY-NETLIFY 7/9 (US-8 🟡 BLOQUÉE)
-:epic_suivant: **BKY-NETLIFY-8** (dogfooding réel + smoke 200 + release `-Pchannel`) sur accord pilote. Sinon : GBL-007 US-7 ; GBL-014-5b bloqué amont ; `ur/0084` (cheroliv).
+:session: 286
+:date: 2026-11-30
+:etat: 🟡 S-285 — **US-1/US-2 ✅, US-3/US-4 🟡 implémentées** (compile + ktlint + publishToMavenLocal VERTS). US-5 à faire.
+:epic_actif: BKY-ARTICLE-IMAGES (US-5 🟡 À FAIRE)
+:epic_suivant: **BKY-IMG-5** (FT TestKit + BDD + dogfooding + release 0.0.41). Alternative bloquée : BKY-NETLIFY-8 ; GBL-014-5b bloqué amont.
 
-== Session 282 (TERMINÉE) — Netlify US-1→7
+== Session 285 (TERMINÉE) — Implémentation US-1→US-4
 
-* Cible **additive** : `deploySite`/`publishSite` inchangés. Nouveaux :
-  `deployNetlify`, `generateNetlifyToml`, `publishSiteNetlify`,
-  `publishSiteAll` (seulement si une cible Git existe).
-* **Payload partagé** : `DeployPayload` (pur, exclusions, digest) +
-  `FileSystemManager.copyBakedFilesToRepo` **et**
-  `GitService.cleanupPublicationArtifacts` ne suppriment plus le bake.
-* **Direct API** : `NetlifyHttp`/`JavaNetlifyHttp`/`NetlifyApiClient` (JDK 25,
-  mapping `401/404/429/5xx`, **pas de retry POST** — non idempotent).
-* **Économie d'encre** : digest SHA-256 ⇒ `Skipped` (zéro réseau) ;
-  `last-deploy.json` ; `force` explicite ; `dryRun` sans lecture du jeton.
-* **Sécurité** : jeton uniquement via `tokenEnv` (nom de variable), `@Internal`,
-  échec explicite s'il manque ; aucun jeton loggé.
-* **Tests écrits (non lancés en local)** : 33 UT + 6 FT TestKit (stub loopback
-  `com.sun.net.httpserver`) + 5 scénarios `@netlify` + runner dédié ;
-  `70_netlify_deploy.feature` rattachée au shard `LangSwitchEcosystem` ;
-  `NetlifyFunctionalTest` dans le shard functional E.
-* Gates Local = Build : compiles ×3, `assemble`, `validatePlugins`,
-  `ktlintCheck` VERTS. **CI verte** `44226716284` (18/18) + `Publish website`
-  `44226716350` (commit `1a60ec41`). `publishToMavenLocal` **non exécuté**
-  (0.0.39 déjà publiée, aucun consommateur mavenLocal requis).
-* Rapport `.agents/sessions/282-bky-netlify-us1-us7.adoc`.
+* **US-1 ✅** domaine pur `bakery.image` : `ArticleImage`,
+  `ImageGenerationRequest`/`GeneratedImage`, `ArticleImagePlanner`,
+  `ImagePromptBuilder`, `ImageCacheKey`, `ImageManifest(+Store)`,
+  `GeneratedImageAsset`, `ArticleScanner`.
+* **US-2 ✅** port `ImageGenerationProvider` + **4 adaptateurs** :
+  `cloudflare-flux`, `huggingface`, `gemini` (`x-goog-api-key` en header),
+  `pollinations` ; `ImageProviderResolver` (`auto` saute les providers sans
+  credentials) ; `ImageGenerator` (fallback ordonné) ; `ImageHttp`/`JavaImageHttp`.
+* **US-3 🟡** `ImagesConfig` + `ImagesDsl` + `ImagesConfigResolver` (cascade) +
+  `GenerateArticleImagesTask` (manifeste, `skip`/`force`/`dryRun`, crop 16:9 +
+  PNG, fallback placeholder) + `ImageTaskRegistrar` + wiring `BakeryPlugin`,
+  `BakeryExtension`, `SiteConfiguration.images`.
+* **US-4 🟡** cartes `blog_section.thyme` + `blog.thyme` : `<img>` + placeholder
+  en repli (`onerror`), `alt` = titre, lazy, 16:9.
+* Tests unitaires : domaine, adaptateurs (fake HTTP), resolver, config,
+  scanner. Gates : `compileKotlin`/`compileTestKotlin`, `ktlintCheck`,
+  `publishToMavenLocal` **VERTS** ; **zéro test local** (Local = Build,
+  Tests = CI), zéro secret.
+* Reste US-5 : FT TestKit (provider fake, 2e run `Skipped`), BDD
+  `article_images.feature`, gardes (secrets/HTTP confined), dogfooding
+  cheroliv.com, release `bakery-plugin 0.0.41`.
 
-== Mission S-283 — BKY-NETLIFY-8 (sur accord pilote uniquement)
+== Mission S-286 — BKY-IMG-5 (tests + release)
 
-* Préalables : un **`siteId` Netlify réel**, un **jeton** hors dépôt (env), et
-  l'accord pilote. Sans ces trois éléments : **ne rien simuler**, traiter une
-  autre dette à la place.
-* Déroulé : `deployNetlify` sur un site de test → `curl` HTTP 200 du domaine →
-  `deploy.json`/`last-deploy.json` vérifiés → adoption d'un consommateur
-  (`office`/runner N3) → tag de release selon `-Pchannel` (GBL-014).
-* Respecter : ne jamais écrire le jeton dans `site.yml`/`gradle.properties`/une
-  commande visible ; ne jamais publier un dépôt de site.
+* FT TestKit : `generateArticleImages` avec provider fake (zéro réseau) → PNG +
+  manifeste ; 2e run = `Skipped` ; `force` régénère ; token absent → fallback.
+* BDD `article_images.feature` + runner dédié (pattern S-082) : carte, `og:image`
+  identique, fallback, skip, `alt`.
+* Gardes : aucun secret dans `site.yml` ; HTTP uniquement dans
+  `bakery.image.provider` ; aucun `ProcessBuilder`.
+* Dogfooding réel cheroliv.com (provider gratuit), puis release `0.0.41`
+  (Central + Portal) si CI verte.
 
 == État
 
-* Catalogue `workspace-catalog v0.0.133` (JitPack) ; plateforme BOM Central
-  `0.0.115` ; shim conventions `0.0.19` ; version plugin `0.0.39` (JitPack).
-* EPIC BKY-NETLIFY : 7/9 livrées ; US-8 ouverte.
+* Version plugin `0.0.40` (Central + Portal) ; catalogue `v0.0.140` ;
+  conventions `0.0.20`. HEAD `24ae7afc`, CI verte (avant ce lot).
+* EPIC BKY-ARTICLE-IMAGES : US-0 ✅, US-1 ✅, US-2 ✅, US-3/US-4 🟡 (code),
+  US-5 🟡. Option Qwen-Image (+3) reportée.
+* Autres ouverts : BKY-NETLIFY 7/9 (US-8 bloquée) ; BKY-I18N-OUTPUT ;
+  GBL-010 ; BKY-PLANTUML-D1.
 
 == Rappels
 
 * Local = Build, Tests = CI ; zéro Python ; English only code/tests/features.
 * Commit/push sur accord pilote ; indexer explicitement (jamais `git add -A`).
 * Ne pas lire les fichiers gitignorés (`site.yml`).
-* Ne jamais réutiliser un tag JitPack publié ; ne pas mélanger les canaux.
-* Ne pas modifier les tests gelés hors permission explicite.
-* Toute extension Netlify (création de site, DNS, HTTPS, fonctions) = EPIC
-  séparé — la frontière est actée dans `.agents/CADRAGE_EPIC_BKY_NETLIFY.adoc`.
-
-== Canal dual (2026-11-30, S-283)
-Publication Maven Central + Gradle Plugin Portal ; JitPack desactive (implementation conservee), defaut de resolution `central`. Detail : `.agents/sessions/283-canal-dual-*.adoc`.
+* Publication : canal dual Central + Portal (JitPack désactivé, opt-in).
+* Ne jamais inscrire un secret dans `site.yml`/`gradle.properties`.

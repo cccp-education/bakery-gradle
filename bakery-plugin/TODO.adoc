@@ -3,6 +3,17 @@
 
 _Dernière mise à jour : 2026-10-26 — Session 263 (revue externe i18n, documentaire) : avis `.agents/i18n_review.adoc` + pointeurs côté site ; candidats de gates i18n ajoutés ci-dessous (à arbitrer). Antérieur : 2026-10-25 — Session 262. **GBL-010 G-1b** : `TemplateTreeAudit` récursif câblé dans `translateTemplates` (rapport `build/bakery/template-tree.adoc`, planification par statut) + `MigrateContentI18nTask` délègue son delta à `SubtreeI18nPlanner`. CI `40237469042` verte. Reste G-4/G-5 et release 0.0.29. Antérieur : S-259 **CI sous 5 min** : functionalTest **3 → 6 shards** (A–F) + **`cache-cleanup: never`** sur les 6 jobs `setup-gradle`. CI verte `38768434298` (att. 2) : **4 m 53 s** (record ; run 1 4 m 58 s) contre 5 m 50 s (S-258). Hypothèse « cache chaud → FROM-CACHE » **falsifiée** (cache de build local non persisté entre runs) ; goulot = configuration (21-42 s/job) + gap constant ~30 s avant la tâche `Test`. Antérieur S-258 : 8 BDD + 3 functional. S-257 : sharding initial (4+2). S-256 : pins 0.0.87. S-255 : fix ktlint. S-254 : release 0.0.26._
 
+== EPIC BKY-ARTICLE-IMAGES (S-284 — CADRÉ rév. 4 multi-provider, 0/5 US)
+
+* [x] **Cadrage + audit** — `.agents/CADRAGE_EPIC_BKY_ARTICLE_IMAGES.adoc` (S-284, rév. 4)
+* [x] **US-1 ✅** domaine pur `bakery.image` : `ArticleImagePlanner`, `ImagePromptBuilder`, `ImageCacheKey`, `ImageManifest`, `GeneratedImageAsset`, `ArticleScanner` (+ tests unitaires)
+* [x] **US-2 ✅** port `ImageGenerationProvider` + **4 adaptateurs** : Cloudflare FLUX.1 schnell, Hugging Face, Gemini (`gemini-2.5-flash-image`), Pollinations (sans clé) + resolver `provider=auto` + fake HTTP (+ tests unitaires)
+* [x] **US-3 🟡** tâche `generateArticleImages` + manifeste + Économie d'encre (`skip`/`force`/`dryRun`) + fallback placeholder + DSL/CLI + wiring (implémenté ; FT/BDD à faire)
+* [x] **US-4 🟡** templates : `blog_section.thyme` (accueil), `blog.thyme` ; `alt` = titre, `loading=lazy`, `width`/`height` ; alignement `og:image` (templates faits ; FT à faire)
+* [ ] **US-5** BDD `article_images.feature` + gardes (secrets, HTTP confined aux adaptateurs) + dogfooding réel cheroliv.com + release `bakery-plugin 0.0.41`
+* [ ] **Option** adaptateur **Qwen-Image** (Alibaba Model Studio / Hugging Face Inference-fal / Replicate) derrière le même port (+3 pts)
+* [ ] **Décisions verrouillées** : multi-provider (**Cloudflare / Hugging Face / Gemini / Pollinations**) derrière `ImageGenerationProvider` ; `provider=auto` (cloudflare → huggingface → gemini → pollinations, saute les providers sans credentials) ; aucun modèle Ollama Cloud ne génère d'image ; **pas de renderer procédural** ; prompt déterministe ; `enabled=false` ; `scope=homepage` ; `maxPerRun=25` ; credentials en env uniquement (`CLOUDFLARE_ACCOUNT_ID`/`CLOUDFLARE_API_TOKEN`, `HF_TOKEN`, `GEMINI_API_KEY` header `x-goog-api-key`, Pollinations sans clé) ; un artefact = carte + `og:image` ; une image/article (langue par défaut) ; **Qwen-Image** = adaptateur externe (pas Ollama)
+
 == Revue i18n S-263 (avis non arbitré — `.agents/i18n_review.adoc`)
 
 * [ ] **Re-mesurer** le delta HEAD ↔ site déployé avant tout correctif (S-076 non déployé au moment de l'audit)
