@@ -298,3 +298,7 @@ sets, `assemble`, `validatePlugins`, `ktlintCheck` VERTS ; `publishToMavenLocal`
 non exécuté (0.0.39 déjà publiée). **US-8 BLOQUÉE** (jeton + `siteId` réels +
 accord pilote) — aucune simulation. Rapport
 `.agents/sessions/282-bky-netlify-us1-us7.adoc`.
+
+[2026-11-30] Session 283 — canal dual + release 0.0.40. Release `bakery-plugin 0.0.40` (Central + Portal) ; `gradle.properties` catalogue v0.0.140 ; garde local/ws catalog alignée ; défaut `central` ; conventions 0.0.20.
+
+[2026-11-30] Session 283 — canal dual + release 0.0.40. Release bakery-plugin 0.0.40 (Central + Portal) ; gradle.properties catalogue v0.0.140 ; garde local/ws alignee ; defaut central ; conventions 0.0.20.
