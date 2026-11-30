@@ -1,51 +1,45 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin
 :session: 286
 :date: 2026-11-30
-:etat: 🟡 S-285 — **US-1/US-2 ✅, US-3/US-4 🟡 implémentées** (compile + ktlint + publishToMavenLocal VERTS). US-5 à faire.
-:epic_actif: BKY-ARTICLE-IMAGES (US-5 🟡 À FAIRE)
-:epic_suivant: **BKY-IMG-5** (FT TestKit + BDD + dogfooding + release 0.0.41). Alternative bloquée : BKY-NETLIFY-8 ; GBL-014-5b bloqué amont.
+:etat: ✅ S-285 — **BKY-ARTICLE-IMAGES implémentation + tests** : US-1→US-5 tests/guards livrés, **CI verte** (`46538680252`).
+:epic_actif: BKY-ARTICLE-IMAGES (dogfooding + release 0.0.41 🟡)
+:epic_suivant: **dogfooding réel + release `bakery-plugin 0.0.41`** (DAG MEMPHIS) ; option Qwen-Image (+3). Alternative bloquée : BKY-NETLIFY-8 ; GBL-014-5b bloqué amont.
 
-== Session 285 (TERMINÉE) — Implémentation US-1→US-4
+== Session 285 (TERMINÉE) — Implémentation + tests US-1→US-5
 
-* **US-1 ✅** domaine pur `bakery.image` : `ArticleImage`,
-  `ImageGenerationRequest`/`GeneratedImage`, `ArticleImagePlanner`,
-  `ImagePromptBuilder`, `ImageCacheKey`, `ImageManifest(+Store)`,
-  `GeneratedImageAsset`, `ArticleScanner`.
-* **US-2 ✅** port `ImageGenerationProvider` + **4 adaptateurs** :
-  `cloudflare-flux`, `huggingface`, `gemini` (`x-goog-api-key` en header),
-  `pollinations` ; `ImageProviderResolver` (`auto` saute les providers sans
-  credentials) ; `ImageGenerator` (fallback ordonné) ; `ImageHttp`/`JavaImageHttp`.
-* **US-3 🟡** `ImagesConfig` + `ImagesDsl` + `ImagesConfigResolver` (cascade) +
-  `GenerateArticleImagesTask` (manifeste, `skip`/`force`/`dryRun`, crop 16:9 +
-  PNG, fallback placeholder) + `ImageTaskRegistrar` + wiring `BakeryPlugin`,
-  `BakeryExtension`, `SiteConfiguration.images`.
-* **US-4 🟡** cartes `blog_section.thyme` + `blog.thyme` : `<img>` + placeholder
-  en repli (`onerror`), `alt` = titre, lazy, 16:9.
-* Tests unitaires : domaine, adaptateurs (fake HTTP), resolver, config,
-  scanner. Gates : `compileKotlin`/`compileTestKotlin`, `ktlintCheck`,
-  `publishToMavenLocal` **VERTS** ; **zéro test local** (Local = Build,
-  Tests = CI), zéro secret.
-* Reste US-5 : FT TestKit (provider fake, 2e run `Skipped`), BDD
-  `article_images.feature`, gardes (secrets/HTTP confined), dogfooding
-  cheroliv.com, release `bakery-plugin 0.0.41`.
+* **US-1/US-2 ✅** domaine pur `bakery.image` + 4 adaptateurs
+  (`cloudflare-flux`, `huggingface`, `gemini`, `pollinations`), resolver
+  `auto`, `ImageGenerator`, `ImageHttp` ; tests unitaires.
+* **US-3/US-4 ✅** `ImagesConfig`/`ImagesDsl`/`ImagesConfigResolver`,
+  `generateArticleImages` (manifeste, `skip`/`force`/`dryRun`, crop 16:9 PNG,
+  fallback placeholder), wiring `BakeryPlugin`/`SiteConfiguration.images`,
+  cartes `blog_section.thyme` + `blog.thyme` (`<img>` + placeholder en repli).
+* **US-5 tests/guards ✅** FT TestKit loopback (génère, skipe, force, fallback
+  sans credentials), BDD `article_images.feature` (shard JbakeCoreComponents),
+  gardes frontière HTTP/secrets. CI **verte** `46538680252` (`Test`) +
+  `46538680267` (`Publish website`).
+* Base URLs surchargeables (`-Pbakery.images.<provider>BaseUrl`) pour les tests
+  et l'auto-hébergement.
+* Commits : `37af769b` (US-1→4), `a6f07128` (FT/BDD/guards).
 
-== Mission S-286 — BKY-IMG-5 (tests + release)
+== Mission S-286 — dogfooding + release 0.0.41
 
-* FT TestKit : `generateArticleImages` avec provider fake (zéro réseau) → PNG +
-  manifeste ; 2e run = `Skipped` ; `force` régénère ; token absent → fallback.
-* BDD `article_images.feature` + runner dédié (pattern S-082) : carte, `og:image`
-  identique, fallback, skip, `alt`.
-* Gardes : aucun secret dans `site.yml` ; HTTP uniquement dans
-  `bakery.image.provider` ; aucun `ProcessBuilder`.
-* Dogfooding réel cheroliv.com (provider gratuit), puis release `0.0.41`
-  (Central + Portal) si CI verte.
+* Dogfooding réel (provider gratuit / clé existante) sur cheroliv.com ou un
+  consommateur `/tmp` : générer les 3 cartes d'accueil, vérifier `og:image`,
+  `alt`, fallback, et le 2e run `Skipped` (Économie d'encre).
+* Release DAG : MEMPHIS `workspace-bom`/`workspace-catalog` (déclarer
+  `bakery-plugin 0.0.41`) → bump `bakery` 0.0.40 → 0.0.41 → `publishToMavenLocal`
+  → Central + Portal ; propagation repo1 200 ; consommateurs.
+* Option : adaptateur **Qwen-Image** (Alibaba Model Studio / HF-fal /
+  Replicate) derrière le même port (+3 pts).
+* NE PAS republier 0.0.40 ; ne jamais écrire de secret dans `site.yml`.
 
 == État
 
 * Version plugin `0.0.40` (Central + Portal) ; catalogue `v0.0.140` ;
-  conventions `0.0.20`. HEAD `24ae7afc`, CI verte (avant ce lot).
-* EPIC BKY-ARTICLE-IMAGES : US-0 ✅, US-1 ✅, US-2 ✅, US-3/US-4 🟡 (code),
-  US-5 🟡. Option Qwen-Image (+3) reportée.
+  conventions `0.0.20`. HEAD `a6f07128`, CI verte.
+* EPIC BKY-ARTICLE-IMAGES : US-0→US-5 tests ✅ ; dogfooding + release 🟡 ;
+  option Qwen 🟡.
 * Autres ouverts : BKY-NETLIFY 7/9 (US-8 bloquée) ; BKY-I18N-OUTPUT ;
   GBL-010 ; BKY-PLANTUML-D1.
 

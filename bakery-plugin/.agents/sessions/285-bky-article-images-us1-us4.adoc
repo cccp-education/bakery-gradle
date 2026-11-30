@@ -60,10 +60,13 @@ Configuration et tâche :
 * **CI non encore déclenchée** (aucun push) — preuve de validité = prochain run
   CI après commit/push.
 
-== Reste (US-5)
+== US-5 — tests et gardes (suite S-285)
 
-* FT TestKit (provider fake, 2e run `Skipped`, `force`, fallback sans token).
-* BDD `article_images.feature` + runner dédié.
-* Gardes (secrets, HTTP confined aux adaptateurs).
-* Dogfooding réel cheroliv.com + release `bakery-plugin 0.0.41`.
-* Option Qwen-Image (+3 pts).
+* FT TestKit `GenerateArticleImagesFunctionalTest` (stub loopback Cloudflare :
+  génère, 2e run `Skipped`, `force`, fallback sans credentials).
+* BDD `article_images.feature` (4 scénarios, shard JbakeCoreComponents).
+* Gardes `ImageProviderBoundaryTest` (HTTP confiné aux adaptateurs, zéro
+  `ProcessBuilder`, config sans valeur secrète).
+* **CI verte** `46538680252` (`Test`) + `46538680267` (`Publish website`).
+* Reste : **dogfooding réel cheroliv.com + release `bakery-plugin 0.0.41`**
+  (DAG MEMPHIS) ; option Qwen-Image (+3 pts).

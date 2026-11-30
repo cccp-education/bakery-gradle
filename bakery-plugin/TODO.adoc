@@ -10,7 +10,8 @@ _Dernière mise à jour : 2026-10-26 — Session 263 (revue externe i18n, docume
 * [x] **US-2 ✅** port `ImageGenerationProvider` + **4 adaptateurs** : Cloudflare FLUX.1 schnell, Hugging Face, Gemini (`gemini-2.5-flash-image`), Pollinations (sans clé) + resolver `provider=auto` + fake HTTP (+ tests unitaires)
 * [x] **US-3 🟡** tâche `generateArticleImages` + manifeste + Économie d'encre (`skip`/`force`/`dryRun`) + fallback placeholder + DSL/CLI + wiring (implémenté ; FT/BDD à faire)
 * [x] **US-4 🟡** templates : `blog_section.thyme` (accueil), `blog.thyme` ; `alt` = titre, `loading=lazy`, `width`/`height` ; alignement `og:image` (templates faits ; FT à faire)
-* [ ] **US-5** BDD `article_images.feature` + gardes (secrets, HTTP confined aux adaptateurs) + dogfooding réel cheroliv.com + release `bakery-plugin 0.0.41`
+* [x] **US-5 tests/guards ✅** BDD `article_images.feature` + gardes (secrets, HTTP confined aux adaptateurs) + FT TestKit loopback — CI verte `46538680252`
+* [ ] **US-5 reste** dogfooding réel cheroliv.com + release `bakery-plugin 0.0.41` (DAG MEMPHIS)
 * [ ] **Option** adaptateur **Qwen-Image** (Alibaba Model Studio / Hugging Face Inference-fal / Replicate) derrière le même port (+3 pts)
 * [ ] **Décisions verrouillées** : multi-provider (**Cloudflare / Hugging Face / Gemini / Pollinations**) derrière `ImageGenerationProvider` ; `provider=auto` (cloudflare → huggingface → gemini → pollinations, saute les providers sans credentials) ; aucun modèle Ollama Cloud ne génère d'image ; **pas de renderer procédural** ; prompt déterministe ; `enabled=false` ; `scope=homepage` ; `maxPerRun=25` ; credentials en env uniquement (`CLOUDFLARE_ACCOUNT_ID`/`CLOUDFLARE_API_TOKEN`, `HF_TOKEN`, `GEMINI_API_KEY` header `x-goog-api-key`, Pollinations sans clé) ; un artefact = carte + `og:image` ; une image/article (langue par défaut) ; **Qwen-Image** = adaptateur externe (pas Ollama)
 

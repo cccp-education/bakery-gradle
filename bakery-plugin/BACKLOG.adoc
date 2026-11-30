@@ -177,11 +177,11 @@ tags + style) ; pas de direction artistique ni de renderer.
 | BKY-IMG-2 | Port `ImageGenerationProvider` + adaptateurs **Cloudflare, Hugging Face, Gemini, Pollinations** + resolver `auto` + fake HTTP | 5 | 0 | ✅ S-285 (tests unitaires)
 | BKY-IMG-3 | Tâche `generateArticleImages` + manifeste + Économie d'encre (`skip`/`force`/`dryRun`) + fallback placeholder + DSL/CLI + garde config | 4 | 1,2 | 🟡 S-285 implémenté — FT/BDD à faire
 | BKY-IMG-4 | Templates : cartes accueil/blog + `alt`/lazy/CLS + alignement `og:image` ; FT TestKit | 3 | 3 | 🟡 S-285 templates faits — FT à faire
-| BKY-IMG-5 | BDD `article_images.feature` + gardes (secrets, HTTP confined) + dogfooding cheroliv.com + release `0.0.41` | 2 | 4 | 🟡 À FAIRE
+| BKY-IMG-5 | BDD `article_images.feature` + gardes (secrets, HTTP confined) + dogfooding cheroliv.com + release `0.0.41` | 2 | 4 | 🟡 FT/BDD/gardes ✅ S-285 (CI `46538680252`) — dogfooding + release à faire
 | *Option* | Adaptateur **Qwen-Image** (Alibaba/fal/Replicate) derrière le même port | +3 | 2 | 🟡 futur
 |===
 
-*Avancement S-285* : **US-1/US-2 ✅** (domaine + 4 adaptateurs + resolver `auto`, tests unitaires) ; **US-3/US-4 🟡 implémentées** (tâche `generateArticleImages`, config/DSL/wiring, templates) — `compileKotlin`/`compileTestKotlin`, `ktlintCheck`, `publishToMavenLocal` **VERTS** ; FT/BDD et release **US-5** à faire. CI à valider après push.
+*Avancement S-285* : **US-1/US-2 ✅** (domaine + 4 adaptateurs + resolver `auto`, tests unitaires) ; **US-3/US-4 ✅** (tâche `generateArticleImages`, config/DSL/wiring, templates) ; **US-5 tests/guards ✅** (FT TestKit loopback, BDD `article_images.feature`, gardes HTTP/secrets). **CI verte `46538680252`** + `Publish website` `46538680267`. Reste : **dogfooding réel cheroliv.com + release `bakery-plugin 0.0.41`** (+3 pts option Qwen-Image).
 
 *Total* : 5 US livrables ≈ **18 pts** (+3 pts option Qwen-Image). *DAG* :
 `0 → 1 → 2 → 3 → 4 → 5 ; 2 → option Qwen`.
