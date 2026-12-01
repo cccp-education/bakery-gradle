@@ -3,9 +3,9 @@
 :toclevels: 3
 :icons: font
 :session: 284
-:date: 2026-11-30
-:statut: 🟡 US-1→US-5 tests implémentés (S-285, CI verte) — dogfooding réel + release `0.0.41` restants (révision 4 : multi-provider)
-:type: cadrage / gouvernance pure (zéro code)
+:date: 2026-12-01
+:statut: ✅ TERMINÉ 5/5 (S-286) — dogfooding réel (Pollinations) + 2 fixes + release `0.0.41` (Central + Portal, catalogue 0.0.141). Révision 4 : multi-provider.
+:type: cadrage / implémentation / release
 
 == 1. Vision
 
