@@ -37,3 +37,22 @@
 === Prochaine session (287)
 * Options : dettes S-286 (templates + conventions) ; adoption `0.0.41`
   consommateurs ; option Qwen-Image. Bloqués : BKY-NETLIFY-8, GBL-014-5b.
+
+== Session 287 — 2026-12-01 — option Qwen-Image + release 0.0.42
+
+=== Fait
+* `QwenImageProvider` (`id=qwen-image`, `Qwen/Qwen-Image`, `QWEN_API_KEY`) via
+  Hugging Face Inference ; `HfInferenceImageProvider` (open) partagé avec
+  `HuggingFaceImageProvider` (factorisation seuil 2).
+* Config `qwenModel`/`qwenApiKeyEnv`/`qwenBaseUrl` ; `providerOrder`
+  `cloudflare-flux → huggingface → gemini → qwen-image → pollinations`.
+* Tests : binaire, rejet non-image, ordre `auto`, override CLI base URL.
+  Pas de dogfooding (aucune clé Qwen).
+* Release : MEMPHIS **0.0.142** (`dfd0ebd`) → bakery **0.0.42** (`b5eeb840`,
+  CI `46571994968`) → Central bundle `e399a605` + Portal ; repo1 200 ; JAR
+  vérifié.
+
+=== Prochaine session (288)
+* **B** : adoption `bakery 0.0.42` chez runner-gradle (catalogue `v0.0.142`)
+  + rollout `conventions 0.0.21` (127 pins).
+

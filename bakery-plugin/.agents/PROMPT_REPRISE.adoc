@@ -1,53 +1,42 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin
-:session: 287
+:session: 288
 :date: 2026-12-01
-:etat: ✅ S-286 — **BKY-ARTICLE-IMAGES EPIC TERMINÉ** : dogfooding réel (Pollinations) + **2 bugs corrigés** + **release `0.0.41`** (Central + Portal).
-:epic_actif: aucun — BKY-ARTICLE-IMAGES clos 5/5
-:epic_suivant: voir « Options S-287 »
+:etat: ✅ S-287 — **option Qwen-Image livrée** (`qwen-image` via `HfInferenceImageProvider` partagé) + **release `bakery-plugin 0.0.42`** (Central + Portal, catalogue 0.0.142).
+:epic_actif: aucun — BKY-ARTICLE-IMAGES clos (option Qwen incluse)
+:epic_suivant: voir « Options S-288 »
 
-== Session 286 (TERMINÉE) — dogfooding + fixes + release 0.0.41
+== Session 287 (TERMINÉE) — Qwen-Image + release 0.0.42
 
-* **Dogfooding réel** (`/tmp` consumer, provider **Pollinations**, Gemini 429,
-  Cloudflare/HF sans creds) : 2/2 images **1024×576** PNG, manifeste
-  `provider=pollinations fallback=false`, **2e run `skipped=2`** (Économie
-  d'encre), fallback 402 transitoire = build vert, **bake réel** →
-  `<img src="og-images/fr/blog/*.png">` **résout le fichier**, `alt`=titre.
-* **2 bugs réels corrigés** (commit `d11a60d4`, CI `46554922176` verte) :
-  1. `ArticleScanner` ignorait `:jbake-tags:`/`:jbake-summary:`/
-     `:jbake-description:` (préfixe réel des sites) → prompts sans tags/résumé.
-  2. Chemin carte `og-images/fr` + `post.uri` (`blog/a.html`, sans slash initial)
-     = `og-images/frblog/a.png` ≠ fichier écrit → **toute carte tombait sur le
-     placeholder**. Séparateur `'/'` ajouté (`blog_section.thyme` +
-     `blog.thyme`) + `ArticleImageTemplateGuardTest`.
-* **Release** : MEMPHIS BOM/catalog **0.0.141** (`5eac6f5`, bundle
-  `01b1515a`) → bakery re-pin `v0.0.141` + self **0.0.41** (`d5076f6d`, CI
-  `46559384898` verte) → **Central** bundle `97a1766a` + **Portal**
-  (`publishPlugins`). Propagation repo1 200 (pom/jar/module/marker).
-* JAR 0.0.41 vérifié : template corrigé + regex `jbake-` présentes.
-* Rapport `.agents/sessions/286-bky-article-images-dogfooding-release.adoc`.
+* **`QwenImageProvider`** (`id=qwen-image`, `Qwen/Qwen-Image`, `QWEN_API_KEY`)
+  via **Hugging Face Inference** (réponse binaire). Logique extraite dans
+  `HfInferenceImageProvider` (open), partagée avec `HuggingFaceImageProvider`
+  (factorisation seuil 2).
+* Config `qwenModel`/`qwenApiKeyEnv`/`qwenBaseUrl` ; `providerOrder` =
+  `cloudflare-flux → huggingface → gemini → qwen-image → pollinations`.
+* Tests : binaire, rejet non-image, ordre `auto`, override CLI base URL.
+  **Pas de dogfooding** (aucune clé Qwen) → fake HTTP seulement.
+* **Release** : MEMPHIS **0.0.142** (`dfd0ebd`, bundle `4b0970e9`, N0 ✅) →
+  bakery re-pin `v0.0.142` + self **0.0.42** (`b5eeb840`, CI `46571994968`)
+  → **Central** bundle `e399a605` + **Portal** ; propagation repo1 200.
+* Piège : `image/*` dans une KDoc = commentaire imbriqué → « Unclosed comment ».
+* Rapport `.agents/sessions/287-qwen-image-provider-release-0.0.42.adoc`.
 
 == État
 
-* Version `0.0.41` (Central + Portal) ; catalogue `v0.0.141` ; conventions
-  `0.0.20`. HEAD `d5076f6d`, CI verte.
+* Version `0.0.42` (Central + Portal) ; catalogue `v0.0.142` ; conventions
+  0.0.21 (fix A publié, **pas encore adopté** par bakery — pins 0.0.20).
+* HEAD `b5eeb840`, CI verte.
 
-== Options S-287
+== Options S-288
 
-* **A. Dettes découvertes S-286** (petites, réelles) : (1) templates par défaut
-  `footer.thyme` référencent `~{newsletter-form}` / `~{analytics-script}` sans
-  `.thyme` → bake standalone cassé ; (2) dette conventions ABIDJAN : la garde
-  « central-channel task » défaut `jitpack` ≠ settings `central` (release exige
-  `-Pchannel=central`). Cross-borough.
-* **B. Adoption `0.0.41`** chez les consommateurs (pin catalogue → `v0.0.141`).
-* **C. Option Qwen-Image** (adaptateur derrière `ImageGenerationProvider`, +3).
-* **D. Bloqués** : BKY-NETLIFY-8 (jeton + `siteId` + accord) ; GBL-014-5b
-  (amont) ; BKY-I18N-OUTPUT / GBL-010 / BKY-PLANTUML-D1 (ouverts).
+* **B (en cours de séquence)** : adoption `bakery 0.0.42` chez runner-gradle
+  (catalogue `v0.0.142`) + rollout `conventions 0.0.21` (127 pins, dédié).
+* Bloqués : BKY-NETLIFY-8 (jeton + `siteId` + accord) ; GBL-014-5b (amont).
+* Ouverts : BKY-I18N-OUTPUT / GBL-010 / BKY-PLANTUML-D1.
 
 == Rappels
 
 * Local = Build, Tests = CI ; zéro Python ; English only code/tests/features.
-* Commit/push/tag/publication accordés (décision pilote) ; indexer explicitement.
+* Commit/push/tag/publication accordés ; indexer explicitement.
 * Ne pas lire les fichiers gitignorés (`site.yml`).
-* Publication : canal dual Central + Portal ; **passer `-Pchannel=central`** ;
-  ne jamais republier une version.
-* Ne jamais écrire de secret dans `site.yml`/`gradle.properties`.
+* Publication canal dual ; **passer `-Pchannel=central`** ; ne jamais republier.

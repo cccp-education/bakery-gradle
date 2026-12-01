@@ -1,18 +1,18 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin
-:session: 287
+:session: 288
 :date: 2026-12-01
 
-La source canonique est **`.agents/PROMPT_REPRISE.adoc`** (session 287).
+La source canonique est **`.agents/PROMPT_REPRISE.adoc`** (session 288).
 
-Résumé : S-286 a **clos l'EPIC BKY-ARTICLE-IMAGES** (dogfooding réel
-Pollinations + 2 bugs corrigés + release `bakery-plugin 0.0.41` Central +
-Portal, catalogue `v0.0.141`). Options S-287 : dettes découvertes (templates
-`newsletter-form`/`analytics-script`, garde canal conventions), adoption
-`0.0.41` consommateurs, option Qwen-Image.
+Résumé : S-287 a livré l'**option Qwen-Image** (`qwen-image` via
+`HfInferenceImageProvider` partagé) + **release `bakery-plugin 0.0.42`**
+(Central + Portal, catalogue `v0.0.142`). Séquence demandée A → C → B : A
+(conventions 0.0.21 publié) et C faits ; reste **B** (adoption consommateur +
+rollout conventions 0.0.21).
 
 == Rappels
 
 * Local = Build, Tests = CI ; zéro Python ; English only code/tests/features.
-* Commit/push/tag/publication accordés (décision pilote) ; indexer explicitement.
+* Commit/push/tag/publication accordés ; indexer explicitement.
 * Ne pas lire les fichiers gitignorés (`site.yml`).
 * Publication : canal dual Central + Portal ; passer `-Pchannel=central`.

@@ -546,4 +546,16 @@ Total Cucumber : 15 scenarios (12 PASS, 3 FAIL)
   2/2 images 1024×576, `skipped=2` au 2e run, fallback 402 transitoire, bake
   réel `<img>` résolu. CI du commit `d11a60d4` verte (`46554922176`).
 
+== Session 287 — option Qwen-Image (tests ajoutés)
+
+[cols="3,1,1,4"]
+|===
+| Classe | Tests | Statut | Notes
+| `ImageProvidersTest` (+2) | 2 | CI | `qwen-image` binaire (id/modèle/bearer/URL) ; rejet non-image
+| `ImageDomainTest` (+1) | 1 | CI | `auto` résout `qwen-image` avant `pollinations` si `QWEN_API_KEY`
+| `ImageConfigAndScannerTest` (+1) | 1 | CI | override CLI `bakery.images.qwenBaseUrl`
+|===
+
+* CI du commit `b5eeb840` verte (`46571994968`). JAR 0.0.42 vérifié (classes Qwen).
+
 

@@ -1,0 +1,56 @@
+= Session 287 — adaptateur Qwen-Image (option) + release 0.0.42
+:session: 287
+:date: 2026-12-01
+:type: implémentation (option) + publication
+:statut: TERMINEE (option Qwen livrée)
+
+== Mission
+
+Suite de la séquence demandée (A → C → B) : **C = option Qwen-Image** de
+l'EPIC BKY-ARTICLE-IMAGES — un 5ᵉ provider derrière `ImageGenerationProvider`,
+puis release `bakery-plugin 0.0.42`.
+
+== Livré
+
+* **`QwenImageProvider`** (`id = qwen-image`, modèle `Qwen/Qwen-Image`) servi par
+  **Hugging Face Inference** (réponse binaire image, comme FLUX.1-schnell).
+* **Factorisation « seuil à 2 »** : logique binaire extraite dans
+  `HfInferenceImageProvider` (open), partagée par `HuggingFaceImageProvider`
+  (`black-forest-labs/FLUX.1-schnell`) et `QwenImageProvider` — seul l'`id` et
+  le modèle diffèrent.
+* **Config** : `qwenModel`, `qwenApiKeyEnv = "QWEN_API_KEY"`, `qwenBaseUrl`
+  (surchargeable `-Pbakery.images.qwenBaseUrl=…`), `providerOrder` =
+  `cloudflare-flux → huggingface → gemini → qwen-image → pollinations`
+  (Qwen avant le fallback zéro-config, sauté sans clé). Credentials en env only.
+* **Tests** : `qwen-image` binaire (id/modèle/bearer/URL), rejet non-image,
+  ordre `auto` (`qwen-image` avant `pollinations` si clé), override CLI base URL.
+* **Pas de dogfooding** : aucune clé Qwen disponible → contrat validé par fake
+  HTTP uniquement (documenté).
+
+== Release (canal dual)
+
+* MEMPHIS `workspace-bom`/`workspace-catalog` **0.0.142** (déclare
+  `bakery-plugin 0.0.42` + `conventions-plugin 0.0.21`), commit `dfd0ebd`,
+  N0 contracts ✅, Central bundle `4b0970e9` ; propagation repo1 200.
+* bakery re-pin `v0.0.142` + self **0.0.42** (commit `b5eeb840`, CI
+  `46571994968` verte) → **Central** bundle `e399a605` + **Portal**
+  `publishPlugins` ; propagation repo1 200 (pom/jar/module/marker). JAR 0.0.42
+  vérifié (`QwenImageProvider` + `HfInferenceImageProvider`).
+
+== Gates (Local = Build, Tests = CI)
+
+* compiles 3 source sets + `ktlintMain/TestSourceSetCheck` + `publishToMavenLocal`
+  VERTS ; preuve = CI verte du commit. Zéro secret, zéro Python.
+
+== Notes
+
+* Piège Kotlin : `Content-Type: image/*` dans une KDoc ouvre un **commentaire
+  imbriqué** (`/*`) → « Unclosed comment ». Reformulé.
+* La garde canal conventions (`A`, 0.0.21) n'est pas encore adoptée par bakery
+  (pins `education.cccp.build.*` = 0.0.20) — release faite avec
+  `-Pchannel=central` ; l'adoption relève du rollout B.
+
+== Suite
+
+* **B** : adoption `bakery 0.0.42` chez le consommateur (runner-gradle) +
+  rollout `conventions 0.0.21`.
