@@ -3,7 +3,6 @@ import org.gradle.api.Action
 import org.gradle.api.file.DuplicatesStrategy.EXCLUDE
 import org.gradle.api.tasks.testing.TestFilter
 import org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
-import org.gradle.plugin.compatibility.compatibility
 import java.time.Duration
 
 // CNV-16 — single source of truth for the BOM platform version
@@ -810,12 +809,6 @@ gradlePlugin {
             displayName = "Bakery Plugin"
             description = "Gradle plugin for static site generation."
             tags.set(listOf("jbake", "static-site-generator", "blog", "jgit", "asciidoc", "markdown", "thymeleaf"))
-            compatibility {
-                features {
-                    configurationCache.set(false)
-                    isolatedProjects.set(false)
-                }
-            }
         }
     }
     website = "https://cccp-education.github.io/"
