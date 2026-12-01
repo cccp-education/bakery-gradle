@@ -33,6 +33,28 @@
 * Alternatives (`gemma4:31b-cloud`, `deepseek-v4.1-flash:cloud`) uniquement sur
   décision pilote explicite.
 
+== ✅ Session 288 — Templates par défaut (bake standalone) + scaffold depuis le JAR publié
+
+* **Dette S-286 soldée** : `site/templates/footer.thyme` (`newsletter-form`,
+  `analytics-script`), `site/templates/header.thyme` et
+  `site-basic/templates/header.thyme` (`theme-script`) référençaient leurs
+  fragments **sans `.thyme`** — JBake cherche `templates/<nom>` →
+  `FileNotFoundException` au bake de l'archive/du blog. Les 4 références portent
+  désormais le suffixe.
+* **P0 découvert** : `generateSite` depuis l'artefact publié échouait
+  (`FileSystemManager.copyFromJarUrl` : `File(jarUrl.toURI())` →
+  `URI is not hierarchical` sur `jar:file:…!/site`). Correctif `openJar`
+  (`JarURLConnection`, `useCaches=false`), protocole `file:` conservé.
+* **Couverture** : `DefaultTemplateFragmentGuardTest` (garde suffixe),
+  `ScaffoldBakeFunctionalTest` (`generateSite` → `bake`),
+  `FileSystemManagerTest` +1 UT (vrai `jar:` URL).
+* **Preuves** : compiles 3 source sets + `ktlintCheck` + `publishToMavenLocal`
+  VERTS ; consommateur `/tmp` (JAR 0.0.42) scaffold **75 + 8** fichiers puis
+  **bake BUILD SUCCESSFUL**.
+* **Reste** : les correctifs ne sont pas dans l'artefact publié → release
+  `0.0.43` (DAG MEMPHIS-first) — prochaine session. Rapport
+  `.agents/sessions/288-default-templates-bake-and-jar-scaffold.adoc`.
+
 == 🟡 EPIC BKY-NETLIFY — Cible de déploiement Netlify (CADRÉ S-281 — 7/9 US S-282)
 
 *Source* : demande pilote S-281 — « ajouter une autre cible de déploiement qui

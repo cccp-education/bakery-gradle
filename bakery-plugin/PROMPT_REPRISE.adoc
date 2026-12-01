@@ -1,18 +1,29 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin
-:session: 288
+:session: 289
 :date: 2026-12-01
 
-La source canonique est **`.agents/PROMPT_REPRISE.adoc`** (session 288).
+La source canonique est **`.agents/PROMPT_REPRISE.adoc`** (session 289).
 
-Résumé : S-287 a livré l'**option Qwen-Image** (`qwen-image` via
-`HfInferenceImageProvider` partagé) + **release `bakery-plugin 0.0.42`**
-(Central + Portal, catalogue `v0.0.142`). Séquence **A → C → B terminée** :
-A (conventions 0.0.21), C (bakery 0.0.42), B (runner adopté). Reste transverse
-hors bakery : rollout `conventions 0.0.21` (~127 pins, session ABIDJAN).
+Résumé : S-288 a réparé les **templates par défaut** (fragments `newsletter-form`,
+`analytics-script`, `theme-script` référencés sans `.thyme` → bake standalone
+cassé) et le **P0** `generateSite` depuis le JAR publié
+(`FileSystemManager.copyFromJarUrl` : vrai URL `jar:` via `JarURLConnection`).
+Couverture ajoutée : garde `DefaultTemplateFragmentGuardTest`, FT
+`ScaffoldBakeFunctionalTest` (generateSite → bake), +1 UT `FileSystemManagerTest`.
+Preuves : compiles 3 source sets + `ktlintCheck` + `publishToMavenLocal` VERTS ;
+consommateur `/tmp` (JAR) scaffold 75+8 fichiers puis **bake vert**. Aucune
+publication.
+
+== Options S-289
+
+* **A (recommandé)** : release **`bakery-plugin 0.0.43`** (Central + Portal, DAG
+  MEMPHIS-first, catalogue `0.0.143`, `-Pchannel=central`).
+* B : rollout transverse `conventions 0.0.22` (~127 pins) — session ABIDJAN.
+* Bloqués : `BKY-NETLIFY-8`, `BKY-PLT-4`, `GBL-010` G-4/G-5, `GBL-014-5b`.
 
 == Rappels
 
 * Local = Build, Tests = CI ; zéro Python ; English only code/tests/features.
 * Commit/push/tag/publication accordés ; indexer explicitement.
-* Ne pas lire les fichiers gitignorés (`site.yml`).
+* Ne pas lire les fichiers gitignorés (`src/main/resources/site.yml`, `site.yml`).
 * Publication : canal dual Central + Portal ; passer `-Pchannel=central`.

@@ -1,0 +1,97 @@
+= Session 288 — Templates par défaut : bake standalone + scaffold depuis le JAR
+
+:date: 2026-12-01
+:statut: ✅ TERMINÉE
+:type: fix
+:epic: dette S-286 (templates par défaut) + P0 découvert (copie depuis le JAR publié)
+
+== Mission
+
+Reprise à la demande pilote (« reprenons bakery avec son prompt de reprise »).
+Le `PROMPT_REPRISE` S-288 était en retard sur HEAD (`4a8e8fbd`) : conventions
+`0.0.22` et wrapper `9.9.3` déjà adoptés (`5e8a319c`, `4a8e8fbd`), options
+« B » faite et alternatives bloquées. Mission retenue : la seule dette
+actionnable côté bakery, découverte par le dogfooding S-286 — un site scaffoldé
+standalone ne bâke pas (fragments par défaut référencés sans `.thyme`).
+
+== Ouverture (règle Local = Build)
+
+* `git status` propre, HEAD `4a8e8fbd`.
+* `./gradlew --version` → **Gradle 9.9.3**, Kotlin 2.4.21, JVM 25.0.5.1.
+* `compileKotlin compileTestKotlin compileFunctionalTestKotlin` **VERTS**
+  (aucun test lancé).
+
+== Constats
+
+. **Fragments sans suffixe** — JBake résout `~{name :: frag}` **au nom exact** :
+  `~{newsletter-form :: newsletter-form}` cherche `templates/newsletter-form`
+  (sans extension) → `FileNotFoundException` au bake de l'archive/du blog.
+  Quatre références fautives : `site/templates/footer.thyme` (`newsletter-form`,
+  `analytics-script`), `site/templates/header.thyme` et
+  `site-basic/templates/header.thyme` (`theme-script`). Les tests existants
+  passaient parce que TestKit sert les classes (les fichiers sont voisins).
+* **P0 — scaffold depuis le JAR** : le classloader du plugin publié rend
+  `jar:file:/…/bakery-plugin-0.0.42.jar!/site`. `File(jarUrl.toURI())` lève
+  `IllegalArgumentException: URI is not hierarchical` → `generateSite` échoue
+  chez **tout** consommateur utilisant l'artefact publié. Les tests unitaires
+  passaient un `file:` URL vers un jar (`jarFile.toURI().toURL()`), jamais un
+  vrai `jar:` — angle mort.
+
+== RED prouvés (consommateurs `/tmp`, Règle 2)
+
+. `bake` sur l'arbre par défaut copié : `FileNotFoundException:
+  .../site/templates/newsletter-form` → `Failed to bake 4 item(s)!`.
+. `generateSite` avec `bakery-plugin:0.0.42` (mavenLocal) :
+  `Error copying from JAR: URI is not hierarchical`
+  (`FileSystemManager.copyFromJarUrl`).
+
+== Correctif
+
+* `site/templates/footer.thyme` → `~{newsletter-form.thyme :: …}`,
+  `~{analytics-script.thyme :: …}`.
+* `site/templates/header.thyme` + `site-basic/templates/header.thyme` →
+  `~{theme-script.thyme :: …}`.
+* `FileSystemManager.copyFromJarUrl` → `openJar(url)` : protocole `jar:` via
+  `JarURLConnection` (`useCaches=false`, fermeture propre), protocole `file:`
+  conservé (rétro-compat des tests historiques).
+
+== Couverture ajoutée
+
+* `src/test/kotlin/bakery/template/DefaultTemplateFragmentGuardTest.kt` — garde
+  déterministe : scanne `site/` et `site-basic/`, tout `th:replace|th:insert`
+  vers un template frère doit porter `.thyme` (références locales `::x`
+  exclues), message `fichier:ligne -> template`.
+* `src/functionalTest/kotlin/bakery/ScaffoldBakeFunctionalTest.kt` — parcours
+  réel `generateSite` → `bake`, asserts `build/bake/index.html`
+  (`preferred-theme`, fragment header) et `blog.html` (`bg-light-theme`,
+  fragment footer).
+* `FileSystemManagerTest` (+1 UT) — un **vrai** `jar:` URL
+  (`jar:<file>!/site/templates`) copie les fichiers (cas du classloader).
+
+== Preuves (build réel, aucun test local)
+
+* `compileKotlin` + `compileTestKotlin` + `compileFunctionalTestKotlin` +
+  `ktlintCheck` + `publishToMavenLocal -Pchannel=central` **VERTS**.
+* Consommateur `/tmp` (plugin `0.0.42` re-publié localement, JAR) :
+  `generateSite` **75 fichiers `site` + 8 `maquette`** ; `bake` **BUILD
+  SUCCESSFUL** ; marqueurs fragments présents (`preferred-theme` ×3,
+  `bg-light-theme` ×2).
+* Consommateur composite (classes) : même verdict après correctif.
+* CI GitHub = preuve de la couverture ajoutée (session non poussée).
+
+== Notes
+
+* Le pin conventions de bakery est `0.0.22` (wrapper `9.9.3`) ; le rollout
+  transverse `conventions 0.0.22` (~127 pins) reste une session ABIDJAN.
+* `src/main/resources/site.yml` est **gitignoré** (non tracké, jetons locaux) :
+  aucune lecture/écriture, aucun contenu exposé. En CI,
+  `GenerateSiteService.createAndConfigureSiteYml` crée un `site.yml` minimal
+  (`bake.destDirPath: bake`), donc le nouveau FT reste hermétique.
+* Zéro secret, zéro Python, zéro contenu métier modifié.
+
+== Suite
+
+* **Release `bakery-plugin 0.0.43`** (Central + Portal, DAG MEMPHIS-first) pour
+  porter les deux correctifs aux consommateurs de l'artefact publié.
+* Reste transverse : rollout `conventions 0.0.22`.
+* Bloqués/externes : `BKY-NETLIFY-8`, `BKY-PLT-4` (corpus), `GBL-010` G-4/G-5.

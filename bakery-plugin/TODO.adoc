@@ -1,7 +1,7 @@
 = TODO — Bakery Plugin
 :description: Pense-bête informel — idées, pas un plan. Voir BACKLOG.adoc pour les priorités.
 
-_Dernière mise à jour : 2026-10-26 — Session 263 (revue externe i18n, documentaire) : avis `.agents/i18n_review.adoc` + pointeurs côté site ; candidats de gates i18n ajoutés ci-dessous (à arbitrer). Antérieur : 2026-10-25 — Session 262. **GBL-010 G-1b** : `TemplateTreeAudit` récursif câblé dans `translateTemplates` (rapport `build/bakery/template-tree.adoc`, planification par statut) + `MigrateContentI18nTask` délègue son delta à `SubtreeI18nPlanner`. CI `40237469042` verte. Reste G-4/G-5 et release 0.0.29. Antérieur : S-259 **CI sous 5 min** : functionalTest **3 → 6 shards** (A–F) + **`cache-cleanup: never`** sur les 6 jobs `setup-gradle`. CI verte `38768434298` (att. 2) : **4 m 53 s** (record ; run 1 4 m 58 s) contre 5 m 50 s (S-258). Hypothèse « cache chaud → FROM-CACHE » **falsifiée** (cache de build local non persisté entre runs) ; goulot = configuration (21-42 s/job) + gap constant ~30 s avant la tâche `Test`. Antérieur S-258 : 8 BDD + 3 functional. S-257 : sharding initial (4+2). S-256 : pins 0.0.87. S-255 : fix ktlint. S-254 : release 0.0.26._
+_Dernière mise à jour : 2026-12-01 — Session 288 (templates par défaut + P0 scaffold JAR) : dette S-286 soldée, `DefaultTemplateFragmentGuardTest` + `ScaffoldBakeFunctionalTest` + 1 UT `jar:` URL ; prochaine étape release `0.0.43`. Antérieur : 2026-10-26 — Session 263 (revue externe i18n, documentaire) : avis `.agents/i18n_review.adoc` + pointeurs côté site ; candidats de gates i18n ajoutés ci-dessous (à arbitrer). Antérieur : 2026-10-25 — Session 262. **GBL-010 G-1b** : `TemplateTreeAudit` récursif câblé dans `translateTemplates` (rapport `build/bakery/template-tree.adoc`, planification par statut) + `MigrateContentI18nTask` délègue son delta à `SubtreeI18nPlanner`. CI `40237469042` verte. Reste G-4/G-5 et release 0.0.29. Antérieur : S-259 **CI sous 5 min** : functionalTest **3 → 6 shards** (A–F) + **`cache-cleanup: never`** sur les 6 jobs `setup-gradle`. CI verte `38768434298` (att. 2) : **4 m 53 s** (record ; run 1 4 m 58 s) contre 5 m 50 s (S-258). Hypothèse « cache chaud → FROM-CACHE » **falsifiée** (cache de build local non persisté entre runs) ; goulot = configuration (21-42 s/job) + gap constant ~30 s avant la tâche `Test`. Antérieur S-258 : 8 BDD + 3 functional. S-257 : sharding initial (4+2). S-256 : pins 0.0.87. S-255 : fix ktlint. S-254 : release 0.0.26._
 
 == EPIC BKY-ARTICLE-IMAGES (S-284 → TERMINÉ 5/5 S-286, rév. 4 multi-provider)
 
@@ -17,8 +17,9 @@ _Dernière mise à jour : 2026-10-26 — Session 263 (revue externe i18n, docume
 
 == Dettes découvertes S-286
 
-* [ ] **Templates par défaut** : `footer.thyme` référence `~{newsletter-form}` / `~{analytics-script}` **sans `.thyme`** → un site scaffoldé standalone ne bâke pas (fragment introuvable). Latent sur les sites réels (résolveur/suffixe propre). Ajouter le suffixe (ou le fragment complet) + couvrir par un FT.
-* [ ] **(cross-borough ABIDJAN)** garde « central-channel task » des conventions : défaut `jitpack` ≠ settings `central` → `publishAggregationToCentralPortal` échoue **faussement** sans `-Pchannel=central` (l'upload nmcp a néanmoins lieu). Aligner la source du canal.
+* [x] **Templates par défaut ✅ S-288** : `footer.thyme` (`newsletter-form`, `analytics-script`) + `header.thyme` (`theme-script`) → suffixe `.thyme` ajouté ; garde `DefaultTemplateFragmentGuardTest` + FT `ScaffoldBakeFunctionalTest` (generateSite → bake).
+* [x] **(cross-borough ABIDJAN) ✅** garde « central-channel task » : conventions `0.0.21` a aligné le défaut sur `central` ; bakery a adopté `0.0.21` puis `0.0.22` (wrapper 9.9.3) — `-Pchannel` reste explicite pour les releases.
+* [x] **P0 S-288 ✅** `generateSite` depuis le JAR publié (`FileSystemManager.copyFromJarUrl`, vrai `jar:` URL) — correctif `openJar` + 1 UT dédié. Reste : release `0.0.43` pour porter le fix aux consommateurs.
 
 == Revue i18n S-263 (avis non arbitré — `.agents/i18n_review.adoc`)
 

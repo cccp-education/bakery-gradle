@@ -1,43 +1,50 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin
-:session: 288
+:session: 289
 :date: 2026-12-01
-:etat: ✅ S-287 — **option Qwen-Image livrée** (`qwen-image` via `HfInferenceImageProvider` partagé) + **release `bakery-plugin 0.0.42`** (Central + Portal, catalogue 0.0.142).
-:epic_actif: aucun — BKY-ARTICLE-IMAGES clos (option Qwen incluse)
-:epic_suivant: voir « Options S-288 »
+:etat: ✅ S-288 — templates par défaut réparés (bake standalone) + `generateSite` depuis le JAR publié + couverture (garde + FT). Aucune publication.
+:epic_actif: aucun — dette S-286 soldée
+:epic_suivant: voir « Options S-289 »
 
-== Session 287 (TERMINÉE) — Qwen-Image + release 0.0.42
+== Session 288 (TERMINÉE) — bake standalone + scaffold JAR
 
-* **`QwenImageProvider`** (`id=qwen-image`, `Qwen/Qwen-Image`, `QWEN_API_KEY`)
-  via **Hugging Face Inference** (réponse binaire). Logique extraite dans
-  `HfInferenceImageProvider` (open), partagée avec `HuggingFaceImageProvider`
-  (factorisation seuil 2).
-* Config `qwenModel`/`qwenApiKeyEnv`/`qwenBaseUrl` ; `providerOrder` =
-  `cloudflare-flux → huggingface → gemini → qwen-image → pollinations`.
-* Tests : binaire, rejet non-image, ordre `auto`, override CLI base URL.
-  **Pas de dogfooding** (aucune clé Qwen) → fake HTTP seulement.
-* **Release** : MEMPHIS **0.0.142** (`dfd0ebd`, bundle `4b0970e9`, N0 ✅) →
-  bakery re-pin `v0.0.142` + self **0.0.42** (`b5eeb840`, CI `46571994968`)
-  → **Central** bundle `e399a605` + **Portal** ; propagation repo1 200.
-* Piège : `image/*` dans une KDoc = commentaire imbriqué → « Unclosed comment ».
-* Rapport `.agents/sessions/287-qwen-image-provider-release-0.0.42.adoc`.
+* **Fragments** : `site/templates/footer.thyme` (`newsletter-form`,
+  `analytics-script`), `site/templates/header.thyme` et
+  `site-basic/templates/header.thyme` (`theme-script`) référencés **sans
+  `.thyme`** → JBake cherchait `templates/<nom>` → `FileNotFoundException` au
+  bake. Corrigés avec le suffixe.
+* **P0 découvert** : `FileSystemManager.copyFromJarUrl` faisait
+  `File(jarUrl.toURI())` → `URI is not hierarchical` sur le vrai
+  `jar:file:…!/site` du classloader → **`generateSite` cassé pour tout
+  consommateur de l'artefact publié**. Correctif `openJar` (`JarURLConnection`,
+  `useCaches=false`), protocole `file:` conservé.
+* **Tests écrits** (Local = Build, Tests = CI) :
+  `DefaultTemplateFragmentGuardTest` (garde suffixe), `ScaffoldBakeFunctionalTest`
+  (generateSite → bake), `FileSystemManagerTest` +1 UT (vrai `jar:` URL).
+* **Preuves** : compiles 3 source sets + `ktlintCheck` + `publishToMavenLocal`
+  VERTS ; consommateur `/tmp` (JAR) `generateSite` 75+8 fichiers puis `bake`
+  **vert**, fragments rendus.
+* Rapport `.agents/sessions/288-default-templates-bake-and-jar-scaffold.adoc`.
 
 == État
 
 * Version `0.0.42` (Central + Portal) ; catalogue `v0.0.142` ; conventions
-  0.0.21 (fix A publié, **pas encore adopté** par bakery — pins 0.0.20).
-* HEAD `b5eeb840`, CI verte.
+  **0.0.22** + wrapper **9.9.3** (HEAD `4a8e8fbd` + delta S-288 non commité).
+* Les deux correctifs S-288 ne sont **pas** dans l'artefact publié.
 
-== Options S-288
+== Options S-289
 
-* **B ✅ fait** : adoption `bakery 0.0.42` chez runner-gradle (catalogue
-  `v0.0.142`, S-043). Reste transverse : rollout `conventions 0.0.21`
-  (~127 pins, session dédiée côté ABIDJAN).
-* Bloqués : BKY-NETLIFY-8 (jeton + `siteId` + accord) ; GBL-014-5b (amont).
-* Ouverts : BKY-I18N-OUTPUT / GBL-010 / BKY-PLANTUML-D1.
+* **A (recommandé)** : **release `bakery-plugin 0.0.43`** (Central + Portal) —
+  DAG MEMPHIS-first (catalogue `0.0.143` déclarant bakery 0.0.43), re-pin
+  `v0.0.143`, bump self, `-Pchannel=central`, propagation repo1 200 + JAR
+  vérifié (templates `.thyme` + `openJar`).
+* B : rollout transverse `conventions 0.0.22` (~127 pins) — session ABIDJAN.
+* Bloqués : `BKY-NETLIFY-8` (jeton + `siteId` + accord) ; `BKY-PLT-4`
+  (corpus + cheroliv) ; `GBL-010` G-4/G-5 (cheroliv) ; `GBL-014-5b`.
+* Ouverts : `BKY-I18N-OUTPUT` (reste re-scopé N0/N2) / `BKY-PLANTUML-D1` (PLT-4).
 
 == Rappels
 
 * Local = Build, Tests = CI ; zéro Python ; English only code/tests/features.
 * Commit/push/tag/publication accordés ; indexer explicitement.
-* Ne pas lire les fichiers gitignorés (`site.yml`).
+* Ne pas lire les fichiers gitignorés (`src/main/resources/site.yml`, `site.yml`).
 * Publication canal dual ; **passer `-Pchannel=central`** ; ne jamais republier.
