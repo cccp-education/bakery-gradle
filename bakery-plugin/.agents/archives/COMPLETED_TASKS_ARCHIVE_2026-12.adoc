@@ -82,3 +82,24 @@
   MEMPHIS-first, catalogue `0.0.143`, `-Pchannel=central`).
 * B : rollout transverse `conventions 0.0.22` (~127 pins) — ABIDJAN.
 * Bloqués : BKY-NETLIFY-8, BKY-PLT-4, GBL-010 G-4/G-5, GBL-014-5b.
+
+== Session 289 — 2026-12-01 — release `bakery-plugin 0.0.43` (Central + Portal)
+
+=== Fait
+* DAG MEMPHIS-first : `workspace-bom`/`workspace-catalog` **0.0.144**
+  (`bakery-plugin 0.0.43`, conventions 0.0.22) — commit MEMPHIS `8092d3b`,
+  Central bundle `ac2e83f6-5010-402f-8cee-c4e270bad7e7`, propagation repo1 200.
+* Bakery : pins `v0.0.144` / `0.0.144`, toml local `bakery = 0.0.43`
+  (auto-version `0.0.43`), commits `2d676c5a` + `8c1856b4`, CI `46688661824`
+  **VERTE**.
+* Publication `publishToMavenLocal` + `publishAggregationToCentralPortal` +
+  `publishPlugins` (`-Pchannel=central`) BUILD SUCCESSFUL ; Central pom/jar/
+  module/marker **200** (16:35Z) ; Portal 303→200 ; tag annoté `v0.0.43`.
+* JAR vérifié (templates `.thyme`, `FileSystemManager.openJar`).
+* `settings.gradle.kts` racine : modification locale non attribuée laissée
+  non committée.
+
+=== Prochaine session (290)
+* Adoption `bakery 0.0.43` + catalogue `v0.0.144` chez les consommateurs.
+* Rollout transverse `conventions 0.0.22` (~127 pins) — ABIDJAN.
+* Bloqués : BKY-NETLIFY-8, BKY-PLT-4, GBL-010 G-4/G-5, GBL-014-5b.

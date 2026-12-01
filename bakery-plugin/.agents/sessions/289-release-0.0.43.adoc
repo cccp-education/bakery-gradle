@@ -1,0 +1,62 @@
+= Session 289 — Release `bakery-plugin 0.0.43` (Central + Portal) sur workspace 0.0.144
+
+:date: 2026-12-01
+:statut: ✅ TERMINÉE
+:type: release
+:depend: MEMPHIS S-365 (catalogue 0.0.144)
+
+== Mission
+
+Porter aux consommateurs les deux correctifs S-288 (templates par défaut
+`*.thyme` + `generateSite` depuis le JAR publié). DAG MEMPHIS-first : le
+catalogue doit déclarer `bakery-plugin 0.0.43` avant la publication.
+
+== DAG N0 → N2
+
+. **MEMPHIS S-365** : `workspace-bom`/`workspace-catalog` **0.0.144**
+   (`bakery-plugin 0.0.43`, conventions 0.0.22) — commit `8092d3b`, Central
+   bundle `ac2e83f6-5010-402f-8cee-c4e270bad7e7`, propagation repo1 200
+   (`workspace-bom-0.0.144.pom`, `workspace-catalog-0.0.144.toml`).
+. **Bakery** : `gradle.properties` `workspaceCatalogVersion=v0.0.144`,
+   `workspaceBomVersion=0.0.144` ; `gradle/libs.versions.toml` local
+   `bakery = 0.0.43` — version self dérivée `0.0.43` (`properties`).
+   Commit `2d676c5a` puis `8c1856b4` (alignement du toml local, garde
+   `BakeryPluginPublicationTest` RED → GREEN).
+. **CI** `Test` `46688661824` **VERTE** sur `8c1856b4`.
+. `publishToMavenLocal -Pchannel=central` VERT.
+5. `publishAggregationToCentralPortal --no-daemon -Pchannel=central` VERT
+   (bundle non capturé : la sortie console a été tronquée ; upload confirmé par
+   la propagation).
+6. `publishPlugins -Pchannel=central` VERT (Gradle Plugin Portal).
+7. Tag annoté **`v0.0.43`** sur `8c1856b4`, poussé.
+
+== Preuves de propagation
+
+* Central `https://repo1.maven.org/maven2/education/cccp/bakery-plugin/0.0.43/`
+  → **pom 200, jar 200, module 200** ; marker
+  `education/cccp/bakery/education.cccp.bakery.gradle.plugin/0.0.43` → **200**
+  (16:35Z).
+* POM publié : `<version>0.0.43</version>`, `workspace-bom` `0.0.144`.
+* Portal : `publishPlugins` BUILD SUCCESSFUL ; `plugins.gradle.org/m2/.../
+  bakery-plugin/0.0.43/...pom` → 303 vers Central → 200.
+* JAR local `0.0.43` vérifié : `site/templates/footer.thyme` porte
+  `newsletter-form.thyme`/`analytics-script.thyme`, `header.thyme` porte
+  `theme-script.thyme`, `bakery.FileSystemManager.openJar(java.net.URL)` présent
+  (`javap`).
+
+== Notes
+
+* Le `settings.gradle.kts` **racine** du dépôt `bakery-gradle` porte une
+  modification locale **non attribuée** (`when (publicationChannel)`), laissée
+  intacte et **non committée** (hors périmètre S-288/S-289).
+* `Check · slider` reste rouge côté MEMPHIS (marker `slider-plugin 0.0.20`
+  absent de Central/Portal) — préexistant, hors périmètre.
+* Local = Build, Tests = CI : aucun test lancé en local ; la preuve est la CI
+  `46688661824` + les HTTP 200. Zéro secret, zéro Python.
+
+== Suite (S-290)
+
+* Adoption `bakery 0.0.43` par les consommateurs (runner, sites) sur catalogue
+  `v0.0.144`.
+* Rollout transverse `conventions 0.0.22` (~127 pins) — ABIDJAN.
+* Bloqués/externes : `BKY-NETLIFY-8`, `BKY-PLT-4` (corpus), `GBL-010` G-4/G-5.

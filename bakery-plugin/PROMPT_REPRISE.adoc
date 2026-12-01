@@ -1,24 +1,21 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin
-:session: 289
+:session: 290
 :date: 2026-12-01
 
-La source canonique est **`.agents/PROMPT_REPRISE.adoc`** (session 289).
+La source canonique est **`.agents/PROMPT_REPRISE.adoc`** (session 290).
 
-Résumé : S-288 a réparé les **templates par défaut** (fragments `newsletter-form`,
-`analytics-script`, `theme-script` référencés sans `.thyme` → bake standalone
-cassé) et le **P0** `generateSite` depuis le JAR publié
-(`FileSystemManager.copyFromJarUrl` : vrai URL `jar:` via `JarURLConnection`).
-Couverture ajoutée : garde `DefaultTemplateFragmentGuardTest`, FT
-`ScaffoldBakeFunctionalTest` (generateSite → bake), +1 UT `FileSystemManagerTest`.
-Preuves : compiles 3 source sets + `ktlintCheck` + `publishToMavenLocal` VERTS ;
-consommateur `/tmp` (JAR) scaffold 75+8 fichiers puis **bake vert**. Aucune
-publication.
+Résumé : S-289 a publié **`bakery-plugin 0.0.43`** (Central + Portal) sur le
+catalogue workspace **0.0.144** (MEMPHIS S-365), portant les correctifs S-288
+(templates par défaut `*.thyme`, `generateSite` depuis le JAR). CI verte
+`46688661824`, Central 200 (pom/jar/module/marker), Portal upload OK, tag
+`v0.0.43` poussé. La modification locale du `settings.gradle.kts` racine n'est
+pas attribuée et reste non committée.
 
-== Options S-289
+== Options S-290
 
-* **A (recommandé)** : release **`bakery-plugin 0.0.43`** (Central + Portal, DAG
-  MEMPHIS-first, catalogue `0.0.143`, `-Pchannel=central`).
-* B : rollout transverse `conventions 0.0.22` (~127 pins) — session ABIDJAN.
+* **A (recommandé)** : adoption `bakery 0.0.43` + catalogue `v0.0.144` chez les
+  consommateurs (runner-gradle, sites).
+* B : rollout transverse `conventions 0.0.22` (~127 pins) — ABIDJAN.
 * Bloqués : `BKY-NETLIFY-8`, `BKY-PLT-4`, `GBL-010` G-4/G-5, `GBL-014-5b`.
 
 == Rappels

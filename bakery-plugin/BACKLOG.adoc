@@ -51,9 +51,11 @@
 * **Preuves** : compiles 3 source sets + `ktlintCheck` + `publishToMavenLocal`
   VERTS ; consommateur `/tmp` (JAR 0.0.42) scaffold **75 + 8** fichiers puis
   **bake BUILD SUCCESSFUL**.
-* **Reste** : les correctifs ne sont pas dans l'artefact publié → release
-  `0.0.43` (DAG MEMPHIS-first) — prochaine session. Rapport
-  `.agents/sessions/288-default-templates-bake-and-jar-scaffold.adoc`.
+* **Release `0.0.43` ✅ S-289** : MEMPHIS catalogue **0.0.144** (bundle
+  `ac2e83f6-5010-402f-8cee-c4e270bad7e7`) → bakery **0.0.43** (Central + Portal,
+  CI `46688661824`, tag `v0.0.43`, propagation repo1 200). Rapports
+  `.agents/sessions/288-default-templates-bake-and-jar-scaffold.adoc` +
+  `.agents/sessions/289-release-0.0.43.adoc`.
 
 == 🟡 EPIC BKY-NETLIFY — Cible de déploiement Netlify (CADRÉ S-281 — 7/9 US S-282)
 

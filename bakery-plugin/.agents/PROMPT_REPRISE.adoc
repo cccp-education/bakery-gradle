@@ -1,45 +1,39 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin
-:session: 289
+:session: 290
 :date: 2026-12-01
-:etat: ✅ S-288 — templates par défaut réparés (bake standalone) + `generateSite` depuis le JAR publié + couverture (garde + FT). Aucune publication.
-:epic_actif: aucun — dette S-286 soldée
-:epic_suivant: voir « Options S-289 »
+:etat: ✅ S-289 — release **`bakery-plugin 0.0.43`** (Central + Portal) sur workspace **0.0.144** ; tag `v0.0.43`.
+:epic_actif: aucun
+:epic_suivant: voir « Options S-290 »
 
-== Session 288 (TERMINÉE) — bake standalone + scaffold JAR
+== Session 289 (TERMINÉE) — release 0.0.43
 
-* **Fragments** : `site/templates/footer.thyme` (`newsletter-form`,
-  `analytics-script`), `site/templates/header.thyme` et
-  `site-basic/templates/header.thyme` (`theme-script`) référencés **sans
-  `.thyme`** → JBake cherchait `templates/<nom>` → `FileNotFoundException` au
-  bake. Corrigés avec le suffixe.
-* **P0 découvert** : `FileSystemManager.copyFromJarUrl` faisait
-  `File(jarUrl.toURI())` → `URI is not hierarchical` sur le vrai
-  `jar:file:…!/site` du classloader → **`generateSite` cassé pour tout
-  consommateur de l'artefact publié**. Correctif `openJar` (`JarURLConnection`,
-  `useCaches=false`), protocole `file:` conservé.
-* **Tests écrits** (Local = Build, Tests = CI) :
-  `DefaultTemplateFragmentGuardTest` (garde suffixe), `ScaffoldBakeFunctionalTest`
-  (generateSite → bake), `FileSystemManagerTest` +1 UT (vrai `jar:` URL).
-* **Preuves** : compiles 3 source sets + `ktlintCheck` + `publishToMavenLocal`
-  VERTS ; consommateur `/tmp` (JAR) `generateSite` 75+8 fichiers puis `bake`
-  **vert**, fragments rendus.
-* Rapport `.agents/sessions/288-default-templates-bake-and-jar-scaffold.adoc`.
+* DAG MEMPHIS-first : `workspace-bom`/`workspace-catalog` **0.0.144**
+  (`bakery-plugin 0.0.43`, conventions 0.0.22), commit MEMPHIS `8092d3b`,
+  bundle `ac2e83f6-5010-402f-8cee-c4e270bad7e7`, repo1 200.
+* Bakery : pins `v0.0.144` / `0.0.144`, toml local `0.0.43` (auto-version
+  `0.0.43`), commits `2d676c5a` + `8c1856b4`, **CI `46688661824` VERTE**.
+* Publication : `publishToMavenLocal` puis `publishAggregationToCentralPortal`
+  (`-Pchannel=central`) + `publishPlugins` — BUILD SUCCESSFUL ; Central pom/jar/
+  module/marker **200** (16:35Z) ; tag annoté **`v0.0.43`** poussé sur
+  `8c1856b4`.
+* JAR vérifié : templates `.thyme` + `FileSystemManager.openJar` (correctifs
+  S-288).
+* Rapport `.agents/sessions/289-release-0.0.43.adoc`.
 
 == État
 
-* Version `0.0.42` (Central + Portal) ; catalogue `v0.0.142` ; conventions
-  **0.0.22** + wrapper **9.9.3** (HEAD `4a8e8fbd` + delta S-288 non commité).
-* Les deux correctifs S-288 ne sont **pas** dans l'artefact publié.
+* Version `0.0.43` (Central + Portal) ; catalogue `v0.0.144` ; conventions
+  0.0.22 ; wrapper 9.9.3.
+* `settings.gradle.kts` racine : modification locale non attribuée, **non
+  committée** (hors périmètre).
 
-== Options S-289
+== Options S-290
 
-* **A (recommandé)** : **release `bakery-plugin 0.0.43`** (Central + Portal) —
-  DAG MEMPHIS-first (catalogue `0.0.143` déclarant bakery 0.0.43), re-pin
-  `v0.0.143`, bump self, `-Pchannel=central`, propagation repo1 200 + JAR
-  vérifié (templates `.thyme` + `openJar`).
+* **A (recommandé)** : adoption `bakery 0.0.43` + catalogue `v0.0.144` chez les
+  consommateurs (runner-gradle, sites) — sessions cross-borough.
 * B : rollout transverse `conventions 0.0.22` (~127 pins) — session ABIDJAN.
-* Bloqués : `BKY-NETLIFY-8` (jeton + `siteId` + accord) ; `BKY-PLT-4`
-  (corpus + cheroliv) ; `GBL-010` G-4/G-5 (cheroliv) ; `GBL-014-5b`.
+* Bloqués : `BKY-NETLIFY-8` (jeton + `siteId`) ; `BKY-PLT-4` (corpus +
+  cheroliv) ; `GBL-010` G-4/G-5 (cheroliv) ; `GBL-014-5b`.
 * Ouverts : `BKY-I18N-OUTPUT` (reste re-scopé N0/N2) / `BKY-PLANTUML-D1` (PLT-4).
 
 == Rappels
@@ -47,4 +41,4 @@
 * Local = Build, Tests = CI ; zéro Python ; English only code/tests/features.
 * Commit/push/tag/publication accordés ; indexer explicitement.
 * Ne pas lire les fichiers gitignorés (`src/main/resources/site.yml`, `site.yml`).
-* Publication canal dual ; **passer `-Pchannel=central`** ; ne jamais republier.
+* Publication canal dual ; passer `-Pchannel=central` ; ne jamais republier.
