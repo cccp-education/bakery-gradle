@@ -146,7 +146,7 @@ local (Local = Build, Tests = CI) : **CI verte** `44226716284` (18/18) +
 variables d'environnement Netlify, fonctions/edge, DNS Netlify (`dns:` reste
 OVH), remplacement de GitHub Pages.
 
-== 🟡 EPIC BKY-ARTICLE-IMAGES — Cartes d'article illustrées par IA (CADRÉ S-284, révision 4 : multi-provider)
+== ✅ EPIC BKY-ARTICLE-IMAGES — TERMINÉ 5/5 (S-286, CADRÉ S-284 rév. 4 multi-provider)
 
 *Source* : demande pilote S-284 — image IA pour les cartes d'article de la page
 d'accueil. Contraintes : pas de renderer procédural ; pas de dépendance à un
@@ -175,13 +175,27 @@ tags + style) ; pas de direction artistique ni de renderer.
 | BKY-IMG-0 | Cadrage + vision + audit (ce document, rév. 4) | 1 | — | ✅ S-284
 | BKY-IMG-1 | Domaine pur `bakery.image` : planner, prompt builder, cache key, manifeste, asset | 4 | 0 | ✅ S-285 (tests unitaires)
 | BKY-IMG-2 | Port `ImageGenerationProvider` + adaptateurs **Cloudflare, Hugging Face, Gemini, Pollinations** + resolver `auto` + fake HTTP | 5 | 0 | ✅ S-285 (tests unitaires)
-| BKY-IMG-3 | Tâche `generateArticleImages` + manifeste + Économie d'encre (`skip`/`force`/`dryRun`) + fallback placeholder + DSL/CLI + garde config | 4 | 1,2 | 🟡 S-285 implémenté — FT/BDD à faire
-| BKY-IMG-4 | Templates : cartes accueil/blog + `alt`/lazy/CLS + alignement `og:image` ; FT TestKit | 3 | 3 | 🟡 S-285 templates faits — FT à faire
-| BKY-IMG-5 | BDD `article_images.feature` + gardes (secrets, HTTP confined) + dogfooding cheroliv.com + release `0.0.41` | 2 | 4 | 🟡 FT/BDD/gardes ✅ S-285 (CI `46538680252`) — dogfooding + release à faire
+| BKY-IMG-3 | Tâche `generateArticleImages` + manifeste + Économie d'encre (`skip`/`force`/`dryRun`) + fallback placeholder + DSL/CLI + garde config | 4 | 1,2 | ✅ S-285/S-286 (FT + BDD + dogfooding)
+| BKY-IMG-4 | Templates : cartes accueil/blog + `alt`/lazy/CLS + alignement `og:image` ; FT TestKit | 3 | 3 | ✅ S-286 (chemin carte corrigé + garde)
+| BKY-IMG-5 | BDD `article_images.feature` + gardes (secrets, HTTP confined) + dogfooding + release `0.0.41` | 2 | 4 | ✅ S-286 (dogfooding Pollinations + release Central + Portal)
 | *Option* | Adaptateur **Qwen-Image** (Alibaba/fal/Replicate) derrière le même port | +3 | 2 | 🟡 futur
 |===
 
 *Avancement S-285* : **US-1/US-2 ✅** (domaine + 4 adaptateurs + resolver `auto`, tests unitaires) ; **US-3/US-4 ✅** (tâche `generateArticleImages`, config/DSL/wiring, templates) ; **US-5 tests/guards ✅** (FT TestKit loopback, BDD `article_images.feature`, gardes HTTP/secrets). **CI verte `46538680252`** + `Publish website` `46538680267`. **Dogfooding S-285** (consumer `/tmp`, plugin `0.0.40` mavenLocal) : Pollinations **HTTP 503/402**, Gemini **HTTP 429** → `generated=0 fallback=1/2`, **build vert**, aucune carte cassée (dégradation validée) ; **aucun provider réel validé**. Reste : **dogfooding réel + release `bakery-plugin 0.0.41`** (DAG MEMPHIS) — débloqué par un compte Cloudflare + token, un `HF_TOKEN`, ou une clé Gemini avec quota. *Friction consommateur préexistante* : `plugins {}` échoue sur `org.jetbrains:annotations:{strictly 13.0}` (workaround `buildscript` + `resolutionStrategy.force("org.jetbrains:annotations:26.0.2-1")`) et `gradlePluginPortal()` est requis pour `node-gradle`/`jbake-gradle-plugin`.
+
+*Avancement S-286 — EPIC TERMINÉ* : **dogfooding réel** (`/tmp`, provider
+**Pollinations** ; Gemini 429 free-tier, Cloudflare/HF sans creds) → 2/2
+images PNG **1024×576**, manifeste `provider=pollinations fallback=false`,
+**2e run `skipped=2`** (Économie d'encre), fallback 402 transitoire = build
+vert, **bake réel** → `<img src="og-images/fr/blog/*.png">` résout le fichier +
+`alt`=titre. **2 bugs réels corrigés** (commit `d11a60d4`, CI `46554922176`) :
+(a) `ArticleScanner` ignorait `:jbake-tags:`/`:jbake-summary:`/
+`:jbake-description:` (préfixe réel des sites) → regex élargie + test ;
+(b) chemin carte `og-images/fr`+`post.uri` (sans slash) = `og-images/frblog/a.png`
+≠ fichier → séparateur `'/'` + `ArticleImageTemplateGuardTest`. **Release** :
+MEMPHIS **0.0.141** (`5eac6f5`) → bakery **0.0.41** (`d5076f6d`, CI
+`46559384898`) → **Central** (bundle `97a1766a`) + **Portal** ; propagation
+repo1 200. Reste option **Qwen-Image** (+3, futur).
 
 *Total* : 5 US livrables ≈ **18 pts** (+3 pts option Qwen-Image). *DAG* :
 `0 → 1 → 2 → 3 → 4 → 5 ; 2 → option Qwen`.

@@ -533,4 +533,17 @@ Total Cucumber : 15 scenarios (12 PASS, 3 FAIL)
 
 **Total Session 132** : 10 tests integration + 4 Cucumber PASS
 
+== Session 286 — BKY-ARTICLE-IMAGES dogfooding + fixes (tests ajoutés)
+
+[cols="3,1,1,4"]
+|===
+| Classe / Feature | Tests | Statut | Notes
+| `ImageConfigAndScannerTest` (+1) | 1 | CI | `scanner reads jbake-prefixed tags used by real sites` (`:jbake-tags:`/`:jbake-summary:`/`:jbake-description:`)
+| `ArticleImageTemplateGuardTest` (nouveau) | 1 | CI | garde : `config.site_language + '/' + post.uri` dans `blog_section.thyme` + `blog.thyme` (régression `og-images/frblog/a.png`)
+|===
+
+* Preuve dogfooding (hors suite) : `/tmp` consumer, provider Pollinations →
+  2/2 images 1024×576, `skipped=2` au 2e run, fallback 402 transitoire, bake
+  réel `<img>` résolu. CI du commit `d11a60d4` verte (`46554922176`).
+
 

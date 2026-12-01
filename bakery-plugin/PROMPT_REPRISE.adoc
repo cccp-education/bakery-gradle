@@ -1,15 +1,18 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin
-:session: 280
-:date: 2026-11-15
-:etat: ✅ S-280 — **GBL-014-4 + GBL-013-10** : shim `conventions-plugin 0.0.19`, actions `node24`-natives, Node **26.13.1** dans l'image CI (`sha256:03ead378…`) **et** dans le plugin Gradle Node (`download = true`). `Test` `43672589887`/`43683429806`/`43690069058`, `Publish website` `43672589904`/`43683429820`/`43690069092` vertes. **GBL-014-5b reste bloqué amont** (dérive des tags JitPack, audit S-279, revert `2c9451a5`).
-:epic_suivant: **réaligner les tags JitPack** (document/plantuml/codebase/graphify) puis réappliquer `ee496ac3` ; MEMPHIS `youtube-auth = "v0.0.4"` ; **US-3c** ; dette `ur/0084`.
+:session: 287
+:date: 2026-12-01
 
-La source canonique complète est `.agents/PROMPT_REPRISE.adoc` (même session 280).
+La source canonique est **`.agents/PROMPT_REPRISE.adoc`** (session 287).
+
+Résumé : S-286 a **clos l'EPIC BKY-ARTICLE-IMAGES** (dogfooding réel
+Pollinations + 2 bugs corrigés + release `bakery-plugin 0.0.41` Central +
+Portal, catalogue `v0.0.141`). Options S-287 : dettes découvertes (templates
+`newsletter-form`/`analytics-script`, garde canal conventions), adoption
+`0.0.41` consommateurs, option Qwen-Image.
 
 == Rappels
 
 * Local = Build, Tests = CI ; zéro Python ; English only code/tests/features.
-* Commit/push sur accord pilote ; indexer explicitement.
+* Commit/push/tag/publication accordés (décision pilote) ; indexer explicitement.
 * Ne pas lire les fichiers gitignorés (`site.yml`).
-* `publishToMavenLocal` interdit sur une version déjà Central / en release concurrente.
-* JitPack publié = immuable : ne jamais réutiliser un tag.
+* Publication : canal dual Central + Portal ; passer `-Pchannel=central`.

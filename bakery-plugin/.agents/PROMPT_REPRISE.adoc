@@ -1,56 +1,53 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin
-:session: 286
-:date: 2026-11-30
-:etat: ✅ S-285 — **BKY-ARTICLE-IMAGES implémentation + tests** : US-1→US-5 tests/guards livrés, **CI verte** (`46538680252`).
-:epic_actif: BKY-ARTICLE-IMAGES (dogfooding + release 0.0.41 🟡)
-:epic_suivant: **dogfooding réel avec un provider crédité (Cloudflare/HF/Gemini) puis release `bakery-plugin 0.0.41`** (DAG MEMPHIS) ; option Qwen-Image (+3). Alternative bloquée : BKY-NETLIFY-8 ; GBL-014-5b bloqué amont.
+:session: 287
+:date: 2026-12-01
+:etat: ✅ S-286 — **BKY-ARTICLE-IMAGES EPIC TERMINÉ** : dogfooding réel (Pollinations) + **2 bugs corrigés** + **release `0.0.41`** (Central + Portal).
+:epic_actif: aucun — BKY-ARTICLE-IMAGES clos 5/5
+:epic_suivant: voir « Options S-287 »
 
-== Session 285 (TERMINÉE) — Implémentation + tests US-1→US-5
+== Session 286 (TERMINÉE) — dogfooding + fixes + release 0.0.41
 
-* **US-1/US-2 ✅** domaine pur `bakery.image` + 4 adaptateurs
-  (`cloudflare-flux`, `huggingface`, `gemini`, `pollinations`), resolver
-  `auto`, `ImageGenerator`, `ImageHttp` ; tests unitaires.
-* **US-3/US-4 ✅** `ImagesConfig`/`ImagesDsl`/`ImagesConfigResolver`,
-  `generateArticleImages` (manifeste, `skip`/`force`/`dryRun`, crop 16:9 PNG,
-  fallback placeholder), wiring `BakeryPlugin`/`SiteConfiguration.images`,
-  cartes `blog_section.thyme` + `blog.thyme` (`<img>` + placeholder en repli).
-* **US-5 tests/guards ✅** FT TestKit loopback (génère, skipe, force, fallback
-  sans credentials), BDD `article_images.feature` (shard JbakeCoreComponents),
-  gardes frontière HTTP/secrets. CI **verte** `46538680252` (`Test`) +
-  `46538680267` (`Publish website`).
-* Base URLs surchargeables (`-Pbakery.images.<provider>BaseUrl`) pour les tests
-  et l'auto-hébergement.
-* Commits : `37af769b` (US-1→4), `a6f07128` (FT/BDD/guards), `18b3c190` (docs).
-* **Dogfooding tenté** (`/tmp`, plugin 0.0.40) : Pollinations **503/402**,
-  Gemini **429** → `generated=0 fallback=1/2`, build vert (dégradation OK).
-  Aucun provider réel validé ; friction `annotations:{strictly 13.0}` côté
-  consommateur (workaround `buildscript` + force `26.0.2-1`).
-
-== Mission S-286 — dogfooding + release 0.0.41
-
-* Dogfooding réel (provider gratuit / clé existante) sur cheroliv.com ou un
-  consommateur `/tmp` : générer les 3 cartes d'accueil, vérifier `og:image`,
-  `alt`, fallback, et le 2e run `Skipped` (Économie d'encre).
-* Release DAG : MEMPHIS `workspace-bom`/`workspace-catalog` (déclarer
-  `bakery-plugin 0.0.41`) → bump `bakery` 0.0.40 → 0.0.41 → `publishToMavenLocal`
-  → Central + Portal ; propagation repo1 200 ; consommateurs.
-* Option : adaptateur **Qwen-Image** (Alibaba Model Studio / HF-fal /
-  Replicate) derrière le même port (+3 pts).
-* NE PAS republier 0.0.40 ; ne jamais écrire de secret dans `site.yml`.
+* **Dogfooding réel** (`/tmp` consumer, provider **Pollinations**, Gemini 429,
+  Cloudflare/HF sans creds) : 2/2 images **1024×576** PNG, manifeste
+  `provider=pollinations fallback=false`, **2e run `skipped=2`** (Économie
+  d'encre), fallback 402 transitoire = build vert, **bake réel** →
+  `<img src="og-images/fr/blog/*.png">` **résout le fichier**, `alt`=titre.
+* **2 bugs réels corrigés** (commit `d11a60d4`, CI `46554922176` verte) :
+  1. `ArticleScanner` ignorait `:jbake-tags:`/`:jbake-summary:`/
+     `:jbake-description:` (préfixe réel des sites) → prompts sans tags/résumé.
+  2. Chemin carte `og-images/fr` + `post.uri` (`blog/a.html`, sans slash initial)
+     = `og-images/frblog/a.png` ≠ fichier écrit → **toute carte tombait sur le
+     placeholder**. Séparateur `'/'` ajouté (`blog_section.thyme` +
+     `blog.thyme`) + `ArticleImageTemplateGuardTest`.
+* **Release** : MEMPHIS BOM/catalog **0.0.141** (`5eac6f5`, bundle
+  `01b1515a`) → bakery re-pin `v0.0.141` + self **0.0.41** (`d5076f6d`, CI
+  `46559384898` verte) → **Central** bundle `97a1766a` + **Portal**
+  (`publishPlugins`). Propagation repo1 200 (pom/jar/module/marker).
+* JAR 0.0.41 vérifié : template corrigé + regex `jbake-` présentes.
+* Rapport `.agents/sessions/286-bky-article-images-dogfooding-release.adoc`.
 
 == État
 
-* Version plugin `0.0.40` (Central + Portal) ; catalogue `v0.0.140` ;
-  conventions `0.0.20`. HEAD `a6f07128`, CI verte.
-* EPIC BKY-ARTICLE-IMAGES : US-0→US-5 tests ✅ ; dogfooding + release 🟡 ;
-  option Qwen 🟡.
-* Autres ouverts : BKY-NETLIFY 7/9 (US-8 bloquée) ; BKY-I18N-OUTPUT ;
-  GBL-010 ; BKY-PLANTUML-D1.
+* Version `0.0.41` (Central + Portal) ; catalogue `v0.0.141` ; conventions
+  `0.0.20`. HEAD `d5076f6d`, CI verte.
+
+== Options S-287
+
+* **A. Dettes découvertes S-286** (petites, réelles) : (1) templates par défaut
+  `footer.thyme` référencent `~{newsletter-form}` / `~{analytics-script}` sans
+  `.thyme` → bake standalone cassé ; (2) dette conventions ABIDJAN : la garde
+  « central-channel task » défaut `jitpack` ≠ settings `central` (release exige
+  `-Pchannel=central`). Cross-borough.
+* **B. Adoption `0.0.41`** chez les consommateurs (pin catalogue → `v0.0.141`).
+* **C. Option Qwen-Image** (adaptateur derrière `ImageGenerationProvider`, +3).
+* **D. Bloqués** : BKY-NETLIFY-8 (jeton + `siteId` + accord) ; GBL-014-5b
+  (amont) ; BKY-I18N-OUTPUT / GBL-010 / BKY-PLANTUML-D1 (ouverts).
 
 == Rappels
 
 * Local = Build, Tests = CI ; zéro Python ; English only code/tests/features.
-* Commit/push sur accord pilote ; indexer explicitement (jamais `git add -A`).
+* Commit/push/tag/publication accordés (décision pilote) ; indexer explicitement.
 * Ne pas lire les fichiers gitignorés (`site.yml`).
-* Publication : canal dual Central + Portal (JitPack désactivé, opt-in).
-* Ne jamais inscrire un secret dans `site.yml`/`gradle.properties`.
+* Publication : canal dual Central + Portal ; **passer `-Pchannel=central`** ;
+  ne jamais republier une version.
+* Ne jamais écrire de secret dans `site.yml`/`gradle.properties`.

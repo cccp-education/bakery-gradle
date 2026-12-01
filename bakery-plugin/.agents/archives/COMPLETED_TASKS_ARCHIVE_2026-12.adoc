@@ -1,0 +1,39 @@
+= Archive des tâches complétées — Décembre 2026
+
+== Session 286 — 2026-12-01 — BKY-ARTICLE-IMAGES : dogfooding + fixes + release 0.0.41 (EPIC TERMINÉ 5/5)
+
+=== Fait
+* **Dogfooding réel** (`/tmp/opencode/bakery-images-dogfood`, provider
+  **Pollinations** — Gemini 429 free-tier, Cloudflare/HF sans creds) :
+  2/2 images **PNG 1024×576** (`og-images/fr/blog/{ai-images,kotlin-dsl}.png`),
+  manifeste `provider=pollinations fallback=false`, **2e run `skipped=2`**
+  (Économie d'encre), fallback 402 transitoire = build vert, **bake réel** →
+  `<img src="og-images/fr/blog/*.png">` résout un fichier existant, `alt`=titre.
+* **Bug 1** — `ArticleScanner` ignorait `:jbake-tags:`/`:jbake-summary:`/
+  `:jbake-description:` (préfixe réel des sites ; audit cheroliv.com :
+  1 735/765/843) → prompts sans tags/résumé. Regex `^:(?:jbake-)?...` + test.
+* **Bug 2** — `<img>` construisait `og-images/fr` + `post.uri` (`blog/a.html`,
+  sans slash initial) = `og-images/frblog/a.png` ≠ fichier écrit
+  `og-images/fr/blog/a.png` → **toute carte tombait sur le placeholder**.
+  Séparateur `'/'` ajouté (`blog_section.thyme` + `blog.thyme`) +
+  `ArticleImageTemplateGuardTest`.
+* Commit `d11a60d4` ; **CI verte** `Test` `46554922176` + `Publish website`
+  `46554922230`.
+* **Release DAG** : MEMPHIS `workspace-bom`/`workspace-catalog` **0.0.141**
+  (`5eac6f5`, bundle `01b1515a`, N0 contracts ✅) → bakery re-pin `v0.0.141` +
+  self **0.0.41** (`d5076f6d`, CI `46559384898`+`46559384762`) → **Central**
+  bundle `97a1766a` + **Portal** `publishPlugins`. Propagation repo1 200
+  (pom/jar/module/marker) ; JAR vérifié (template + regex `jbake-`).
+
+=== Constats (à traiter)
+* Garde « central-channel task » des conventions : défaut `jitpack` ≠ settings
+  `central` → échec **faux** de `publishAggregationToCentralPortal` sans
+  `-Pchannel=central` (upload nmcp néanmoins effectué). À aligner côté ABIDJAN.
+* Templates par défaut : `~{newsletter-form}` / `~{analytics-script}` sans
+  `.thyme` → bake standalone cassé (latent sur sites réels).
+* MEMPHIS `Check · slider` rouge **préexistant** (marker `slider 0.0.20`
+  absent) ; shard BDD bakery transitoire (vert au rerun). Non imputables.
+
+=== Prochaine session (287)
+* Options : dettes S-286 (templates + conventions) ; adoption `0.0.41`
+  consommateurs ; option Qwen-Image. Bloqués : BKY-NETLIFY-8, GBL-014-5b.

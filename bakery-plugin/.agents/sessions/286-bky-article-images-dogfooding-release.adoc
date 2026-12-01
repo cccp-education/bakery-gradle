@@ -1,0 +1,101 @@
+= Session 286 — BKY-ARTICLE-IMAGES : dogfooding réel + release 0.0.41
+:session: 286
+:date: 2026-12-01
+:type: implémentation (fix) + dogfooding + publication
+:statut: TERMINEE (EPIC clos)
+
+== Mission
+
+Reprendre `.agents/PROMPT_REPRISE.adoc` (S-286) : **dogfooding réel** de
+l'EPIC BKY-ARTICLE-IMAGES avec un provider crédité, puis **release
+`bakery-plugin 0.0.41`** via le DAG MEMPHIS (canal dual Central + Portal).
+
+== Dogfooding réel
+
+* Env : `GEMINI_API_KEY` présent → **HTTP 429** (free tier à 0, confirmé par un
+  `curl` direct sur `gemini-2.5-flash-image`) ; `CLOUDFLARE_*` et `HF_TOKEN`
+  absents. **Pollinations** (sans clé) : **HTTP 200**, `image/jpeg` 768².
+* Consommateur transitoire `/tmp/opencode/bakery-images-dogfood` (2 articles,
+  frontmatter de **site réel** `:jbake-*:`), plugin `0.0.40` mavenLocal :
+  * `generateArticleImages -Pbakery.images.provider=pollinations` →
+    **2/2 images** `og-images/fr/blog/{ai-images,kotlin-dsl}.png`,
+    **PNG 1024×576** (crop 16:9), manifeste `provider=pollinations
+    fallback=false`.
+  * **2e run** → `generated=0 skipped=2` (**Économie d'encre** prouvée).
+  * **Fallback** : un 402 transitoire de Pollinations → `fallback=1`, build
+    vert, aucune carte cassée (puis re-tenté → succès).
+  * **Bake réel** (templates bakery scaffoldés) : `<img src="og-images/fr/blog/
+    ai-images.png">` **résout un fichier existant**, `alt` = titre de
+    l'article, `og:image` = `siteHost + /og-images/{lang}/{png}` (même
+    fichier).
+
+== Deux bugs réels révélés puis corrigés (commit `d11a60d4`)
+
+. **`ArticleScanner` ignorait le préfixe `:jbake-:`** — les sites réels
+  écrivent `:jbake-tags:` / `:jbake-summary:` / `:jbake-description:` (audit
+  cheroliv.com : 1 735 `:jbake-tags:`, 765 `:jbake-summary:`, 843
+  `:jbake-description:`). Les prompts perdaient tags et résumé. Regex élargie
+  `^:(?:jbake-)?(?:summary|description):` / `^:(?:jbake-)?tags:` + test
+  `scanner reads jbake-prefixed tags used by real sites`.
+. **Chemin de la carte cassé** — `post.uri` JBake n'a **pas** de slash initial
+  (`blog/a.html`) : `'og-images/' + site_language + post.uri` produisait
+  `og-images/frblog/a.png` alors que la tâche écrit `og-images/fr/blog/a.png`
+  → **toute carte retombait sur le placeholder**. Séparateur `'/'` ajouté
+  (idempotent via `replace('//','/')`) dans `blog_section.thyme` + `blog.thyme`,
+  garde `ArticleImageTemplateGuardTest`.
+* Preuve fix : cache **hit** (`skipped=2`) après passage au frontmatter
+  `:jbake-*:` = le scanner corrigé extrait les **mêmes** tags/résumé ; bake
+  → `src` correct + fichier présent.
+* **CI verte** `d11a60d4` : `Test` `46554922176` + `Publish website`
+  `46554922230`.
+
+== Release (canal dual Central + Portal)
+
+[cols="2,3,3"]
+|===
+| Étape | Version / commit | Preuve
+
+| MEMPHIS `workspace-bom`/`workspace-catalog`
+| **0.0.141** (déclare `bakery-plugin 0.0.41`), commit `5eac6f5`
+| N0 contracts ✅ ; Central bundle `01b1515a-571d-4ef7-875f-39f46950d286` ; repo1 200
+| bakery re-pin
+| catalogue `v0.0.141` + self **0.0.41**, commit `d5076f6d`
+| `Test` `46559384898` + `Publish website` `46559384762` vertes
+| bakery-plugin 0.0.41
+| Central bundle `97a1766a-ad00-422a-932c-bddfac8b0f65` + **Portal** (`publishPlugins`)
+| repo1 200 (pom/jar/module/marker)
+|===
+
+* JAR 0.0.41 vérifié : template avec `site_language + '/' + post.uri` +
+  `ArticleScanner` avec les regex `:jbake-`.
+
+== Constats de gouvernance (à traiter ailleurs)
+
+* **Conventions `education.cccp.build.publishing` vs settings** : la garde
+  « central-channel task » lit un défaut `jitpack` alors que les settings
+  bakery défautent `central` → `publishAggregationToCentralPortal` échoue
+  **faussement** si `-Pchannel=central` n'est pas passé (l'upload nmcp a
+  néanmoins lieu). Contournement : toujours passer `-Pchannel=central` en
+  release. À corriger côté conventions (aligner le défaut / lire la même
+  source).
+* **Templates par défaut** : `footer.thyme` référence `~{newsletter-form}` /
+  `~{analytics-script}` **sans `.thyme`** → un site scaffoldé standalone ne
+  bâke pas (fragment introuvable) ; latent sur les sites réels (résolveur/suffixe
+  propre). Hors périmètre de cet EPIC.
+* **MEMPHIS `Check · slider`** rouge **préexistant** (marker `slider 0.0.20`
+  absent de Central/Portal) ; `Bakery · bdd-shard-lang-switch-ecosystem`
+  transitoire (nmcp introuvable) → **vert au rerun**. Non imputables.
+
+== Gates (Local = Build, Tests = CI)
+
+* `compileKotlin`, `compileTestKotlin`, `compileFunctionalTestKotlin`,
+  `ktlintMainSourceSetCheck`, `ktlintTestSourceSetCheck`,
+  `publishToMavenLocal` **VERTS**.
+* Aucun test lancé en local ; preuve = CI du commit poussé.
+* Zéro secret affiché (token Gemini jamais imprimé), zéro Python.
+
+== Consommateurs
+
+* Propagation Central vérifiée (POM/JAR/module/marker 200). L'adoption
+  (`workspaceCatalogVersion → v0.0.141`) est une étape **par borough** (pin
+  propre) ; laissée à chaque session consommateur.
