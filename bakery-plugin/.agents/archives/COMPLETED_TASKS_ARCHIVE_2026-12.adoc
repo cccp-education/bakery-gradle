@@ -103,3 +103,14 @@
 * Adoption `bakery 0.0.43` + catalogue `v0.0.144` chez les consommateurs.
 * Rollout transverse `conventions 0.0.22` (~127 pins) — ABIDJAN.
 * Bloqués : BKY-NETLIFY-8, BKY-PLT-4, GBL-010 G-4/G-5, GBL-014-5b.
+
+== Session 290 — 2026-12-01 — hygiène du backlog + SESSION_CHECKLIST
+
+* `BACKLOG.adoc` : `CNV-17` et `GBL-014-5b` → ❎ caducs (JitPack abandonné) ;
+  C6 prose ✅ soldé (vérifié) ; `BKY-I18N-OUTPUT` ✅ clos côté bakery (OUT-4
+  re-scopé N0/N2) ; `EPIC PUB` historique (dernière 0.0.43) ; pistes ouvertes
+  réalignées.
+* `TODO.adoc` : release 0.0.33 caduque, gates i18n portées (cheroliv S-077 /
+  `DOC-I18N-OUTPUT`), décisions verrouillées cochées, gouvernance scindée.
+* `.agents/SESSION_CHECKLIST.adoc` créé.
+* Documentation seule : aucun test, aucun code, aucune publication.

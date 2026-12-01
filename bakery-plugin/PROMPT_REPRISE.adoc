@@ -1,26 +1,21 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin
-:session: 290
+:session: 291
 :date: 2026-12-01
 
-La source canonique est **`.agents/PROMPT_REPRISE.adoc`** (session 290).
+La source canonique est **`.agents/PROMPT_REPRISE.adoc`** (session 291).
 
-Résumé : S-289 a publié **`bakery-plugin 0.0.43`** (Central + Portal) sur le
-catalogue workspace **0.0.144** (MEMPHIS S-365), portant les correctifs S-288
-(templates par défaut `*.thyme`, `generateSite` depuis le JAR). CI verte
-`46688661824`, Central 200 (pom/jar/module/marker), Portal upload OK, tag
-`v0.0.43` poussé. La modification locale du `settings.gradle.kts` racine n'est
-pas attribuée et reste non committée.
+Résumé : S-290 = **hygiène du backlog** (aucun code) — `CNV-17` et `GBL-014-5b`
+marqués caducs (JitPack abandonné), `BKY-I18N-OUTPUT` clos côté bakery, C6 prose
+soldé, `EPIC PUB` marqué historique (`0.0.43`), `TODO` purgé, et
+**`.agents/SESSION_CHECKLIST.adoc` créé**. Restent ouverts : `BKY-NETLIFY-8`,
+`BKY-PLT-4`, `GBL-010` G-4/G-5, `MASS-6`, `F50`, propagation gouvernance.
 
-== Options S-290
-
-* **A (recommandé)** : adoption `bakery 0.0.43` + catalogue `v0.0.144` chez les
-  consommateurs (runner-gradle, sites).
-* B : rollout transverse `conventions 0.0.22` (~127 pins) — ABIDJAN.
-* Bloqués : `BKY-NETLIFY-8`, `BKY-PLT-4`, `GBL-010` G-4/G-5, `GBL-014-5b`.
+Prochaine priorité pilote : **cheroliv.com** — traduction + correction des
+diagrammes PlantUML, état du borough plantuml, version consommée par bakery
+(catalogue `0.0.144` → `plantuml-plugin 0.0.16`).
 
 == Rappels
 
 * Local = Build, Tests = CI ; zéro Python ; English only code/tests/features.
-* Commit/push/tag/publication accordés ; indexer explicitement.
 * Ne pas lire les fichiers gitignorés (`src/main/resources/site.yml`, `site.yml`).
 * Publication : canal dual Central + Portal ; passer `-Pchannel=central`.

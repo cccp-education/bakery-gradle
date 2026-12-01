@@ -5,7 +5,7 @@
 :icons: font
 :sectnums:
 
-== ⚠️ Session 273 — CNV-17 (JitPack canal unique) — EXCEPTION bakery
+== ❎ CADUC (S-290) — Session 273 — CNV-17 (JitPack canal unique) — EXCEPTION bakery
 
 * Décision pilote : JitPack = canal **unique** des artefacts publics ; un
   artefact = un canal = un nom = une version (N0 `workspace-bom 0.0.136`,
@@ -19,17 +19,21 @@
 * **Publication** `bakery-plugin 0.0.38` : reste sur JitPack (immuable).
 * CI verte : `Test` `43474229144` + `Publish website` `43474229152`
   (commit `31ad140a`).
-* Suite **US-3c** : re-releaser plantuml `0.0.17`, adapter les faux traducteurs
-  des tests, puis réactiver la consommation JitPack.
+* ❎ **CADUC (S-290)** : JitPack a été **abandonné** (décision pilote
+  2026-11-30, canal dual **Maven Central + Plugin Portal**). La « suite US-3c »
+  (re-releaser plantuml `0.0.17`, réactiver la consommation JitPack) n'a plus
+  d'objet — ne pas la rouvrir. Référence historique conservée.
 * Rapport `.agents/sessions/273-cnv-17-jitpack-channel.adoc`.
 
-== Décision pilote (2026-11-05) — C6 prose / modèle
+== ✅ Soldé (vérifié S-290) — Décision pilote (2026-11-05) — C6 prose / modèle
 
 * `gpt-oss:120b-cloud` **refusé** pour le C6 prose ; le modèle reste
   `nemotron-3-super:cloud` sur `localhost:11434`.
-* Prochaine US : durcir `LlmServiceTranslationAdapter.buildPrompt` (fragment
-  seul, aucune structure AsciiDoc, heading en texte brut) + retry one-shot sur
-  rejet du garde structurel ; puis pilote `en` côté site.
+* ✅ **Fait** : `LlmServiceTranslationAdapter.buildPrompt` est déjà un prompt
+  « professional translator » **fragment seul** (aucune structure AsciiDoc,
+  heading en texte brut, sortie nue), complété par les gardes
+  `isPromptLeak`/marqueurs structurels (S-176 + CHE-I18N-QUALITY). Vérifié au
+  HEAD `b63d258c` (S-290).
 * Alternatives (`gemma4:31b-cloud`, `deepseek-v4.1-flash:cloud`) uniquement sur
   décision pilote explicite.
 
@@ -355,7 +359,7 @@ les champs inconnus (`FAIL_ON_UNKNOWN_PROPERTIES=false`). Le consommateur privé
 prouvé l'index par langue en production (`pagefind -x bake -x bakeVariants` après
 assemblage, deploy `41554523570` : 22 entrées `pagefind-entry.json`).
 
-== 🟡 EPIC BKY-I18N-OUTPUT — Le contrat de sortie de la branche Templates (CADRÉ S-077, revue i18n S-263)
+== ✅ EPIC BKY-I18N-OUTPUT — Le contrat de sortie de la branche Templates (CADRÉ S-077, revue i18n S-263) — TERMINÉ côté bakery (S-290)
 
 *Source* : revue externe `.agents/i18n_review.adoc` (S-263) ; mesure de l'artefact
 cheroliv.com (S-077 : 1 397 défauts documentés / 0 non documenté, gate
@@ -407,7 +411,7 @@ document possède la déduplication de l'AST (`DOC-I18N-OUTPUT`) ; MEMPHIS poss�
   consomment le catalogue N0 : macros/attributs/fences/identifiants jamais
   traduits ; garde anti-split-brain avec document/plantuml
 | 2
-| 🟡 RE-SCOPÉ (cadré S-265) → `MEM-I18N-PRESERVE` (N0) + `DOC/PLT-I18N-PRESERVE` ; bakery n'a aucun token à protéger (cf. `.agents/CADRAGE_EPIC_MEM_I18N_PRESERVE.adoc`)
+| ✅ RE-SCOPÉ / HORS PÉRIMÈTRE bakery (S-290) → `MEM-I18N-PRESERVE` (N0) + `DOC/PLT-I18N-PRESERVE` ; bakery n'a aucun token à protéger (cf. `.agents/CADRAGE_EPIC_MEM_I18N_PRESERVE.adoc`)
 
 | BKY-OUT-5
 | **Consommation du rapport d'artefact** — la CI bakery publie/lit
@@ -421,6 +425,11 @@ document possède la déduplication de l'AST (`DOC-I18N-OUTPUT`) ; MEMPHIS poss�
 **portés par cheroliv.com S-077** (mesure) ; `I18N-DEDUP-1` est porté par
 `DOC-I18N-OUTPUT` ; `I18N-SEO-1/2` sont les US BKY-OUT-1/2. *Doc* :
 `.agents/i18n_review.adoc`, `CADRAGE_EPIC_GBL_010_ARBRE_TRADUCTION_SITE.adoc`.
+
+*Bilan S-290 — EPIC clos côté bakery* : OUT-1 ✅ S-264, OUT-2 ✅ S-265,
+OUT-3 ✅ S-268, OUT-5 ✅ S-265 ; OUT-4 re-scopé N0/N2 (hors bakery). Aucun
+travail bakery restant ; le gate d'artefact et les I18N-GATE restent portés
+par cheroliv.com (S-077) et `DOC-I18N-OUTPUT`.
 
 == ✅ EPIC BKY-CI-SHARD — Sharding CI + fusion kover inter-jobs (TERMINÉ S-257, révisé S-258, S-259)
 
@@ -518,8 +527,9 @@ d'encre) ; preuve second passage no-op.
 
 *Statut GBL-010* : `G-1` ✅ S-253 + `G-1b` ✅ S-262 — audit et orchestration de la
 branche Template câblés, delta Data délégué au planner document. Reste **G-4**
-(audit unifié cheroliv.com) et **G-5** (reprise économie d'encre sur corpus réel),
-plus la release `0.0.29` (sur accord pilote).
+(audit unifié cheroliv.com) et **G-5** (reprise économie d'encre sur corpus réel) —
+tous deux **cross-borough cheroliv.com**, pas du code bakery. La « release
+0.0.29 » mentionnée ici est **obsolète** : bakery est à **0.0.43** (S-289).
 *Relie* : `GBL-007` (feuille plantuml), `BKY-PLANTUML-D1` (bake/toolchain),
 `BKY-TREE` (composite site).
 
@@ -707,7 +717,8 @@ V5→V8 préexistaient (stash-prouvé) mais étaient masqués par V1/V5/V6.
 * ✅ **Bug latent `configureKover` no-op SOLDE (S-247)** — `configureKover` (conventions) réécrit en **DSL typé** `KoverProjectExtension` : la réflexion ne résolvait jamais (getter `getCurrentProject`, pas `currentProject` 0-param) et le bloc était **doublement** cassé (`reports` vit sur l'extension). Objet pur `KoverReportSources` (main+functionalTest, `e2eTest` exclu), 5 UT + 2 FT + 2 BDD (RED prouvés par revert), **conventions `0.0.6`** Central (bundle `701a5568`), propagation bakery (re-pin 4 ids). CI conventions `Test` success (`fdea1ea`). Doc `.agents/sessions/247-mission-b-configkover-workflow-publish.adoc`.
 * ✅ **Workflow `Publish website` RÉPARÉ (S-247)** — 2 bugs superposés : secret `BAKERY_GRADLE_PLUGIN` inexistant (bascule **`SITE_YML`** + garde fail-fast) et pin `bakery 0.0.10` périmé (`NoClassDefFoundError` `OllamaConfig`) → **`0.0.20`**. CI `Publish website` **success** (run `36353017220`), site démo déployé (`pages-content/bakery` commit `860da602`).
 * 🟡 **F50 cross-borough** : sémantique de traduction `:summary:`/`:description:` portée par `document-gradle` (candidat S-248+).
-* 🟡 **Propagation gouvernance** : règle EAGER global « Local = Build, Tests = CI » absente des `AGENT.adoc`/`PROMPT_REPRISE.adoc` boroughs ; `bakery/.agents/SESSION_CHECKLIST.adoc` manquant (référencé par le hook racine).
+* ✅ **`SESSION_CHECKLIST.adoc` bakery — S-290** : créé (`.agents/SESSION_CHECKLIST.adoc`, working dir `bakery-plugin/`, Local = Build / Tests = CI).
+* 🟡 **Propagation gouvernance transverse** : règle EAGER globale « Local = Build, Tests = CI » encore absente des `AGENT.adoc`/`PROMPT_REPRISE.adoc` de certains boroughs (hors bakery).
 
 == EPIC BKY-KTLINT-CLEANUP — Résorption de la dette ktlint (baseline 171 → 0) ✅ TERMINÉ (S-244)
 
@@ -3608,7 +3619,11 @@ durcies et une arbitrage de priorité._
 
 '''
 
-== EPIC PUB — Publication Maven Central bakery-plugin 0.0.5
+== ✅ EPIC PUB — historique (dernière release `0.0.43`, S-289, Central + Portal)
+
+_Cette section est **historique** (0.0.5, S-203). Depuis : `0.0.43` publiée le
+2026-12-01 (Central + Portal, tag `v0.0.43`, catalogue `0.0.144`) — voir
+§ « Session 288 » ci-dessus et `.agents/sessions/289-release-0.0.43.adoc`._
 
 _Session 199 — audit version : delta constaté 0.0.5 déclaré vs 0.0.4 Central.
 Zéro code modifié — gouvernance pure. Voir rapport
@@ -3702,7 +3717,7 @@ double compte)._
 |===
 
 
-== GBL-014-5b — projection du canal sur bakery
+== ❎ GBL-014-5b — CADUC (S-290 : JitPack abandonné, canal dual Central + Portal)
 
 * ✅ **S-278** : settings conditionnels `-Pchannel` (racine + plugin),
   catalogue `ws` projeté par canal, 5 coordonnées Central en dur → accesseurs
@@ -3726,12 +3741,11 @@ double compte)._
   compilait/résolvait 100 % `com.github.*` mais la CI `43680724558` était rouge
   (BDD `i18n-mass` : traduction rejetée) → **revert `2c9451a5`**, CI verte
   `43681403218`/`43681403258`.
-* 🔴 **Reste (bloqué amont)** : les tags de publication JitPack ne pointent pas
-  sur les commits des releases Central du même numéro — `document v0.0.30`
-  (2026-11-09) embarque DOC-OUT-2 (`a75e509`, 2026-11-04) absent du JAR Central
-  (2026-11-02) ; idem `codebase v0.0.18`, `graphify v0.0.5`,
-  `plantuml v0.0.16` (tags du 2026-11-09). Adopter le relabel met à niveau
-  silencieusement les plugins vers du code non testé. Prérequis : réaligner les
-  tags amont (taguer le commit exact de la release ou bumper), corriger
-  `youtube-auth-plugin = "v0.0.4"` (MEMPHIS), puis réappliquer `ee496ac3`.
-  Rapport `.agents/sessions/279-gbl-014-5b-relabelled-catalogue-audit.adoc`.
+* ❎ **CADUC (S-290)** : le « reste bloqué amont » portait sur les tags **JitPack**
+  (`document v0.0.30`, `codebase v0.0.18`, `graphify v0.0.5`,
+  `plantuml v0.0.16`) qui ne pointaient pas sur les commits Central du même
+  numéro. JitPack étant **abandonné** (décision pilote 2026-11-30), ce bloqueur
+  n'existe plus : le canal de publication est Central + Portal, et bakery est
+  publié `0.0.43` depuis `8c1856b4`. Le patch `ee496ac3` ne doit pas être
+  réappliqué.
+  Rapport historique `.agents/sessions/279-gbl-014-5b-relabelled-catalogue-audit.adoc`.

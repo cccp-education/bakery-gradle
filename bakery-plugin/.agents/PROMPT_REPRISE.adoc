@@ -1,44 +1,39 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin
-:session: 290
+:session: 291
 :date: 2026-12-01
-:etat: ✅ S-289 — release **`bakery-plugin 0.0.43`** (Central + Portal) sur workspace **0.0.144** ; tag `v0.0.43`.
+:etat: ✅ S-290 — hygiène backlog (statuts/caducités) + `SESSION_CHECKLIST.adoc` créé. Aucun code, zéro publication.
 :epic_actif: aucun
-:epic_suivant: voir « Options S-290 »
+:epic_suivant: voir « Options S-291 »
 
-== Session 289 (TERMINÉE) — release 0.0.43
+== Session 290 (TERMINÉE) — hygiène backlog
 
-* DAG MEMPHIS-first : `workspace-bom`/`workspace-catalog` **0.0.144**
-  (`bakery-plugin 0.0.43`, conventions 0.0.22), commit MEMPHIS `8092d3b`,
-  bundle `ac2e83f6-5010-402f-8cee-c4e270bad7e7`, repo1 200.
-* Bakery : pins `v0.0.144` / `0.0.144`, toml local `0.0.43` (auto-version
-  `0.0.43`), commits `2d676c5a` + `8c1856b4`, **CI `46688661824` VERTE**.
-* Publication : `publishToMavenLocal` puis `publishAggregationToCentralPortal`
-  (`-Pchannel=central`) + `publishPlugins` — BUILD SUCCESSFUL ; Central pom/jar/
-  module/marker **200** (16:35Z) ; tag annoté **`v0.0.43`** poussé sur
-  `8c1856b4`.
-* JAR vérifié : templates `.thyme` + `FileSystemManager.openJar` (correctifs
-  S-288).
-* Rapport `.agents/sessions/289-release-0.0.43.adoc`.
+* `BACKLOG.adoc` : `CNV-17` ❎ caduc (JitPack abandonné), C6 prose ✅ soldé,
+  `BKY-I18N-OUTPUT` ✅ terminé côté bakery (OUT-4 re-scopé N0/N2),
+  `GBL-014-5b` ❎ caduc, `EPIC PUB` marqué historique (dernière `0.0.43`),
+  « Pistes ouvertes » réalignées.
+* `TODO.adoc` : items périmés cochés/annotés (release 0.0.33, gates i18n portées,
+  décisions verrouillées).
+* **`.agents/SESSION_CHECKLIST.adoc` créé** (ouverture/fermeture, étape 7,
+  Local = Build / Tests = CI, zéro Python, gitignore).
+* Rapport `.agents/sessions/290-backlog-hygiene-and-session-checklist.adoc`.
 
 == État
 
-* Version `0.0.43` (Central + Portal) ; catalogue `v0.0.144` ; conventions
-  0.0.22 ; wrapper 9.9.3.
-* `settings.gradle.kts` racine : modification locale non attribuée, **non
-  committée** (hors périmètre).
+* Backlog véridique : restent `BKY-NETLIFY-8` (bloqué), `BKY-PLT-4` (cross-borough
+  cheroliv), `GBL-010` G-4/G-5 (cross-borough cheroliv), `MASS-6` (accord pilote),
+  `F50` (document-gradle), propagation gouvernance transverse.
+* Version `0.0.43` (Central + Portal), catalogue `v0.0.144`, conventions 0.0.22.
 
-== Options S-290
+== Options S-291
 
-* **A (recommandé)** : adoption `bakery 0.0.43` + catalogue `v0.0.144` chez les
-  consommateurs (runner-gradle, sites) — sessions cross-borough.
-* B : rollout transverse `conventions 0.0.22` (~127 pins) — session ABIDJAN.
-* Bloqués : `BKY-NETLIFY-8` (jeton + `siteId`) ; `BKY-PLT-4` (corpus +
-  cheroliv) ; `GBL-010` G-4/G-5 (cheroliv) ; `GBL-014-5b`.
-* Ouverts : `BKY-I18N-OUTPUT` (reste re-scopé N0/N2) / `BKY-PLANTUML-D1` (PLT-4).
+* **Priorité pilote** : **cheroliv.com** — traduction + correction des diagrammes
+  PlantUML ; vérifier l'état du borough **plantuml** et la version consommée par
+  bakery (catalogue `0.0.144` → `plantuml-plugin 0.0.16`).
+* Puis : `BKY-PLT-4` (D2 corpus) et `GBL-010` G-4/G-5 avec cheroliv.
+* Bloqués : `BKY-NETLIFY-8`, `MASS-6` ; transverse : rollout `conventions 0.0.22`.
 
 == Rappels
 
 * Local = Build, Tests = CI ; zéro Python ; English only code/tests/features.
-* Commit/push/tag/publication accordés ; indexer explicitement.
 * Ne pas lire les fichiers gitignorés (`src/main/resources/site.yml`, `site.yml`).
-* Publication canal dual ; passer `-Pchannel=central` ; ne jamais republier.
+* Publication canal dual ; `-Pchannel=central` ; ne jamais republier.

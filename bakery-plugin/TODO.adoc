@@ -1,7 +1,7 @@
 = TODO — Bakery Plugin
 :description: Pense-bête informel — idées, pas un plan. Voir BACKLOG.adoc pour les priorités.
 
-_Dernière mise à jour : 2026-12-01 — Session 289 (release `bakery-plugin 0.0.43`, Central + Portal, catalogue `v0.0.144`, tag `v0.0.43`) : dette S-286 + P0 scaffold JAR portés aux consommateurs. Antérieur : S-288 (templates par défaut + P0 scaffold JAR) — dette S-286 soldée, `DefaultTemplateFragmentGuardTest` + `ScaffoldBakeFunctionalTest` + 1 UT `jar:` URL. Antérieur : 2026-10-26 — Session 263 (revue externe i18n, documentaire) : avis `.agents/i18n_review.adoc` + pointeurs côté site ; candidats de gates i18n ajoutés ci-dessous (à arbitrer). Antérieur : 2026-10-25 — Session 262. **GBL-010 G-1b** : `TemplateTreeAudit` récursif câblé dans `translateTemplates` (rapport `build/bakery/template-tree.adoc`, planification par statut) + `MigrateContentI18nTask` délègue son delta à `SubtreeI18nPlanner`. CI `40237469042` verte. Reste G-4/G-5 et release 0.0.29. Antérieur : S-259 **CI sous 5 min** : functionalTest **3 → 6 shards** (A–F) + **`cache-cleanup: never`** sur les 6 jobs `setup-gradle`. CI verte `38768434298` (att. 2) : **4 m 53 s** (record ; run 1 4 m 58 s) contre 5 m 50 s (S-258). Hypothèse « cache chaud → FROM-CACHE » **falsifiée** (cache de build local non persisté entre runs) ; goulot = configuration (21-42 s/job) + gap constant ~30 s avant la tâche `Test`. Antérieur S-258 : 8 BDD + 3 functional. S-257 : sharding initial (4+2). S-256 : pins 0.0.87. S-255 : fix ktlint. S-254 : release 0.0.26._
+_Dernière mise à jour : 2026-12-01 — Session 290 (hygiène backlog) : statuts périmés soldés (`BKY-I18N-OUTPUT` clos, `GBL-014-5b` caduc, C6 soldé), `SESSION_CHECKLIST.adoc` créé, TODO purgé. Antérieur : Session 289 (release `bakery-plugin 0.0.43`, Central + Portal, catalogue `v0.0.144`, tag `v0.0.43`) : dette S-286 + P0 scaffold JAR portés aux consommateurs. Antérieur : S-288 (templates par défaut + P0 scaffold JAR) — dette S-286 soldée, `DefaultTemplateFragmentGuardTest` + `ScaffoldBakeFunctionalTest` + 1 UT `jar:` URL. Antérieur : 2026-10-26 — Session 263 (revue externe i18n, documentaire) : avis `.agents/i18n_review.adoc` + pointeurs côté site ; candidats de gates i18n ajoutés ci-dessous (à arbitrer). Antérieur : 2026-10-25 — Session 262. **GBL-010 G-1b** : `TemplateTreeAudit` récursif câblé dans `translateTemplates` (rapport `build/bakery/template-tree.adoc`, planification par statut) + `MigrateContentI18nTask` délègue son delta à `SubtreeI18nPlanner`. CI `40237469042` verte. Reste G-4/G-5 et release 0.0.29. Antérieur : S-259 **CI sous 5 min** : functionalTest **3 → 6 shards** (A–F) + **`cache-cleanup: never`** sur les 6 jobs `setup-gradle`. CI verte `38768434298` (att. 2) : **4 m 53 s** (record ; run 1 4 m 58 s) contre 5 m 50 s (S-258). Hypothèse « cache chaud → FROM-CACHE » **falsifiée** (cache de build local non persisté entre runs) ; goulot = configuration (21-42 s/job) + gap constant ~30 s avant la tâche `Test`. Antérieur S-258 : 8 BDD + 3 functional. S-257 : sharding initial (4+2). S-256 : pins 0.0.87. S-255 : fix ktlint. S-254 : release 0.0.26._
 
 == EPIC BKY-ARTICLE-IMAGES (S-284 → TERMINÉ 5/5 S-286, rév. 4 multi-provider)
 
@@ -13,7 +13,7 @@ _Dernière mise à jour : 2026-12-01 — Session 289 (release `bakery-plugin 0.0
 * [x] **US-5 tests/guards ✅** BDD `article_images.feature` + gardes (secrets, HTTP confined aux adaptateurs) + FT TestKit loopback — CI verte `46538680252`
 * [x] **US-5 reste ✅ S-286** dogfooding réel (provider **Pollinations**, 2/2 images 16:9, `skipped=2`, fallback OK) + release `bakery-plugin 0.0.41` (Central + Portal, DAG MEMPHIS 0.0.141)
 * [x] **Option ✅ S-287** adaptateur **Qwen-Image** (`qwen-image`, `Qwen/Qwen-Image`, `QWEN_API_KEY`) via Hugging Face Inference, derrière le même port (`HfInferenceImageProvider` partagé avec HuggingFace, seuil 2) ; release `bakery-plugin 0.0.42` (Central + Portal)
-* [ ] **Décisions verrouillées** : multi-provider (**Cloudflare / Hugging Face / Gemini / Pollinations**) derrière `ImageGenerationProvider` ; `provider=auto` (cloudflare → huggingface → gemini → pollinations, saute les providers sans credentials) ; aucun modèle Ollama Cloud ne génère d'image ; **pas de renderer procédural** ; prompt déterministe ; `enabled=false` ; `scope=homepage` ; `maxPerRun=25` ; credentials en env uniquement (`CLOUDFLARE_ACCOUNT_ID`/`CLOUDFLARE_API_TOKEN`, `HF_TOKEN`, `GEMINI_API_KEY` header `x-goog-api-key`, Pollinations sans clé) ; un artefact = carte + `og:image` ; une image/article (langue par défaut) ; **Qwen-Image** = adaptateur externe (pas Ollama)
+* [x] **Décisions verrouillées (S-290)** : multi-provider (**Cloudflare / Hugging Face / Gemini / Pollinations**) derrière `ImageGenerationProvider` ; `provider=auto` (cloudflare → huggingface → gemini → pollinations, saute les providers sans credentials) ; aucun modèle Ollama Cloud ne génère d'image ; **pas de renderer procédural** ; prompt déterministe ; `enabled=false` ; `scope=homepage` ; `maxPerRun=25` ; credentials en env uniquement (`CLOUDFLARE_ACCOUNT_ID`/`CLOUDFLARE_API_TOKEN`, `HF_TOKEN`, `GEMINI_API_KEY` header `x-goog-api-key`, Pollinations sans clé) ; un artefact = carte + `og:image` ; une image/article (langue par défaut) ; **Qwen-Image** = adaptateur externe (pas Ollama)
 
 == Dettes découvertes S-286
 
@@ -23,14 +23,11 @@ _Dernière mise à jour : 2026-12-01 — Session 289 (release `bakery-plugin 0.0
 
 == Revue i18n S-263 (avis non arbitré — `.agents/i18n_review.adoc`)
 
-* [ ] **Re-mesurer** le delta HEAD ↔ site déployé avant tout correctif (S-076 non déployé au moment de l'audit)
-* [ ] **I18N-GATE-1** — intégrité structurelle FR↔variante (tables/`options="header"`, macros, ids de diagrammes, nb de sections)
-* [ ] **I18N-GATE-2** — langue + sentinelle (refus LLM, placeholders `__+`, détection de langue)
-* [ ] **I18N-GATE-3** — rendu diagramme (zéro `@startuml` dans le HTML, σ>0 sur les SVG)
-* [ ] **I18N-SEO-1** — `canonical` auto-référent + `og:*`/`title`/`description` localisés
-* [ ] **I18N-SEO-2** — `dir="rtl"` + CSS logique (ar, fa, ur)
-* [ ] **I18N-DEDUP-1** — clé de bloc `(article, index, hash)` + writer idempotent + assertion de taille
-* [ ] Chaque défaut retenu : **RED prouvé** avant correctif ; rattacher à G-4, pas d'EPIC séparé
+* [x] **Re-mesurer / gates i18n — HORS PÉRIMÈTRE bakery (S-290)** : les candidats
+  `I18N-GATE-1/2/3` et `I18N-DEDUP-1` sont **portés par cheroliv.com S-077**
+  (mesure `ArtifactIntegrityContract`) et `DOC-I18N-OUTPUT` ; `I18N-SEO-1/2`
+  = `BKY-OUT-1/2` ✅ S-264/S-265. Aucun item bakery restant (cf. EPIC
+  `BKY-I18N-OUTPUT` clos S-290).
 
 == CI sharding (S-257 ✅ + S-258 ✅ + S-259 ✅ TERMINÉE)
 
@@ -58,10 +55,11 @@ _Dernière mise à jour : 2026-12-01 — Session 289 (release `bakery-plugin 0.0
 
 == Suite (S-248+, sur ordre pilote)
 
-* [ ] **F50 cross-borough** : sémantique `:summary:`/`:description:` portée par `document-gradle`
+* [ ] **F50 cross-borough** : sémantique `:summary:`/`:description:` portée par `document-gradle` (seul item bakery-adjacent encore ouvert hors blocages)
 * [x] **Publication bakery 0.0.21** : publiée S-248 ; remplacée par **0.0.33** (correctif adapter `document.baseURI`, source déjà corrigée) — DAG MEMPHIS-first
-* [ ] **Publication bakery 0.0.33** : après MEMPHIS 0.0.125 (catalogue), porter le correctif d'import Pagefind aux consommateurs Central
-* [ ] **Propagation gouvernance** : règle « Local = Build, Tests = CI » vers les `AGENT.adoc` boroughs + `SESSION_CHECKLIST.adoc` manquants (bakery en est dépourvu)
+* [x] **Publication bakery 0.0.33 — CADUQUE (S-290)** : dépassée par **0.0.43** (S-289, Central + Portal, catalogue `0.0.144`).
+* [x] **`SESSION_CHECKLIST.adoc` bakery — ✅ S-290** : créé (`.agents/SESSION_CHECKLIST.adoc`, working dir `bakery-plugin/`, Local = Build / Tests = CI).
+* [ ] **Propagation gouvernance transverse** : porter la règle « Local = Build, Tests = CI » dans les `AGENT.adoc`/`SESSION_CHECKLIST.adoc` des autres boroughs (hors bakery).
 * [ ] **MASS-6** : bloqué accord pilote explicite (~675h LLM)
 
 == EPIC — Correction racine conventions `koverThresholdCheck` (S-245) ✅ TERMINÉ

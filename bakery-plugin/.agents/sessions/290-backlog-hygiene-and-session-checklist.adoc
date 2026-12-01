@@ -1,0 +1,56 @@
+= Session 290 — Hygiène du backlog bakery (statuts, caducités, SESSION_CHECKLIST)
+
+:date: 2026-12-01
+:statut: ✅ TERMINÉE
+:type: gouvernance
+:tests: aucun (documentation seule)
+
+== Mission
+
+Demande pilote : « est-ce que le backlog de bakery est consommé en entier ? » →
+audit, puis hygiène : les EPICs terminés ne doivent plus porter de marqueurs
+périmés, les travaux devenus caducs doivent être marqués, et le
+`SESSION_CHECKLIST.adoc` manquant (référencé par le hook racine) est créé.
+
+== Audit (avant)
+
+Le backlog contenait encore des marqueurs `🟡`/« reste » pour :
+
+* `BKY-I18N-OUTPUT` — en réalité 4/5 US ✅, `OUT-4` re-scopé N0/N2 (hors bakery) ;
+* `GBL-014-5b` — « reste bloqué amont » fondé sur les tags **JitPack** ;
+* `CNV-17` — « suite US-3c » (réactiver JitPack) ;
+* décision « C6 prose » — « prochaine US » alors que le prompt est déjà durci ;
+* `TODO` — release `0.0.33` (dépassée par 0.0.43), gates i18n portées ailleurs,
+  `SESSION_CHECKLIST.adoc` annoncé manquant.
+
+== Changements
+
+* `BACKLOG.adoc` :
+  * `CNV-17` → **❎ CADUC** (JitPack abandonné, canal dual Central + Portal).
+  * C6 prose → **✅ soldé / vérifié** (prompt fragment-only + gardes `isPromptLeak`).
+  * `BKY-I18N-OUTPUT` → **✅ TERMINÉ côté bakery** (OUT-1/2/3/5 ✅, OUT-4 re-scopé
+    N0/N2) + bilan explicite.
+  * `GBL-010` → note release `0.0.29` obsolète (bakery `0.0.43`) ; G-4/G-5 restent
+    cross-borough cheroliv.
+  * `GBL-014-5b` → **❎ CADUC** (bloqueur JitPack disparu).
+  * `EPIC PUB` → marqué historique avec la dernière release `0.0.43`.
+  * « Pistes ouvertes » : `SESSION_CHECKLIST` ✅, propagation transverse reste ouverte.
+* `TODO.adoc` : décisions verrouillées cochées, gates i18n marquées portées
+  (cheroliv S-077 / `DOC-I18N-OUTPUT`), release `0.0.33` caduque, gouvernance
+  scindée (checklist ✅ / propagation transverse ouverte).
+* `.agents/SESSION_CHECKLIST.adoc` **créé** (ouverture/fermeture, étape 7,
+  commandes de vérification, garde-fous Local = Build / zéro Python / gitignore).
+
+== État réel après hygiène
+
+Ouverts (légitimes) : `BKY-NETLIFY-8` (bloqué), `BKY-PLT-4` (cross-borough
+cheroliv), `GBL-010` G-4/G-5 (cross-borough cheroliv), `MASS-6` (accord pilote),
+`F50` (document-gradle), propagation gouvernance transverse.
+
+Aucun item **bakery-only non bloqué** ne reste.
+
+== Gates
+
+Documentation seule : aucun test, aucun code, aucune publication. Vérification
+de synchronisation `grep` exécutée — les marqueurs restants sont les EPICs
+réellement ouverts ou des mentions historiques datées.
