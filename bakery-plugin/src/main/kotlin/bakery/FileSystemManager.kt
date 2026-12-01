@@ -13,6 +13,7 @@ import org.gradle.api.Project
 import org.slf4j.Logger
 import java.io.File
 import java.io.IOException
+import java.net.JarURLConnection
 import java.net.URI
 import java.nio.file.Files
 import java.nio.file.StandardCopyOption
@@ -72,7 +73,7 @@ object FileSystemManager {
         jarUrl: java.net.URL,
     ): FsResult =
         try {
-            JarFile(File(jarUrl.toURI())).use { jar ->
+            openJar(jarUrl).use { jar ->
                 val normalizedPath = resourcePath.removeSuffix("/") + "/"
                 val destDir = targetDir.resolve(resourcePath)
                 var copiedCount = 0
@@ -104,6 +105,22 @@ object FileSystemManager {
         } catch (e: Exception) {
             project.logger.error("Error copying from JAR: ${e.message}", e)
             (e.message ?: "Unknown error copying from JAR").left()
+        }
+
+    /**
+     * The plugin class loader serves a packaged resource as
+     * `jar:file:/…/plugin.jar!/site` — a URL that [File] cannot open
+     * (`URI is not hierarchical`). Unit tests hand a plain `file:` URL to a jar,
+     * which is why the failure only surfaced in a real consumer build.
+     */
+    private fun openJar(jarUrl: java.net.URL): JarFile =
+        when (jarUrl.protocol) {
+            "jar" -> {
+                val connection = jarUrl.openConnection() as JarURLConnection
+                connection.useCaches = false
+                connection.jarFile
+            }
+            else -> JarFile(File(jarUrl.toURI()))
         }
 
     internal fun copyFromFileSystemUrl(

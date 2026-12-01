@@ -248,6 +248,27 @@ class FileSystemManagerTest {
         }
 
         @Test
+        fun `copies files from a jar protocol URL as served by the plugin class loader`() {
+            val project = ProjectBuilder.builder().withProjectDir(tempDir).build()
+            val targetDir = tempDir.resolve("target")
+            val jarFile =
+                createJarWithEntries(
+                    "site/templates/footer.thyme" to "<footer/>",
+                    "site/templates/newsletter-form.thyme" to "<form/>",
+                )
+            val jarProtocolUrl =
+                java.net
+                    .URI("jar:${jarFile.toURI()}!/site/templates")
+                    .toURL()
+
+            val result = copyFromJarUrl("site/templates", targetDir, project, jarProtocolUrl)
+
+            assertThat(result).isInstanceOf(Right::class.java)
+            assertThat(targetDir.resolve("site/templates/footer.thyme")).exists().hasContent("<footer/>")
+            assertThat(targetDir.resolve("site/templates/newsletter-form.thyme")).exists().hasContent("<form/>")
+        }
+
+        @Test
         fun `copies files from JAR with trailing slash path`() {
             val project = ProjectBuilder.builder().withProjectDir(tempDir).build()
             val targetDir = tempDir.resolve("target")
