@@ -58,6 +58,14 @@ object ImageProviderResolver {
                 }
             }
             "pollinations" -> PollinationsImageProvider(config.pollinationsModel, http, config.pollinationsBaseUrl)
+            "qwen-image" -> {
+                val key = firstKey(config.qwenApiKeyEnv, env)
+                if (key.isBlank()) {
+                    null
+                } else {
+                    QwenImageProvider(key, config.qwenModel, http, config.qwenBaseUrl)
+                }
+            }
             else -> null
         }
 

@@ -30,6 +30,18 @@ class ImageConfigAndScannerTest {
     }
 
     @Test
+    fun `cli overrides the qwen base url`() {
+        val resolved =
+            ImagesConfigResolver.resolve(
+                mapOf("bakery.images.qwenBaseUrl" to "http://127.0.0.1:9/models"),
+                ImagesDsl(),
+                ImagesConfig(),
+            )
+
+        assertThat(resolved.qwenBaseUrl).isEqualTo("http://127.0.0.1:9/models")
+    }
+
+    @Test
     fun `dsl provider order is parsed as csv`() {
         val dsl = ImagesDsl().apply { providerOrder = "gemini,pollinations" }
 

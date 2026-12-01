@@ -128,6 +128,16 @@ class ImageDomainTest {
     }
 
     @Test
+    fun `auto resolves qwen-image before the zero-config fallback when its key is set`() {
+        val config = ImagesConfig(provider = "auto")
+        val env: (String) -> String? = { name -> if (name == "QWEN_API_KEY") "qwen-key" else null }
+
+        val providers = ImageProviderResolver.resolve(config, env, NoHttp)
+
+        assertThat(providers.map { it.id }).containsExactly("qwen-image", "pollinations")
+    }
+
+    @Test
     fun `explicit provider without credentials resolves to nothing`() {
         val config = ImagesConfig(provider = "huggingface")
 

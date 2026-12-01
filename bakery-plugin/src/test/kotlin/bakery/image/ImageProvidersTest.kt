@@ -6,6 +6,7 @@ import bakery.image.provider.HuggingFaceImageProvider
 import bakery.image.provider.ImageHttp
 import bakery.image.provider.ImageHttpResponse
 import bakery.image.provider.PollinationsImageProvider
+import bakery.image.provider.QwenImageProvider
 import org.assertj.core.api.Assertions.assertThat
 import org.assertj.core.api.Assertions.assertThatThrownBy
 import org.junit.jupiter.api.Test
@@ -132,6 +133,29 @@ class ImageProvidersTest {
             HuggingFaceImageProvider("hf-token", http = http).generate(ImageGenerationRequest("p"))
         }.isInstanceOf(ImageGenerationException::class.java)
             .hasMessageContaining("503")
+    }
+
+    @Test
+    fun `qwen-image returns the binary image through the shared hf contract`() {
+        val http = FakeHttp(postResponse = ImageHttpResponse(200, png, "image/png"))
+
+        val image = QwenImageProvider("qwen-key", http = http).generate(ImageGenerationRequest("p"))
+
+        assertThat(image.bytes).isEqualTo(png)
+        assertThat(image.provider).isEqualTo("qwen-image")
+        assertThat(image.model).isEqualTo("Qwen/Qwen-Image")
+        assertThat(http.headers.single()).containsEntry("Authorization", "Bearer qwen-key")
+        assertThat(http.urls.single()).endsWith("/Qwen/Qwen-Image")
+    }
+
+    @Test
+    fun `qwen-image rejects a non image response`() {
+        val http = FakeHttp(postResponse = ImageHttpResponse(200, """{"oops":1}""".toByteArray(), "application/json"))
+
+        assertThatThrownBy {
+            QwenImageProvider("qwen-key", http = http).generate(ImageGenerationRequest("p"))
+        }.isInstanceOf(ImageGenerationException::class.java)
+            .hasMessageContaining("qwen-image")
     }
 
     @Test

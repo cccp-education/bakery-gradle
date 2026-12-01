@@ -114,6 +114,15 @@ object ImagesConfigResolver {
                     base.geminiBaseUrl,
                     defaults.geminiBaseUrl,
                 ),
+            qwenBaseUrl =
+                ConfigResolver.resolveString(
+                    props,
+                    PREFIX,
+                    "qwenBaseUrl",
+                    "",
+                    base.qwenBaseUrl,
+                    defaults.qwenBaseUrl,
+                ),
             pollinationsBaseUrl =
                 ConfigResolver.resolveString(
                     props,

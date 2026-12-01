@@ -6,7 +6,7 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties
 data class ImagesConfig(
     val enabled: Boolean = false,
     val provider: String = "auto",
-    val providerOrder: List<String> = listOf("cloudflare-flux", "huggingface", "gemini", "pollinations"),
+    val providerOrder: List<String> = listOf("cloudflare-flux", "huggingface", "gemini", "qwen-image", "pollinations"),
     val cloudflareModel: String = "@cf/black-forest-labs/flux-1-schnell",
     val cloudflareSteps: Int = 4,
     val cloudflareAccountIdEnv: String = "CLOUDFLARE_ACCOUNT_ID",
@@ -18,6 +18,9 @@ data class ImagesConfig(
     val geminiModel: String = "gemini-2.5-flash-image",
     val geminiApiKeyEnv: String = "GEMINI_API_KEY",
     val geminiBaseUrl: String = "https://generativelanguage.googleapis.com/v1beta",
+    val qwenModel: String = "Qwen/Qwen-Image",
+    val qwenApiKeyEnv: String = "QWEN_API_KEY",
+    val qwenBaseUrl: String = "https://api-inference.huggingface.co/models",
     val pollinationsModel: String = "flux",
     val pollinationsBaseUrl: String = "https://image.pollinations.ai",
     val width: Int = 1024,
