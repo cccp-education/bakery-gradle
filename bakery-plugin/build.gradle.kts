@@ -720,6 +720,7 @@ val functionalTestShardB =
         "Runs functional tests — shard B (scaffolding, tree bake, config mapping, ollama pool).",
     ) {
         includeTestsMatching("bakery.ScaffoldFunctionalTests")
+        includeTestsMatching("bakery.ScaffoldBakeFunctionalTest")
         includeTestsMatching("bakery.TreeBakeFunctionalTest")
         includeTestsMatching("bakery.VerifyConfigurationMappingFunctionalTest")
         includeTestsMatching("bakery.SiteOllamaActivatesTranslationPoolFunctionalTest")
