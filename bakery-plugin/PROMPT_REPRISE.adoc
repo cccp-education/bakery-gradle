@@ -6,9 +6,9 @@ La source canonique est **`.agents/PROMPT_REPRISE.adoc`** (session 288).
 
 Résumé : S-287 a livré l'**option Qwen-Image** (`qwen-image` via
 `HfInferenceImageProvider` partagé) + **release `bakery-plugin 0.0.42`**
-(Central + Portal, catalogue `v0.0.142`). Séquence demandée A → C → B : A
-(conventions 0.0.21 publié) et C faits ; reste **B** (adoption consommateur +
-rollout conventions 0.0.21).
+(Central + Portal, catalogue `v0.0.142`). Séquence **A → C → B terminée** :
+A (conventions 0.0.21), C (bakery 0.0.42), B (runner adopté). Reste transverse
+hors bakery : rollout `conventions 0.0.21` (~127 pins, session ABIDJAN).
 
 == Rappels
 

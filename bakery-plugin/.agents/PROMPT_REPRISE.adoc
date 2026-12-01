@@ -29,8 +29,9 @@
 
 == Options S-288
 
-* **B (en cours de séquence)** : adoption `bakery 0.0.42` chez runner-gradle
-  (catalogue `v0.0.142`) + rollout `conventions 0.0.21` (127 pins, dédié).
+* **B ✅ fait** : adoption `bakery 0.0.42` chez runner-gradle (catalogue
+  `v0.0.142`, S-043). Reste transverse : rollout `conventions 0.0.21`
+  (~127 pins, session dédiée côté ABIDJAN).
 * Bloqués : BKY-NETLIFY-8 (jeton + `siteId` + accord) ; GBL-014-5b (amont).
 * Ouverts : BKY-I18N-OUTPUT / GBL-010 / BKY-PLANTUML-D1.
 
