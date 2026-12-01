@@ -12,7 +12,7 @@ _Dernière mise à jour : 2026-10-26 — Session 263 (revue externe i18n, docume
 * [x] **US-4 ✅** templates : `blog_section.thyme` (accueil), `blog.thyme` ; `alt` = titre, `loading=lazy`, `width`/`height` ; alignement `og:image` — chemin carte corrigé S-286 + `ArticleImageTemplateGuardTest`
 * [x] **US-5 tests/guards ✅** BDD `article_images.feature` + gardes (secrets, HTTP confined aux adaptateurs) + FT TestKit loopback — CI verte `46538680252`
 * [x] **US-5 reste ✅ S-286** dogfooding réel (provider **Pollinations**, 2/2 images 16:9, `skipped=2`, fallback OK) + release `bakery-plugin 0.0.41` (Central + Portal, DAG MEMPHIS 0.0.141)
-* [ ] **Option** adaptateur **Qwen-Image** (Alibaba Model Studio / Hugging Face Inference-fal / Replicate) derrière le même port (+3 pts)
+* [x] **Option ✅ S-287** adaptateur **Qwen-Image** (`qwen-image`, `Qwen/Qwen-Image`, `QWEN_API_KEY`) via Hugging Face Inference, derrière le même port (`HfInferenceImageProvider` partagé avec HuggingFace, seuil 2) ; release `bakery-plugin 0.0.42` (Central + Portal)
 * [ ] **Décisions verrouillées** : multi-provider (**Cloudflare / Hugging Face / Gemini / Pollinations**) derrière `ImageGenerationProvider` ; `provider=auto` (cloudflare → huggingface → gemini → pollinations, saute les providers sans credentials) ; aucun modèle Ollama Cloud ne génère d'image ; **pas de renderer procédural** ; prompt déterministe ; `enabled=false` ; `scope=homepage` ; `maxPerRun=25` ; credentials en env uniquement (`CLOUDFLARE_ACCOUNT_ID`/`CLOUDFLARE_API_TOKEN`, `HF_TOKEN`, `GEMINI_API_KEY` header `x-goog-api-key`, Pollinations sans clé) ; un artefact = carte + `og:image` ; une image/article (langue par défaut) ; **Qwen-Image** = adaptateur externe (pas Ollama)
 
 == Dettes découvertes S-286
