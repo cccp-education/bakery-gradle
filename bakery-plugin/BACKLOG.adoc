@@ -181,7 +181,7 @@ tags + style) ; pas de direction artistique ni de renderer.
 | *Option* | Adaptateur **Qwen-Image** (Alibaba/fal/Replicate) derrière le même port | +3 | 2 | 🟡 futur
 |===
 
-*Avancement S-285* : **US-1/US-2 ✅** (domaine + 4 adaptateurs + resolver `auto`, tests unitaires) ; **US-3/US-4 ✅** (tâche `generateArticleImages`, config/DSL/wiring, templates) ; **US-5 tests/guards ✅** (FT TestKit loopback, BDD `article_images.feature`, gardes HTTP/secrets). **CI verte `46538680252`** + `Publish website` `46538680267`. Reste : **dogfooding réel cheroliv.com + release `bakery-plugin 0.0.41`** (+3 pts option Qwen-Image).
+*Avancement S-285* : **US-1/US-2 ✅** (domaine + 4 adaptateurs + resolver `auto`, tests unitaires) ; **US-3/US-4 ✅** (tâche `generateArticleImages`, config/DSL/wiring, templates) ; **US-5 tests/guards ✅** (FT TestKit loopback, BDD `article_images.feature`, gardes HTTP/secrets). **CI verte `46538680252`** + `Publish website` `46538680267`. **Dogfooding S-285** (consumer `/tmp`, plugin `0.0.40` mavenLocal) : Pollinations **HTTP 503/402**, Gemini **HTTP 429** → `generated=0 fallback=1/2`, **build vert**, aucune carte cassée (dégradation validée) ; **aucun provider réel validé**. Reste : **dogfooding réel + release `bakery-plugin 0.0.41`** (DAG MEMPHIS) — débloqué par un compte Cloudflare + token, un `HF_TOKEN`, ou une clé Gemini avec quota. *Friction consommateur préexistante* : `plugins {}` échoue sur `org.jetbrains:annotations:{strictly 13.0}` (workaround `buildscript` + `resolutionStrategy.force("org.jetbrains:annotations:26.0.2-1")`) et `gradlePluginPortal()` est requis pour `node-gradle`/`jbake-gradle-plugin`.
 
 *Total* : 5 US livrables ≈ **18 pts** (+3 pts option Qwen-Image). *DAG* :
 `0 → 1 → 2 → 3 → 4 → 5 ; 2 → option Qwen`.

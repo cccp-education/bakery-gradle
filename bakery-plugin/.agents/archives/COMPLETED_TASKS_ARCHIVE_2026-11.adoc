@@ -87,3 +87,32 @@
 * Rapport `.agents/sessions/282-bky-netlify-us1-us7.adoc`.
 
 [2026-11-30] Session 283 — canal dual (Central + Portal), JitPack desactive, defaut `central` ; publication Central/Portal, migration central, conventions 0.0.20, BOM 0.0.140.
+
+== S-284 — EPIC BKY-ARTICLE-IMAGES CADRÉ (gouvernance pure) 🟡
+
+* Demande pilote : image IA pour les cartes d'article de la page d'accueil,
+  sans Gemini au départ, puis multi-provider accepté.
+* Audit : placeholder en dur (`blog_section.thyme`/`blog.thyme`) ; chemin
+  `og:image` existant sans producteur ; Ollama Cloud ne génère pas d'image ;
+  Qwen-Image existe mais pas sur Ollama.
+* Cadrage rév. 4 : port `ImageGenerationProvider` + 4 adaptateurs
+  (Cloudflare FLUX, Hugging Face, Gemini, Pollinations), `provider=auto`.
+  5 US ≈ 18 pts (+3 option Qwen-Image).
+* Doc `.agents/CADRAGE_EPIC_BKY_ARTICLE_IMAGES.adoc` + BACKLOG/INDEX/TODO/
+  roadmap. Zéro code, zéro test.
+* Rapport `.agents/sessions/284-cadrage-epic-bky-article-images.adoc`.
+
+== S-285 — BKY-ARTICLE-IMAGES US-1→US-5 tests ✅
+
+* US-1/US-2 : domaine pur `bakery.image` + 4 adaptateurs + resolver `auto` +
+  `ImageGenerator` + `ImageHttp` ; tests unitaires.
+* US-3/US-4 : `generateArticleImages` (manifeste, skip/force/dryRun, crop 16:9
+  PNG, fallback placeholder), config/DSL/cascade, wiring plugin, cartes
+  `blog_section.thyme` + `blog.thyme`.
+* US-5 tests : FT TestKit loopback, BDD `article_images.feature`, gardes
+  frontière HTTP/secrets.
+* Gates : compiles ×3 + `ktlintCheck` + `publishToMavenLocal` VERTS.
+  **CI verte `46538680252`** (`Test`) + `46538680267` (`Publish website`).
+* Dogfooding : Pollinations 503/402, Gemini 429 → fallback (0 image), build
+  vert ; release `0.0.41` non publiée (provider crédité requis).
+* Rapport `.agents/sessions/285-bky-article-images-us1-us4.adoc`.

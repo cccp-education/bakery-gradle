@@ -202,3 +202,22 @@ Le vrai coverage est >95% si on compte FT + Cucumber + E2E.
 == Session 283 (2026-11-30) — canal dual
 
 Tests de garde realignes le cas echeant (BOM platform 0.0.140, branche `central`) ; aucun test metier ajoute. Preuve = CI.
+
+== Session 285 (2026-11-30) — BKY-ARTICLE-IMAGES US-1→US-5 tests
+
+Tests ajoutés :
+* Unitaires `bakery.image` : `ImageDomainTest` (planner, prompt, cache key,
+  manifeste, generator, resolver) ; `ImageConfigAndScannerTest` (cascade config,
+  scanner frontmatter) ; `ImageProvidersTest` (Cloudflare, Hugging Face, Gemini,
+  Pollinations, fake HTTP) ; `ImageProviderBoundaryTest` (HTTP confiné aux
+  adaptateurs, zéro `ProcessBuilder`, config sans valeur secrète).
+* FT TestKit `GenerateArticleImagesFunctionalTest` (stub loopback Cloudflare :
+  génère, 2e run `Skipped`, `force`, fallback sans credentials ; shard
+  functional E).
+* BDD `article_images.feature` (4 scénarios `@article-images`, shard
+  `JbakeCoreComponents`).
+Gates : `compileKotlin`/`compileTestKotlin`/`compileFunctionalTestKotlin`,
+`ktlintCheck`, `publishToMavenLocal` VERTS. CI verte `46538680252` (`Test`) +
+`46538680267` (`Publish website`).
+Dogfooding : Pollinations 503/402, Gemini 429 → fallback (0 image) ; aucun test
+de production supprimé.

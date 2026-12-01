@@ -68,5 +68,11 @@ Configuration et tâche :
 * Gardes `ImageProviderBoundaryTest` (HTTP confiné aux adaptateurs, zéro
   `ProcessBuilder`, config sans valeur secrète).
 * **CI verte** `46538680252` (`Test`) + `46538680267` (`Publish website`).
-* Reste : **dogfooding réel cheroliv.com + release `bakery-plugin 0.0.41`**
-  (DAG MEMPHIS) ; option Qwen-Image (+3 pts).
+* **Dogfooding réel tenté** (`/tmp` consumer, plugin `0.0.40` mavenLocal) :
+  Pollinations **HTTP 503/402**, Gemini **HTTP 429** → `generated=0 fallback=1/2`,
+  build vert, aucune carte cassée (dégradation validée) ; aucun provider réel
+  validé. Friction consommateur préexistante : `plugins {}` échoue sur
+  `annotations:{strictly 13.0}` (workaround `buildscript` + force
+  `26.0.2-1`) et `gradlePluginPortal()` requis pour `node`/`jbake`.
+* Reste : **dogfooding réel (provider avec quota) + release
+  `bakery-plugin 0.0.41`** (DAG MEMPHIS) ; option Qwen-Image (+3 pts).

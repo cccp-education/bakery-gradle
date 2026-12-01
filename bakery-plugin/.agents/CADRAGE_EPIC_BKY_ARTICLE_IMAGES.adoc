@@ -4,7 +4,7 @@
 :icons: font
 :session: 284
 :date: 2026-11-30
-:statut: 🟡 CADRÉ — aucune US implémentée (révision 4 : multi-provider Gemini / Hugging Face / Cloudflare / Pollinations)
+:statut: 🟡 US-1→US-5 tests implémentés (S-285, CI verte) — dogfooding réel + release `0.0.41` restants (révision 4 : multi-provider)
 :type: cadrage / gouvernance pure (zéro code)
 
 == 1. Vision
