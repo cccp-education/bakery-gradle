@@ -64,4 +64,32 @@ class ImageConfigAndScannerTest {
         assertThat(articles.single().summary).isEqualTo("Short summary")
         assertThat(articles.single().tags).containsExactly("kotlin", "gradle")
     }
+
+    @Test
+    fun `scanner reads jbake-prefixed tags used by real sites`(
+        @TempDir dir: File,
+    ) {
+        val content = File(dir, "content")
+        File(content, "blog").mkdirs()
+        File(content, "blog/b.adoc").writeText(
+            """
+            = B title
+            @cheroliv
+            2019-08-16
+            :jbake-type: post
+            :jbake-status: published
+            :jbake-tags: blog, méthodologie, projet
+            :jbake-summary: A real frontmatter summary
+            :jbake-description: unused fallback
+
+            Body
+            """.trimIndent(),
+        )
+
+        val articles = ArticleScanner.scan(content, "fr")
+
+        assertThat(articles).hasSize(1)
+        assertThat(articles.single().tags).containsExactly("blog", "méthodologie", "projet")
+        assertThat(articles.single().summary).isEqualTo("A real frontmatter summary")
+    }
 }

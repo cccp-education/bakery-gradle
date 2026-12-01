@@ -5,8 +5,8 @@ import java.io.File
 object ArticleScanner {
     private val EXCLUDED = setOf("index", "about", "contact", "archive", "tags", "404", "search")
     private val TITLE = Regex("(?m)^=\\s+(.+?)\\s*$")
-    private val SUMMARY = Regex("(?m)^:(?:summary|description):\\s*(.+?)\\s*$")
-    private val TAGS = Regex("(?m)^:tags:\\s*(.+?)\\s*$")
+    private val SUMMARY = Regex("(?m)^:(?:jbake-)?(?:summary|description):\\s*(.+?)\\s*$")
+    private val TAGS = Regex("(?m)^:(?:jbake-)?tags:\\s*(.+?)\\s*$")
 
     fun scan(
         contentDir: File,
