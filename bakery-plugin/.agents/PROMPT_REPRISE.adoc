@@ -1,43 +1,49 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin
-:session: 291
-:date: 2026-12-01
-:etat: ✅ S-290 — hygiène backlog (statuts/caducités) + `SESSION_CHECKLIST.adoc` créé. Aucun code, zéro publication.
-:epic_actif: aucun
-:epic_suivant: voir « Options S-291 »
+:session: 293
+:date: 2026-12-02
+:etat: 🟡 S-292 — release `0.0.46` publiée **Central** (repo1 200), **CI ROUGE** (5 UT + 1 BDD), **Portal 404**. Prochaine : corriger puis `0.0.47`.
+:epic_actif: correction CI `0.0.46` (intégration plantuml `0.0.19`)
+:epic_suivant: BKY-NETLIFY-8 (bloqué), BKY-PLT-4, GBL-010 G-4/G-5, MASS-6, F50
 
-== Session 290 (TERMINÉE) — hygiène backlog
+== Session 292 (CLÔTURÉE) — release 0.0.46 + CI rouge
 
-* `BACKLOG.adoc` : `CNV-17` ❎ caduc (JitPack abandonné), C6 prose ✅ soldé,
-  `BKY-I18N-OUTPUT` ✅ terminé côté bakery (OUT-4 re-scopé N0/N2),
-  `GBL-014-5b` ❎ caduc, `EPIC PUB` marqué historique (dernière `0.0.43`),
-  « Pistes ouvertes » réalignées.
-* `TODO.adoc` : items périmés cochés/annotés (release 0.0.33, gates i18n portées,
-  décisions verrouillées).
-* **`.agents/SESSION_CHECKLIST.adoc` créé** (ouverture/fermeture, étape 7,
-  Local = Build / Tests = CI, zéro Python, gitignore).
-* Rapport `.agents/sessions/290-backlog-hygiene-and-session-checklist.adoc`.
+* Commit `945eb9cc` : `bakery-plugin 0.0.46` sur catalogue **0.0.153**
+  (`plantuml-plugin 0.0.19`, `document-plugin 0.0.32`, conventions 0.0.25).
+* Publié **Maven Central** : `bakery-plugin 0.0.46` + `workspace-bom/catalog
+  0.0.153` = repo1 **200**.
+* **Portal non servi** : marker `education.cccp.bakery` 0.0.46 → **404**.
+* **CI `46830983300` ROUGE** : `Unit Tests` 2281 tests / **5 failed** +
+  `BDD · i18n-mass-pipeline` 97 tests / **1 failed** (`[en]` absent sur
+  `0115_anonymiseur_dataset_mvp0_realite_augmentee_llm_post.adoc`).
+  Échecs : `MigrateContentI18nDeltaFunctionalTest > DiagramModelRouting` (×2),
+  `PlantUmlTranslationChainTest` (×2), `I18nMassMultiLangCucumberTest` (×1).
+* `Publish website` ✅ (`46830983217`).
+* Cause probable : `plantuml-plugin 0.0.19` (légende / `[*]`, S-095) change la
+  sortie de traduction ; tests/golden master encodent l'ancien contrat.
+* **Décision** : `0.0.46` **non validée** — ne pas republier ; corriger les 6
+  échecs avant `0.0.47` (Central + Portal + tag).
+
+== Mission S-293 (priorité 1)
+
+. Analyser les logs CI des 5 UT + 1 BDD (aucune reproduction locale — Tests = CI).
+. Réaligner les tests/golden master sur `plantuml-plugin 0.0.19` **ou** corriger
+   plantuml si le contrat attendu est le bon.
+. CI **verte** sur le commit de correctif (preuve = run CI du commit poussé).
+. Release `0.0.47` **Central + Portal** (`publishPlugins`) + tag `v0.0.47` ;
+   ne jamais republier `0.0.46`.
 
 == État
 
-* Backlog véridique : restent `BKY-NETLIFY-8` (bloqué), `BKY-PLT-4` (cross-borough
-  cheroliv), `GBL-010` G-4/G-5 (cross-borough cheroliv), `MASS-6` (accord pilote),
-  `F50` (document-gradle), propagation gouvernance transverse.
-* Version `0.0.43` (Central + Portal), catalogue `v0.0.144`, conventions 0.0.22.
-
-== Options S-291
-
-* **Priorité pilote** : **cheroliv.com** — traduction + correction des diagrammes
-  PlantUML ; vérifier l'état du borough **plantuml** et la version consommée par
-  bakery (catalogue `0.0.144` → `plantuml-plugin 0.0.16`).
-* Puis : `BKY-PLT-4` (D2 corpus) et `GBL-010` G-4/G-5 avec cheroliv.
-* Bloqués : `BKY-NETLIFY-8`, `MASS-6` ; transverse : rollout `conventions 0.0.22`.
+* Version `0.0.46` (Central), catalogue `v0.0.153`, conventions `0.0.25`.
+* Backlog ouvert : `BKY-NETLIFY-8` (bloqué : jeton + siteId + accord),
+  `BKY-PLT-4` (corpus D2, cheroliv), `GBL-010` G-4/G-5 (cheroliv),
+  `MASS-6` (accord pilote ~675 h LLM), `F50` (document-gradle), propagation
+  gouvernance transverse.
 
 == Rappels
 
-* Local = Build, Tests = CI ; zéro Python ; English only code/tests/features.
-* Ne pas lire les fichiers gitignorés (`src/main/resources/site.yml`, `site.yml`).
-* Publication canal dual ; `-Pchannel=central` ; ne jamais republier.
-
-== Session 291 — Adoption convention (clôture)
-
-Pins `education.cccp.build.*` → `0.0.25`, configuration manuelle redondante supprimée (compatibilité/POM/repositories/testLogging selon le dépôt). `help` + ktlint VERTS ; CI du commit poussé. Rapport `bakery-gradle/bakery-plugin/.agents/sessions/291-conventions-adoption.adoc`.
+* Local = Build, Tests = CI ; jamais `test`/`check` en local.
+* Zéro Python ; English only code/tests/features ; ne pas lire les gitignorés.
+* Publication canal dual : `-Pchannel=central`, `publishPlugins` pour le Portal ;
+  ne jamais republier une version ; propagation repo1/Portal vérifiée avant de
+  passer au consommateur suivant.

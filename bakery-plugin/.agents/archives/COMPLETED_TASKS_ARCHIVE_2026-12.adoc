@@ -119,3 +119,14 @@
 
 * Pins `education.cccp.build.*` → `0.0.25` ; config manuelle redondante supprimée.
 * `help` + ktlint VERTS ; CI poussée. Rapport `bakery-gradle/bakery-plugin/.agents/sessions/291-conventions-adoption.adoc`.
+
+== Session 292 — 2026-12-02 — Release `bakery-plugin 0.0.46` (catalogue 0.0.153) — CI rouge
+
+* Commit `945eb9cc` : pins `v0.0.153` (catalogue/BOM) + `bakery = 0.0.46`
+  (`plantuml-plugin 0.0.19`).
+* Publié **Central** (`bakery-plugin 0.0.46`, BOM/catalog 0.0.153 → repo1 200) ;
+  **Portal 404**.
+* CI `46830983300` **ROUGE** : 5 UT + 1 BDD (intégration plantuml 0.0.19 /
+  marqueur `[en]`) ; `Publish website` ✅.
+* Décision : `0.0.46` non validée ; corriger puis `0.0.47` (Central + Portal + tag).
+* Rapport `.agents/sessions/292-release-0.0.46-ci-rouge.adoc`.

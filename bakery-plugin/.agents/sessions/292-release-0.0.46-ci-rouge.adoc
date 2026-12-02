@@ -1,0 +1,105 @@
+= Session 292 — Release bakery-plugin 0.0.46 (catalogue 0.0.153) — CI rouge
+:session: 292
+:date: 2026-12-02
+:type: release + clôture de session
+:statut: RELEASE PUBLIÉE (Central) — CI ROUGE — PORTAL NON SERVI
+
+== Mission
+
+Publier `bakery-plugin 0.0.46` sur le catalogue `0.0.153` (qui porte
+`plantuml-plugin 0.0.19`) afin que la traduction des diagrammes atteigne les
+surfaces légende / `[*]` corrigées côté plantuml (S-095).
+
+== Commit
+
+[source]
+----
+945eb9cc release: bakery-plugin 0.0.46 (catalog 0.0.153)
+----
+
+* `workspaceCatalogVersion = v0.0.153`
+* `workspaceBomVersion = 0.0.153`
+* toml local `bakery = "0.0.46"`
+* catalogue 0.0.153 : `plantuml-plugin 0.0.19`, `document-plugin 0.0.32`,
+  `codebase-plugin 0.0.18`, `conventions-plugin 0.0.25`
+
+== Publication
+
+[cols="2,1,4", options="header"]
+|===
+| Artefact | HTTP | Constat
+
+| `workspace-bom` / `workspace-catalog` 0.0.153
+| 200
+| repo1 (Central)
+
+| `bakery-plugin` 0.0.46
+| 200
+| repo1 (Central)
+
+| marker `education.cccp.bakery` 0.0.46
+| 404
+| **Portal non servi** — `publishPlugins` non exécuté ou propagation absente
+|===
+
+Aucun tag `v0.0.46` n'est mentionné par le commit de release. La release est donc
+**Central uniquement** à ce stade.
+
+== CI du commit 945eb9cc
+
+[cols="2,2,5", options="header"]
+|===
+| Workflow | Verdict | Détail
+
+| `Publish website`
+| ✅ success (`46830983217`)
+| Site démo déployé
+
+| `Test`
+| ❌ failure (`46830983300`)
+| `Unit Tests` : **2281 tests, 5 failed** ; `BDD · i18n-mass-pipeline` : **97 tests, 1 failed**
+|===
+
+Échecs (tous le même symptôme d'intégration) :
+
+* `MigrateContentI18nDeltaFunctionalTest > DiagramModelRouting` — **2 FAILED**
+  (sans modèle diagramme dédié / avec modèle dédié).
+* `PlantUmlTranslationChainTest` — **2 FAILED** (labels traduits + syntaxe
+  valide ; rendu image réel au lieu du fallback texte).
+* `I18nMassMultiLangCucumberTest` / `CucumberShardI18nMassPipelineRunner` —
+  **1 FAILED** : `[en/0115_anonymiseur_dataset_mvp0_realite_augmentee_llm_post.adoc
+  body should bear the [en] translation marker]`.
+
+*Cause probable* : `plantuml-plugin 0.0.19` (légende / `[*]`, S-095) change la
+sortie de traduction ; les tests et/ou le golden master du pipeline i18n
+encodent encore l'ancien contrat. Même symptôme `[en]` qu'avec `0.0.44`.
+
+== Gates
+
+* Aucun code bakery modifié (commit de release = pins uniquement).
+* Local = Build, Tests = CI : **aucun test lancé en local**.
+* Zéro secret, zéro Python ; documentation de clôture seule.
+
+== Décisions
+
+. **`0.0.46` n'est PAS validée** : ne jamais republier `0.0.46`.
+. Corriger les **6 échecs CI** (5 unit + 1 BDD) avant toute nouvelle release.
+. La prochaine release (`0.0.47`) doit être publiée **Central + Portal**
+   (`publishPlugins`) et taguée `v0.0.47`.
+. Le canal Portal 404 est un **écart de publication** à corriger sur `0.0.47`.
+
+== Suite (S-293)
+
+. Analyser les logs CI des 5 UT + 1 BDD (pas de reproduction locale — Tests = CI).
+. Réaligner les tests/golden master sur `plantuml-plugin 0.0.19` **ou** corriger
+   plantuml si le contrat attendu est le bon.
+. CI **verte** sur le commit de correctif.
+. Release `0.0.47` (Central + Portal) + tag.
+. Puis backlog : `BKY-NETLIFY-8` (bloqué), `BKY-PLT-4`, `GBL-010` G-4/G-5,
+   `MASS-6`, `F50`.
+
+== Hors périmètre (note)
+
+Exploration locale d'une génération d'images par **ComfyUI en Docker** (CPU)
+pour les cartes d'articles : non intégrée au plugin, **aucun fichier bakery
+modifié**. Décision : rester en local pour l'instant, Colab abandonné.

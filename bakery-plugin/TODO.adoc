@@ -1,7 +1,7 @@
 = TODO — Bakery Plugin
 :description: Pense-bête informel — idées, pas un plan. Voir BACKLOG.adoc pour les priorités.
 
-_Dernière mise à jour : 2026-12-01 — Session 290 (hygiène backlog) : statuts périmés soldés (`BKY-I18N-OUTPUT` clos, `GBL-014-5b` caduc, C6 soldé), `SESSION_CHECKLIST.adoc` créé, TODO purgé. Antérieur : Session 289 (release `bakery-plugin 0.0.43`, Central + Portal, catalogue `v0.0.144`, tag `v0.0.43`) : dette S-286 + P0 scaffold JAR portés aux consommateurs. Antérieur : S-288 (templates par défaut + P0 scaffold JAR) — dette S-286 soldée, `DefaultTemplateFragmentGuardTest` + `ScaffoldBakeFunctionalTest` + 1 UT `jar:` URL. Antérieur : 2026-10-26 — Session 263 (revue externe i18n, documentaire) : avis `.agents/i18n_review.adoc` + pointeurs côté site ; candidats de gates i18n ajoutés ci-dessous (à arbitrer). Antérieur : 2026-10-25 — Session 262. **GBL-010 G-1b** : `TemplateTreeAudit` récursif câblé dans `translateTemplates` (rapport `build/bakery/template-tree.adoc`, planification par statut) + `MigrateContentI18nTask` délègue son delta à `SubtreeI18nPlanner`. CI `40237469042` verte. Reste G-4/G-5 et release 0.0.29. Antérieur : S-259 **CI sous 5 min** : functionalTest **3 → 6 shards** (A–F) + **`cache-cleanup: never`** sur les 6 jobs `setup-gradle`. CI verte `38768434298` (att. 2) : **4 m 53 s** (record ; run 1 4 m 58 s) contre 5 m 50 s (S-258). Hypothèse « cache chaud → FROM-CACHE » **falsifiée** (cache de build local non persisté entre runs) ; goulot = configuration (21-42 s/job) + gap constant ~30 s avant la tâche `Test`. Antérieur S-258 : 8 BDD + 3 functional. S-257 : sharding initial (4+2). S-256 : pins 0.0.87. S-255 : fix ktlint. S-254 : release 0.0.26._
+_Dernière mise à jour : 2026-12-02 — Session 292 (release 0.0.46, CI rouge) : 5 UT + 1 BDD échoués (plantuml 0.0.19 / marqueur `[en]`) ; Portal 404 ; ne pas republier 0.0.46. Antérieur : 2026-12-01 — Session 290 (hygiène backlog) : statuts périmés soldés (`BKY-I18N-OUTPUT` clos, `GBL-014-5b` caduc, C6 soldé), `SESSION_CHECKLIST.adoc` créé, TODO purgé. Antérieur : Session 289 (release `bakery-plugin 0.0.43`, Central + Portal, catalogue `v0.0.144`, tag `v0.0.43`) : dette S-286 + P0 scaffold JAR portés aux consommateurs. Antérieur : S-288 (templates par défaut + P0 scaffold JAR) — dette S-286 soldée, `DefaultTemplateFragmentGuardTest` + `ScaffoldBakeFunctionalTest` + 1 UT `jar:` URL. Antérieur : 2026-10-26 — Session 263 (revue externe i18n, documentaire) : avis `.agents/i18n_review.adoc` + pointeurs côté site ; candidats de gates i18n ajoutés ci-dessous (à arbitrer). Antérieur : 2026-10-25 — Session 262. **GBL-010 G-1b** : `TemplateTreeAudit` récursif câblé dans `translateTemplates` (rapport `build/bakery/template-tree.adoc`, planification par statut) + `MigrateContentI18nTask` délègue son delta à `SubtreeI18nPlanner`. CI `40237469042` verte. Reste G-4/G-5 et release 0.0.29. Antérieur : S-259 **CI sous 5 min** : functionalTest **3 → 6 shards** (A–F) + **`cache-cleanup: never`** sur les 6 jobs `setup-gradle`. CI verte `38768434298` (att. 2) : **4 m 53 s** (record ; run 1 4 m 58 s) contre 5 m 50 s (S-258). Hypothèse « cache chaud → FROM-CACHE » **falsifiée** (cache de build local non persisté entre runs) ; goulot = configuration (21-42 s/job) + gap constant ~30 s avant la tâche `Test`. Antérieur S-258 : 8 BDD + 3 functional. S-257 : sharding initial (4+2). S-256 : pins 0.0.87. S-255 : fix ktlint. S-254 : release 0.0.26._
 
 == EPIC BKY-ARTICLE-IMAGES (S-284 → TERMINÉ 5/5 S-286, rév. 4 multi-provider)
 
@@ -20,6 +20,15 @@ _Dernière mise à jour : 2026-12-01 — Session 290 (hygiène backlog) : statut
 * [x] **Templates par défaut ✅ S-288** : `footer.thyme` (`newsletter-form`, `analytics-script`) + `header.thyme` (`theme-script`) → suffixe `.thyme` ajouté ; garde `DefaultTemplateFragmentGuardTest` + FT `ScaffoldBakeFunctionalTest` (generateSite → bake).
 * [x] **(cross-borough ABIDJAN) ✅** garde « central-channel task » : conventions `0.0.21` a aligné le défaut sur `central` ; bakery a adopté `0.0.21` puis `0.0.22` (wrapper 9.9.3) — `-Pchannel` reste explicite pour les releases.
 * [x] **P0 S-288 ✅** `generateSite` depuis le JAR publié (`FileSystemManager.copyFromJarUrl`, vrai `jar:` URL) — correctif `openJar` + 1 UT dédié. **Release `0.0.43` ✅ S-289** (Central + Portal, catalogue `v0.0.144`, CI `46688661824`, tag `v0.0.43`).
+
+== 🟡 DETTE S-292 — CI 0.0.46 rouge
+
+* [ ] Corriger `MigrateContentI18nDeltaFunctionalTest > DiagramModelRouting` (×2).
+* [ ] Corriger `PlantUmlTranslationChainTest` (×2).
+* [ ] Corriger `I18nMassMultiLangCucumberTest` / BDD `i18n-mass` (marqueur `[en]` absent sur `0115_...`).
+* [ ] CI verte sur le commit de correctif (preuve = run CI poussé).
+* [ ] Release `0.0.47` **Central + Portal** (`publishPlugins`) + tag `v0.0.47` ; ne jamais republier `0.0.46`.
+* [ ] Vérifier pourquoi le Portal n'a pas servi `0.0.46` (marker 404).
 
 == Revue i18n S-263 (avis non arbitré — `.agents/i18n_review.adoc`)
 

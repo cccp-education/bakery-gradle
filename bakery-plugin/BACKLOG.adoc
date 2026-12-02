@@ -37,6 +37,23 @@
 * Alternatives (`gemma4:31b-cloud`, `deepseek-v4.1-flash:cloud`) uniquement sur
   décision pilote explicite.
 
+== 🟡 DETTE S-292 — CI `0.0.46` rouge (5 UT + 1 BDD)
+
+* Release `bakery-plugin 0.0.46` (catalogue `0.0.153`, `plantuml-plugin 0.0.19`)
+  publiée **Central** (repo1 200) ; **Portal 404** (marker non servi).
+* CI `46830983300` **ROUGE** : `Unit Tests` 2281 / **5 failed** +
+  `BDD · i18n-mass-pipeline` 97 / **1 failed** :
+  `MigrateContentI18nDeltaFunctionalTest > DiagramModelRouting` (×2),
+  `PlantUmlTranslationChainTest` (×2), `I18nMassMultiLangCucumberTest` (×1,
+  marqueur `[en]` absent sur
+  `0115_anonymiseur_dataset_mvp0_realite_augmentee_llm_post.adoc`).
+* `Publish website` ✅ `46830983217`.
+* Cause probable : `plantuml-plugin 0.0.19` (légende / `[*]`, S-095) change la
+  sortie de traduction ; tests/golden master encodent l'ancien contrat.
+* **Prochaine session S-293** : corriger les 6 échecs, CI verte, release
+  `0.0.47` **Central + Portal** + tag ; ne jamais republier `0.0.46`.
+* Rapport `.agents/sessions/292-release-0.0.46-ci-rouge.adoc`.
+
 == ✅ Session 288 — Templates par défaut (bake standalone) + scaffold depuis le JAR publié
 
 * **Dette S-286 soldée** : `site/templates/footer.thyme` (`newsletter-form`,
@@ -529,7 +546,8 @@ d'encre) ; preuve second passage no-op.
 branche Template câblés, delta Data délégué au planner document. Reste **G-4**
 (audit unifié cheroliv.com) et **G-5** (reprise économie d'encre sur corpus réel) —
 tous deux **cross-borough cheroliv.com**, pas du code bakery. La « release
-0.0.29 » mentionnée ici est **obsolète** : bakery est à **0.0.43** (S-289).
+0.0.29 » mentionnée ici est **obsolète** : bakery est à **0.0.46** (S-292,
+CI rouge — voir § « DETTE S-292 »).
 *Relie* : `GBL-007` (feuille plantuml), `BKY-PLANTUML-D1` (bake/toolchain),
 `BKY-TREE` (composite site).
 
@@ -3619,11 +3637,13 @@ durcies et une arbitrage de priorité._
 
 '''
 
-== ✅ EPIC PUB — historique (dernière release `0.0.43`, S-289, Central + Portal)
+== ✅ EPIC PUB — historique (dernière release `0.0.46`, S-292, Central ; Portal 404 — CI rouge)
 
-_Cette section est **historique** (0.0.5, S-203). Depuis : `0.0.43` publiée le
-2026-12-01 (Central + Portal, tag `v0.0.43`, catalogue `0.0.144`) — voir
-§ « Session 288 » ci-dessus et `.agents/sessions/289-release-0.0.43.adoc`._
+_Cette section est **historique** (0.0.5, S-203). Depuis : `0.0.46` publiée le
+2026-12-02 (**Central**, catalogue `0.0.153`, `plantuml-plugin 0.0.19`) —
+**CI rouge** (5 UT + 1 BDD) et **Portal 404** ; voir § « DETTE S-292 » et
+`.agents/sessions/292-release-0.0.46-ci-rouge.adoc`. La dernière release
+**validée** reste `0.0.43` (Central + Portal, S-289)._
 
 _Session 199 — audit version : delta constaté 0.0.5 déclaré vs 0.0.4 Central.
 Zéro code modifié — gouvernance pure. Voir rapport
