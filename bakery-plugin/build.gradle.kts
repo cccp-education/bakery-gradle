@@ -51,12 +51,6 @@ val catalogVersion =
         .get()
 version = versionProperty.getOrElse(catalogVersion)
 
-repositories {
-    mavenLocal()
-    mavenCentral()
-    gradlePluginPortal()
-}
-
 dependencies {
     // BOM — workspace version alignment (workspace-bom, MEMPHIS)
     // MEM-CAT-3 (D5) — platform 0.0.100 : contraint document-plugin 0.0.24,
