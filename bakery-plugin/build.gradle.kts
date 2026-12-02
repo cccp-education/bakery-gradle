@@ -346,10 +346,6 @@ val functionalTestTask =
 
         useJUnitPlatform()
 
-        testLogging {
-            events("passed", "skipped", "failed")
-            showStandardStreams = true
-        }
         failOnNoDiscoveredTests = false
 
         systemProperty("test.timeout.multiplier", "2")
@@ -410,10 +406,6 @@ val e2eTestTask =
 
         useJUnitPlatform()
 
-        testLogging {
-            events("passed", "skipped", "failed")
-            showStandardStreams = true
-        }
         failOnNoDiscoveredTests = false
 
         // Les tests E2E nécessitent Chromium installé.
@@ -674,10 +666,6 @@ fun registerFunctionalShard(
 
         useJUnitPlatform()
 
-        testLogging {
-            events("passed", "skipped", "failed")
-            showStandardStreams = true
-        }
         failOnNoDiscoveredTests = false
 
         systemProperty("test.timeout.multiplier", "2")
