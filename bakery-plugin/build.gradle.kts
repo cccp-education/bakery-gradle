@@ -818,15 +818,11 @@ gradlePlugin {
 
 publishingConventions {
     publicationType = "PLUGIN"
+    pomName = gradlePlugin.plugins.getByName("bakery").displayName
+    pomDescription = gradlePlugin.plugins.getByName("bakery").description
 }
 
 publishing {
-    publications.withType<MavenPublication> {
-        pom {
-            name.set("Bakery Plugin")
-            description.set("Gradle plugin for static site generation.")
-        }
-    }
     repositories {
         mavenCentral()
     }
