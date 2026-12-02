@@ -37,3 +37,7 @@
 * Local = Build, Tests = CI ; zéro Python ; English only code/tests/features.
 * Ne pas lire les fichiers gitignorés (`src/main/resources/site.yml`, `site.yml`).
 * Publication canal dual ; `-Pchannel=central` ; ne jamais republier.
+
+== Session 291 — Adoption convention (clôture)
+
+Pins `education.cccp.build.*` → `0.0.25`, configuration manuelle redondante supprimée (compatibilité/POM/repositories/testLogging selon le dépôt). `help` + ktlint VERTS ; CI du commit poussé. Rapport `bakery-gradle/bakery-plugin/.agents/sessions/291-conventions-adoption.adoc`.
