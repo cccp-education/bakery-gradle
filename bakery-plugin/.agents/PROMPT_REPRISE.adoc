@@ -35,3 +35,12 @@
 * Ne pas lire les fichiers gitignorés (`src/main/resources/site.yml`, `site.yml`).
 * Publication : canal dual Central + Portal ; passer `-Pchannel=central`.
 * Ne pas appliquer bakery directement au build de cheroliv.com (décision N3).
+
+== ⚠️ Exception temporaire — tests en LOCAL (quota GitHub Actions)
+
+Le quota GitHub Actions est atteint. Jusqu'au rétablissement, la règle
+« Local = Build, Tests = CI » est **temporairement suspendue pour bakery** :
+les tests peuvent et doivent être exécutés en local (`./gradlew test
+functionalTest cucumberTest`, ou `./gradlew check`). Consigner les résultats
+locaux dans le rapport de session et re-passer la CI dès que le quota est
+rétabli.
