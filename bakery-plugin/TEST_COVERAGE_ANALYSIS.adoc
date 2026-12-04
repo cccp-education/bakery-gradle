@@ -1,6 +1,8 @@
 = Analyse de Couverture des Tests — Bakery Gradle Plugin
 
-_Derniere mise a jour : 2026-09-25 (Session 239 — BKY-LANG-NAV-8 : brique N2 `bakeVariants` : +30 UT `bakery.i18n.variant` + 6 FT + 6 scénarios BDD feature 67 = +42 nets, baseline 2059/2 FAIL FLAKY-5)_
+_Derniere mise a jour : 2026-12-04 (Session 294 — BKY-VARIANT-BAKE-DIAGRAMS : `BakeVariantsFunctionalTest` +2 FT — diagramme `[plantuml]` → `<img>`/zéro `@startuml`, et `serve --dry-run` dépend de `bake`/`bakeVariants` ; `SiteManagerTest` réaligné sur `ServeTask` ; CI `47251600648` verte, couverture inchangée (fusion inchangée).)_
+
+_Session 239 (antérieure) : BKY-LANG-NAV-8 — +30 UT `bakery.i18n.variant` + 6 FT + 6 scénarios BDD = +42 nets, baseline 2059/2 FAIL FLAKY-5._
 
 '''
 
