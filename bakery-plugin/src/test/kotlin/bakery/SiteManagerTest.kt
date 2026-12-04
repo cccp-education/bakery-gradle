@@ -80,8 +80,7 @@ class SiteManagerTest {
             project.registerServeTask(site)
 
             val serveTask = project.tasks.getByName("serve")
-            assertThat(serveTask.taskDependencies.getDependencies(serveTask).map { it.name })
-                .contains("bake", "bakeVariants")
+            assertThat(serveTask.dependsOn).contains("bake", "bakeVariants")
         }
     }
 

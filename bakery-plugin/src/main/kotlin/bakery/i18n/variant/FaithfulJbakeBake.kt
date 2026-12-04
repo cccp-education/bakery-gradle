@@ -26,20 +26,33 @@ import java.net.URLClassLoader
  */
 class FaithfulJbakeBake(
     private val classpath: Collection<File>,
-) {
+) : AutoCloseable {
+    private var loader: URLClassLoader? = null
+
     fun bake(
         sourceRoot: File,
         outputDir: File,
     ) {
-        val urls = classpath.map { it.toURI().toURL() }.toTypedArray()
-        val loader = URLClassLoader(urls, ClassLoader.getPlatformClassLoader())
+        // One isolated engine for the whole variant batch: a class loader per
+        // variant would reload JRuby 21 times and exhaust the daemon metaspace.
+        val engine = loader ?: newLoader().also { loader = it }
         val previous = Thread.currentThread().contextClassLoader
-        Thread.currentThread().contextClassLoader = loader
+        Thread.currentThread().contextClassLoader = engine
         try {
-            loader.use { bakeWith(it, sourceRoot, outputDir) }
+            bakeWith(engine, sourceRoot, outputDir)
         } finally {
             Thread.currentThread().contextClassLoader = previous
         }
+    }
+
+    private fun newLoader(): URLClassLoader {
+        val urls = classpath.map { it.toURI().toURL() }.toTypedArray()
+        return URLClassLoader(urls, ClassLoader.getPlatformClassLoader())
+    }
+
+    override fun close() {
+        loader?.close()
+        loader = null
     }
 
     private fun bakeWith(

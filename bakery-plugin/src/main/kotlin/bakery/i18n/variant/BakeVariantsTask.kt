@@ -92,22 +92,17 @@ abstract class BakeVariantsTask : DefaultTask() {
             return
         }
 
-        val baked =
-            VariantBaker(layout) { sourceRoot, outputDir ->
-                bakeRoot(sourceRoot, outputDir)
-            }.bakeAll(plan, dest)
-
-        logger.lifecycle("[bakeVariants] {} variante(s) bakée(s) : {}", baked.size, baked.joinToString(", "))
-    }
-
-    private fun bakeRoot(
-        sourceRoot: File,
-        outputDir: File,
-    ) {
         val runtime =
             jbakeRuntime ?: throw org.gradle.api.GradleException(
                 "[bakeVariants] Classpath JBake non configuré.",
             )
-        FaithfulJbakeBake(runtime.files).bake(sourceRoot, outputDir)
+        val baked =
+            FaithfulJbakeBake(runtime.files).use { engine ->
+                VariantBaker(layout) { sourceRoot, outputDir ->
+                    engine.bake(sourceRoot, outputDir)
+                }.bakeAll(plan, dest)
+            }
+
+        logger.lifecycle("[bakeVariants] {} variante(s) bakée(s) : {}", baked.size, baked.joinToString(", "))
     }
 }
