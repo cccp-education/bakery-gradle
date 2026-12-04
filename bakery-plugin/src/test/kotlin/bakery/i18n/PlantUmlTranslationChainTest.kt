@@ -45,7 +45,11 @@ class PlantUmlTranslationChainTest {
     ) : TranslationService {
         override fun translate(request: TranslationRequest): TranslationResult {
             val translated = labels.entries.fold(request.sourceText) { text, (source, target) -> text.replace(source, target) }
-            return TranslationResult.Success(translated)
+            // The source-fallback guard rejects a full rebuild whose frontmatter
+            // and prose are returned unchanged (S-096). This test only exercises
+            // the diagram chain, so translate the surrounding article text too.
+            val effective = if (translated == request.sourceText) "${request.sourceText} [EN]" else translated
+            return TranslationResult.Success(effective)
         }
     }
 

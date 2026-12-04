@@ -183,6 +183,22 @@ class MigrateContentI18nDeltaFunctionalTest {
         }
     }
 
+    /**
+     * The PlantUML port refuses a label that is still in the source language
+     * (PLT-OUT-3 residue gate), so a suffix-only fake is not a translation. This
+     * fake actually translates the diagram label; the suffix still proves which
+     * model (content or diagram) served the label.
+     */
+    private class DiagramModelTranslationService(
+        private val suffix: String,
+    ) : TranslationService {
+        override fun translate(request: TranslationRequest): TranslationResult {
+            val sourceText = request.sourceText.replace("Base de données", "Database")
+            if (sourceText.isBlank()) return TranslationResult.Success(sourceText)
+            return TranslationResult.Success("$sourceText$suffix")
+        }
+    }
+
     @Nested
     @TestInstance(TestInstance.Lifecycle.PER_CLASS)
     inner class BlockDeltaMigration {
@@ -491,15 +507,15 @@ rectangle "Base de données" as DB
             val outputBase = testDir.resolve("build/i18n")
 
             val task = setupTask("test-diagram-model", sourceDir, outputBase)
-            task.translationService = FakeTranslationService(" [P]")
-            task.plantumlTranslationService = FakeTranslationService(" [D]")
+            task.translationService = DiagramModelTranslationService(" [P]")
+            task.plantumlTranslationService = DiagramModelTranslationService(" [D]")
 
             task.executeContentMigration()
 
             val content = outputBase.resolve("en/intro.adoc").readText()
             assertTrue(content.contains("Bonjour le monde. [P]"), "the prose must use the content model: $content")
-            assertTrue(content.contains("Base de données [D]"), "the diagram label must use the diagram model: $content")
-            assertFalse(content.contains("Base de données [P]"), "the diagram label must not use the content model: $content")
+            assertTrue(content.contains("Database [D]"), "the diagram label must use the diagram model: $content")
+            assertFalse(content.contains("Database [P]"), "the diagram label must not use the content model: $content")
         }
 
         @Test
@@ -509,12 +525,12 @@ rectangle "Base de données" as DB
             val outputBase = testDir.resolve("build/i18n")
 
             val task = setupTask("test-diagram-model-default", sourceDir, outputBase)
-            task.translationService = FakeTranslationService(" [P]")
+            task.translationService = DiagramModelTranslationService(" [P]")
 
             task.executeContentMigration()
 
             val content = outputBase.resolve("en/intro.adoc").readText()
-            assertTrue(content.contains("Base de données [P]"), "backward compat: the label uses the content model: $content")
+            assertTrue(content.contains("Database [P]"), "backward compat: the label uses the content model: $content")
         }
     }
 
