@@ -8,8 +8,6 @@ import bakery.FileSystemManager.from
 import bakery.search.ValidateSearchIndexTask
 import com.github.gradle.node.npm.task.NpxTask
 import org.gradle.api.Project
-import org.gradle.api.artifacts.Configuration
-import org.gradle.api.tasks.JavaExec
 import org.jbake.gradle.JBakeExtension
 import org.jbake.gradle.JBakePlugin
 import org.jbake.gradle.JBakeTask
@@ -217,38 +215,16 @@ object SiteTaskRegistrar {
         }
     }
 
-    internal fun Project.registerServeTask(
-        site: SiteConfiguration,
-        jbakeRuntime: Configuration,
-    ) {
-        tasks.register("serve", JavaExec::class.java) { task ->
-            task.apply {
-                group = BakeryConstants.INFO_GROUP
-                description = "Serves the baked site locally."
-                mainClass.set("org.jbake.launcher.Main")
-                classpath = jbakeRuntime
-                environment("GEM_PATH", jbakeRuntime.asPath)
-                jvmArgs(
-                    "--add-opens=java.base/java.lang=ALL-UNNAMED",
-                    "--add-opens=java.base/java.util=ALL-UNNAMED",
-                    "--add-opens=java.base/java.io=ALL-UNNAMED",
-                    "--add-opens=java.base/sun.nio.ch=ALL-UNNAMED",
-                )
-                args =
-                    listOf(
-                        file(site.bake.srcPath).absolutePath,
-                        layout.buildDirectory
-                            .get()
-                            .asFile
-                            .resolve(site.bake.destDirPath)
-                            .absolutePath,
-                        "-s",
-                    )
-
-                doFirst {
-                    logger.lifecycle("Serving $group at: https://localhost:8820/")
-                }
-            }
+    internal fun Project.registerServeTask(site: SiteConfiguration) {
+        tasks.register("serve", bakery.serve.ServeTask::class.java) { task ->
+            task.group = BakeryConstants.INFO_GROUP
+            task.description = "Serves the baked site locally."
+            task.root.set(layout.buildDirectory.dir(site.bake.destDirPath))
+            val port = (findProperty("servePort") as String?)?.toIntOrNull() ?: 8820
+            task.port.convention(port)
+            // BKY-VARIANT-BAKE-DIAGRAMS US-2 — serve what is baked (diagrams
+            // rendered), never re-bake the reference without the extension.
+            task.dependsOn(BakeryConstants.BAKE_TASK, "bakeVariants")
         }
     }
 }

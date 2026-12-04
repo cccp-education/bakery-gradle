@@ -228,7 +228,7 @@ class BakeryPlugin : Plugin<Project> {
         // BKY-FIX-1 : deployProfile est enregistrée sans condition ; la tâche
         // valide elle-même la présence de pushProfile au runtime.
         project.registerDeployProfileTask()
-        project.registerServeTask(resolvedSite, jbakeRuntime)
+        project.registerServeTask(resolvedSite)
         project.registerCollectSiteConfigTask(resolvedSite, isGradlePropertiesEnabled)
         project.registerCollectSiteContextTask(resolvedSite, bakeryExtension.augmentedContext)
         project.registerCollectAugmentedContextTask(resolvedSite, bakeryExtension.augmentedContext)

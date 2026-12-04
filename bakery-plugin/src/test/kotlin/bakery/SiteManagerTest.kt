@@ -19,8 +19,6 @@ import com.github.gradle.node.npm.task.NpxTask
 import org.assertj.core.api.Assertions.assertThat
 import org.assertj.core.api.Assertions.assertThatThrownBy
 import org.gradle.api.Project
-import org.gradle.api.artifacts.Configuration
-import org.gradle.api.tasks.JavaExec
 import org.gradle.testfixtures.ProjectBuilder
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Nested
@@ -35,57 +33,55 @@ class SiteManagerTest {
         @TempDir
         lateinit var tempDir: File
         private lateinit var project: Project
-        private lateinit var jbakeRuntime: Configuration
 
         @BeforeEach
         fun setUp() {
             project = ProjectBuilder.builder().withProjectDir(tempDir).build()
-            jbakeRuntime = project.configurations.create("jbakeRuntime")
             val siteDir = tempDir.resolve("jbake")
             siteDir.mkdirs()
         }
 
         @Test
-        fun `should register serve task of type JavaExec`() {
+        fun `should register serve as a static-server task over the baked tree`() {
             val site =
                 SiteConfiguration(
                     bake = BakeConfiguration("jbake", "bake"),
                 )
 
-            project.registerServeTask(site, jbakeRuntime)
+            project.registerServeTask(site)
 
             val serveTask = project.tasks.getByName("serve")
-            assertThat(serveTask).isInstanceOf(JavaExec::class.java)
+            assertThat(serveTask).isInstanceOf(bakery.serve.ServeTask::class.java)
             assertThat(serveTask.group).isEqualTo(INFO_GROUP)
             assertThat(serveTask.description).isEqualTo("Serves the baked site locally.")
         }
 
         @Test
-        fun `serve task should have correct main class`() {
+        fun `serve task should point at the bake destination and default port`() {
             val site =
                 SiteConfiguration(
                     bake = BakeConfiguration("jbake", "bake"),
                 )
 
-            project.registerServeTask(site, jbakeRuntime)
+            project.registerServeTask(site)
 
-            val serveTask = project.tasks.getByName("serve") as JavaExec
-            assertThat(serveTask.mainClass.get()).isEqualTo("org.jbake.launcher.Main")
+            val serveTask = project.tasks.getByName("serve") as bakery.serve.ServeTask
+            assertThat(serveTask.root.get().asFile).isEqualTo(tempDir.resolve("build/bake"))
+            assertThat(serveTask.port.get()).isEqualTo(8820)
         }
 
         @Test
-        fun `serve task should have correct args with src and dest paths`() {
+        fun `serve task should depend on bake and bakeVariants`() {
             val site =
                 SiteConfiguration(
                     bake = BakeConfiguration("jbake", "bake"),
                 )
 
-            project.registerServeTask(site, jbakeRuntime)
+            project.registerServeTask(site)
 
-            val serveTask = project.tasks.getByName("serve") as JavaExec
-            assertThat(serveTask.args).contains("-s")
-            assertThat(serveTask.args).anyMatch { it.endsWith("jbake") }
-            assertThat(serveTask.args).anyMatch { it.endsWith("bake") }
+            val serveTask = project.tasks.getByName("serve")
+            assertThat(serveTask.taskDependencies.getDependencies(serveTask).map { it.name })
+                .contains("bake", "bakeVariants")
         }
     }
 

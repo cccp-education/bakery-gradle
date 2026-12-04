@@ -110,6 +110,65 @@ class BakeVariantsFunctionalTest {
     }
 
     @Test
+    fun `a plantuml block is rendered as an image, never as a raw listing`() {
+        createSiteWithVariants("en")
+        projectDir.resolve("jbake/i18n/en/content/about.adoc").writeText(
+            """
+            = Home
+            :jbake-status: published
+            :jbake-type: page
+
+            English homepage
+
+            [plantuml]
+            ----
+            @startuml
+            Alice -> Bob: hello
+            @enduml
+            ----
+            """.trimIndent(),
+        )
+
+        val result =
+            GradleRunner
+                .create()
+                .withProjectDir(projectDir)
+                .withPluginClasspath()
+                .withArguments("bakeVariants")
+                .build()
+
+        assertThat(result.output).contains("BUILD SUCCESSFUL")
+        assertThat(projectDir.resolve("build/bake/en/about.html").readText())
+            .describedAs("asciidoctor-diagram must be loaded, like the reference bake")
+            .contains("<img")
+            .doesNotContain("@startuml")
+        assertThat(
+            projectDir
+                .resolve("build/bake/en")
+                .walkTopDown()
+                .filter { it.extension == "png" || it.extension == "svg" }
+                .toList(),
+        ).describedAs("the diagram image must exist next to the page")
+            .isNotEmpty()
+    }
+
+    @Test
+    fun `serve serves the baked tree and depends on bake plus bakeVariants`() {
+        createSiteWithVariants("en")
+
+        val result =
+            GradleRunner
+                .create()
+                .withProjectDir(projectDir)
+                .withPluginClasspath()
+                .withArguments("serve", "--dry-run")
+                .build()
+
+        assertThat(result.output).contains(":bake SKIPPED")
+        assertThat(result.output).contains(":bakeVariants SKIPPED")
+    }
+
+    @Test
     fun `baking waits for the i18n chain so the injected selector is rendered`() {
         createSiteWithVariants("en")
 

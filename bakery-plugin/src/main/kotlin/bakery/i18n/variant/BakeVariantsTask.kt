@@ -8,10 +8,8 @@ import org.gradle.api.tasks.Input
 import org.gradle.api.tasks.Internal
 import org.gradle.api.tasks.Optional
 import org.gradle.api.tasks.TaskAction
-import org.gradle.process.ExecOperations
 import org.gradle.work.DisableCachingByDefault
 import java.io.File
-import javax.inject.Inject
 
 /**
  * BKY-LANG-NAV-8 — bakes every deployable `i18n/{lang}` variant into a `{lang}/`
@@ -47,12 +45,9 @@ abstract class BakeVariantsTask : DefaultTask() {
     @get:Internal
     abstract val destDir: DirectoryProperty
 
-    /** Classpath used to run the JBake launcher (pattern `serve`). */
+    /** Isolated JBake runtime (jbake-core + asciidoctor-diagram). */
     @get:Internal
     var jbakeRuntime: org.gradle.api.artifacts.Configuration? = null
-
-    @get:Inject
-    abstract val execOperations: ExecOperations
 
     init {
         group = BakeryConstants.TRANSFORM_GROUP
@@ -113,28 +108,6 @@ abstract class BakeVariantsTask : DefaultTask() {
             jbakeRuntime ?: throw org.gradle.api.GradleException(
                 "[bakeVariants] Classpath JBake non configuré.",
             )
-        outputDir.mkdirs()
-        val result =
-            execOperations.javaexec { spec ->
-                spec.mainClass.set("org.jbake.launcher.Main")
-                spec.classpath = runtime
-                spec.environment("GEM_PATH", runtime.asPath)
-                spec.jvmArgs(
-                    "--add-opens=java.base/java.lang=ALL-UNNAMED",
-                    "--add-opens=java.base/java.util=ALL-UNNAMED",
-                    "--add-opens=java.base/java.io=ALL-UNNAMED",
-                    "--add-opens=java.base/sun.nio.ch=ALL-UNNAMED",
-                )
-                spec.args =
-                    listOf(
-                        sourceRoot.absolutePath,
-                        outputDir.absolutePath,
-                    )
-            }
-        if (result.exitValue != 0) {
-            throw org.gradle.api.GradleException(
-                "JBake a échoué pour ${sourceRoot.absolutePath} (exit ${result.exitValue})",
-            )
-        }
+        FaithfulJbakeBake(runtime.files).bake(sourceRoot, outputDir)
     }
 }
