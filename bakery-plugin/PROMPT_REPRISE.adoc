@@ -1,18 +1,17 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin
-:session: 291
-:date: 2026-12-01
+:session: 294
+:date: 2026-12-04
 
-La source canonique est **`.agents/PROMPT_REPRISE.adoc`** (session 291).
+La source canonique est **`.agents/PROMPT_REPRISE.adoc`** (session 294).
 
-Résumé : S-290 = **hygiène du backlog** (aucun code) — `CNV-17` et `GBL-014-5b`
-marqués caducs (JitPack abandonné), `BKY-I18N-OUTPUT` clos côté bakery, C6 prose
-soldé, `EPIC PUB` marqué historique (`0.0.43`), `TODO` purgé, et
-**`.agents/SESSION_CHECKLIST.adoc` créé**. Restent ouverts : `BKY-NETLIFY-8`,
-`BKY-PLT-4`, `GBL-010` G-4/G-5, `MASS-6`, `F50`, propagation gouvernance.
+Résumé : S-293 = **bakery 0.0.50** (catalogue/BOM `0.0.158`, document `0.0.36`,
+Central + Portal), **4 UT réalignés** sur `PLT-OUT-3`/`DOC-SOURCE-FALLBACK`, CI
+`47232595061` **VERTE** (re-run 429), et cadrage **`BKY-VARIANT-BAKE-DIAGRAMS`**
+(`bakeVariants`/`serve` fidèles aux diagrammes). Décision : runner N3 conservé,
+pas d'application directe du plugin au site.
 
-Prochaine priorité pilote : **cheroliv.com** — traduction + correction des
-diagrammes PlantUML, état du borough plantuml, version consommée par bakery
-(catalogue `0.0.144` → `plantuml-plugin 0.0.16`).
+Prochaine mission : S-294 — `BKY-VARIANT-BAKE-DIAGRAMS` US-1 (bake in-process),
+US-2 (`serve` fidèle), US-3 (`0.0.51` + catalogue `0.0.159`).
 
 == Rappels
 

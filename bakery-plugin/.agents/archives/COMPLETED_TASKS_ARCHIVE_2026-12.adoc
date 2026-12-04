@@ -130,3 +130,12 @@
   marqueur `[en]`) ; `Publish website` ✅.
 * Décision : `0.0.46` non validée ; corriger puis `0.0.47` (Central + Portal + tag).
 * Rapport `.agents/sessions/292-release-0.0.46-ci-rouge.adoc`.
+
+== Session 293 — 2026-12-04 — bakery 0.0.50 + fakes diagrammes + CI verte
+
+* `bakery-plugin 0.0.50` (catalogue/BOM `0.0.158`, document `0.0.36`, Central
+  bundle `ccd2a0c9`, Portal) ; 4 UT réalignés (`PLT-OUT-3`/`DOC-SOURCE-FALLBACK`).
+* CI `47232595061` **VERTE** (re-run 429) ; `Publish website` `47232595118` verte.
+* EPIC `BKY-VARIANT-BAKE-DIAGRAMS` cadré (`bakeVariants`/`serve` sans
+  `asciidoctor-diagram`).
+* Rapport `.agents/sessions/293-bakery-0.0.50-tests-diagram-model.adoc`.

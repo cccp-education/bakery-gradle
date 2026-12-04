@@ -1,0 +1,45 @@
+= Session 293 — bakery 0.0.50, fakes diagrammes, CI verte, cadrage variantes
+
+:date: 2026-12-04
+:statut: CLOTUREE
+:epic: BKY-VARIANT-BAKE-DIAGRAMS (cadré)
+
+== Contexte
+
+Session transverse pilotée depuis cheroliv.com (S-096). Le site consomme bakery
+via le runner N3 (catalogue `0.0.158`). La CI bakery était rouge sur 4 UT
+(`DiagramModelRouting` ×2, `PlantUmlTranslationChainTest` ×2) + un shard
+functional transitoire HTTP 429.
+
+== Livré
+
+* **Release `bakery-plugin 0.0.50`** (déjà publiée dans la session cheroliv) :
+  document `0.0.36`, catalogue/BOM `0.0.158`, Central bundle
+  `ccd2a0c9-f3f5-44ed-bd17-3019aa7073aa`, Portal soumis.
+* **4 UT réalignés** (`MigrateContentI18nDeltaFunctionalTest`,
+  `PlantUmlTranslationChainTest`) : les fakes suffix-only ne sont plus des
+  traductions valides (garde `PLT-OUT-3` résidu de langue) ; ils traduisent
+  réellement (`Base de données` → `Database`) et le texte d'article (garde
+  `DOC-SOURCE-FALLBACK` de document `0.0.36`). Aucun changement d'artefact.
+* **CI `47232595061` VERTE** après re-run du shard functional A (429 Maven
+  Central transitoire ; pas une régression).
+* **Cadrage `BKY-VARIANT-BAKE-DIAGRAMS`** : `bakeVariants`/`serve` utilisent
+  `org.jbake.launcher.Main` sans `asciidoctor-diagram` (et `requires` lu en List
+  → `[asciidoctor-diagram]`). US-1 bake in-process, US-2 serve statique, US-3
+  release `0.0.51` + catalogue `0.0.159`.
+
+== Preuves
+
+* CI `Test` `47232595061` : success (unit + BDD + functional, coverage).
+* `Publish website` `47232595118` : success.
+* `git` bakery : `234d5cd4` (tests) — working tree propre.
+* Local : tests ciblés 25/25 verts (diagnostic uniquement ; la preuve reste CI).
+
+== Prochaines étapes
+
+1. `BKY-VARIANT-BAKE-DIAGRAMS` US-1 : bake in-process (configuration JBake
+   `requires` en String + `Oven`) dans `BakeVariantsTask`, test fonctionnel
+   diagramme.
+2. US-2 : `serve` fidèle (statique après bake).
+3. US-3 : release `bakery-plugin 0.0.51` + catalogue `0.0.159` ; adoption
+   runner `RUN-BKY-051` ; cheroliv retire son workaround `Oven`.

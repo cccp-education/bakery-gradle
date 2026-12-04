@@ -1,49 +1,37 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin
-:session: 293
-:date: 2026-12-02
-:etat: 🟡 S-292 — release `0.0.46` publiée **Central** (repo1 200), **CI ROUGE** (5 UT + 1 BDD), **Portal 404**. Prochaine : corriger puis `0.0.47`.
-:epic_actif: correction CI `0.0.46` (intégration plantuml `0.0.19`)
-:epic_suivant: BKY-NETLIFY-8 (bloqué), BKY-PLT-4, GBL-010 G-4/G-5, MASS-6, F50
+:session: 294
+:date: 2026-12-04
+:etat: ✅ S-293 clôturée — bakery 0.0.50 (catalogue 0.0.158, document 0.0.36), 4 UT réalignés, CI verte, EPIC variantes cadré.
+:epic_actif: BKY-VARIANT-BAKE-DIAGRAMS (US-1→3)
+:epic_suivant: RUN-BKY-051 (adoption runner après 0.0.51)
 
-== Session 292 (CLÔTURÉE) — release 0.0.46 + CI rouge
+== Session 293 (CLÔTURÉE)
 
-* Commit `945eb9cc` : `bakery-plugin 0.0.46` sur catalogue **0.0.153**
-  (`plantuml-plugin 0.0.19`, `document-plugin 0.0.32`, conventions 0.0.25).
-* Publié **Maven Central** : `bakery-plugin 0.0.46` + `workspace-bom/catalog
-  0.0.153` = repo1 **200**.
-* **Portal non servi** : marker `education.cccp.bakery` 0.0.46 → **404**.
-* **CI `46830983300` ROUGE** : `Unit Tests` 2281 tests / **5 failed** +
-  `BDD · i18n-mass-pipeline` 97 tests / **1 failed** (`[en]` absent sur
-  `0115_anonymiseur_dataset_mvp0_realite_augmentee_llm_post.adoc`).
-  Échecs : `MigrateContentI18nDeltaFunctionalTest > DiagramModelRouting` (×2),
-  `PlantUmlTranslationChainTest` (×2), `I18nMassMultiLangCucumberTest` (×1).
-* `Publish website` ✅ (`46830983217`).
-* Cause probable : `plantuml-plugin 0.0.19` (légende / `[*]`, S-095) change la
-  sortie de traduction ; tests/golden master encodent l'ancien contrat.
-* **Décision** : `0.0.46` **non validée** — ne pas republier ; corriger les 6
-  échecs avant `0.0.47` (Central + Portal + tag).
+* `bakery-plugin 0.0.50` : catalogue/BOM `0.0.158`, document `0.0.36` ;
+  Central bundle `ccd2a0c9` ; Portal soumis ; repo1 200.
+* 4 UT (`DiagramModelRouting` ×2, `PlantUmlTranslationChainTest` ×2) réalignés :
+  les fakes suffix-only ne sont plus des traductions (garde `PLT-OUT-3`) ; ils
+  traduisent `Base de données` → `Database` et le texte d'article (garde
+  `DOC-SOURCE-FALLBACK`). Aucun changement d'artefact.
+* CI `Test` `47232595061` **VERTE** (re-run 429 Maven Central transitoire) ;
+  `Publish website` `47232595118` verte.
+* `BKY-VARIANT-BAKE-DIAGRAMS` cadré : `bakeVariants`/`serve` utilisent le
+  launcher JBake sans `asciidoctor-diagram` (et `requires` lu en List).
+* Décision : runner **N3** conservé, pas d'application directe du plugin au site.
 
-== Mission S-293 (priorité 1)
+== Mission S-294 — BKY-VARIANT-BAKE-DIAGRAMS
 
-. Analyser les logs CI des 5 UT + 1 BDD (aucune reproduction locale — Tests = CI).
-. Réaligner les tests/golden master sur `plantuml-plugin 0.0.19` **ou** corriger
-   plantuml si le contrat attendu est le bon.
-. CI **verte** sur le commit de correctif (preuve = run CI du commit poussé).
-. Release `0.0.47` **Central + Portal** (`publishPlugins`) + tag `v0.0.47` ;
-   ne jamais republier `0.0.46`.
+1. **US-1** : bake in-process (`JBakeConfiguration` exposant `requires` en
+   String + `Oven`) dans `BakeVariantsTask` ; test fonctionnel avec un bloc
+   `[plantuml]` → HTML `<img>`, zéro `@startuml`.
+2. **US-2** : `serve` fidèle (serveur statique après bake, ou même bake
+   in-process) ; test.
+3. **US-3** : release `bakery-plugin 0.0.51` + catalogue/BOM `0.0.159`
+   (Central + Portal) ; adoption runner `RUN-BKY-051`.
 
-== État
+== Règles
 
-* Version `0.0.46` (Central), catalogue `v0.0.153`, conventions `0.0.25`.
-* Backlog ouvert : `BKY-NETLIFY-8` (bloqué : jeton + siteId + accord),
-  `BKY-PLT-4` (corpus D2, cheroliv), `GBL-010` G-4/G-5 (cheroliv),
-  `MASS-6` (accord pilote ~675 h LLM), `F50` (document-gradle), propagation
-  gouvernance transverse.
-
-== Rappels
-
-* Local = Build, Tests = CI ; jamais `test`/`check` en local.
-* Zéro Python ; English only code/tests/features ; ne pas lire les gitignorés.
-* Publication canal dual : `-Pchannel=central`, `publishPlugins` pour le Portal ;
-  ne jamais republier une version ; propagation repo1/Portal vérifiée avant de
-  passer au consommateur suivant.
+* Local = Build, Tests = CI ; zéro Python ; English only code/tests/features.
+* Ne pas lire les fichiers gitignorés (`src/main/resources/site.yml`, `site.yml`).
+* Publication : canal dual Central + Portal ; passer `-Pchannel=central`.
+* Ne pas appliquer bakery directement au build de cheroliv.com (décision N3).

@@ -2,7 +2,7 @@
 
 _Regles absolues_ : voir `AGENT.adoc` section "Regles Absolues"
 
-_Derniere mise a jour : 2026-12-02 — Session 292 — **release `bakery-plugin 0.0.46` (catalogue `0.0.153`, plantuml `0.0.19`) — CI ROUGE** 🟡 — publié **Central** (repo1 200), **Portal 404** ; `Unit Tests` **5 échoués** + `BDD · i18n-mass-pipeline` **1 échoué** (`[en]` absent sur `0115_...`) ; cause probable plantuml `0.0.19` (légende / `[*]`) vs tests/golden master. Décision : `0.0.46` **non validée**, ne pas republier ; S-293 corrige puis `0.0.47` (Central + Portal + tag). Rapport `.agents/sessions/292-release-0.0.46-ci-rouge.adoc`._
+_Derniere mise a jour : 2026-12-04 — Session **293** — `bakery-plugin 0.0.50` (catalogue/BOM `0.0.158`, document `0.0.36`) **Central + Portal** ; 4 UT réalignés sur `PLT-OUT-3`/`DOC-SOURCE-FALLBACK` ; CI `47232595061` **VERTE** (re-run 429) ; EPIC `BKY-VARIANT-BAKE-DIAGRAMS` cadré. Rapport `.agents/sessions/293-bakery-0.0.50-tests-diagram-model.adoc`._
 
 _Derniere mise a jour : 2026-12-01 — Session 290 — **hygiène du backlog** ✅ — `CNV-17` et `GBL-014-5b` marqués **caducs** (JitPack abandonné, canal dual Central + Portal), C6 prose **soldé** (vérifié), `BKY-I18N-OUTPUT` **clos côté bakery** (OUT-4 re-scopé N0/N2), `EPIC PUB` marqué historique (dernière `0.0.43`), « Pistes ouvertes » réalignées, `TODO` purgé, et **`.agents/SESSION_CHECKLIST.adoc` créé** (hook ouverture/fermeture, étape 7, Local = Build / Tests = CI). Aucun code, aucun test, aucune publication. Restent ouverts : `BKY-NETLIFY-8` (bloqué), `BKY-PLT-4`, `GBL-010` G-4/G-5 (cheroliv), `MASS-6`, `F50`, propagation gouvernance transverse. Rapport `.agents/sessions/290-backlog-hygiene-and-session-checklist.adoc`._
 

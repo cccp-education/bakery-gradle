@@ -5,6 +5,50 @@
 :icons: font
 :sectnums:
 
+== 🟡 EPIC BKY-VARIANT-BAKE-DIAGRAMS — `bakeVariants`/`serve` fidèles aux diagrammes (CADRÉ 2026-12-04)
+
+*Constat (cheroliv.com, S-096)* : `BakeVariantsTask` et `ServeTask` lancent
+`org.jbake.launcher.Main`, qui ne charge pas `asciidoctor-diagram`. Sans
+l'extension, chaque `[plantuml]` est émis en listing brut ; en l'activant via
+`jbake.properties`, JBake 2.7.0 lit `asciidoctor.option.requires` comme une
+`List` et fait `String.valueOf(list)` → `[asciidoctor-diagram]` → `LoadError`.
+La CI (`bake` task, plugin JBake configuré) n'est pas touchée ; le bake local
+l'est, et le site a dû porter un workaround `Oven` (S-096c/d).
+
+*Décision* : conserver le runner **N3** comme unique orchestration ; ne pas
+appliquer bakery directement au build de cheroliv.com pour l'instant.
+
+[cols="1,4,1,2", options="header"]
+|===
+| US | Description | Pts | Statut
+
+| US-0
+| **Cadrage** (ce document) : constat, décision N3, séquence.
+| 1
+| ✅ 2026-12-04
+
+| US-1
+| **Bake in-process** : extraire la configuration JBake (`requires` exposé en
+  **String**) + `Oven` ; l'utiliser dans `BakeVariantsTask` à la place du
+  launcher. Test fonctionnel avec un bloc `[plantuml]` : HTML avec `<img>`,
+  zéro `@startuml`.
+| 3
+| 🟡 À FAIRE
+
+| US-2
+| **`serve` fidèle** : ne plus re-baker sans diagrammes ; servir le bake
+  (référence + variantes) via un serveur statique, ou utiliser le même bake
+  in-process. Test.
+| 2
+| 🟡 À FAIRE
+
+| US-3
+| **Release + adoption** : `bakery-plugin 0.0.51`, catalogue/BOM `0.0.159`,
+  adoption runner ; cheroliv.com retire son workaround `Oven`.
+| 2
+| 🟡 À FAIRE
+|===
+
 == ❎ CADUC (S-290) — Session 273 — CNV-17 (JitPack canal unique) — EXCEPTION bakery
 
 * Décision pilote : JitPack = canal **unique** des artefacts publics ; un
