@@ -1,5 +1,22 @@
 = Archive des tâches complétées — Décembre 2026
 
+== Session 294 — 2026-12-04 — BKY-VARIANT-BAKE-DIAGRAMS TERMINÉ (bake variantes fidèle + serve statique)
+
+=== Fait
+* `FaithfulJbakeBake` : moteur JBake isolé (URLClassLoader `jbakeRuntime`,
+  `Oven`, `requires` en String) ; **un seul** classloader réutilisé (sinon
+  `OutOfMemoryError: Metaspace` sur 21 variantes, reproduit en réel).
+* `BakeVariantsTask` sans `javaexec` ; `ServeTask` statique (dépend de
+  `bake` + `bakeVariants`).
+* Release `bakery-plugin 0.0.51` (Central `671b1711`, Portal) ; catalogue/BOM
+  `0.0.159` ; adoption runner `0.0.159` (`RUN-BKY-051`) et cheroliv.com
+  (workaround `Oven` retiré).
+* CI `Test` `47251600648` VERTE. Preuve réelle : cheroliv 21 variantes,
+  `validateBakedDiagrams` OK (92 baseline, aucune nouvelle).
+
+=== Prochaine session
+* `BKY-NETLIFY` US-8 (bloquée jeton/siteId/accord) ou mission pilote.
+
 == Session 286 — 2026-12-01 — BKY-ARTICLE-IMAGES : dogfooding + fixes + release 0.0.41 (EPIC TERMINÉ 5/5)
 
 === Fait

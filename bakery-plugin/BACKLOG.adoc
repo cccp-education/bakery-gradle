@@ -5,7 +5,7 @@
 :icons: font
 :sectnums:
 
-== 🟡 EPIC BKY-VARIANT-BAKE-DIAGRAMS — `bakeVariants`/`serve` fidèles aux diagrammes (CADRÉ 2026-12-04)
+== ✅ EPIC BKY-VARIANT-BAKE-DIAGRAMS — `bakeVariants`/`serve` fidèles aux diagrammes (TERMINÉ S-294, 2026-12-04)
 
 *Constat (cheroliv.com, S-096)* : `BakeVariantsTask` et `ServeTask` lancent
 `org.jbake.launcher.Main`, qui ne charge pas `asciidoctor-diagram`. Sans
@@ -28,26 +28,32 @@ appliquer bakery directement au build de cheroliv.com pour l'instant.
 | ✅ 2026-12-04
 
 | US-1
-| **Bake in-process** : extraire la configuration JBake (`requires` exposé en
-  **String**) + `Oven` ; l'utiliser dans `BakeVariantsTask` à la place du
-  launcher. Test fonctionnel avec un bloc `[plantuml]` : HTML avec `<img>`,
-  zéro `@startuml`.
+| **Bake isolé fidèle** : `FaithfulJbakeBake` (moteur `jbakeRuntime` isolé,
+  `requires` exposé en **String**, un seul classloader réutilisé pour la
+  fournée) remplace le launcher dans `BakeVariantsTask`. Test fonctionnel
+  `[plantuml]` → `<img>`, zéro `@startuml`.
 | 3
-| 🟡 À FAIRE
+| ✅ S-294
 
 | US-2
-| **`serve` fidèle** : ne plus re-baker sans diagrammes ; servir le bake
-  (référence + variantes) via un serveur statique, ou utiliser le même bake
-  in-process. Test.
+| **`serve` fidèle** : `ServeTask` sert le bake read-only (référence +
+  variantes), dépend de `bake` + `bakeVariants` ; plus de re-bake sans
+  diagrammes.
 | 2
-| 🟡 À FAIRE
+| ✅ S-294
 
 | US-3
-| **Release + adoption** : `bakery-plugin 0.0.51`, catalogue/BOM `0.0.159`,
-  adoption runner ; cheroliv.com retire son workaround `Oven`.
+| **Release + adoption** : `bakery-plugin 0.0.51` (Central `671b1711`, Portal),
+  catalogue/BOM `0.0.159` (Central `afc4b6f7`), runner `0.0.159` ;
+  cheroliv.com retire son workaround `Oven`.
 | 2
-| 🟡 À FAIRE
+| ✅ S-294
 |===
+
+*Preuve réelle* : `runner bake bakeVariants -PsiteName=cheroliv.com`
+(`--no-daemon`) → **21 variantes**, 0 crash metaspace, 373 pages avec diagramme
+rendu ; `validateBakedVariants` + `validateBakedDiagrams` OK (92 dégradations
+baseline, aucune nouvelle). Rapport `.agents/sessions/294-*.adoc`.
 
 == ❎ CADUC (S-290) — Session 273 — CNV-17 (JitPack canal unique) — EXCEPTION bakery
 

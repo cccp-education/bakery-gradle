@@ -1,0 +1,53 @@
+= Session 294 — BKY-VARIANT-BAKE-DIAGRAMS : bake variantes fidèle + serve statique
+
+:date: 2026-12-04
+:statut: CLOTUREE
+:epic: BKY-VARIANT-BAKE-DIAGRAMS (TERMINÉ 3/3)
+
+== Contexte
+
+Session transverse pilotée depuis cheroliv.com (S-097). Après la décision S-096f
+(runner N3 conservé), le défaut à corriger est dans bakery : `bakeVariants` et
+`serve` utilisaient `org.jbake.launcher.Main`, qui ne charge pas
+`asciidoctor-diagram`, et JBake 2.7.0 lit `asciidoctor.option.requires` en
+`List` (`[asciidoctor-diagram]` → LoadError si on l'active).
+
+== Livré
+
+* **US-1 — `FaithfulJbakeBake`** : moteur JBake isolé (URLClassLoader sur la
+  configuration `jbakeRuntime`, parent = platform) + `Oven` et wrapper
+  `JBakeConfiguration` exposant `requires` en **String**. Un **seul**
+  classloader est réutilisé pour toute la fournée : un classloader par variante
+  rechargeait JRuby 21 fois et tuait le daemon (`OutOfMemoryError: Metaspace`
+  reproduit en réel). `BakeVariantsTask` n'utilise plus `javaexec`.
+* **US-2 — `ServeTask`** : serveur HTTP statique (`com.sun.net.httpserver`) sur
+  le bake (référence + variantes), dépend de `bake` + `bakeVariants` ; plus de
+  re-bake sans extension. `-PservePort` conservé (défaut 8820).
+* **US-3 — release** : `bakery-plugin 0.0.51` (Central deployment
+  `671b1711-e3a2-44ff-9ec2-dead5bd77462`, Portal `publishPlugins`), catalogue/BOM
+  `0.0.159` (MEMPHIS, deployment `afc4b6f7-bf05-4bda-8f6b-6f6fc45c4c83`),
+  adoption runner `0.0.159` (`RUN-BKY-051`).
+
+== Tests
+
+* Fonctionnel `BakeVariantsFunctionalTest` +2 : bloc `[plantuml]` → `<img>`,
+  zéro `@startuml`, image présente ; `serve --dry-run` dépend de
+  `bake`/`bakeVariants`.
+* Unit `SiteManagerTest` réaligné (`ServeTask`, `dependsOn`, root, port).
+* **CI `Test` `47251600648` VERTE** (unit + 6 shards functional + 8 shards BDD +
+  node + E2E + coverage).
+
+== Preuve réelle (cheroliv.com)
+
+* `runner bake bakeVariants -PsiteName=cheroliv.com --no-daemon` →
+  **21 variantes**, BUILD SUCCESSFUL 6m41s, zéro warning metaspace.
+* 373 pages portent un diagramme rendu ; `validateBakedVariants` (21 variantes,
+  104 pages) et `validateBakedDiagrams` (92 dégradations baseline, **aucune
+  nouvelle**) OK.
+* `./gradlew serve` (site) sert `/en/about.html` 200 avec `<img>` après
+  suppression du workaround `Oven`.
+
+== Règles respectées
+
+Local = Build, Tests = CI ; zéro Python ; English only code/tests/features ;
+aucun secret ; canal dual Central + Portal.

@@ -1,20 +1,30 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin
-:session: 294
+:session: 295
 :date: 2026-12-04
+:etat: ✅ S-294 clôturée — BKY-VARIANT-BAKE-DIAGRAMS TERMINÉ (bake variantes fidèle + serve statique), bakery 0.0.51, catalogue 0.0.159.
+:epic_actif: aucun (BKY-VARIANT-BAKE-DIAGRAMS TERMINÉ)
+:epic_suivant: à cadrer avec le pilote (BKY-NETLIFY US-8 bloquée token/siteId)
 
-La source canonique est **`.agents/PROMPT_REPRISE.adoc`** (session 294).
+La source canonique est **`.agents/PROMPT_REPRISE.adoc`** (session 295).
 
-Résumé : S-293 = **bakery 0.0.50** (catalogue/BOM `0.0.158`, document `0.0.36`,
-Central + Portal), **4 UT réalignés** sur `PLT-OUT-3`/`DOC-SOURCE-FALLBACK`, CI
-`47232595061` **VERTE** (re-run 429), et cadrage **`BKY-VARIANT-BAKE-DIAGRAMS`**
-(`bakeVariants`/`serve` fidèles aux diagrammes). Décision : runner N3 conservé,
-pas d'application directe du plugin au site.
-
-Prochaine mission : S-294 — `BKY-VARIANT-BAKE-DIAGRAMS` US-1 (bake in-process),
-US-2 (`serve` fidèle), US-3 (`0.0.51` + catalogue `0.0.159`).
+Résumé : S-294 = `FaithfulJbakeBake` (moteur isolé, `requires` String, un seul
+classloader réutilisé — 21 variantes sans OOM metaspace) + `ServeTask` statique ;
+`bakery-plugin 0.0.51` (Central `671b1711`, Portal) ; catalogue/BOM `0.0.159`
+(MEMPHIS `afc4b6f7`) ; CI `47251600648` VERTE. Adoption runner `RUN-BKY-051`
+(`0.0.159`, CI `47254861621` verte) et cheroliv.com (workaround `Oven` retiré,
+`bakeLocalSite` délègue au runner) livrées dans la même vague.
 
 == Rappels
 
 * Local = Build, Tests = CI ; zéro Python ; English only code/tests/features.
 * Ne pas lire les fichiers gitignorés (`src/main/resources/site.yml`, `site.yml`).
 * Publication : canal dual Central + Portal ; passer `-Pchannel=central`.
+* Ne pas appliquer bakery directement au build de cheroliv.com (décision N3).
+
+== Reste (backlog)
+
+* `BKY-NETLIFY` : US-8 (dogfooding réel + release) bloquée par jeton Netlify,
+  `siteId` et accord pilote.
+* `MEM-WARN-ZERO` F2/F3 vit dans workspace-bom (pas bakery).
+* Le contenu i18n de cheroliv.com (C6, `vi/0122`, `ar/0095`) est piloté par le
+  site + le LLM metered, pas par une tâche bakery.

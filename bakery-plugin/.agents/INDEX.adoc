@@ -2,7 +2,9 @@
 
 _Regles absolues_ : voir `AGENT.adoc` section "Regles Absolues"
 
-_Derniere mise a jour : 2026-12-04 — Session **293** — `bakery-plugin 0.0.50` (catalogue/BOM `0.0.158`, document `0.0.36`) **Central + Portal** ; 4 UT réalignés sur `PLT-OUT-3`/`DOC-SOURCE-FALLBACK` ; CI `47232595061` **VERTE** (re-run 429) ; EPIC `BKY-VARIANT-BAKE-DIAGRAMS` cadré. Rapport `.agents/sessions/293-bakery-0.0.50-tests-diagram-model.adoc`._
+_Derniere mise a jour : 2026-12-04 — Session **294** — **BKY-VARIANT-BAKE-DIAGRAMS TERMINÉ 3/3** : `bakeVariants` fidèle (`FaithfulJbakeBake` — moteur JBake isolé, `requires` en String, **un classloader réutilisé** : 21 variantes sans OOM metaspace) + `serve` statique ; `bakery-plugin 0.0.51` (Central `671b1711` + Portal), catalogue/BOM `0.0.159` ; CI `47251600648` **VERTE** ; adoption runner + cheroliv.com. Rapport `.agents/sessions/294-bky-variant-bake-diagrams.adoc`._
+
+_Derniere mise a jour (anterieure) : 2026-12-04 — Session **293** — `bakery-plugin 0.0.50` (catalogue/BOM `0.0.158`, document `0.0.36`) **Central + Portal** ; 4 UT réalignés sur `PLT-OUT-3`/`DOC-SOURCE-FALLBACK` ; CI `47232595061` **VERTE** (re-run 429) ; EPIC `BKY-VARIANT-BAKE-DIAGRAMS` cadré. Rapport `.agents/sessions/293-bakery-0.0.50-tests-diagram-model.adoc`._
 
 _Derniere mise a jour : 2026-12-01 — Session 290 — **hygiène du backlog** ✅ — `CNV-17` et `GBL-014-5b` marqués **caducs** (JitPack abandonné, canal dual Central + Portal), C6 prose **soldé** (vérifié), `BKY-I18N-OUTPUT` **clos côté bakery** (OUT-4 re-scopé N0/N2), `EPIC PUB` marqué historique (dernière `0.0.43`), « Pistes ouvertes » réalignées, `TODO` purgé, et **`.agents/SESSION_CHECKLIST.adoc` créé** (hook ouverture/fermeture, étape 7, Local = Build / Tests = CI). Aucun code, aucun test, aucune publication. Restent ouverts : `BKY-NETLIFY-8` (bloqué), `BKY-PLT-4`, `GBL-010` G-4/G-5 (cheroliv), `MASS-6`, `F50`, propagation gouvernance transverse. Rapport `.agents/sessions/290-backlog-hygiene-and-session-checklist.adoc`._
 
