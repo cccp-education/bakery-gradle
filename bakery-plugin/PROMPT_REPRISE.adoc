@@ -28,3 +28,12 @@ classloader réutilisé — 21 variantes sans OOM metaspace) + `ServeTask` stati
 * `MEM-WARN-ZERO` F2/F3 vit dans workspace-bom (pas bakery).
 * Le contenu i18n de cheroliv.com (C6, `vi/0122`, `ar/0095`) est piloté par le
   site + le LLM metered, pas par une tâche bakery.
+
+== ⚠️ Exception temporaire — tests en LOCAL (quota GitHub Actions)
+
+Le quota GitHub Actions est atteint. Jusqu'au rétablissement, la règle
+« Local = Build, Tests = CI » est **temporairement suspendue pour ce borough** :
+les tests peuvent et doivent être exécutés en local pour valider une session
+(`./gradlew test functionalTest cucumberTest`, ou `./gradlew check`).
+Consigner les résultats locaux dans le rapport de session et re-passer la CI dès
+que le quota est rétabli. Aucun secret, zéro Python.
