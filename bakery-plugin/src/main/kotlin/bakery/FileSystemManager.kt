@@ -4,11 +4,14 @@ import arrow.core.Either
 import arrow.core.left
 import arrow.core.right
 import bakery.RepositoryConfiguration.Companion.CNAME
+import com.fasterxml.jackson.annotation.JsonIgnore
 import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.databind.SerializationFeature.WRITE_DATES_AS_TIMESTAMPS
+import com.fasterxml.jackson.databind.module.SimpleModule
 import com.fasterxml.jackson.dataformat.yaml.YAMLFactory
 import com.fasterxml.jackson.module.kotlin.readValue
 import com.fasterxml.jackson.module.kotlin.registerKotlinModule
+import contracts.i18n.OllamaConfig
 import org.gradle.api.Project
 import org.slf4j.Logger
 import java.io.File
@@ -22,6 +25,20 @@ import kotlin.text.Charsets.UTF_8
 
 typealias FsError = String
 typealias FsResult = Either<FsError, Unit>
+
+// BKY-CONFIG-ROUNDTRIP — `contracts.i18n.OllamaConfig` exposes *derived* getters
+// (`portRange`, `isConfigured`) that Jackson serialises like stored fields.
+// `collectSiteConfig` therefore wrote a `site.yml` carrying `portRange`, which
+// the same parser then rejected (`Unrecognized field "portRange"`), leaving the
+// site without a deployable configuration. The mixin keeps the persisted YAML
+// to the contract's stored fields so `saveConfiguration` → `read` round-trips.
+private abstract class OllamaConfigYamlMixin {
+    @get:JsonIgnore
+    abstract val portRange: IntRange
+
+    @get:JsonIgnore
+    abstract val isConfigured: Boolean
+}
 
 object FileSystemManager {
     val String.isYmlUri: Boolean
@@ -256,6 +273,12 @@ object FileSystemManager {
             .let(::ObjectMapper)
             .disable(WRITE_DATES_AS_TIMESTAMPS)
             .registerKotlinModule()
+            .registerModule(
+                SimpleModule().setMixInAnnotation(
+                    OllamaConfig::class.java,
+                    OllamaConfigYamlMixin::class.java,
+                ),
+            )
     }
 
     fun SiteConfiguration.createCnameFile(project: Project) {

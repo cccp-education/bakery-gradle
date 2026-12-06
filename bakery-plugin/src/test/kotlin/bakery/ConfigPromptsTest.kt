@@ -215,6 +215,43 @@ class ConfigPromptsTest {
         }
 
         @Test
+        fun `round-trips an ollama section without serialising derived properties`() {
+            val siteYml =
+                writeSiteYml(
+                    """
+                |bake:
+                |  srcPath: src
+                |  destDirPath: build
+                |ollama:
+                |  model: nemotron-3-super:cloud
+                |  portStart: 11437
+                |  portEnd: 11462
+                |  timeoutSeconds: 300
+                |  deviceKeys:
+                |    - keyName: ollama-11437
+                |      privateKey: pk-11437
+                |pushPage:
+                |  repo:
+                |    repository: https://github.com/old/repo.git
+                    """.trimMargin(),
+                )
+            val site = FileSystemManager.yamlMapper.readValue(siteYml, SiteConfiguration::class.java)
+
+            with(ConfigPrompts) {
+                tempDir.saveConfiguration(site, siteYml, "newuser", "", "ghp_token123")
+            }
+
+            val written = readSiteYml()
+            assertThat(written).doesNotContain("portRange")
+            assertThat(written).doesNotContain("configured")
+            val updated = FileSystemManager.yamlMapper.readValue(siteYml, SiteConfiguration::class.java)
+            assertThat(updated.ollama?.portStart).isEqualTo(11437)
+            assertThat(updated.ollama?.portEnd).isEqualTo(11462)
+            assertThat(updated.ollama?.model).isEqualTo("nemotron-3-super:cloud")
+            assertThat(updated.ollama?.deviceKeys).hasSize(1)
+        }
+
+        @Test
         fun `does not overwrite site yml when all credentials are empty`() {
             val siteYml =
                 writeSiteYml(
