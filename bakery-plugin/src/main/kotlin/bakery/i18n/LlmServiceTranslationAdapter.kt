@@ -16,6 +16,8 @@ class LlmServiceTranslationAdapter(
             val cleaned = raw.trim().trim('"', '«', '»', '`', '\n')
             when {
                 cleaned.isBlank() -> TranslationResult.Failure("LLM returned blank response")
+                LlmResponseQuality.isRefusalOrMeta(cleaned, request.sourceText) ->
+                    TranslationResult.Failure("LLM returned a refusal/meta response instead of translating")
                 isPromptLeak(cleaned, request.sourceText) -> TranslationResult.Failure("LLM echoed the prompt instead of translating")
                 else -> TranslationResult.Success(cleaned)
             }

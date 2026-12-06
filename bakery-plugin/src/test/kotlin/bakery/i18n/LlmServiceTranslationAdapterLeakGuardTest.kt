@@ -182,6 +182,83 @@ class LlmServiceTranslationAdapterLeakGuardTest {
         assertTrue(result is TranslationResult.Success, "A genuine sentence must not be flagged: $result")
     }
 
+    @Test
+    fun `a response carrying an English refusal sentinel is rejected`() {
+        // Measured S-105: a diagram label was replaced by the model's refusal
+        // instead of a translation (`CI_Failed --> Idle : Please provide…`).
+        val source = "CI_Failed --> Idle : Échec CI"
+        val leaked = "CI_Failed --> Idle : Please provide the French text you want translated into Thai."
+
+        val adapter = LlmServiceTranslationAdapter(StubLlmService(leaked))
+
+        val result = adapter.translate(TranslationRequest(source, "fr", "th"))
+
+        assertTrue(result is TranslationResult.Failure, "A refusal sentinel must be rejected, got: $result")
+    }
+
+    @Test
+    fun `a response carrying a parenthetical no-text sentinel is rejected`() {
+        // Measured variants: `(No output, as there is no French text provided to
+        // translate.)`, `(No visible content to translate.)`,
+        // `(No text provided to translate.)`.
+        val source = "Parse `graph.json` — supporte 3 formats : graphify natif (`nodes`, `links`)"
+        val leaked = "Parse `graph.json` — supporta 3 formati : graphify nativo`nodes`(No output, as there is no French text provided to translate)`links`)"
+
+        val adapter = LlmServiceTranslationAdapter(StubLlmService(leaked))
+
+        val result = adapter.translate(TranslationRequest(source, "fr", "it"))
+
+        assertTrue(result is TranslationResult.Failure, "A no-text sentinel must be rejected, got: $result")
+    }
+
+    @Test
+    fun `a response carrying a localised refusal is rejected`() {
+        // Measured: `Nessun testo da tradurre è stato fornito.` (it) and
+        // `ไม่มีข้อความต้นฉบับให้แปล` (th) — no English marker to catch them.
+        val source = "Tableau récapitulatif des corrections"
+        val italian = "Nessun testo da tradurre è stato fornito."
+        val thai = "ไม่มีข้อความต้นฉบับให้แปล"
+
+        val italianResult =
+            LlmServiceTranslationAdapter(StubLlmService(italian))
+                .translate(TranslationRequest(source, "fr", "it"))
+        val thaiResult =
+            LlmServiceTranslationAdapter(StubLlmService(thai))
+                .translate(TranslationRequest(source, "fr", "th"))
+
+        assertTrue(italianResult is TranslationResult.Failure, "Italian refusal must be rejected, got: $italianResult")
+        assertTrue(thaiResult is TranslationResult.Failure, "Thai refusal must be rejected, got: $thaiResult")
+    }
+
+    @Test
+    fun `a response leaking chain-of-thought is rejected`() {
+        // Measured on it/0109: the model returned its own correction monologue
+        // before the answer ("Oops I added extra char… Return exactly that.").
+        val source = "La stratégie devient double :"
+        val leaked =
+            "La strategia diventa dopp :  Oops I added extra char. Need exactly one space before colon. " +
+                "So \"La strategia diventa doppia :\" Yes there is a space before colon. " +
+                "Check: \"La strategia diventa doppia :\" -> letters. Return exactly that."
+
+        val adapter = LlmServiceTranslationAdapter(StubLlmService(leaked))
+
+        val result = adapter.translate(TranslationRequest(source, "fr", "it"))
+
+        assertTrue(result is TranslationResult.Failure, "Chain-of-thought leak must be rejected, got: $result")
+    }
+
+    @Test
+    fun `a source that legitimately quotes a refusal is not flagged`() {
+        val source = "L'article cite « Please provide the text you would like me to translate. » comme exemple."
+        val translation = "The article quotes \"Please provide the text you would like me to translate.\" as an example."
+
+        val adapter = LlmServiceTranslationAdapter(StubLlmService(translation))
+
+        val result = adapter.translate(TranslationRequest(source, "fr", "en"))
+
+        assertTrue(result is TranslationResult.Success, "A quoted refusal in the source must pass: $result")
+    }
+
     private class StubLlmService(
         private val response: String,
     ) : bakery.llm.LlmService {
