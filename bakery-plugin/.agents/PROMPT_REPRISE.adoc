@@ -1,9 +1,19 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin
-:session: 297
+:session: 298
 :date: 2026-12-10
-:etat: ✅ S-296 clôturée — dette S-292 soldée (CI `Test`/`Publish website` vertes) ; zéro code.
-:epic_actif: aucun
-:epic_suivant: BKY-NETLIFY US-8 (bloqué token/siteId/accord pilote)
+:etat: ✅ S-297 clôturée — adapter `gemma4` parse-repair opt-in (document 0.0.42), CI verte.
+:epic_actif: DOC-TRANSLATION-PIPELINE (côté orchestration, opt-in)
+:epic_suivant: traduction US-6/7/8 (session dédiée, `ia.parseRepairEnabled=true`) ; BKY-NETLIFY US-8 (bloqué)
+
+== Session 297 (CLÔTURÉE)
+
+* **Adapter `gemma4` parse-repair** : `GemmaParseRepairAdapter` (`ParseRepairPort`
+  sur `LlmService`, JSON strict, fence, garde refus) + `IaConfig.parseRepairEnabled`
+  (défaut off, propagé par `IaConfigResolver`) + câblage
+  `MigrateContentI18nTask`/`ContentTaskRegistrar`. 6 tests fake-LLM.
+* Adopte `workspace-catalog/BOM 0.0.171` (`document-plugin 0.0.42`). CI `Test`
+  verte (`48508377658` rerun). Défaut inchangé : zéro appel LLM.
+  Rapport `.agents/sessions/297-gemma4-parse-repair-adapter.adoc`.
 
 == Session 296 (CLÔTURÉE)
 

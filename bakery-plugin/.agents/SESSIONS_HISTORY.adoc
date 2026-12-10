@@ -1,5 +1,7 @@
 = Historique des Sessions — Bakery Gradle Plugin
 
+  _Derniere mise a jour : 2026-12-10 — Session 297 — **adapter `gemma4` parse-repair (opt-in)** ✅ — `GemmaParseRepairAdapter` (`ParseRepairPort` sur `LlmService`, JSON strict + fence + garde refus), `IaConfig.parseRepairEnabled` (défaut off) + câblage `migrateContentI18n`, 6 tests fake-LLM ; adopte catalogue/BOM `0.0.171` (`document 0.0.42`) ; CI `Test` verte (`48508377658` rerun). Défaut inchangé (zéro appel LLM). Rapport `.agents/sessions/297-gemma4-parse-repair-adapter.adoc`._
+
   _Derniere mise a jour : 2026-12-10 — Session 296 — **dette S-292 soldée** ✅ — CI HEAD (`33cf9e7b`) verte : `Test` `48488410046` (success 7m49s), `Publish website` `48488410139` (success) ; les 6 échecs de `0.0.46` ont disparu avec la série `0.0.47 → 0.0.53`. Aucun code, aucune publication. Rapport `.agents/sessions/296-close-s292-debt.adoc`._
 
   _Derniere mise a jour : 2026-12-10 — Session 295 — **BKY-CONFIG-ROUNDTRIP + BKY-REFUSAL-GUARD** ✅ — `collectSiteConfig` round-trip (`0.0.52`), garde `LlmResponseQuality` (`0.0.53`) ; MEMPHIS `0.0.166`/`0.0.167`, runner `0.0.166`/`0.0.167` ; CI GitHub Actions. Rapport `.agents/sessions/295-site-yml-refusal-guard.adoc`._

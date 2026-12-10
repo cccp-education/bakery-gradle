@@ -1,0 +1,47 @@
+= Session 297 — bakery — adapter `gemma4` parse-repair (opt-in)
+
+:date: 2026-12-10
+:statut: ✅ CLÔTURÉE (CI verte)
+
+== Objet
+
+US-5 (suite) `DOC-TRANSLATION-PIPELINE` : brancher l'adaptateur `gemma4`
+(`ParseRepairPort`) dans l'orchestrateur bakery, en opt-in (défaut désactivé).
+
+== Livré
+
+* `GemmaParseRepairAdapter(LlmService)` : implémente
+  `document.translation.ParseRepairPort`. Construit le prompt strict
+  (`ParseRepairPrompt`), appelle le modèle (`runBlocking`), déroule une éventuelle
+  clôture markdown, rejette blanc/refus (`LlmResponseQuality`) puis décode le JSON
+  (`ParseRepairPrompt.parse`). Le code de `document` reste l'autorité de
+  validation.
+* `IaConfig.parseRepairEnabled` (défaut `false`) + propagation dans
+  `IaConfigResolver` (survit à l'activation du pool `ollama:`).
+* `MigrateContentI18nTask.parseRepairPort` (`@Internal`) passé aux deux
+  `ContentTranslationService` (worker + agrégé).
+* `ContentTaskRegistrar` : construit l'adaptateur **uniquement** si
+  `resolvedIaConfig.parseRepairEnabled` (aucun appel LLM sur le chemin par défaut).
+* Tests `GemmaParseRepairAdapterTest` (fake `FakeLlmService`, 6 cas : JSON,
+  fence, `edits: []`, blanc, exception, JSON malformé) — aucun réseau.
+
+== DAG / dépendances
+
+* Adopte `workspace-catalog/BOM 0.0.171` → `document-plugin 0.0.42` (le `0.0.41`
+  publié ne contenait pas `ParseRepairPort` ; MEMPHIS 376 puis document 305 ont
+  publié `0.0.42`).
+* `BakeryPluginPublicationTest` (catalogue == BOM) verte.
+
+== Preuves
+
+* Compiles `compileKotlin`/`compileTestKotlin` + `ktlintCheck` VERTS contre
+  `document 0.0.42`.
+* CI `Test` verte (run `48508377658`, rerun après un `429` Maven Central
+  transitoire — infra). Aucun code de production modifié hors câblage.
+
+== Note
+
+Le comportement par défaut est **inchangé** (parse lenient, zéro appel LLM). Le
+pilote active la réparation via `bakery { ia { parseRepairEnabled = true } }` (ou
+`site.yml` avec un pool `ollama:`) lors de la campagne de traduction (US-6/7/8,
+session dédiée).
