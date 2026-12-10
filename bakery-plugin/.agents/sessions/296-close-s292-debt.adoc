@@ -1,0 +1,33 @@
+= Session 296 — bakery — clôture de la dette S-292 (CI 0.0.46 rouge)
+
+:date: 2026-12-10
+:statut: ✅ CLÔTURÉE
+
+== Objet
+
+La session 292 avait publié `bakery-plugin 0.0.46` avec une CI **rouge**
+(`46830983300` : 5 UT + 1 BDD échoués — `MigrateContentI18nDeltaFunctionalTest`
+×2, `PlantUmlTranslationChainTest` ×2, `I18nMassMultiLangCucumberTest` ×1).
+Dette ouverte : vérifier si la CI est redevenue verte, et clore la section.
+
+== Vérification
+
+CI GitHub Actions de `bakery-gradle` sur le HEAD (S-295, commit `33cf9e7b`) :
+
+* `Test` — run `48488410046` : **success** (7m49s).
+* `Publish website` — run `48488410139` : **success** (1m8s).
+
+Les 6 échecs de `0.0.46` ne sont plus présents. La version `0.0.46` a été
+remplacée par la série `0.0.47 → 0.0.53` (dont `0.0.50` tests diagramme/modèle,
+`0.0.52` round-trip `site.yml`, `0.0.53` garde de refus). La CI courante est
+verte : la dette S-292 est **soldée**, sans code à corriger.
+
+== Décisions
+
+. Dette S-292 **clôturée** (plus d'action de code).
+. `BKY-NETLIFY` US-8 reste **bloquée** (jeton + `siteId` + accord pilote).
+. Aucune nouvelle traduction déclenchée depuis bakery (pilotée par le site).
+
+== Portée
+
+Gouvernance uniquement. Zéro code modifié, zéro publication, zéro secret.

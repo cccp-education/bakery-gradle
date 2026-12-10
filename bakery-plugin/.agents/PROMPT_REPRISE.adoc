@@ -1,9 +1,16 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin
-:session: 296
+:session: 297
 :date: 2026-12-10
-:etat: ✅ S-295 clôturée — bakery 0.0.52 (round-trip site.yml) + 0.0.53 (garde refus) ; CI GitHub Actions verte.
+:etat: ✅ S-296 clôturée — dette S-292 soldée (CI `Test`/`Publish website` vertes) ; zéro code.
 :epic_actif: aucun
-:epic_suivant: BKY-NETLIFY US-8 (bloqué token/siteId) ; vérifier DETTE S-292
+:epic_suivant: BKY-NETLIFY US-8 (bloqué token/siteId/accord pilote)
+
+== Session 296 (CLÔTURÉE)
+
+* **Dette S-292 soldée** : CI HEAD (`33cf9e7b`) verte — `Test` `48488410046`
+  (success 7m49s), `Publish website` `48488410139` (success). Les 6 échecs de
+  `0.0.46` ont disparu avec la série `0.0.47 → 0.0.53`. Aucun code à corriger.
+  Rapport `.agents/sessions/296-close-s292-debt.adoc`.
 
 == Session 295 (CLÔTURÉE)
 
@@ -20,11 +27,9 @@
 
 == Prochaine session
 
-1. Vérifier la dette S-292 (CI `0.0.46` rouge) : si la CI actuelle est verte,
-   clore la section.
-2. `BKY-NETLIFY` US-8 (dogfooding + release) : bloquée par jeton/siteId/accord
+1. `BKY-NETLIFY` US-8 (dogfooding + release) : bloquée par jeton/siteId/accord
    pilote.
-3. Ne pas relancer de traduction depuis bakery (pilotée par le site).
+2. Ne pas relancer de traduction depuis bakery (pilotée par le site).
 
 == Règles
 
