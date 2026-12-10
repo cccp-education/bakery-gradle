@@ -1,0 +1,49 @@
+= Session 295 — `site.yml` parsable + garde des refus LLM
+
+:date: 2026-12-10
+:statut: CLOTUREE
+:portee: bakery (N2) — config + garde traduction
+
+== Contexte
+
+Reprise cheroliv.com S-105. Deux défauts produits ont été corrigés côté bakery :
+`collectSiteConfig` écrivait un `site.yml` que son propre parseur rejetait, et les
+réponses de refus LLM étaient acceptées comme des traductions.
+
+== Livré
+
+=== BKY-CONFIG-ROUNDTRIP
+
+* Cause : `contracts.i18n.OllamaConfig` expose des getters **dérivés**
+  (`portRange`, `isConfigured`) que Jackson sérialisait ; le re-parse échouait
+  (`Unrecognized field "portRange"`), le site n'avait plus de configuration
+  déployable.
+* Fix : `OllamaConfigYamlMixin` (`@get:JsonIgnore`) enregistré sur le
+  `yamlMapper` de `FileSystemManager` ; test de round-trip
+  `saveConfiguration → read` (ollama avec device key).
+* Release **`bakery-plugin 0.0.52`** (Central `ba4501b1` + Portal), MEMPHIS
+  `0.0.166` (`f083d65a`), runner `0.0.166`. Commit `07a319da`.
+
+=== BKY-REFUSAL-GUARD
+
+* `LlmResponseQuality` (pur) : refus EN (12 regex) + 15 familles localisées +
+  fuite de raisonnement (`Oops I added…`, `think`), **source-aware**.
+* `LlmServiceTranslationAdapter` : un refus devient
+  `TranslationResult.Failure` (jamais écrit) ; `isPromptLeak` conservé.
+* 4 tests RED → GREEN, `ktlintCheck` VERT, suite `test` 2 282 tests
+  (3 échecs de fixtures préexistants, stash-prouvés).
+* Release **`bakery-plugin 0.0.53`** (Central `721e70a0` + Portal), MEMPHIS
+  `0.0.167` (`37cfab05`), runner `0.0.167`. Commit `d9351ccf`.
+
+== Workflow
+
+`foundry/public` : tests + publication via GitHub Actions (pas de tests
+locaux) ; compilation locale (`compileKotlin`/`compileTestKotlin`) et
+`ktlintFormat` (formatage) uniquement.
+
+== Preuves
+
+* Central/Portal : `0.0.52`, `0.0.53` ; propagation repo1 200.
+* Bakery TEST_COVERAGE : 2 tests ajoutés (`ConfigPromptsTest`, leak guard
+  ×4 scénarios).
+* Backlog bakery : section S-105 + `BKY-CONFIG-ROUNDTRIP`/`BKY-REFUSAL-GUARD` ✅.

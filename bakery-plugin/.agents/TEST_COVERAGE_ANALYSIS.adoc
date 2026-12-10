@@ -1,6 +1,8 @@
 = TEST_COVERAGE_ANALYSIS — Bakery Gradle Plugin
 :description: Suivi de la couverture de tests (Kover, JUnit5, Cucumber, fonctionnels)
 
+_Dernière mise à jour : 2026-12-10 — Session 295 — **config + garde refus**. Tests ajoutés : `ConfigPromptsTest.round-trips an ollama section without serialising derived properties` (1 UT) ; `LlmServiceTranslationAdapterLeakGuardTest` +4 scénarios (refus EN, sentinelle no-text, refus localisé it/th, fuite de raisonnement, citation source). Suite locale `test` 2 282 tests (3 échecs de fixtures préexistants, stash-prouvés) ; CI GitHub Actions du commit code (`d9351ccf`) **VERTE** (shard BDD `jbake-core-components` flaky sur le commit docs, rerun). Local = Build, Tests = CI.
+
 _Dernière mise à jour : 2026-12-02 — Session 292 — **release `0.0.46`** : **aucun test créé/modifié/supprimé** (release pins seulement). **CI ROUGE** `46830983300` : 5 UT + 1 BDD échoués (intégration `plantuml-plugin 0.0.19` / marqueur `[en]`). Aucun run local (Local = Build, Tests = CI) ; correction en S-293.
 _Dernière mise à jour : 2026-12-01 — Session 290 — **hygiène backlog**. Aucun test créé/modifié/supprimé (documentation seule). Couverture inchangée. Aucun run local (Local = Build, Tests = CI) ; aucune publication.
 _Dernière mise à jour (antérieure) : 2026-12-01 — Session 289 — **release 0.0.43**. Aucun test métier ajouté/supprimé. Test modifié : `BakeryPluginPublicationTest` (toml local `bakery` réaligné `0.0.42 → 0.0.43`, RED → GREEN) ; `build.gradle.kts` affecte `ScaffoldBakeFunctionalTest` au `functionalTestShardB` (garde de partition). Gates (Local = Build) : compiles 3 source sets + `ktlintCheck` VERTS ; `publishToMavenLocal` VERT. Preuve : CI `Test` `46688661824` VERTE (commit `8c1856b4`) + HTTP 200 Central/Portal.

@@ -2,7 +2,9 @@
 
 _Regles absolues_ : voir `AGENT.adoc` section "Regles Absolues"
 
-_Derniere mise a jour : 2026-12-04 — Session **294** — **BKY-VARIANT-BAKE-DIAGRAMS TERMINÉ 3/3** : `bakeVariants` fidèle (`FaithfulJbakeBake` — moteur JBake isolé, `requires` en String, **un classloader réutilisé** : 21 variantes sans OOM metaspace) + `serve` statique ; `bakery-plugin 0.0.51` (Central `671b1711` + Portal), catalogue/BOM `0.0.159` ; CI `47251600648` **VERTE** ; adoption runner + cheroliv.com. Rapport `.agents/sessions/294-bky-variant-bake-diagrams.adoc`._
+_Derniere mise a jour : 2026-12-10 — Session **295** — **BKY-CONFIG-ROUNDTRIP + BKY-REFUSAL-GUARD** : `collectSiteConfig` round-trip (`0.0.52`), garde `LlmResponseQuality` (`0.0.53`) ; MEMPHIS `0.0.166`/`0.0.167`, runner `0.0.166`/`0.0.167` ; CI GitHub Actions. Rapport `.agents/sessions/295-site-yml-refusal-guard.adoc`._
+
+_Derniere mise a jour (anterieure) : 2026-12-04 — Session **294** — **BKY-VARIANT-BAKE-DIAGRAMS TERMINÉ 3/3** : `bakeVariants` fidèle (`FaithfulJbakeBake` — moteur JBake isolé, `requires` en String, **un classloader réutilisé** : 21 variantes sans OOM metaspace) + `serve` statique ; `bakery-plugin 0.0.51` (Central `671b1711` + Portal), catalogue/BOM `0.0.159` ; CI `47251600648` **VERTE** ; adoption runner + cheroliv.com. Rapport `.agents/sessions/294-bky-variant-bake-diagrams.adoc`._
 
 _Derniere mise a jour (anterieure) : 2026-12-04 — Session **293** — `bakery-plugin 0.0.50` (catalogue/BOM `0.0.158`, document `0.0.36`) **Central + Portal** ; 4 UT réalignés sur `PLT-OUT-3`/`DOC-SOURCE-FALLBACK` ; CI `47232595061` **VERTE** (re-run 429) ; EPIC `BKY-VARIANT-BAKE-DIAGRAMS` cadré. Rapport `.agents/sessions/293-bakery-0.0.50-tests-diagram-model.adoc`._
 

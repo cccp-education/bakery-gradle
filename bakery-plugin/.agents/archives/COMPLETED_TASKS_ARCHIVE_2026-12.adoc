@@ -1,5 +1,20 @@
 = Archive des tâches complétées — Décembre 2026
 
+== Session 295 — 2026-12-10 — `site.yml` parsable + garde des refus
+
+=== Fait
+* `OllamaConfigYamlMixin` : getters dérivés (`portRange`/`isConfigured`) non
+  sérialisés ; test round-trip `saveConfiguration → read`. `0.0.52`
+  (Central `ba4501b1` + Portal), MEMPHIS `0.0.166`, runner `0.0.166`.
+* `LlmResponseQuality` : refus EN + 15 familles localisées + fuite de
+  raisonnement, source-aware ; un refus devient `Failure`. `0.0.53`
+  (Central `721e70a0` + Portal), MEMPHIS `0.0.167`, runner `0.0.167`.
+* CI GitHub Actions ; backlog S-105 (`95a0baa5`). Rapport
+  `.agents/sessions/295-site-yml-refusal-guard.adoc`.
+
+=== Prochaine session
+* Vérifier/clore la dette S-292 ; `BKY-NETLIFY` US-8 (token/siteId).
+
 == Session 294 — 2026-12-04 — BKY-VARIANT-BAKE-DIAGRAMS TERMINÉ (bake variantes fidèle + serve statique)
 
 === Fait
