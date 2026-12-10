@@ -89,7 +89,7 @@ python -m http.server 8000
 npx http-server
 
 # Avec Java 18+
-jwebserver -p 8000 -d ~/workspace/__repositories__/thymeleaf.cheroliv.com/__site__/doc/maquette 
+jwebserver -p 8000 -d ~/workspace/__repositories__/thymeleaf.cccp.education/__site__/doc/maquette 
 ```
 
 ### 3. Ouvrir dans le navigateur
@@ -191,7 +191,7 @@ Ce projet est sous licence MIT. Voir le fichier `LICENSE` pour plus de détails.
 
 **Cheroliv** - Développeur Formateur spécialisé en Ingénierie Pédagogique
 
-- Site web: [https://cheroliv.com](https://cheroliv.com)
+- Site web: [https://cccp.education](https://cccp.education)
 - LinkedIn: [Profil LinkedIn]
 - GitHub: [Profil GitHub]
 
@@ -208,7 +208,7 @@ Les contributions sont les bienvenues ! N'hésitez pas à :
 ## 📞 Support
 
 Pour toute question ou support, contactez-moi via :
-- Email : contact@cheroliv.com
+- Email : contact@cccp.education
 - LinkedIn : [Profil LinkedIn]
 - GitHub Issues : [Lien vers les issues]
 

@@ -150,18 +150,18 @@ class GitServiceTest {
                             credentials = RepositoryCredentials("user", "token"),
                         ),
                     branch = "main",
-                    message = "deploy: cheroliv.com",
+                    message = "deploy: cccp.education",
                 )
 
             val revCommit = GitService.initAddCommit(repoDir, config, logger)
 
-            assertThat(revCommit.shortMessage).isEqualTo("deploy: cheroliv.com")
+            assertThat(revCommit.shortMessage).isEqualTo("deploy: cccp.education")
             assertThat(repoDir.resolve("index.html")).exists()
 
             val git = Git.open(repoDir)
             val log = git.log().call().toList()
             assertThat(log).hasSize(1)
-            assertThat(log[0].fullMessage).contains("deploy: cheroliv.com")
+            assertThat(log[0].fullMessage).contains("deploy: cccp.education")
             git.close()
         }
 

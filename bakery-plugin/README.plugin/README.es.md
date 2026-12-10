@@ -174,7 +174,7 @@ Todos los EPICs cerrados (ver `bakery-plugin/.agents/INDEX.adoc`):
 - **BKY-COV-2** (microfisuras DeployProfileTask/ProfilePublisher/BakeryPlugin/ToolsKt) — ✅
 - **BKY-I18N** (10 idiomas, 23/23 pts) — ✅
 - **BKY-I18N-MIG** (`migrateToI18n`, 16/16 pts) — ✅
-- **BKY-I18N-PROD-MIG / -VAL / -GEN** (migración real magic-stick, cccp.education, cheroliv.com) — ✅
+- **BKY-I18N-PROD-MIG / -VAL / -GEN** (migración real magic-stick, cccp.education, cccp.education) — ✅
 - **BKY-I18N-DELTA** (Ley de la Economía de la Tinta, 3/3 pts) — ✅
 - **BKY-CR-V5** (60 code smells) — ✅
 - **BKY-CR-V6** (3 duplicaciones estructurales, 8/8 pts) — ✅

@@ -125,7 +125,7 @@ class ContentI18nParallelismFunctionalTest {
             bake:
               srcPath: "jbake"
               destDirPath: "bake"
-              cname: "cheroliv.com"
+              cname: "cccp.education"
             """.trimIndent(),
         )
 

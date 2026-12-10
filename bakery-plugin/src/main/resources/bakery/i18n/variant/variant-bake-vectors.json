@@ -1,5 +1,5 @@
 {
-  "description": "BKY-VARIANT-UNIFY — shared i18n-variant deployability vectors. Single source of truth for the rule that decides whether an i18n/{lang} variant is structurally bakeable. Replayed by bakery.i18n.variant.VariantDeployability (plugin) and by com.cheroliv.deploy.VariantDeployability (cheroliv.com site host). Both hosts MUST produce these exact expectations. Do not fork.",
+  "description": "BKY-VARIANT-UNIFY — shared i18n-variant deployability vectors. Single source of truth for the rule that decides whether an i18n/{lang} variant is structurally bakeable. Replayed by bakery.i18n.variant.VariantDeployability (plugin) and by com.cheroliv.deploy.VariantDeployability (cccp.education site host). Both hosts MUST produce these exact expectations. Do not fork.",
   "version": 1,
   "templateExtensions": ["thyme", "ftl", "html"],
   "vectors": [

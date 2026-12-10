@@ -173,7 +173,7 @@ displayName "Bakery Plugin"、标签 `[jbake, static-site-generator, blog, jgit,
 - **BKY-COV-2**（微裂纹 DeployProfileTask/ProfilePublisher/BakeryPlugin/ToolsKt）—— ✅
 - **BKY-I18N**（10 种语言，23/23 pts）—— ✅
 - **BKY-I18N-MIG**（`migrateToI18n`，16/16 pts）—— ✅
-- **BKY-I18N-PROD-MIG / -VAL / -GEN**（真实迁移 magic-stick、cccp.education、cheroliv.com）—— ✅
+- **BKY-I18N-PROD-MIG / -VAL / -GEN**（真实迁移 magic-stick、cccp.education、cccp.education）—— ✅
 - **BKY-I18N-DELTA**（墨水经济法则，3/3 pts）—— ✅
 - **BKY-CR-V5**（60 处代码异味）—— ✅
 - **BKY-CR-V6**（3 处结构重复，8/8 pts）—— ✅

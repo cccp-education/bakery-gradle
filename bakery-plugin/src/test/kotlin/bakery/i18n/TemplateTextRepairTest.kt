@@ -13,7 +13,7 @@ import kotlin.test.assertTrue
  *
  * S-050 repaired the attributes of a preserved variant. The same blind spot
  * remained for the visible text: `TemplateTranslationPlanner` decides *whole
- * files*, so a variant translated before the body was handled (the cheroliv.com
+ * files*, so a variant translated before the body was handled (the cccp.education
  * `es`/`ar`/`pt`/`ru`/`ur` contact form: translated `placeholder` but still
  * French `Contact`, `Envoyer le Message`, `Prêt à démarrer…`) differs from the
  * reference and is preserved forever while its prose stays French.

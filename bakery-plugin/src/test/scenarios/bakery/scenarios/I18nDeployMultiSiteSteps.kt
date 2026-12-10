@@ -21,7 +21,7 @@ import java.nio.file.Files
  * EPIC BKY-I18N-DEPLOY — US DEPLOY-7.
  *
  * BDD step definitions for the multi-site i18n deploy pipeline generalization.
- * Exercises the pipeline across 3 sites (cheroliv.com, cccp.education,
+ * Exercises the pipeline across 3 sites (cccp.education, cccp.education,
  * magic-stick) × 9 non-French supported languages, plus the [SiteTranslationPlan]
  * domain concept that drives the matrix.
  *
@@ -33,7 +33,7 @@ import java.nio.file.Files
 class I18nDeployMultiSiteSteps {
     private val supportedLanguages = listOf("fr", "ar", "bn", "en", "es", "hi", "pt", "ru", "ur", "zh")
     private val defaultLanguage = "fr"
-    private val siteNames = listOf("cheroliv.com", "cccp.education", "magic-stick")
+    private val siteNames = listOf("cccp.education", "cccp.education", "magic-stick")
 
     private lateinit var fixtureRoot: File
     private lateinit var fakeTranslator: TranslationService

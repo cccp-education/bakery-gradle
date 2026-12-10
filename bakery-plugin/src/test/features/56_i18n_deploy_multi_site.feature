@@ -12,7 +12,7 @@ Feature: i18n deploy multi-site — 8 sites generalization
 
   The fixture reuses the 3 articles from `cheroliv-com-i18n-deploy` (covering
   the 3 PlantUml strategies) and copies them under 3 site directories
-  (cheroliv.com, cccp.education, magic-stick) to simulate the 8-site
+  (cccp.education, cccp.education, magic-stick) to simulate the 8-site
   generalization with a representative 3-site sample.
 
   Background:
@@ -55,7 +55,7 @@ Feature: i18n deploy multi-site — 8 sites generalization
     And each site "en" article "vocabulaire-technique.adoc" should contain "PDCA"
 
   Scenario: SiteTranslationPlan computes missing languages per site
-    Given a SiteTranslationPlan for site "cheroliv.com" with source "fr" and targets "en,ar,zh,es"
+    Given a SiteTranslationPlan for site "cccp.education" with source "fr" and targets "en,ar,zh,es"
     When existing languages "en,zh" are already translated
     Then the plan missing languages should be "ar,es"
     And the plan should not be complete

@@ -83,16 +83,16 @@ test('a bare bundle path is normalised to a dynamic import specifier', () => {
 
 test('the import URL is resolved against the document, not the script', () => {
     assert.equal(
-        search.resolveImportUrl('pagefind/pagefind.js', 'https://cheroliv.com/'),
-        'https://cheroliv.com/pagefind/pagefind.js',
+        search.resolveImportUrl('pagefind/pagefind.js', 'https://cccp.education/'),
+        'https://cccp.education/pagefind/pagefind.js',
     );
     assert.equal(
-        search.resolveImportUrl('../pagefind/pagefind.js', 'https://cheroliv.com/en/'),
-        'https://cheroliv.com/pagefind/pagefind.js',
+        search.resolveImportUrl('../pagefind/pagefind.js', 'https://cccp.education/en/'),
+        'https://cccp.education/pagefind/pagefind.js',
     );
     assert.equal(
-        search.resolveImportUrl('../../pagefind/pagefind.js', 'https://cheroliv.com/en/blog/post.html'),
-        'https://cheroliv.com/pagefind/pagefind.js',
+        search.resolveImportUrl('../../pagefind/pagefind.js', 'https://cccp.education/en/blog/post.html'),
+        'https://cccp.education/pagefind/pagefind.js',
     );
 });
 

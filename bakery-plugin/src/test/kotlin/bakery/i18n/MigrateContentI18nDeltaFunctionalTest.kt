@@ -481,7 +481,7 @@ Second paragraph.
     /**
      * CHE-DIAGRAM D2 / GBL-010 branche B — the `[plantuml]` leaf can be routed to
      * a dedicated model while the prose keeps the content model. This is the
-     * cross-borough capability the cheroliv.com diagram *correction* re-run needs
+     * cross-borough capability the cccp.education diagram *correction* re-run needs
      * (prose `nemotron`, diagrams `deepseek`).
      */
     @Nested

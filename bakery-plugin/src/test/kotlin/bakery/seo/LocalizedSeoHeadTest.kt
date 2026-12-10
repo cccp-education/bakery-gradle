@@ -116,7 +116,7 @@ class LocalizedSeoHeadTest {
     }
 
     private companion object {
-        /** The real cheroliv.com head shape (S-263 measurement). */
+        /** The real cccp.education head shape (S-263 measurement). */
         val HEADER =
             """
             <html xmlns:th="http://www.thymeleaf.org" lang="en">

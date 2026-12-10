@@ -14,13 +14,13 @@ import java.util.Properties
  * EN translations, and persists the result into
  * `src/test/resources/i18n-fixtures/{site}/post-migration/`.
  *
- * Snapshots regenerated S222 (cheroliv.com contact.thyme drift — subject field
- * removed real-side S-031). Regenerated again S-044 (cheroliv.com 22-language
+ * Snapshots regenerated S222 (cccp.education contact.thyme drift — subject field
+ * removed real-side S-031). Regenerated again S-044 (cccp.education 22-language
  * switcher refactor — menu.thyme now carries the 22 data-lang entries).
  * Regenerated S-238 (BKY-LANG-NAV-8 — cccp.education / magic-stick menu.thyme
  * now carries the empty `lang-switcher-container` so `injectLangSwitch` can
  * fill it; the empty container adds no key).
- * Regenerated S-241 (FLAKY-5 — cheroliv.com chrome natively FR S-053/S-055,
+ * Regenerated S-241 (FLAKY-5 — cccp.education chrome natively FR S-053/S-055,
  * menu.thyme re-keyed: 17 flag keys menu.16-32 added, footer renumbered).
  * This test is now @Disabled.
  * To regenerate: remove @Disabled, run, re-validate with
@@ -28,7 +28,7 @@ import java.util.Properties
  *
  * DO NOT MODIFY — snapshots freeze the expected result.
  */
-@Disabled("Golden masters regenerated S241 (FLAKY-5 — cheroliv.com chrome FR drift). Regenerate only if migration changes.")
+@Disabled("Golden masters regenerated S241 (FLAKY-5 — cccp.education chrome FR drift). Regenerate only if migration changes.")
 class PostMigrationSnapshotGenerator {
     private val service = I18nMigrationService()
 

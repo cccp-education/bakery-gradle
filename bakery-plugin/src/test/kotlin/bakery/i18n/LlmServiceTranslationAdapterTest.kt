@@ -61,7 +61,7 @@ class LlmServiceTranslationAdapterTest {
     @Test
     fun `the translation prompt never injects the JBake reference document`() {
         // CHE-I18N-QUALITY D1 — the S-186 DocKnowledgeBase injection corrupted
-        // real cheroliv.com translations: the model pasted reference sections
+        // real cccp.education translations: the model pasted reference sections
         // (`### Gradle Integration …`) inside translated paragraphs. A pure
         // translation prompt must carry only the instruction and the source text.
         val captured = CapturingLlmService()

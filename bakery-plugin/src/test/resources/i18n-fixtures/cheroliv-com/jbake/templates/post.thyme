@@ -17,8 +17,8 @@
                       "description": /*[[${#strings.defaultString(content.description, #strings.defaultString(content.summary, content.title))}]]*/ '',
                       "datePublished": /*[[${#dates.format(content.date, 'yyyy-MM-dd')}]]*/ '',
                       "dateModified": /*[[${content['last-update-date'] != null ? content['last-update-date'] : #dates.format(content.date, 'yyyy-MM-dd')}]]*/ '',
-                      "author": { "@type": "Person", "@id": "https://cheroliv.com/#person", "name": "Cheroliv", "url": "https://cheroliv.com/" },
-                      "publisher": { "@type": "Person", "@id": "https://cheroliv.com/#person", "name": "Cheroliv" },
+                      "author": { "@type": "Person", "@id": "https://cccp.education/#person", "name": "Cheroliv", "url": "https://cccp.education/" },
+                      "publisher": { "@type": "Person", "@id": "https://cccp.education/#person", "name": "Cheroliv" },
                       "url": /*[[${config.site_host + content.uri}]]*/ '',
                       "inLanguage": "fr"
                     },

@@ -83,8 +83,8 @@ class CherolivComI18nMigrationIntegrationTest {
         val siteDir = copyFixtureToTemp(tempDir)
         val allValues = collectAllExtractedValues(siteDir)
         assertFalse(
-            allValues.any { it.contains("cheroliv.com", ignoreCase = true) },
-            "Le nom propre 'cheroliv.com' ne doit pas être extrait",
+            allValues.any { it.contains("cccp.education", ignoreCase = true) },
+            "Le nom propre 'cccp.education' ne doit pas être extrait",
         )
         assertFalse(
             allValues.any { it.contains("Olivier Chéron", ignoreCase = true) },

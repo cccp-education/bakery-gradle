@@ -59,13 +59,13 @@ pushPage:
   from: "bake"
   to: "cvs"
   repo:
-    name: "thymeleaf.cheroliv.com"
+    name: "thymeleaf.cccp.education"
     repository: "https://github.com/pages-content/bakery.git"
     credentials:
       username: "username"
       password: "passwordpasswordpasswordpasswordpassword"
   branch: "main"
-  message: "thymeleaf.cheroliv.com"
+  message: "thymeleaf.cccp.education"
 pushMaquette:
   from: "maquette"
   to: "cvs"

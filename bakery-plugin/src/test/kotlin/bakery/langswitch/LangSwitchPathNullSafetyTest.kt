@@ -16,7 +16,7 @@ import org.thymeleaf.templateresolver.StringTemplateResolver
  * symbolic hosts of the single rule — [LangSwitchPath.thymeleafHref] (NAV-2)
  * and [LangSwitchPath.thymeleafEachHref] (NAV-4) — must therefore degrade to
  * the target language index instead of throwing, exactly like the site-side fix
- * discovered and proven on cheroliv.com (S-235, NAV-6).
+ * discovered and proven on cccp.education (S-235, NAV-6).
  *
  * Evaluated through the real `TemplateEngine`: the bug is a runtime evaluation
  * failure (`lastIndexOf` target is null), not a shape assertion.

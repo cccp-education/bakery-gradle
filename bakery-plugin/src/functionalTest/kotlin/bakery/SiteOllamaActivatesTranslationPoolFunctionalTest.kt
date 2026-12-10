@@ -111,7 +111,7 @@ class SiteOllamaActivatesTranslationPoolFunctionalTest {
                 "bake:",
                 "  srcPath: \"jbake\"",
                 "  destDirPath: \"bake\"",
-                "  cname: \"cheroliv.com\"",
+                "  cname: \"cccp.education\"",
             ) + ollamaLines
 
         projectDir.resolve("site.yml").writeText(siteYml.joinToString("\n", postfix = "\n"))

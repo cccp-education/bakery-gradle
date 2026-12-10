@@ -9,7 +9,7 @@ import java.io.File
 /**
  * EPIC BKY-I18N-DEPLOY — US DEPLOY-5.
  *
- * Dry-run dogfooding FT on a representative sample of cheroliv.com (3
+ * Dry-run dogfooding FT on a representative sample of cccp.education (3
  * JBake-native articles: simple, with PlantUML, with source code). Validates
  * that `migrateContentI18n` parses all articles without crash and writes
  * nothing in dry-run mode (Ink Economy Law — the LLM is never invoked until
@@ -140,7 +140,7 @@ class CherolivComDogfoodingDryRunFunctionalTest {
             bake:
               srcPath: "jbake"
               destDirPath: "bake"
-              cname: "cheroliv.com"
+              cname: "cccp.education"
             """.trimIndent(),
         )
 

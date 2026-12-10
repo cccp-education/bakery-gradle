@@ -174,7 +174,7 @@ displayName "Bakery Plugin", теги `[jbake, static-site-generator, blog, jgit
 - **BKY-COV-2** (микротрещины DeployProfileTask/ProfilePublisher/BakeryPlugin/ToolsKt) — ✅
 - **BKY-I18N** (10 языков, 23/23 pts) — ✅
 - **BKY-I18N-MIG** (`migrateToI18n`, 16/16 pts) — ✅
-- **BKY-I18N-PROD-MIG / -VAL / -GEN** (реальная миграция magic-stick, cccp.education, cheroliv.com) — ✅
+- **BKY-I18N-PROD-MIG / -VAL / -GEN** (реальная миграция magic-stick, cccp.education, cccp.education) — ✅
 - **BKY-I18N-DELTA** (Закон Экономии Чернил, 3/3 pts) — ✅
 - **BKY-CR-V5** (60 code smells) — ✅
 - **BKY-CR-V6** (3 структурных дубликата, 8/8 pts) — ✅

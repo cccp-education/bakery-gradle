@@ -12,7 +12,7 @@ import kotlin.test.assertFailsWith
  * a language still needs it translated.
  *
  * The historical behaviour skipped a whole language as soon as its `templates/`
- * directory existed: the eight cheroliv.com variants that carry seven templates
+ * directory existed: the eight cccp.education variants that carry seven templates
  * byte-identical to the French reference could never converge. Ink Economy: only
  * a missing or still-French template is sent to the model; a translated copy is
  * preserved.

@@ -3,7 +3,7 @@ Feature: AsciiDoc parser supports JBake native format
 
   The AsciiDoc parser must handle both pivot format (title=.../~~~~~~)
   and JBake native AsciiDoc format (= Title / @Author / :jbake-*: attributes).
-  cheroliv.com blog articles use the JBake native format.
+  cccp.education blog articles use the JBake native format.
 
   Scenario: JBake native header is parsed into frontmatter
     Given a JBake native AsciiDoc document with title and jbake attributes

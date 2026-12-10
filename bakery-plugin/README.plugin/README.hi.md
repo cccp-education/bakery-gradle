@@ -173,7 +173,7 @@ displayName "Bakery Plugin", टैग `[jbake, static-site-generator, blog, jgi
 - **BKY-COV-2** (माइक्रोफिशर DeployProfileTask/ProfilePublisher/BakeryPlugin/ToolsKt) — ✅
 - **BKY-I18N** (10 भाषाएँ, 23/23 pts) — ✅
 - **BKY-I18N-MIG** (`migrateToI18n`, 16/16 pts) — ✅
-- **BKY-I18N-PROD-MIG / -VAL / -GEN** (वास्तविक माइग्रेशन magic-stick, cccp.education, cheroliv.com) — ✅
+- **BKY-I18N-PROD-MIG / -VAL / -GEN** (वास्तविक माइग्रेशन magic-stick, cccp.education, cccp.education) — ✅
 - **BKY-I18N-DELTA** (स्याही अर्थव्यवस्था का नियम, 3/3 pts) — ✅
 - **BKY-CR-V5** (60 कोड स्मेल) — ✅
 - **BKY-CR-V6** (3 संरचनात्मक दोहराव, 8/8 pts) — ✅

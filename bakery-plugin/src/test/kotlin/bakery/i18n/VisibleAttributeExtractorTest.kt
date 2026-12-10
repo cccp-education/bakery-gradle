@@ -83,7 +83,7 @@ class VisibleAttributeExtractorTest {
 
     @Test
     fun `a url valued attribute is never extracted`() {
-        val template = """<link rel="alternate" hreflang="en" href="https://cheroliv.com/en/"/>"""
+        val template = """<link rel="alternate" hreflang="en" href="https://cccp.education/en/"/>"""
 
         val segments = VisibleAttributeExtractor.extract(template)
 

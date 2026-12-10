@@ -60,7 +60,7 @@ class TemplateStructureGuardTest {
 
     @Test
     fun `a tag that legitimately opens on one line and closes later passes`() {
-        // S-250 — the real cheroliv.com corpus carries multi-line tags
+        // S-250 — the real cccp.education corpus carries multi-line tags
         // (`header.thyme` `th:block th:with="…`, `menu.thyme`, `index.thyme`).
         // The old line-local rule rejected 13 of the 20 reference templates and
         // blocked id/ko/sr/fa translation. The skeleton must be tracked across

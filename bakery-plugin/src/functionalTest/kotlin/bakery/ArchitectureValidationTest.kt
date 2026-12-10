@@ -115,7 +115,7 @@ class ArchitectureValidationTest {
                 .writeText("body { color: black; }")
             jbakeDir.resolve("jbake.properties").writeText(
                 """
-                site.host=https://un-site-test.cheroliv.com/
+                site.host=https://un-site-test.cccp.education/
                 render.archive=true
                 render.index=true
                 render.tags=true
@@ -158,7 +158,7 @@ class ArchitectureValidationTest {
                 bake:
                   srcPath: "jbake"
                   destDirPath: "bake"
-                  cname: "un-site-test.cheroliv.com"
+                  cname: "un-site-test.cccp.education"
                 pushPage:
                   from: "bake"
                   to: "cvs"

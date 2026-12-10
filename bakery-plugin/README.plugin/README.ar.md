@@ -174,7 +174,7 @@ displayName "Bakery Plugin", الوسوم `[jbake, static-site-generator, blog, 
 - **BKY-COV-2** (شقوق دقيقة DeployProfileTask/ProfilePublisher/BakeryPlugin/ToolsKt) — ✅
 - **BKY-I18N** (10 لغات, 23/23 pts) — ✅
 - **BKY-I18N-MIG** (`migrateToI18n`, 16/16 pts) — ✅
-- **BKY-I18N-PROD-MIG / -VAL / -GEN** (ترحيل حقيقي magic-stick, cccp.education, cheroliv.com) — ✅
+- **BKY-I18N-PROD-MIG / -VAL / -GEN** (ترحيل حقيقي magic-stick, cccp.education, cccp.education) — ✅
 - **BKY-I18N-DELTA** (قانون اقتصاد الحبر, 3/3 pts) — ✅
 - **BKY-CR-V5** (60 code smells) — ✅
 - **BKY-CR-V6** (3 تكرارات هيكلية, 8/8 pts) — ✅

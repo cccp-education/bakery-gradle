@@ -10,7 +10,7 @@ import java.io.File
  * EPIC BKY-I18N-DEPLOY — US DEPLOY-0.
  *
  * Smoke test du dry-run `migrateContentI18n` sur un mini-site JBake natif
- * représentatif de cheroliv.com (3 articles : simple, avec PlantUML, avec
+ * représentatif de cccp.education (3 articles : simple, avec PlantUML, avec
  * source code). Valide que le pipeline parse les 108 articles sans crash,
  * zéro écriture en mode dry-run.
  *
@@ -256,7 +256,7 @@ class MigrateContentI18nDeploySmokeFunctionalTest {
             bake:
               srcPath: "jbake"
               destDirPath: "bake"
-              cname: "cheroliv.com"
+              cname: "cccp.education"
             """.trimIndent(),
         )
 

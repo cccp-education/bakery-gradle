@@ -33,7 +33,7 @@ class FixtureAlignmentAuditorTest {
 
     @Test
     fun `cheroliv-com fixture is aligned with real cheroliv-com site`() {
-        val report = audit("i18n-fixtures/cheroliv-com/jbake/templates", "cheroliv.com")
+        val report = audit("i18n-fixtures/cheroliv-com/jbake/templates", "cccp.education")
 
         assertTrue(report.isAligned, buildAlignmentMessage(report))
     }

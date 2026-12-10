@@ -173,7 +173,7 @@ displayName "Bakery Plugin", ট্যাগ `[jbake, static-site-generator, blo
 - **BKY-COV-2** (মাইক্রোফিশার DeployProfileTask/ProfilePublisher/BakeryPlugin/ToolsKt) — ✅
 - **BKY-I18N** (10 ভাষা, 23/23 pts) — ✅
 - **BKY-I18N-MIG** (`migrateToI18n`, 16/16 pts) — ✅
-- **BKY-I18N-PROD-MIG / -VAL / -GEN** (বাস্তব মাইগ্রেশন magic-stick, cccp.education, cheroliv.com) — ✅
+- **BKY-I18N-PROD-MIG / -VAL / -GEN** (বাস্তব মাইগ্রেশন magic-stick, cccp.education, cccp.education) — ✅
 - **BKY-I18N-DELTA** (কালি অর্থনীতির সূত্র, 3/3 pts) — ✅
 - **BKY-CR-V5** (60 code smells) — ✅
 - **BKY-CR-V6** (3 টি কাঠামোগত পুনরাবৃত্তি, 8/8 pts) — ✅

@@ -9,7 +9,7 @@ import java.io.File
 /**
  * CHE-I18N-22 US-4 — the CLI can exclude content subtrees from translation.
  *
- * The cheroliv.com corpus carries 72 draft articles under `content/draft/` that
+ * The cccp.education corpus carries 72 draft articles under `content/draft/` that
  * are never deployed (the published variant has no `draft/`). Translating them
  * burns 39% of the metered LLM budget for nothing — the Ink Economy Law applied
  * to *what* is sent. The reference variant already excludes `draft`; this option
@@ -61,7 +61,7 @@ class ContentI18nExcludePathsFunctionalTest {
             bake:
               srcPath: "jbake"
               destDirPath: "bake"
-              cname: "cheroliv.com"
+              cname: "cccp.education"
             """.trimIndent(),
         )
 

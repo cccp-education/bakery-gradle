@@ -12,7 +12,7 @@ import java.io.File
  * BKY-VARIANT-UNIFY — the anti split-brain guard for the i18n-variant rule.
  *
  * Every vector of the shared fixture [variant-bake-vectors.json] is replayed
- * against [VariantDeployability.undeployableTemplates]. The cheroliv.com site
+ * against [VariantDeployability.undeployableTemplates]. The cccp.education site
  * host replays the *same* file: one spec, two hosts, shared vectors. A
  * divergence between the hosts turns this fixture red on one side.
  */

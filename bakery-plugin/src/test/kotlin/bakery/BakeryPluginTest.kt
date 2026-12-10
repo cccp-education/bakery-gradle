@@ -141,8 +141,8 @@ class BakeryPluginTest {
                 .describedAs("SiteConfiguration.pushPage.to should be 'cvs'")
                 .isEqualTo("cvs")
             assertThat(config.pushPage.repo.name)
-                .describedAs("SiteConfiguration.pushPage.repo.name should be 'thymeleaf.cheroliv.com'")
-                .isEqualTo("thymeleaf.cheroliv.com")
+                .describedAs("SiteConfiguration.pushPage.repo.name should be 'thymeleaf.cccp.education'")
+                .isEqualTo("thymeleaf.cccp.education")
             assertThat(config.pushPage.repo.repository)
                 .describedAs("SiteConfiguration.pushPage.repo.repository should be 'https://github.com/pages-content/bakery.git'")
                 .isEqualTo("https://github.com/pages-content/bakery.git")
@@ -156,8 +156,8 @@ class BakeryPluginTest {
                 .describedAs("SiteConfiguration.pushPage.branch should be 'main'")
                 .isEqualTo("main")
             assertThat(config.pushPage.message)
-                .describedAs("SiteConfiguration.pushPage.message should be 'thymeleaf.cheroliv.com'")
-                .isEqualTo("thymeleaf.cheroliv.com")
+                .describedAs("SiteConfiguration.pushPage.message should be 'thymeleaf.cccp.education'")
+                .isEqualTo("thymeleaf.cccp.education")
         }
 
         @Test
@@ -445,7 +445,7 @@ class BakeryPluginTest {
 
         @Test
         fun `createCnameFile should create CNAME file with correct content when cname is provided`() {
-            val cnameValue = "test.cheroliv.com"
+            val cnameValue = "test.cccp.education"
             val siteConfiguration = createFakeSiteConfiguration(cnameValue)
             project.layout.buildDirectory
                 .get()
@@ -476,7 +476,7 @@ class BakeryPluginTest {
                     resolve("CNAME")
                         .readText(UTF_8)
                         .run(::assertThat)
-                        .describedAs("CNAME file should contain 'test.cheroliv.com'")
+                        .describedAs("CNAME file should contain 'test.cccp.education'")
                         .contains(cnameValue)
                 }
             siteConfiguration.createCnameFile(project)
@@ -533,7 +533,7 @@ class BakeryPluginTest {
 
         @Test
         fun `createCnameFile should overwrite existing CNAME file`() {
-            val siteConfiguration = createFakeSiteConfiguration("new.cheroliv.com")
+            val siteConfiguration = createFakeSiteConfiguration("new.cccp.education")
             project.layout.buildDirectory
                 .get()
                 .asFile
@@ -545,17 +545,17 @@ class BakeryPluginTest {
                     ).get()
                     .asFile
             cnameFile.parentFile.mkdirs()
-            cnameFile.writeText("old.cheroliv.com", UTF_8)
+            cnameFile.writeText("old.cccp.education", UTF_8)
 
             siteConfiguration.createCnameFile(project)
 
             assertThat(cnameFile).exists().isFile
-            assertThat(cnameFile.readText(UTF_8)).isEqualTo("new.cheroliv.com")
+            assertThat(cnameFile.readText(UTF_8)).isEqualTo("new.cccp.education")
         }
 
         @Test
         fun `createCnameFile should replace existing CNAME directory`() {
-            val siteConfiguration = createFakeSiteConfiguration("another.cheroliv.com")
+            val siteConfiguration = createFakeSiteConfiguration("another.cccp.education")
             project.layout.buildDirectory
                 .get()
                 .asFile
@@ -573,7 +573,7 @@ class BakeryPluginTest {
             siteConfiguration.createCnameFile(project)
 
             assertThat(cnameFile).exists().isFile
-            assertThat(cnameFile.readText(UTF_8)).isEqualTo("another.cheroliv.com")
+            assertThat(cnameFile.readText(UTF_8)).isEqualTo("another.cccp.education")
         }
     }
 

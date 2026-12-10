@@ -10,7 +10,7 @@ import kotlin.test.assertTrue
  * CHE-I18N-22 US-4 — the content migration must honour `excludePaths` on the
  * AsciiDoc set and must actually translate in parallel.
  *
- * Two real defects measured on the cheroliv.com corpus:
+ * Two real defects measured on the cccp.education corpus:
  *
  *  1. `excludePaths` was only applied to the non-adoc copy loop. The delta still
  *     contained the 72 draft articles (39% of the metered budget) — the exclusion

@@ -93,17 +93,17 @@
       "@graph": [
         {
           "@type": "WebSite",
-          "@id": "https://cheroliv.com/#website",
-          "url": "https://cheroliv.com/",
+          "@id": "https://cccp.education/#website",
+          "url": "https://cccp.education/",
           "name": "Cheroliv - Développeur Formateur | Ingénierie Pédagogique",
           "inLanguage": "fr",
-          "publisher": { "@id": "https://cheroliv.com/#person" }
+          "publisher": { "@id": "https://cccp.education/#person" }
         },
         {
           "@type": "Person",
-          "@id": "https://cheroliv.com/#person",
+          "@id": "https://cccp.education/#person",
           "name": "Cheroliv",
-          "url": "https://cheroliv.com/",
+          "url": "https://cccp.education/",
           "jobTitle": "Développeur Formateur | Ingénierie Pédagogique",
           "sameAs": [ "https://github.com/cheroliv" ]
         }

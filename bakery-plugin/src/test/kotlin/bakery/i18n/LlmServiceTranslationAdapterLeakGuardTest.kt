@@ -8,7 +8,7 @@ import kotlin.test.assertTrue
 /**
  * CHE-I18N-22 US-4 — prompt-leak guard on the bakery translation adapter.
  *
- * Observed on the real cheroliv.com run (nemotron-3-super:cloud): the model
+ * Observed on the real cccp.education run (nemotron-3-super:cloud): the model
  * occasionally echoed the *instruction block* as its answer (the "You are a
  * professional translator … Output only the translated text" preamble, followed
  * by the injected JBake reference). The adapter accepted it as a translation and
@@ -140,7 +140,7 @@ class LlmServiceTranslationAdapterLeakGuardTest {
 
     @Test
     fun `a translation embedding a reference fragment is rejected`() {
-        // CHE-I18N-QUALITY D2 — measured on the real cheroliv.com corpus: the
+        // CHE-I18N-QUALITY D2 — measured on the real cccp.education corpus: the
         // model accepted a fragment translation then pasted a reference section
         // in the middle of a paragraph. The guard only tested response-level
         // leaks, so the hybrid was written and frozen by block checksums.
