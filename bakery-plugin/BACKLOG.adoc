@@ -5,6 +5,41 @@
 :icons: font
 :sectnums:
 
+== ✅ S-105 — `site.yml` parsable + garde des refus LLM (2026-12-10)
+
+*Contexte* : reprise cheroliv.com S-105. Deux défauts produits ont été corrigés
+côté bakery ; la publication passe par le workflow GitHub Actions (tests +
+Maven Central / Plugin Portal), pas par des tests locaux (`foundry/public`).
+
+[cols="1,4,1,2", options="header"]
+|===
+| US | Description | Pts | Statut
+
+| BKY-CONFIG-ROUNDTRIP
+| `collectSiteConfig` écrivait les getters **dérivés** `portRange`/`isConfigured`
+  de `contracts.i18n.OllamaConfig` (`Unrecognized field "portRange"` au re-parse).
+  Fix : mixin YAML `OllamaConfigYamlMixin` (`@get:JsonIgnore`) + test de
+  round-trip `saveConfiguration → read`. Release **`0.0.52`** (Central
+  `ba4501b1` + Portal), MEMPHIS `0.0.166`, runner `0.0.166`. Commit `07a319da`.
+| 2
+| ✅ S-105
+
+| BKY-REFUSAL-GUARD
+| `LlmResponseQuality` : un refus EN / 15 familles localisées / fuite de
+  raisonnement (`Oops I added…`, `thinking`) est une **`TranslationResult.Failure`**,
+  jamais une traduction écrite ; marqueurs **source-aware** (une citation dans la
+  source reste valide). `LlmServiceTranslationAdapter` câblé ; 4 tests
+  RED→GREEN, `ktlintCheck` VERT. Release **`0.0.53`** (Central `721e70a0` +
+  Portal), MEMPHIS `0.0.167`, runner `0.0.167`. Commit `d9351ccf`.
+| 3
+| ✅ S-105
+|===
+
+*Décision* : conserver le runner **N3** comme orchestration unique ; le site
+consomme `bakery 0.0.53` via le runner (résolution vérifiée).
+*Preuves* : CI GitHub Actions sur `main` (tests + `publishPlugins`/Central) ;
+propagation repo1 200.
+
 == ✅ EPIC BKY-VARIANT-BAKE-DIAGRAMS — `bakeVariants`/`serve` fidèles aux diagrammes (TERMINÉ S-294, 2026-12-04)
 
 *Constat (cheroliv.com, S-096)* : `BakeVariantsTask` et `ServeTask` lancent
