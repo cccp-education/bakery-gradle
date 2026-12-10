@@ -43,6 +43,9 @@ object IaConfigResolver {
             // a `-PllmPlantumlModel` override would be silently dropped whenever
             // the site declares an `ollama:` section.
             plantumlModelName = dsl.plantumlModelName,
+            // The assisted parse-repair opt-in is a caller decision too: keep it
+            // when the `ollama:` section activates the pool.
+            parseRepairEnabled = dsl.parseRepairEnabled,
         )
     }
 }

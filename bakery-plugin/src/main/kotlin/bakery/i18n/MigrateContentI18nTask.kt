@@ -33,6 +33,15 @@ abstract class MigrateContentI18nTask : DefaultTask() {
     var translationService: TranslationService? = null
 
     /**
+     * US-5 (suite) DOC-TRANSLATION-PIPELINE — optional assisted parsing repair.
+     * `null` (default) keeps the legacy lenient parse (no LLM call). When set
+     * (`ia.parseRepairEnabled`), a source that fails strict parsing is repaired by
+     * the assistant and re-validated by `document`, then fed to the translator.
+     */
+    @get:Internal
+    var parseRepairPort: document.translation.ParseRepairPort? = null
+
+    /**
      * CHE-DIAGRAM D2 / GBL-010 branche B — optional dedicated provider for the
      * `[plantuml]` leaf labels. `null` (default) reuses [translationService], so
      * the prose and the diagrams are translated by the same model (strict
@@ -270,6 +279,7 @@ abstract class MigrateContentI18nTask : DefaultTask() {
                         parallelism = intention.parallelism,
                         plantUmlPort = plantUmlPort,
                         plantUmlValidationMode = validationMode,
+                        parseRepair = parseRepairPort,
                     )
                 // CHE-I18N-22 US-4 (defect 2) — the previous file-by-file loop was
                 // sequential: `parallelism` reached the service but nothing drove it
@@ -307,6 +317,7 @@ abstract class MigrateContentI18nTask : DefaultTask() {
                                             validator = PlantumlSyntaxValidatorAdapter(),
                                         ),
                                     plantUmlValidationMode = validationMode,
+                                    parseRepair = parseRepairPort,
                                 )
                             try {
                                 val previousBlockChecksums = loadBlockChecksums(langDir, relPath)

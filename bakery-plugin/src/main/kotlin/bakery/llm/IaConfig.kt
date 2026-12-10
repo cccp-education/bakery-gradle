@@ -39,4 +39,13 @@ open class IaConfig(
      * `nemotron-3-super:cloud`, diagrams `deepseek-v4-flash:cloud`).
      */
     var plantumlModelName: String? = null,
+    /**
+     * US-5 (suite) DOC-TRANSLATION-PIPELINE — opt-in assisted parsing repair.
+     *
+     * When `true` (and the pool is active), `migrateContentI18n` injects a
+     * `gemma4` `ParseRepairPort` into `document`'s `ContentTranslationService`: a
+     * source that fails `parseStrict` gets a minimal, code-validated patch before
+     * translation. Default `false` = legacy lenient parse, **no** extra LLM call.
+     */
+    var parseRepairEnabled: Boolean = false,
 )

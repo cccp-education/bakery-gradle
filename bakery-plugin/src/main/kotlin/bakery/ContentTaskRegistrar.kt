@@ -4,6 +4,7 @@ import bakery.article.GenerateArticleTask
 import bakery.contact.ScaffoldContactSecTask
 import bakery.firebase.ValidateFirebaseConfigTask
 import bakery.i18n.ContentMigrationIntentionDsl
+import bakery.i18n.GemmaParseRepairAdapter
 import bakery.i18n.I18nMigrationIntentionDsl
 import bakery.i18n.LlmServiceTranslationAdapter
 import bakery.i18n.MaterializeTemplatesTask
@@ -259,7 +260,15 @@ object ContentTaskRegistrar {
                 setIntention = { task.dslIntention = it },
             )
 
-            createLlmServiceIfEnabled(resolvedIaConfig) { task.translationService = it.let(::LlmServiceTranslationAdapter) }
+            createLlmServiceIfEnabled(resolvedIaConfig) { llm ->
+                task.translationService = LlmServiceTranslationAdapter(llm)
+                // US-5 (suite) DOC-TRANSLATION-PIPELINE — opt-in assisted parse
+                // repair (default off): only when `ia.parseRepairEnabled` is set does
+                // a strict parse ERROR trigger a gemma4 patch proposal.
+                if (resolvedIaConfig.parseRepairEnabled) {
+                    task.parseRepairPort = GemmaParseRepairAdapter(llm)
+                }
+            }
             // CHE-DIAGRAM D2 / GBL-010 branche B — an optional dedicated model for
             // the plantuml leaf. Sourced from the code DSL (`ia.plantumlModelName`)
             // or the `-PllmPlantumlModel` project property, so the *shared runner*
