@@ -37,7 +37,7 @@ class I18nMassMultiLangSteps {
                     val target = request.targetLanguage
                     val sourceText = request.sourceText
                     if (sourceText.isBlank()) return TranslationResult.Success(sourceText)
-                    return TranslationResult.Success("[$target] $sourceText")
+                    return TranslationResult.Success("[$target] $sourceText" + TargetScriptSample.suffix(target))
                 }
             }
         val plantUmlPort =

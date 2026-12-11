@@ -90,7 +90,7 @@ class I18nDeployEndToEndSteps {
                     frToEnDictionary.forEach { (fr, en) ->
                         translated = translated.replace(fr, en)
                     }
-                    return TranslationResult.Success("[$target] $translated")
+                    return TranslationResult.Success("[$target] $translated" + TargetScriptSample.suffix(target))
                 }
             }
         val plantUmlPort = PlantumlTranslationPortAdapter(fakeTranslator, validator = PlantumlSyntaxValidatorAdapter())
