@@ -333,3 +333,13 @@ accord pilote) — aucune simulation. Rapport
 [2026-12-04] Session 293 — `bakery-plugin 0.0.50` (catalogue/BOM `0.0.158`, document `0.0.36`, Central bundle `ccd2a0c9` + Portal) ; 4 UT réalignés sur `PLT-OUT-3`/`DOC-SOURCE-FALLBACK` (fakes réels) ; CI `47232595061` VERTE après re-run 429 ; EPIC `BKY-VARIANT-BAKE-DIAGRAMS` cadré (launcher JBake sans diagrammes). Rapport `.agents/sessions/293-bakery-0.0.50-tests-diagram-model.adoc`.
 
 [2026-12-04] Session 294 — BKY-VARIANT-BAKE-DIAGRAMS TERMINÉ 3/3 : `FaithfulJbakeBake` (moteur JBake isolé, `requires` String, un classloader réutilisé — 21 variantes sans OOM metaspace) + `ServeTask` statique ; `bakery-plugin 0.0.51` (Central `671b1711` + Portal) ; catalogue/BOM `0.0.159` ; CI `47251600648` VERTE ; adoption runner `0.0.159` et cheroliv.com (workaround `Oven` retiré). Rapport `.agents/sessions/294-bky-variant-bake-diagrams.adoc`.
+
+
+text:::
+
+== Kotlin 2.5.0 alignment (2026-12-11)
+
+* Toml/forces `2.5.0`, conventions `0.0.28`, catalogue MEMPHIS `0.0.176`.
+* Compiles + CI du push. Rapports `.agents/sessions/KOTLIN_2_5_0_ALIGNMENT.adoc` et cadrage `GBL-016`.
+
+text:::
