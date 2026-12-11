@@ -5,6 +5,13 @@
 :epic_actif: DOC-TRANSLATION-PIPELINE (côté orchestration, opt-in)
 :epic_suivant: traduction US-6/7/8 (session dédiée, `ia.parseRepairEnabled=true`) ; BKY-NETLIFY US-8 (bloqué)
 
+== Ordre du jour — prochaine session agentique (S-299)
+
+1. **Campagne traduction US-6/7/8** : lancer `migrateContentI18n` avec
+   `ia.parseRepairEnabled = true` (adapter `gemma4`) et `document 0.0.43`
+   (garde `DOC-SOURCE-FALLBACK` non-latine), sur la cible réelle (cheroliv.com).
+2. Suivre refus / `PENDING` et la convergence par langue ; consigner les métriques.
+
 == Session 298 (CLÔTURÉE)
 
 * **Régression 0.0.43** : la garde non-latine de `document` rejetait les fakes i18n
