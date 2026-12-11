@@ -1,5 +1,7 @@
 = Historique des Sessions — Bakery Gradle Plugin
 
+  _Derniere mise a jour : 2026-12-11 — Session 299 — **campagne traduction US-6/7/8 + release `0.0.54`** ✅ — `IaConfig.parseRepairEnabled` exposé (catalogue `0.0.174`) ; Central bundle `e8fc9b17` + Portal ; runner `-PiaParseRepairEnabled` ; dogfooding `it`/`th` (commentaires de code traduits, code conservé, 528/0). CI main verte `48783652177` ; tag rouge test-only corrigé `edf781e`. Rapport `.agents/sessions/299-translation-campaign-us6-7-8.adoc`._
+
   _Derniere mise a jour : 2026-12-11 — Session 298 — **fakes i18n alignés sur la garde non-latine (document 0.0.43)** ✅ — `TargetScriptSample` (suffixe script cible) sur `I18nMassMultiLangSteps` + `I18nDeployEndToEndSteps` + `I18nDeployMultiSiteSteps` ; `[lang]` marker préservé ; CI bakery `48769546525` + workspace-bom `48704086116` vertes. Rapport `.agents/sessions/298-i18n-fakes-nonlatin-guard.adoc`._
 
   _Derniere mise a jour : 2026-12-10 — Session 297 — **adapter `gemma4` parse-repair (opt-in)** ✅ — `GemmaParseRepairAdapter` (`ParseRepairPort` sur `LlmService`, JSON strict + fence + garde refus), `IaConfig.parseRepairEnabled` (défaut off) + câblage `migrateContentI18n`, 6 tests fake-LLM ; adopte catalogue/BOM `0.0.171` (`document 0.0.42`) ; CI `Test` verte (`48508377658` rerun). Défaut inchangé (zéro appel LLM). Rapport `.agents/sessions/297-gemma4-parse-repair-adapter.adoc`._

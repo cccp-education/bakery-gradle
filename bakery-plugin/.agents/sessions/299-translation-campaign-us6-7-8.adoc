@@ -1,0 +1,37 @@
+= Session 299 — Campagne traduction US-6/7/8 (bakery 0.0.54)
+
+:date: 2026-12-11
+:statut: CLÔTURÉE
+:release: bakery-plugin 0.0.54
+
+== Mission
+
+Lancer la campagne de traduction avec `ia.parseRepairEnabled = true` (gemma4)
+sur cheroliv.com, après release de `document 0.0.44` (US-6 commentaires de code).
+
+== Livré
+
+* **Release `bakery-plugin 0.0.54`** : catalogue MEMPHIS `0.0.174` →
+  Central bundle `e8fc9b17-cb0b-484f-934f-aa410d790ee3` (repo1 200) + Portal.
+  Contient `IaConfig.parseRepairEnabled` + `GemmaParseRepairAdapter` (S-297),
+  consommé par `migrateContentI18n` (opt-in, zéro appel LLM par défaut).
+* **Plomberie** : le runner expose `-PiaParseRepairEnabled=true` →
+  `bakery { ia { parseRepairEnabled = true } }` ; cheroliv.com le forwarde.
+* **Dogfooding** (orchestré depuis le site) : `it` 19 fichiers / 2 refus,
+  `th` 20 fichiers / 6 refus ; commentaires de code traduits, code conservé
+  (US-6), artefact 528 défauts / 0 non documenté.
+
+== Dette / incident
+
+* Le tag `v0.0.54` porte une CI **rouge** : garde locale de catalogue
+  (`bakery = "0.0.53"`) + 429 transitoire sur `document 0.0.44`. L'artefact
+  publié est correct ; le garde est corrigé sur `main` (`edf781e`, CI verte
+  `48783652177`). Pas de republication (version déjà servie).
+* `PlaywrightHelper.kt` reste modifié (refactor e2e pré-session, non committé)
+  — hors périmètre.
+
+== Preuves
+
+* CI main `48783652177` VERTE (après fix).
+* Central/POM `0.0.54` 200, marqueur `education.cccp.bakery` 200.
+* `javap` : `getParseRepairEnabled()/setParseRepairEnabled(boolean)` présents.

@@ -1,63 +1,51 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin
-:session: 299
+:session: 300
 :date: 2026-12-11
-:etat: ✅ S-298 clôturée — fakes i18n alignés sur la garde non-latine (document 0.0.43) ; CI bakery + workspace-bom vertes.
-:epic_actif: DOC-TRANSLATION-PIPELINE (côté orchestration, opt-in)
-:epic_suivant: traduction US-6/7/8 (session dédiée, `ia.parseRepairEnabled=true`) ; BKY-NETLIFY US-8 (bloqué)
+:etat: ✅ S-299 clôturée — campagne traduction US-6/7/8 lancée (`ia.parseRepairEnabled=true`), bakery 0.0.54 publiée.
+:epic_actif: aucun (DOC-TRANSLATION-PIPELINE orchestré côté site)
+:epic_suivant: convergence cheroliv.com (S-107) ; BKY-NETLIFY US-8 (bloqué)
 
-== Ordre du jour — prochaine session agentique (S-299)
+== Ordre du jour — prochaine session agentique (S-300)
 
-1. **Campagne traduction US-6/7/8** : lancer `migrateContentI18n` avec
-   `ia.parseRepairEnabled = true` (adapter `gemma4`) et `document 0.0.43`
-   (garde `DOC-SOURCE-FALLBACK` non-latine), sur la cible réelle (cheroliv.com).
-2. Suivre refus / `PENDING` et la convergence par langue ; consigner les métriques.
+1. **Suivre la campagne de convergence** pilotée par cheroliv.com (lots de
+   langues, `PENDING`/refus, mesure artefact) — pas de release bakery prévue.
+2. Ne pas relancer de traduction depuis bakery (pilotée par le site).
+
+== Session 299 (CLÔTURÉE)
+
+* **Release `bakery-plugin 0.0.54`** : catalogue `0.0.174` → Central bundle
+  `e8fc9b17` (repo1 200) + Portal. Contient l'adapter `gemma4` parse-repair
+  opt-in (`IaConfig.parseRepairEnabled`, S-297).
+* **Plomberie** : runner `-PiaParseRepairEnabled=true` → DSL ; site forwarde.
+* **Dogfooding** : `it` 19 fichiers / 2 refus, `th` 20 fichiers / 6 refus ;
+  commentaires de code traduits (US-6), code conservé, artefact 528/0.
+* CI main `48783652177` VERTE. Tag `v0.0.54` rouge test-only (garde locale
+  corrigée sur main, `edf781e`) — pas de republication.
+  Rapport `.agents/sessions/299-translation-campaign-us6-7-8.adoc`.
 
 == Session 298 (CLÔTURÉE)
 
-* **Régression 0.0.43** : la garde non-latine de `document` rejetait les fakes i18n
-  (latin pour cibles zh/hi/ar/bn/ru/ur) → `[lang]` marker absent. Fix test-only
-  `TargetScriptSample` (suffixe script cible) sur 3 steps. CI bakery
-  (`48769546525`) + workspace-bom (`48704086116`) vertes.
+* Fakes i18n alignés sur la garde non-latine (document 0.0.43).
   Rapport `.agents/sessions/298-i18n-fakes-nonlatin-guard.adoc`.
 
 == Session 297 (CLÔTURÉE)
 
-* **Adapter `gemma4` parse-repair** : `GemmaParseRepairAdapter` (`ParseRepairPort`
-  sur `LlmService`, JSON strict, fence, garde refus) + `IaConfig.parseRepairEnabled`
-  (défaut off, propagé par `IaConfigResolver`) + câblage
-  `MigrateContentI18nTask`/`ContentTaskRegistrar`. 6 tests fake-LLM.
-* Adopte `workspace-catalog/BOM 0.0.171` (`document-plugin 0.0.42`). CI `Test`
-  verte (`48508377658` rerun). Défaut inchangé : zéro appel LLM.
+* Adapter `gemma4` parse-repair (`GemmaParseRepairAdapter`) + `IaConfig.parseRepairEnabled`.
   Rapport `.agents/sessions/297-gemma4-parse-repair-adapter.adoc`.
 
 == Session 296 (CLÔTURÉE)
 
-* **Dette S-292 soldée** : CI HEAD (`33cf9e7b`) verte — `Test` `48488410046`
-  (success 7m49s), `Publish website` `48488410139` (success). Les 6 échecs de
-  `0.0.46` ont disparu avec la série `0.0.47 → 0.0.53`. Aucun code à corriger.
-  Rapport `.agents/sessions/296-close-s292-debt.adoc`.
+* Dette S-292 soldée (CI HEAD verte). Rapport `.agents/sessions/296-close-s292-debt.adoc`.
 
 == Session 295 (CLÔTURÉE)
 
-* **BKY-CONFIG-ROUNDTRIP** : `collectSiteConfig` sérialisait les getters dérivés
-  `portRange`/`isConfigured` de `OllamaConfig` → `site.yml` non parsable. Fix
-  `OllamaConfigYamlMixin` (`@get:JsonIgnore`) + test round-trip. Release
-  `0.0.52` (Central `ba4501b1` + Portal), MEMPHIS `0.0.166`, runner `0.0.166`.
-* **BKY-REFUSAL-GUARD** : `LlmResponseQuality` (refus EN + 15 familles
-  localisées + fuite de raisonnement, source-aware) ; un refus devient
-  `TranslationResult.Failure`. 4 tests RED→GREEN. Release `0.0.53` (Central
-  `721e70a0` + Portal), MEMPHIS `0.0.167`, runner `0.0.167`.
-* Workflow : `foundry/public` = tests + publication via GitHub Actions ; pas de
-  tests/check locaux (compiles + `ktlintFormat` seulement).
-
-== Prochaine session
-
-1. `BKY-NETLIFY` US-8 (dogfooding + release) : bloquée par jeton/siteId/accord
-   pilote.
-2. Ne pas relancer de traduction depuis bakery (pilotée par le site).
+* `BKY-CONFIG-ROUNDTRIP` (0.0.52) + `BKY-REFUSAL-GUARD` (0.0.53).
+  Rapport `.agents/sessions/295-*.adoc`.
 
 == Règles
 
-* Local = Build, Tests = CI ; zéro Python ; English only code/tests/features.
+* `foundry/public` : tests + publication via GitHub Actions ; pas de tests/check
+  locaux (compiles + `ktlintFormat` seulement).
+* Zéro Python ; English only code/tests/features.
 * Ne pas lire les fichiers gitignorés (`site.yml`).
-* Publication : Central + Portal ; un tag/commit = une version.
+* Publication : Central + Portal ; un tag/commit = une version, jamais republier.

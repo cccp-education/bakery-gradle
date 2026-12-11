@@ -5,6 +5,19 @@
 :icons: font
 :sectnums:
 
+== ✅ S-299 — Release `0.0.54` (parse-repair opt-in) + campagne traduction (2026-12-11)
+
+*Contexte* : session dédiée DOC-TRANSLATION-PIPELINE US-6/7/8. `bakery 0.0.53`
+publiait `IaConfig` **sans** `parseRepairEnabled` ; la campagne exigeait donc
+une release pour exposer l'opt-in (adapter `gemma4`, S-297).
+
+*Livré* : catalogue MEMPHIS `0.0.174` (document `0.0.44` + bakery `0.0.54`) →
+`bakery-plugin 0.0.54` Central (bundle `e8fc9b17`), Portal, marqueur 200 ;
+runner `-PiaParseRepairEnabled=true` → DSL ; site cheroliv forwarde.
+Dogfooding `it`/`th` (0089/0092/0093) : commentaires de code traduits, code
+conservé, artefact 528/0. CI main verte `48783652177` ; tag `v0.0.54` rouge
+test-only (garde locale de catalogue, corrigée `edf781e`).
+
 == ✅ S-105 — `site.yml` parsable + garde des refus LLM (2026-12-10)
 
 *Contexte* : reprise cheroliv.com S-105. Deux défauts produits ont été corrigés
