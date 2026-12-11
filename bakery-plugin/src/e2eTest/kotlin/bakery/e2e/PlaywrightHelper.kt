@@ -1,6 +1,7 @@
 package bakery.e2e
 
-import com.microsoft.playwright.Playwright
+import com.microsoft.playwright.BrowserType.LaunchOptions
+import com.microsoft.playwright.Playwright.create
 
 /**
  * Helper for Playwright E2E tests — BKY-JB-9 Phase B.
@@ -16,12 +17,11 @@ object PlaywrightHelper {
      */
     fun isAvailable(): Boolean =
         try {
-            Playwright.create().use { playwright ->
+            create().use { playwright ->
                 playwright
                     .chromium()
                     .launch(
-                        com.microsoft.playwright.BrowserType
-                            .LaunchOptions()
+                        LaunchOptions()
                             .setHeadless(true),
                     ).use { browser ->
                         val page = browser.newPage()
