@@ -1,0 +1,38 @@
+= Session 298 — bakery — alignement des fakes i18n sur la garde non-latine (document 0.0.43)
+
+:date: 2026-12-11
+:statut: ✅ CLÔTURÉE (CI bakery + workspace-bom vertes)
+
+== Symptôme
+
+Après adoption du catalogue/BOM `0.0.173` (`document-plugin 0.0.43`), la CI
+bakery (`Test`) et le cross-borough `workspace-bom` échouaient sur
+`I18nMassMultiLangCucumberTest` / `bdd-shard-i18n-mass-pipeline` :
+`zh/0115_… body should bear the [zh] translation marker` (et idem pour les
+autres cibles non-latines).
+
+== Cause
+
+`document 0.0.43` introduit la garde `DOC-SOURCE-FALLBACK` **non-latine** : pour
+une cible `zh/hi/ar/bn/ru/ur`, une feuille **latine sans caractère du script
+cible** est un fallback. Les fakes de test bakery préfixaient seulement
+`[lang]` au texte source français (latin) ; la garde les rejetait → variante non
+écrite → marqueur `[lang]` absent.
+
+== Correctif (test-only)
+
+`TargetScriptSample` (helper test `bakery.scenarios`) : suffixe d'**un caractère
+du script cible** par langue. Appliqué aux 3 fakes concernés
+(`I18nMassMultiLangSteps`, `I18nDeployEndToEndSteps`, `I18nDeployMultiSiteSteps`).
+Le préfixe `[lang]` (assertions) est inchangé ; la garde voit le script cible et
+ne flague plus.
+
+== Preuves
+
+* Bakery `Test` **verte** (`48769546525`).
+* `workspace-bom` cross-borough (rerun `48704086116`) **verte**.
+
+== Note
+
+Aucun changement de production — uniquement des fakes de test rendus réalistes
+vis-à-vis de la garde. Aucune publication.

@@ -1,9 +1,17 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin
-:session: 298
-:date: 2026-12-10
-:etat: ✅ S-297 clôturée — adapter `gemma4` parse-repair opt-in (document 0.0.42), CI verte.
+:session: 299
+:date: 2026-12-11
+:etat: ✅ S-298 clôturée — fakes i18n alignés sur la garde non-latine (document 0.0.43) ; CI bakery + workspace-bom vertes.
 :epic_actif: DOC-TRANSLATION-PIPELINE (côté orchestration, opt-in)
 :epic_suivant: traduction US-6/7/8 (session dédiée, `ia.parseRepairEnabled=true`) ; BKY-NETLIFY US-8 (bloqué)
+
+== Session 298 (CLÔTURÉE)
+
+* **Régression 0.0.43** : la garde non-latine de `document` rejetait les fakes i18n
+  (latin pour cibles zh/hi/ar/bn/ru/ur) → `[lang]` marker absent. Fix test-only
+  `TargetScriptSample` (suffixe script cible) sur 3 steps. CI bakery
+  (`48769546525`) + workspace-bom (`48704086116`) vertes.
+  Rapport `.agents/sessions/298-i18n-fakes-nonlatin-guard.adoc`.
 
 == Session 297 (CLÔTURÉE)
 

@@ -1,5 +1,7 @@
 = Historique des Sessions — Bakery Gradle Plugin
 
+  _Derniere mise a jour : 2026-12-11 — Session 298 — **fakes i18n alignés sur la garde non-latine (document 0.0.43)** ✅ — `TargetScriptSample` (suffixe script cible) sur `I18nMassMultiLangSteps` + `I18nDeployEndToEndSteps` + `I18nDeployMultiSiteSteps` ; `[lang]` marker préservé ; CI bakery `48769546525` + workspace-bom `48704086116` vertes. Rapport `.agents/sessions/298-i18n-fakes-nonlatin-guard.adoc`._
+
   _Derniere mise a jour : 2026-12-10 — Session 297 — **adapter `gemma4` parse-repair (opt-in)** ✅ — `GemmaParseRepairAdapter` (`ParseRepairPort` sur `LlmService`, JSON strict + fence + garde refus), `IaConfig.parseRepairEnabled` (défaut off) + câblage `migrateContentI18n`, 6 tests fake-LLM ; adopte catalogue/BOM `0.0.171` (`document 0.0.42`) ; CI `Test` verte (`48508377658` rerun). Défaut inchangé (zéro appel LLM). Rapport `.agents/sessions/297-gemma4-parse-repair-adapter.adoc`._
 
   _Derniere mise a jour : 2026-12-10 — Session 296 — **dette S-292 soldée** ✅ — CI HEAD (`33cf9e7b`) verte : `Test` `48488410046` (success 7m49s), `Publish website` `48488410139` (success) ; les 6 échecs de `0.0.46` ont disparu avec la série `0.0.47 → 0.0.53`. Aucun code, aucune publication. Rapport `.agents/sessions/296-close-s292-debt.adoc`._
