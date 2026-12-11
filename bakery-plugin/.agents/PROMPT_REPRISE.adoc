@@ -1,7 +1,7 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin
 :session: 300
 :date: 2026-12-11
-:etat: ✅ S-299 clôturée — campagne traduction US-6/7/8 lancée (`ia.parseRepairEnabled=true`), bakery 0.0.54 publiée.
+:etat: Kotlin 2.5.0 aligné. ✅ S-299 clôturée — campagne traduction US-6/7/8 lancée (`ia.parseRepairEnabled=true`), bakery 0.0.54 publiée.
 :epic_actif: aucun (DOC-TRANSLATION-PIPELINE orchestré côté site)
 :epic_suivant: convergence cheroliv.com (S-107) ; BKY-NETLIFY US-8 (bloqué)
 
@@ -49,3 +49,8 @@
 * Zéro Python ; English only code/tests/features.
 * Ne pas lire les fichiers gitignorés (`site.yml`).
 * Publication : Central + Portal ; un tag/commit = une version, jamais republier.
+
+== Kotlin 2.5.0 alignment (cross-borough)
+
+* Toml + conventions alignés `2.5.0` / `0.0.28` ; compiles + CI du push.
+* Cadrage kernel : `foundry/public/asciidoc-kernel-gradle/asciidoc-kernel-plugin/.agents/CADRAGE_EPIC_ASCIIDOC_KERNEL.adoc`.
