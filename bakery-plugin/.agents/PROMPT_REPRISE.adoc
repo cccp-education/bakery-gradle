@@ -1,5 +1,5 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin
-:session: 300
+:session: 301
 :date: 2026-12-11
 :etat: Kotlin 2.5.0 aligné. ✅ S-299 clôturée — campagne traduction US-6/7/8 lancée (`ia.parseRepairEnabled=true`), bakery 0.0.54 publiée.
 :epic_actif: aucun (DOC-TRANSLATION-PIPELINE orchestré côté site)
