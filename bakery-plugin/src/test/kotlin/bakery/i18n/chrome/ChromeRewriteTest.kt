@@ -4,7 +4,9 @@ import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.Test
 
 class ChromeRewriteTest {
-    private val homeAnchor = Regex("""(<a[^>]*class="nav-link"[^>]*>)(Accueil)(</a>)""")
+    // The anchor's first capturing group is the label (structural context is
+    // non-capturing), exactly like the site slot definitions.
+    private val homeAnchor = Regex("""<a[^>]*class="nav-link"[^>]*>([^<]*)</a>""")
 
     @Test
     fun `replaces a live label matched by its structural anchor`() {
