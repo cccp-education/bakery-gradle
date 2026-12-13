@@ -64,7 +64,11 @@ object I18nCoverageAudit {
         supportedLanguages: List<String>,
         referenceLanguage: String,
     ): List<MissingClientTranslation> =
-        audit(ClientDictionary.keys(*dictionarySources.toTypedArray()), supportedLanguages, referenceLanguage)
+        audit(
+            ClientDictionary.keys(*dictionarySources.toTypedArray()),
+            supportedLanguages,
+            referenceLanguage,
+        )
 
     /** The same rule over an already-parsed dictionary (a caller may merge sources). */
     fun audit(
