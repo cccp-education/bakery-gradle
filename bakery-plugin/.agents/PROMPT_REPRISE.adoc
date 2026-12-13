@@ -1,16 +1,27 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin
-:session: 303
+:session: 304
 :date: 2026-12-13
-:etat: ✅ S-302 clôturée — `bakery/i18n/repair|audit` (repairers purs), `bakery-plugin 0.0.60` publiée (Central + Portal), catalogue MEMPHIS `0.0.193`.
-:epic_actif: CHE-BAKERY-EXTRACT (US-1→US-7a livrées, pilotage cheroliv.com)
-:epic_suivant: US-7b reopeners/work-state ; US-8 hardcodes site en config.
+:etat: ✅ S-303 clôturée — `bakery/i18n/variant` (work-state des variantes), `bakery-plugin 0.0.61` publiée (Central + Portal), catalogue MEMPHIS `0.0.194`.
+:epic_actif: CHE-BAKERY-EXTRACT (US-1→US-7b livrées, pilotage cheroliv.com)
+:epic_suivant: US-8 hardcodes site en config ; dette fixture `cheroliv-com`.
 
-== Ordre du jour — prochaine session agentique (S-303)
+== Ordre du jour — prochaine session agentique (S-304)
 
-1. **Suivre CHE-BAKERY-EXTRACT** piloté par cheroliv.com : US-7b
-   (reopeners/work-state), US-8 (config) — livrer la mécanique dans le
+1. **Suivre CHE-BAKERY-EXTRACT** piloté par cheroliv.com : US-8
+   (config) — livrer la mécanique dans le
    plugin, la data/le contrat restent au site.
 2. Ne pas relancer de traduction depuis bakery (pilotée par le site).
+
+== Session 303 (CLÔTURÉE)
+
+* **`bakery.i18n.variant`** : `VariantWorkState` (stores fichier/bloc, éviction,
+  pin diagrammes/blocs, neutralisation, exclusions) + `BlockStateSynthesizer`,
+  `PivotBlockText`, `PlantumlBlockLocator`.
+* **Tests** : `VariantWorkStateTest` 9 + 7 migrés du site ;
+  `bakery.i18n.variant.*` VERT, `ktlintCheck`/`validatePlugins` VERT.
+* **Release `0.0.61`** : catalogue MEMPHIS `0.0.194` (bundle `70f085ac`) ;
+  Central `4dafefd0` + Portal.
+  Rapport `.agents/sessions/303-variant-work-state-us7b.adoc`.
 
 == Session 302 (CLÔTURÉE)
 

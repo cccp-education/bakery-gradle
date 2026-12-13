@@ -1,0 +1,46 @@
+= Rapport de session 303 — `bakery/i18n/variant` : work-state des variantes (CHE-BAKERY-EXTRACT US-7b)
+:session: 303
+:date: 2026-12-13
+:statut: CLOSE
+:epic: CHE-BAKERY-EXTRACT US-7b (piloté par cheroliv.com)
+
+== Mission
+
+Les quatre reopeners du site dupliquaient la même primitive d'éviction du
+work-state de traduction (store fichier `.bakery-checksums.properties`, store
+bloc `.bakery-block-checksums/content/<rel>.checksums`, exclusions `draft`). US-7b
+extrait la mécanique ; le site garde la politique.
+
+== Livré (nouveau code public, `0.0.61`)
+
+* `bakery.i18n.variant.VariantWorkState` :
+  `fileStore`, `blockStore`, `isExcluded` (préfixes par défaut + override),
+  `evictFileEntries` (normalisation du préfixe `content/`, suppression du store
+  vide), `evictBlockStore`, `pinDiagramBlocks`, `pinPending`, `neutralise`.
+* `bakery.i18n.variant.BlockStateSynthesizer` — reconstruit le store bloc depuis
+  la source (`AsciiDocParser` + `BlockChecksum`), modes diagrammes/blocs précis/
+  neutralisé.
+* `bakery.i18n.variant.PivotBlockText` — texte plat d'un bloc pivot.
+* `bakery.i18n.variant.PlantumlBlockLocator` — indices des blocs `[plantuml]`.
+
+== Tests
+
+* `VariantWorkStateTest` (9) : stores, éviction + normalisation `content/`,
+  no-op store absent, retry bloc, pin diagrammes/blocs, neutralisation,
+  exclusions.
+* Migrés du site : `BlockStateSynthesizerTest` (3), `PlantumlBlockLocatorTest`
+  (4).
+* `bakery.i18n.variant.*` **VERT** ; `ktlintCheck` + `validatePlugins` VERT ;
+  `publishToMavenLocal` VERT.
+
+== Release
+
+* MEMPHIS catalogue/BOM **`0.0.194`** (`bakery-plugin = "0.0.61"`) publié Central
+  (bundle `70f085ac-3158-4910-b91e-037e367fa1da`).
+* `bakery-plugin 0.0.61` publié Central (bundle
+  `4dafefd0-6f8e-4741-9bf6-91af984633a8`) + Gradle Plugin Portal.
+
+== Suite
+
+US-8 (hardcodes du site en configuration) ; dette fixture
+`FixtureAlignmentAuditorTest` (chemin erroné + resync).

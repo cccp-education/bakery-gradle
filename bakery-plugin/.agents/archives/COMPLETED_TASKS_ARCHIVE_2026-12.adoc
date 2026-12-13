@@ -1,5 +1,19 @@
 = Archive des tâches complétées — Décembre 2026
 
+== Session 303 — 2026-12-13 — `bakery/i18n/variant` (CHE-BAKERY-EXTRACT US-7b)
+
+=== Fait
+* `VariantWorkState` (stores fichier/bloc, éviction, pin diagrammes/blocs,
+  neutralisation, exclusions) + `BlockStateSynthesizer`/`PivotBlockText`/
+  `PlantumlBlockLocator`.
+* 9 tests créés + 7 migrés du site ; `bakery.i18n.variant.*` VERT ;
+  `ktlintCheck` + `validatePlugins` VERT.
+* Release `0.0.61` : MEMPHIS `0.0.194` (bundle `70f085ac`), Central `4dafefd0`
+  + Portal.
+
+=== Prochaine session
+* US-8 hardcodes du site en configuration ; dette fixture `cheroliv-com`.
+
 == Session 302 — 2026-12-13 — `bakery/i18n/repair|audit` (CHE-BAKERY-EXTRACT US-7a)
 
 === Fait
