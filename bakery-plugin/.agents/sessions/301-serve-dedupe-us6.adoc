@@ -1,0 +1,51 @@
+= Rapport de session 301 — `bakery/serve` : serveur statique unique (CHE-BAKERY-EXTRACT US-6)
+:session: 301
+:date: 2026-12-13
+:statut: CLOSE
+:epic: CHE-BAKERY-EXTRACT US-6 (piloté par cheroliv.com)
+
+== Mission
+
+Le plugin et le site portaient deux copies du même serveur statique local
+(`ServeTask` avec extensions privées, `StaticSiteServerMain` côté site). US-6
+extrait les règles une seule fois dans `bakery/serve` ; le site ne fournit plus
+que `--root` et `--port`.
+
+== Livré (nouveau code public, `0.0.59`)
+
+* `bakery.serve.StaticFileHandler` — règles **pures** : `decodePath`
+  (percent-encoding, `\` → `/`), `resolve(root, rawUriPath)` →
+  `Found(file, contentType)` / `BadRequest` (segment `..`) / `NotFound` (absent
+  ou hors racine canonique), `contentTypeOf(fileName)` (table MIME du bake).
+* `bakery.serve.StaticSiteServer.start(root, port)` — frontière HTTP unique
+  (bind `127.0.0.1`, 400/404/500, `Cache-Control: no-store`) ; le cycle de vie
+  reste au caller.
+* `bakery.serve.ServeMain` — entrée `--root=<bake> [--port=8820]` pour les
+  `JavaExec` des sites.
+* `ServeTask` délègue à `StaticSiteServer` : les extensions privées dupliquées
+  (`reply`, `respond` ×2, `contentType`) sont supprimées ; le task garde
+  validation, latch et log.
+
+== Tests
+
+* `StaticFileHandlerTest` (8) : décodage, index racine/répertoire, fichier
+  imbriqué + MIME, absent, dossier vide, `..` (×2), table MIME.
+* `StaticSiteServerTest` (2) : vrai HTTP sur port éphémère (200/404/MIME),
+  racine absente rejetée.
+* `bakery.serve.*` + `bakery.langswitch.*` + `BakeryPluginPublicationTest`
+  VERT ; `ktlintCheck` + `validatePlugins` VERT ; `publishToMavenLocal` VERT
+  (JAR porte `StaticFileHandler`, `StaticSiteServer`, `ServeMainKt`).
+
+== Release
+
+* MEMPHIS catalogue/BOM **`0.0.192`** (`bakery-plugin = "0.0.59"`) publié
+  Central (bundle `ffd8bca2-7dce-44e8-abaa-395c609e0034`).
+* `bakery-plugin 0.0.59` publié Central (bundle
+  `2765c2c7-393e-469c-af7f-0178587de518`) + Gradle Plugin Portal.
+* Site : `StaticSiteServerMain` supprimé, `serve` → `bakery.serve.ServeMainKt` ;
+  preuve réelle `/` 200, `/blog.html` 200, `/nope.html` 404.
+
+== Suite
+
+US-7 (repairers/reopeners/refusal catalog → `bakery/i18n/repair|audit`), puis
+US-8 (hardcodes du site en configuration).

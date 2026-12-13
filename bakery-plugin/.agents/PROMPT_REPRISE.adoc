@@ -1,16 +1,29 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin
-:session: 301
+:session: 302
 :date: 2026-12-13
-:etat: ✅ S-300 clôturée — `bakery/langswitch` (mécanique du switcher extraite du site), `bakery-plugin 0.0.58` publiée (Central + Portal), catalogue MEMPHIS `0.0.191`.
-:epic_actif: CHE-BAKERY-EXTRACT (US-1→US-5 livrées, pilotage cheroliv.com)
-:epic_suivant: US-6 `StaticSiteServerMain` → `bakery/serve` ; US-7 repairers/audit ; US-8 hardcodes site en config.
+:etat: ✅ S-301 clôturée — `bakery/serve` (serveur statique unique), `bakery-plugin 0.0.59` publiée (Central + Portal), catalogue MEMPHIS `0.0.192`.
+:epic_actif: CHE-BAKERY-EXTRACT (US-1→US-6 livrées, pilotage cheroliv.com)
+:epic_suivant: US-7 repairers/reopeners/refusal catalog → `bakery/i18n/repair|audit` ; US-8 hardcodes site en config.
 
-== Ordre du jour — prochaine session agentique (S-301)
+== Ordre du jour — prochaine session agentique (S-302)
 
-1. **Suivre CHE-BAKERY-EXTRACT** piloté par cheroliv.com : US-6 (`serve`),
-   US-7 (`i18n/repair|audit`), US-8 (config) — livrer la mécanique dans le
+1. **Suivre CHE-BAKERY-EXTRACT** piloté par cheroliv.com : US-7
+   (`i18n/repair|audit`), US-8 (config) — livrer la mécanique dans le
    plugin, la data/le contrat restent au site.
 2. Ne pas relancer de traduction depuis bakery (pilotée par le site).
+
+== Session 301 (CLÔTURÉE)
+
+* **`bakery.serve`** : `StaticFileHandler` (règles pures : décodage, `..`,
+  `index.html`, containment canonique, MIME), `StaticSiteServer` (frontière HTTP
+  unique, bind `127.0.0.1`), `ServeMain` (`--root`/`--port`) ; `ServeTask`
+  délègue (extensions privées dupliquées supprimées).
+* **Tests** : `StaticFileHandlerTest` 8 + `StaticSiteServerTest` 2 ;
+  `bakery.serve.*` VERT, `ktlintCheck`/`validatePlugins` VERT.
+* **Release `0.0.59`** : catalogue MEMPHIS `0.0.192` (bundle `ffd8bca2`) ;
+  Central `2765c2c7` + Portal. Site : `StaticSiteServerMain` supprimé,
+  `serve` → `bakery.serve.ServeMainKt`, preuve réelle 200/200/404.
+  Rapport `.agents/sessions/301-serve-dedupe-us6.adoc`.
 
 == Session 300 (CLÔTURÉE)
 
