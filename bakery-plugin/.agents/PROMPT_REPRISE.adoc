@@ -1,16 +1,24 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin
-:session: 304
+:session: 305
 :date: 2026-12-13
-:etat: ✅ S-303 clôturée — `bakery/i18n/variant` (work-state des variantes), `bakery-plugin 0.0.61` publiée (Central + Portal), catalogue MEMPHIS `0.0.194`.
-:epic_actif: CHE-BAKERY-EXTRACT (US-1→US-7b livrées, pilotage cheroliv.com)
-:epic_suivant: US-8 hardcodes site en config ; dette fixture `cheroliv-com`.
+:etat: ✅ S-304 clôturée — **EPIC CHE-BAKERY-EXTRACT TERMINÉ** (US-8 livrée côté site, S-112 ; bakery inchangé, dernière version `0.0.61`).
+:epic_actif: aucun — EPIC CHE-BAKERY-EXTRACT clos.
+:epic_suivant: dette fixture `cheroliv-com` (chemin + resync S-222) ; maintenance.
 
-== Ordre du jour — prochaine session agentique (S-304)
+== Ordre du jour — prochaine session agentique (S-305)
 
-1. **Suivre CHE-BAKERY-EXTRACT** piloté par cheroliv.com : US-8
-   (config) — livrer la mécanique dans le
-   plugin, la data/le contrat restent au site.
-2. Ne pas relancer de traduction depuis bakery (pilotée par le site).
+1. **Maintenance** : dette `FixtureAlignmentAuditorTest` (chemin `cccp.education`
+   erroné ; fixture `cheroliv-com` à resynchroniser, procédure S-222 + golden
+   master).
+2. Aucune livraison CHE-BAKERY-EXTRACT attendue : l'EPIC est clos (US-1→US-8).
+   Ne pas relancer de traduction depuis bakery (pilotée par le site).
+
+== Session 304 (CLÔTURÉE)
+
+* **Clôture EPIC CHE-BAKERY-EXTRACT** (gouvernance pure) : US-8 livrée côté site
+  (S-112, aucune release) ; dernière version bakery `0.0.61`.
+* Aucun code, aucun test, aucune publication.
+  Rapport `.agents/sessions/304-che-bakery-epic-closure.adoc`.
 
 == Session 303 (CLÔTURÉE)
 

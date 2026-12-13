@@ -1,0 +1,33 @@
+= Rapport de session 304 — clôture de l'EPIC CHE-BAKERY-EXTRACT (gouvernance pure)
+:session: 304
+:date: 2026-12-13
+:statut: CLOSE
+:epic: CHE-BAKERY-EXTRACT (clôture, pilotage cheroliv.com)
+
+== Mission
+
+Synchroniser la gouvernance bakery avec la fin de l'EPIC CHE-BAKERY-EXTRACT :
+l'US-8 (hardcodes du site en configuration) a été livrée **côté site uniquement**
+(S-112), sans changement bakery ni publication. La dernière livraison bakery est
+`0.0.61` (US-7b, S-303).
+
+== Fait
+
+* Aucun code, aucun test, aucune publication (Local = Build, Tests = CI).
+* `PROMPT_REPRISE` : EPIC marqué TERMINÉ (US-1→US-8) ; ordre du jour suivant =
+  dette fixture + maintenance (plus de US CHE-BAKERY côté bakery).
+* `INDEX` / `SESSIONS_HISTORY` / archive : ligne de clôture.
+
+== État de l'EPIC (rappel)
+
+US-1 `VisibleTextExtractor` · US-2 `ChromeRewrite` · US-3 catalogues → TSV ·
+US-4a `RobotsTxt` · US-4b `HreflangAlternates`/`SitemapDocument` · US-5
+`bakery/langswitch` · US-6 `bakery/serve` · US-7a `bakery/i18n/repair|audit` ·
+US-7b `bakery/i18n/variant` (work-state) · US-8 configuration (site).
+Dernières versions : bakery `0.0.61`, catalogue `0.0.194`.
+
+== Dette ouverte (hors EPIC)
+
+`bakery.i18n.audit.FixtureAlignmentAuditorTest` compare la fixture
+`cheroliv-com` au site `cccp.education` (chemin erroné) ; corrigé, la fixture
+diverge de 10 templates → resync (procédure S-222) + golden master.

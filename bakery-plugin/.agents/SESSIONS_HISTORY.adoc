@@ -1,5 +1,7 @@
 = Historique des Sessions — Bakery Gradle Plugin
 
+  _Derniere mise a jour : 2026-12-13 — Session 304 — **clôture EPIC CHE-BAKERY-EXTRACT** ✅ — US-8 (hardcodes du site en configuration) livrée côté site (S-112), aucun changement bakery ; dernière version `0.0.61`, catalogue `0.0.194`. Dette ouverte : `FixtureAlignmentAuditorTest` (chemin `cccp.education` erroné + resync fixture). Rapport `.agents/sessions/304-che-bakery-epic-closure.adoc`._
+
   _Derniere mise a jour : 2026-12-13 — Session 303 — **`bakery/i18n/variant` (CHE-BAKERY-EXTRACT US-7b) + release `0.0.61`** ✅ — `VariantWorkState` (stores fichier/bloc, éviction, pin, neutralisation) + `BlockStateSynthesizer`/`PivotBlockText`/`PlantumlBlockLocator` ; 16 tests VERT, `ktlintCheck` + `validatePlugins` VERT ; MEMPHIS `0.0.194` (bundle `70f085ac`), Central `4dafefd0` + Portal. Rapport `.agents/sessions/303-variant-work-state-us7b.adoc`._
 
   _Derniere mise a jour : 2026-12-13 — Session 302 — **`bakery/i18n/repair|audit` (CHE-BAKERY-EXTRACT US-7a) + release `0.0.60`** ✅ — repairers purs extraits du site (`TocMacroCleaner`, `TocMacroRestorer`, `TableOptionsRestorer`, `LlmSentinelStripper`, `DiagramQuoteCloser`) + `RefusalCatalog` ; 67 tests migrés VERT, `ktlintCheck` + `validatePlugins` VERT ; MEMPHIS `0.0.193` (bundle `cd298671`), Central `8d3d4780` + Portal ; dette fixture `cheroliv-com` consignée. Rapport `.agents/sessions/302-repairers-us7a.adoc`._
