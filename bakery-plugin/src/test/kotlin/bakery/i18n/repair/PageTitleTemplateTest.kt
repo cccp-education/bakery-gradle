@@ -6,7 +6,6 @@ import kotlin.test.assertNull
 
 /** CHE-VARIANT-PAGE-GUARD — the page template `<h1>` is the title source of truth. */
 class PageTitleTemplateTest {
-
     @Test
     fun `extracts the localized h1 text`() {
         val html = "<header><h1 class=\"display-5 fw-bold\">مدونة</h1></header>"

@@ -21,18 +21,62 @@ package bakery.i18n.audit
  * Pure domain: no I/O, no Gradle, no LLM.
  */
 object ArticleProseExtractor {
-
     /**
      * French function words. Mirrors bakery.i18n.VisibleTextExtractor; kept as an explicit
      * list so the extractor stays hermetic (no workspace-bom dependency).
      */
     private val FRENCH_MARKERS =
         setOf(
-            "le", "la", "les", "des", "une", "dans", "pour", "avec", "sur", "est", "sont",
-            "cette", "ces", "qui", "que", "aux", "par", "plus", "mais", "comme", "tout",
-            "tous", "sans", "entre", "leur", "leurs", "nous", "vous", "votre", "vos",
-            "notre", "nos", "au", "du", "ce", "et", "ou", "de", "un", "en", "il", "elle",
-            "je", "tu", "mon", "ma", "mes", "son", "sa", "ses",
+            "le",
+            "la",
+            "les",
+            "des",
+            "une",
+            "dans",
+            "pour",
+            "avec",
+            "sur",
+            "est",
+            "sont",
+            "cette",
+            "ces",
+            "qui",
+            "que",
+            "aux",
+            "par",
+            "plus",
+            "mais",
+            "comme",
+            "tout",
+            "tous",
+            "sans",
+            "entre",
+            "leur",
+            "leurs",
+            "nous",
+            "vous",
+            "votre",
+            "vos",
+            "notre",
+            "nos",
+            "au",
+            "du",
+            "ce",
+            "et",
+            "ou",
+            "de",
+            "un",
+            "en",
+            "il",
+            "elle",
+            "je",
+            "tu",
+            "mon",
+            "ma",
+            "mes",
+            "son",
+            "sa",
+            "ses",
         )
 
     private val WORD = Regex("[\\p{L}]{2,}")
@@ -128,12 +172,10 @@ object ArticleProseExtractor {
     }
 
     /** A block attribute line (`[source,…]`), even hash-prefixed as seen in the corpus. */
-    private fun isBlockAttribute(line: String): Boolean =
-        line.startsWith("[") || ATTR_WITH_HASHES.matches(line)
+    private fun isBlockAttribute(line: String): Boolean = line.startsWith("[") || ATTR_WITH_HASHES.matches(line)
 
     /** A block title line: `.Title`, excluding a `..` list continuation. */
-    private fun isBlockTitle(line: String): Boolean =
-        line.startsWith(".") && !line.startsWith("..")
+    private fun isBlockTitle(line: String): Boolean = line.startsWith(".") && !line.startsWith("..")
 
     /**
      * A closing delimiter repeats the opening marker at equal or greater length.
@@ -145,8 +187,7 @@ object ArticleProseExtractor {
         opening: String,
     ): Boolean = delimiter.length >= opening.length && signature(delimiter) == signature(opening)
 
-    private fun signature(delimiter: String): String =
-        delimiter.takeWhile { it in MARKER_CHARS }.toSet().joinToString("")
+    private fun signature(delimiter: String): String = delimiter.takeWhile { it in MARKER_CHARS }.toSet().joinToString("")
 
     private val MARKER_CHARS = setOf('-', '.', '=', '*', '_', '+', '|')
 

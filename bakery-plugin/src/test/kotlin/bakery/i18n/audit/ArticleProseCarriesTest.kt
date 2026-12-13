@@ -15,7 +15,6 @@ import kotlin.test.assertEquals
  * reported 84 other articles).
  */
 class ArticleProseCarriesTest {
-
     @Test
     fun `a wrapped reference paragraph is found in a line-broken variant`() {
         val reference = "= Article\n\nVoici un bout de code, +\navEC les caractères du tableau ASCII +\n\n[source,groovy]\n----\nx\n----\n"

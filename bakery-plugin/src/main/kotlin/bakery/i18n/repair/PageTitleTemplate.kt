@@ -12,7 +12,6 @@ package bakery.i18n.repair
  * Pure function: HTML in, text out. No I/O, no Gradle, no LLM.
  */
 object PageTitleTemplate {
-
     private val H1 = Regex("(?is)<h1\\b[^>]*>(.*?)</h1>")
     private val TAG = Regex("(?s)<[^>]+>")
     private val WHITESPACE = Regex("\\s+")

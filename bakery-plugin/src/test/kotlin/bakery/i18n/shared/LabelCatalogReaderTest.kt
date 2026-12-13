@@ -9,7 +9,6 @@ import org.junit.jupiter.api.Test
  * (`i18n/label-catalog-test.tsv`), the path is site data.
  */
 class LabelCatalogReaderTest {
-
     private val resource = "i18n/label-catalog-test.tsv"
 
     @Test

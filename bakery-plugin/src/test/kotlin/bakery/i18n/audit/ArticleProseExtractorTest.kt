@@ -24,7 +24,6 @@ import kotlin.test.assertTrue
  * without a French function word is never prose.
  */
 class ArticleProseExtractorTest {
-
     @Test
     fun `extracts a french paragraph`() {
         val article =
