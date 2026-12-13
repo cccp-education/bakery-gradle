@@ -102,4 +102,41 @@ class ChromeTreeApplierTest {
         assertThat(bake.resolve("templates/post.thyme").readText()).contains("Bonjour")
         assertThat(bake.resolve("i18n/en/templates/post.thyme").readText()).contains("Bonjour")
     }
+
+    @Test
+    fun `a mono-template surface reports a language missing its template as skipped`(
+        @TempDir root: File,
+    ) {
+        val bake = site(root, listOf("en"))
+        bake.resolve("i18n/ar/templates").mkdirs()
+        val applier =
+            ChromeTreeApplier(
+                VariantLayout(bake),
+                defaultLanguage = "fr",
+                skipWhenTemplateMissing = true,
+            )
+
+        val report = applier.apply(listOf("fr", "en", "ar"), listOf("post.thyme"), ::rewrite)
+
+        assertThat(report.changed).hasSize(2)
+        assertThat(report.skipped).containsExactly("ar")
+    }
+
+    @Test
+    fun `a header-like surface visits only its variants`(
+        @TempDir root: File,
+    ) {
+        val bake = site(root, listOf("en"))
+        val applier =
+            ChromeTreeApplier(
+                VariantLayout(bake),
+                defaultLanguage = "fr",
+                includeReference = false,
+            )
+
+        val report = applier.apply(listOf("fr", "en"), listOf("post.thyme"), ::rewrite)
+
+        assertThat(report.changed).containsExactly("i18n/en/templates/post.thyme")
+        assertThat(bake.resolve("templates/post.thyme").readText()).contains("Bonjour")
+    }
 }

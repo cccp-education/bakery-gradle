@@ -1,0 +1,106 @@
+= Rapport de session 309 — audits baked + client i18n (CHE-SITE-MODELS US-9d-2, US-9e)
+:session: 309
+:date: 2026-12-13
+:statut: CLOSE
+:epic: CHE-SITE-MODELS (piloté par cheroliv.com)
+
+== Mission
+
+Le site cheroliv.com reste le strict nécessaire (data + politique + câblage).
+Suite de US-9d-1 : extraire de `bakery-gradle` les **audits de l'artefact baké**
+(US-9d-2) puis les **gardes du mode client** (US-9e), et faire consommer les deux
+sites (cheroliv.com, talaria.school) sans changer leur comportement.
+
+== US-9d-2 — audits bakés + politesses de traversée + slots en data
+
+=== Nouveaux domaines bakery
+
+* `bakery.i18n.audit.ArtifactIntegrity` — inspecteur déterministe de l'artefact
+  traduit (macro `toc::[]`/`options="header"`/`image::` perdus, dérive de
+  sections/identifiants/nombre de diagrammes, duplication, refus LLM
+  différentiel, sentinelle, script non latin), masquage code/littéraux/commentaires.
+* `ArtifactDefect` (kind stable), `ArtifactIntegrityEntry`,
+  `ArtifactIntegrityBaseline` (parse/render/load déterministes),
+  `ArtifactIntegrityScanner` (arbre `VariantLayout`).
+* `bakery.i18n.audit.ChromeContract` — contrat chrome générique : chaque slot de
+  chaque template de chaque langue porte le libellé natif, calculé par **le même
+  applier que la réparation** (`pendingSlots` injecté).
+* `bakery.i18n.audit.LanguageCoverageAuditor` (+ `LanguageCoverage`) — couverture
+  article par langue.
+* `bakery.i18n.audit.DraftExclusionAudit` (+ `AuditViolation`) — brouillons
+  déployés, arbres legacy (liste passée en data).
+* `bakery.i18n.audit.ReferenceLanguageAudit` — libellés étrangers du référentiel
+  (liste curatée passée en data).
+* `bakery.i18n.chrome.ChromeSlotCatalog` — les ancres de slots deviennent **data**
+  (`name<TAB>anchor`, commentaires, regex validée, doublons rejetés).
+* `ChromeTreeApplier` — deux politiques additives : `skipWhenTemplateMissing`
+  (mono-template = langue `skipped`, jamais un no-op silencieux) et
+  `includeReference=false` (surface header, variantes seules).
+
+=== Site cheroliv.com (consommation, −mécanique)
+
+* `ArtifactIntegrity`/`ArtifactIntegrityBaseline`/`LanguageCoverageAuditor` =
+  adaptateurs minces (types `typealias`, API publique préservée, tests inchangés) ;
+  `ArtifactIntegrityContract` délègue le scan à bakery.
+* `DraftExclusionContract`, `ReferenceLanguageContract` : politique + vocabulaire
+  conservés, mécanique bakery.
+* Les 6 contrats chrome (Article/Blog/Contact/Footer/Home/Interface) délèguent à
+  `ChromeContract` (surface + catalogue + applier restent site).
+* Les ancres de slots des 6 appliers passent en ressources
+  `src/main/resources/i18n/<surface>-slots.tsv` (+ `ChromeSlots` loader).
+* Les 4 `*ChromeSiteApplier` mono-template (Footer, Interface, ContactFormLegend)
+  et le Header consomment `ChromeTreeApplier` (options `skipWhenTemplateMissing` /
+  `includeReference=false`) — la traversée dupliquée disparaît.
+* `I18nLayout.variantLayout` expose le layout partagé aux audits bakery.
+
+=== Preuve site
+
+`./gradlew check` **VERT** — `test` 496/0 (1 échec transitoire attrapé : la ligne
+TSV `updatedOn` portait un guillemet de trop, corrigée), `functionalTest` 69,
+`cucumberTest` 72, `nodeTest` vert, 6 min 02 s.
+
+== US-9e — `bakery.i18n.client` + talaria.school
+
+* `bakery.i18n.client.ClientDictionary` — attributs `data-i18n(-ph)`, dictionnaire
+  par langue (chrome + patchs, grammaire `I18nJsDictionary`), clés de référence,
+  plancher hors variantes `<key>.html`.
+* `I18nKeyAudit`, `I18nCoverageAudit` (audit sur sources **et** sur dictionnaire
+  déjà parsé), `TemplateI18nAudit` (clé câblée **et** définie).
+* `CatalogShapeAudit` — catalogue imbriqué (`TALARIA.I18N.CATALOG`) : langue
+  absente, formation absente, champ scalaire absent, taille de liste divergente,
+  module sans `title`/`desc` ; marqueur et champs passés en data.
+* talaria.school : `I18nKeyGuard`, `I18nCoverageGuard`, `TemplateI18nGuard`,
+  `I18nCatalogCoverageGuard` délèguent (rapports/types/constantes conservés) ;
+  dépendance non transitive `bakery-plugin:0.0.68`.
+
+=== Preuve talaria
+
+`./gradlew check` **VERT** — `test` (dont les 4 gardes migrées), `functionalTest`,
+`cucumberTest`, `nodeTest` (94 sous-tests), 57 s.
+
+== Releases (canal dual)
+
+[cols="2,2,3,4"]
+|===
+| Version | Catalogue MEMPHIS | Central | Portal
+
+| `bakery-plugin 0.0.67` (US-9d-2)
+| `0.0.204` (bundle `ce795f1e`)
+| bundle `064d9071`, propagation repo1 **200** (pom/jar/module)
+| `publishPlugins` OK
+
+| `bakery-plugin 0.0.68` (US-9e)
+| `0.0.205` (bundle `881f024e`)
+| bundle `f849ad88`
+| `publishPlugins` OK
+|===
+
+== Périmètre / dette
+
+* Local = Build : compiles 3 source sets + `ktlintCheck` VERT côté bakery ;
+  preuves fonctionnelles = `check` des **sites** (autorisé) + CI bakery sur le push.
+* US-9f (SEO/search/langswitch + `SourceLanguageResidue`) et US-9g (CLI `*Main` →
+  tâches bakery + scaffold `generateSite` + `DeploymentContract` mince) restent à
+  faire — cadrage `.agents/CADRAGE_EPIC_CHE_BAKERY_EXTRACT_US9.adoc` section 5.
+* Dette connue conservée : `FixtureAlignmentAuditorTest` (fixture cheroliv.com vs
+  site cccp.education), hors périmètre.

@@ -1,20 +1,35 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin
-:session: 309
+:session: 310
 :date: 2026-12-13
-:etat: ✅ S-308 clôturée — `bakery.i18n.chrome.ChromeTreeApplier` (US-9d), `bakery-plugin 0.0.66` publiée (Central + Portal), catalogue MEMPHIS `0.0.203`.
-:epic_actif: CHE-SITE-MODELS (US-9a→9d livrées, pilotage cheroliv.com).
-:epic_suivant: US-9d-2 audits baked ; US-9e `i18n.client`.
+:etat: ✅ S-309 clôturée — audits bakés (US-9d-2) + `i18n.client` (US-9e) ; `bakery-plugin 0.0.67`/`0.0.68` publiées (Central + Portal), catalogue MEMPHIS `0.0.204`/`0.0.205`.
+:epic_actif: CHE-SITE-MODELS (US-9a→9e livrées, pilotage cheroliv.com).
+:epic_suivant: US-9f SEO/search/langswitch + plantuml ; US-9g tâches de modèle.
 
-== Ordre du jour — prochaine session agentique (S-309)
+== Ordre du jour — prochaine session agentique (S-310)
 
-1. **CHE-SITE-MODELS** piloté par cheroliv.com : US-9d-2 audits baked
-   (`ArtifactIntegrity*`, contrats chrome, coverage, diagrammes), puis 9e/9f/9g.
-
-
-2. **Maintenance** : dette `FixtureAlignmentAuditorTest` (chemin `cccp.education`
+1. **CHE-SITE-MODELS US-9f** piloté par cheroliv.com : Hreflang
+   (`bakery.seo.HreflangTreeApplier`), search Pagefind (`bakery.search` :
+   wiring + scope), `LangSwitchOfferedLanguages` (reachability), et
+   `DiagramFrenchResidue` → `plantuml.boundary.SourceLanguageResidue`.
+2. **US-9g** ensuite : CLI `*Main` → tâches bakery (ou wrappers 10 l.), scaffold
+   `generateSite`, `DeploymentContract` mince (~200 l.).
+3. **Maintenance** : dette `FixtureAlignmentAuditorTest` (chemin `cccp.education`
    erroné ; fixture `cheroliv-com` à resynchroniser, procédure S-222 + golden
    master).
-3. Ne pas relancer de traduction depuis bakery (pilotée par le site).
+4. Ne pas relancer de traduction depuis bakery (pilotée par le site).
+
+== Session 309 (CLÔTURÉE)
+
+* **US-9d-2** : `ArtifactIntegrity*` (+ baseline/scanner), `ChromeContract`,
+  `LanguageCoverageAuditor`, `DraftExclusionAudit`, `ReferenceLanguageAudit`
+  (domaine `bakery.i18n.audit`) ; `ChromeSlotCatalog` (slots en data) ;
+  `ChromeTreeApplier` + `skipWhenTemplateMissing`/`includeReference`.
+  Site cheroliv : contrats/surfaces consomment, slots en TSV, `check` VERT.
+* **US-9e** : `bakery.i18n.client` (`ClientDictionary`, `I18nKeyAudit`,
+  `I18nCoverageAudit`, `TemplateI18nAudit`, `CatalogShapeAudit`) ; talaria.school
+  délègue 4 gardes, `check` VERT.
+* **Releases** : `0.0.67` (catalogue `0.0.204`), `0.0.68` (catalogue `0.0.205`),
+  Central + Portal. Rapport `.agents/sessions/309-us9d2-us9e-audits-client.adoc`.
 
 == Session 308 (CLÔTURÉE)
 

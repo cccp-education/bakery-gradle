@@ -8,7 +8,9 @@ import java.io.File
  *
  * Paths are bake-root relative (`templates/post.thyme`,
  * `i18n/en/templates/post.thyme`); [skipped] lists the languages whose variant
- * directory is absent (partial corpus — a language is never created).
+ * directory is absent (partial corpus — a language is never created) and, when
+ * `skipWhenTemplateMissing` is set, the languages missing one of the surface's
+ * templates.
  */
 data class ChromeTreeReport(
     val changed: List<String>,
@@ -33,6 +35,13 @@ data class ChromeTreeReport(
  * per-language [rewrite] (typically a `ChromeRewrite` over the surface's slots
  * and label catalog).
  *
+ * Two policies keep the monomorphic surfaces on the same traversal (US-9d-2):
+ *
+ *   - [skipWhenTemplateMissing]: a mono-template surface treats an absent
+ *     template as a **skipped language** (never a silent per-template no-op);
+ *   - [includeReference]: a header-like surface owns only its variants (its
+ *     reference labels are correct), so the reference tree is not visited.
+ *
  * Pure orchestration with a thin filesystem boundary: no Gradle, no LLM.
  */
 class ChromeTreeApplier(
@@ -41,6 +50,10 @@ class ChromeTreeApplier(
     private val write: Boolean = true,
     /** Root the report paths are relative to (defaults to the bake root). */
     private val reportRoot: File = layout.bakeRoot,
+    /** Visit the reference tree first (default) or only the variants. */
+    private val includeReference: Boolean = true,
+    /** Report a language missing one of the surface templates as skipped. */
+    private val skipWhenTemplateMissing: Boolean = false,
 ) {
     fun apply(
         languages: List<String>,
@@ -52,8 +65,11 @@ class ChromeTreeApplier(
         val skipped = mutableListOf<String>()
 
         languages.forEach { language ->
+            val reference = language == defaultLanguage
+            if (reference && !includeReference) return@forEach
+
             val dir =
-                if (language == defaultLanguage) {
+                if (reference) {
                     layout.referenceTemplates
                 } else {
                     if (!layout.variant(language).isDirectory) {
@@ -62,6 +78,11 @@ class ChromeTreeApplier(
                     }
                     layout.templates(language)
                 }
+
+            if (skipWhenTemplateMissing && templates.any { !dir.resolve(it).isFile }) {
+                skipped += language
+                return@forEach
+            }
 
             templates.forEach { template ->
                 val file = dir.resolve(template)

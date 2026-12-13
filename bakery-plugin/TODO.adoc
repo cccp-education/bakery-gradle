@@ -1,6 +1,8 @@
 = TODO — Bakery Plugin
 :description: Pense-bête informel — idées, pas un plan. Voir BACKLOG.adoc pour les priorités.
 
+_Dernière mise à jour : 2026-12-13 — Session 309 (US-9d-2 audits bakés + US-9e client i18n ; releases `0.0.67`/`0.0.68` ; reste US-9f/9g)._
+
 _Dernière mise à jour : 2026-12-10 — Session 297 (adapter `gemma4` opt-in, CI verte) ; S-296 : dette S-292 soldée (CI verte). Antérieur : 2026-12-02 — Session 292 (release 0.0.46, CI rouge) : 5 UT + 1 BDD échoués (plantuml 0.0.19 / marqueur `[en]`) ; Portal 404 ; ne pas republier 0.0.46. Antérieur : 2026-12-01 — Session 290 (hygiène backlog) : statuts périmés soldés (`BKY-I18N-OUTPUT` clos, `GBL-014-5b` caduc, C6 soldé), `SESSION_CHECKLIST.adoc` créé, TODO purgé. Antérieur : Session 289 (release `bakery-plugin 0.0.43`, Central + Portal, catalogue `v0.0.144`, tag `v0.0.43`) : dette S-286 + P0 scaffold JAR portés aux consommateurs. Antérieur : S-288 (templates par défaut + P0 scaffold JAR) — dette S-286 soldée, `DefaultTemplateFragmentGuardTest` + `ScaffoldBakeFunctionalTest` + 1 UT `jar:` URL. Antérieur : 2026-10-26 — Session 263 (revue externe i18n, documentaire) : avis `.agents/i18n_review.adoc` + pointeurs côté site ; candidats de gates i18n ajoutés ci-dessous (à arbitrer). Antérieur : 2026-10-25 — Session 262. **GBL-010 G-1b** : `TemplateTreeAudit` récursif câblé dans `translateTemplates` (rapport `build/bakery/template-tree.adoc`, planification par statut) + `MigrateContentI18nTask` délègue son delta à `SubtreeI18nPlanner`. CI `40237469042` verte. Reste G-4/G-5 et release 0.0.29. Antérieur : S-259 **CI sous 5 min** : functionalTest **3 → 6 shards** (A–F) + **`cache-cleanup: never`** sur les 6 jobs `setup-gradle`. CI verte `38768434298` (att. 2) : **4 m 53 s** (record ; run 1 4 m 58 s) contre 5 m 50 s (S-258). Hypothèse « cache chaud → FROM-CACHE » **falsifiée** (cache de build local non persisté entre runs) ; goulot = configuration (21-42 s/job) + gap constant ~30 s avant la tâche `Test`. Antérieur S-258 : 8 BDD + 3 functional. S-257 : sharding initial (4+2). S-256 : pins 0.0.87. S-255 : fix ktlint. S-254 : release 0.0.26._
 
 == EPIC BKY-ARTICLE-IMAGES (S-284 → TERMINÉ 5/5 S-286, rév. 4 multi-provider)
@@ -27,8 +29,11 @@ _Dernière mise à jour : 2026-12-10 — Session 297 (adapter `gemma4` opt-in, C
 * [x] CI verte (`Test` `48488410046`, `Publish website` `48488410139`) — vérifié S-296.
 * [x] `0.0.46` n'est jamais republiée ; versions ultérieures (`0.0.53`) publiées. Rapport `.agents/sessions/296-close-s292-debt.adoc`.
 
-== Reste (hors traduction) — état S-297
+== Reste (hors traduction) — état S-309
 
+* [ ] **CHE-SITE-MODELS US-9f** (pilotage cheroliv.com) — `bakery.seo.HreflangTreeApplier`, `bakery.search` (Pagefind wiring + scope), `LangSwitchOfferedLanguages` (reachability), `DiagramFrenchResidue` → `plantuml.boundary.SourceLanguageResidue`.
+* [ ] **CHE-SITE-MODELS US-9g** — CLI `*Main` → tâches bakery (ou wrappers 10 l.), scaffold `generateSite`, `DeploymentContract` mince (~200 l.).
+* [x] **CHE-SITE-MODELS US-9d-2 + US-9e** ✅ S-309 — audits bakés (`bakery.i18n.audit`) + `bakery.i18n.client` ; cheroliv.com et talaria.school consomment ; releases `0.0.67`/`0.0.68`.
 * [ ] **BKY-NETLIFY US-8** — dogfooding + release Netlify : **BLOQUÉE** (jeton + `siteId` réels + accord pilote). US-1→7 livrées.
 * [ ] **GBL-010 G-4/G-5** — convergence/rapport de traduction cheroliv.com (gouvernance cross-borough, non-traduction).
 * [ ] **BKY-PLT-4** — reliquat PlantUML listé ouvert mais sous-spécifié (à cadrer ou clore).

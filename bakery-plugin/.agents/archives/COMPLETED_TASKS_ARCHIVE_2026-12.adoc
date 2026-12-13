@@ -285,3 +285,18 @@
 * EPIC `BKY-VARIANT-BAKE-DIAGRAMS` cadré (`bakeVariants`/`serve` sans
   `asciidoctor-diagram`).
 * Rapport `.agents/sessions/293-bakery-0.0.50-tests-diagram-model.adoc`.
+
+== Session 309 — 2026-12-13 — audits bakés + client i18n (US-9d-2, US-9e)
+
+* **US-9d-2** : `bakery.i18n.audit` (`ArtifactIntegrity*` + baseline/scanner,
+  `ChromeContract`, `LanguageCoverageAuditor`, `DraftExclusionAudit`,
+  `ReferenceLanguageAudit`) ; `ChromeSlotCatalog` (slots en data) ;
+  `ChromeTreeApplier` + `skipWhenTemplateMissing`/`includeReference`.
+* cheroliv.com : 6 contrats chrome délégués, slots en TSV, 4 surfaces
+  mono-template + Header sur `ChromeTreeApplier` ; `check` VERT.
+* **US-9e** : `bakery.i18n.client` (`ClientDictionary`, `I18nKeyAudit`,
+  `I18nCoverageAudit`, `TemplateI18nAudit`, `CatalogShapeAudit`) ; talaria.school
+  délègue 4 gardes ; `check` VERT.
+* Releases `0.0.67` + `0.0.68` (catalogues `0.0.204`/`0.0.205`, Central + Portal).
+* Reste : US-9f (SEO/search/langswitch + plantuml), US-9g (tâches de modèle).
+* Rapport `.agents/sessions/309-us9d2-us9e-audits-client.adoc`.
