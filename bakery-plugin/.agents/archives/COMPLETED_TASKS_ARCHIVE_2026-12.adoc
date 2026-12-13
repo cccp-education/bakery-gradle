@@ -7,7 +7,7 @@
   par layout, mode explicite vérifié, validation `verifyConfigurationMapping`.
 * `SiteModelResolverTest` 10 + `VerifyConfigurationMappingTaskTest` +3 ;
   `ktlintCheck`/`validatePlugins` VERT.
-* Release `0.0.63` : MEMPHIS `0.0.199` (bundle `cddc4060`), Central `df6296fc` + Portal.
+* Release `0.0.63` : MEMPHIS `0.0.199` (bundle `cddc4060`), Central `df6296fc` + Portal ; puis `0.0.64` (bundle `2a71149a`, catalogue `0.0.200`) — latence Central, aucune déclaration pendante.
 * Piège sessions concurrentes : `0.0.198` pris → `0.0.199`.
 
 === Prochaine session

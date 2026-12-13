@@ -58,3 +58,18 @@ un site monolingue → `none`. Aucun site n'est modifié par cette US.
 
 US-9c (`i18n.shared`), US-9d (`i18n.baked`), US-9e (`i18n.client` + talaria),
 US-9f (SEO/search/plantuml), US-9g (tâches de modèle + scaffold).
+
+== Addendum — latence de publication Central (0.0.64)
+
+Le premier envoi (`0.0.63`, catalogue `0.0.199`) est resté **plusieurs dizaines de
+minutes** en `PUBLISHING` côté Sonatype (repo1 404), ce qui a fait échouer les CI
+sur « could not find workspace-catalog:0.0.199 ». Une seconde tentative a poussé
+le catalogue à `0.0.200` (déclarant `bakery 0.0.64`) ; `0.0.199` et `0.0.200`
+ont finalement été servis. Pour éviter une déclaration pendante
+(`0.0.200` → `bakery 0.0.64` inexistant), **`bakery-plugin 0.0.64` a été
+publié** (bundle `2a71149a`, même contenu, catalogue `0.0.200`).
+
+État final, deux paires valides et servies : `0.0.199`/`0.0.63` (première) et
+`0.0.200`/`0.0.64` (courante). Leçon : la propagation Central peut dépasser
+30 min ; ne pas re-tenter une version bloquée, prendre la suivante et publier le
+consommateur correspondant pour ne jamais laisser de déclaration pendante.

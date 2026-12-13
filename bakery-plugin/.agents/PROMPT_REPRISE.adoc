@@ -1,7 +1,7 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin
 :session: 307
 :date: 2026-12-13
-:etat: ✅ S-306 clôturée — `i18n.mode` + `SiteModel` (US-9b), `bakery-plugin 0.0.63` publiée (Central + Portal), catalogue MEMPHIS `0.0.199`.
+:etat: ✅ S-306 clôturée — `i18n.mode` + `SiteModel` (US-9b), `bakery-plugin 0.0.64` publiée (Central + Portal), catalogue MEMPHIS `0.0.200` (0.0.63/0.0.199 = première paire, servie).
 :epic_actif: CHE-SITE-MODELS (US-9a/9b livrées, pilotage cheroliv.com).
 :epic_suivant: US-9c `i18n.shared` ; dette fixture `cheroliv-com`.
 
@@ -23,8 +23,8 @@
   dans `verifyConfigurationMapping`.
 * **Tests** : `SiteModelResolverTest` 10 + `VerifyConfigurationMappingTaskTest`
   +3 ; `ktlintCheck`/`validatePlugins` VERT.
-* **Release `0.0.63`** : catalogue MEMPHIS `0.0.199` (bundle `cddc4060`) ;
-  Central `df6296fc` + Portal. Piège sessions concurrentes (`0.0.198` pris).
+* **Release `0.0.64`** (bundle `2a71149a`) : catalogue MEMPHIS `0.0.200` (première paire `0.0.63`/`0.0.199` servie) ;
+  Central `df6296fc` + Portal ; puis `0.0.64` (latence Central, addendum).
   Rapport `.agents/sessions/306-i18n-mode-us9b.adoc`.
 
 == Session 305 (CLÔTURÉE)

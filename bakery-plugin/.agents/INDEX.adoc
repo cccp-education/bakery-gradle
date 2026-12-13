@@ -2,7 +2,7 @@
 
 _Regles absolues_ : voir `AGENT.adoc` section "Regles Absolues"
 
-_Derniere mise a jour : 2026-12-13 — Session **306** — **`i18n.mode`/`SiteModel` (CHE-SITE-MODELS US-9b)** : `I18nMode`, `I18nSettings`, `SiteLayout`/`SiteModel`, `SiteModelResolver` (`auto` par layout) + validation `verifyConfigurationMapping` ; `SiteModelResolverTest` 10 + task +3 ; release `0.0.63` (catalogue `0.0.199`, Central `df6296fc` + Portal). Rapport `.agents/sessions/306-i18n-mode-us9b.adoc`._
+_Derniere mise a jour : 2026-12-13 — Session **306** — **`i18n.mode`/`SiteModel` (CHE-SITE-MODELS US-9b)** : `I18nMode`, `I18nSettings`, `SiteLayout`/`SiteModel`, `SiteModelResolver` (`auto` par layout) + validation `verifyConfigurationMapping` ; `SiteModelResolverTest` 10 + task +3 ; release `0.0.63` puis **`0.0.64`** (bundle `2a71149a`, latence Central) / catalogue `0.0.199` puis `0.0.200`. Rapport `.agents/sessions/306-i18n-mode-us9b.adoc`._
 
 _Derniere mise a jour : 2026-12-13 — Session **305** — **`VariantLayout` complété (CHE-SITE-MODELS US-9a)** : `referenceContent`, `blog`, `blockChecksums` + `VariantLayoutTest` 3 ; release `0.0.62` (catalogue `0.0.197`, Central `68b5dd7f` + Portal). Rapport `.agents/sessions/305-layout-members-us9a.adoc`._
 
