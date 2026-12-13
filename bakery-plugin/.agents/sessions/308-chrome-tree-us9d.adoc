@@ -1,0 +1,41 @@
+= Rapport de session 308 — `bakery.i18n.chrome.ChromeTreeApplier` (CHE-SITE-MODELS US-9d)
+:session: 308
+:date: 2026-12-13
+:statut: CLOSE
+:epic: CHE-SITE-MODELS US-9d (piloté par cheroliv.com)
+
+== Mission
+
+Extraire la **traversée d'arbre du chrome** dupliquée par les surfaces du site
+(référence + variantes, sondes `templates/<f>`, saut d'une variante absente,
+no-op d'encrage, rapport changed/unchanged/skipped).
+
+== Livré (`0.0.66`)
+
+* `bakery.i18n.chrome.ChromeTreeApplier` — orchestration générique : langues à
+  visiter, templates de la surface, `rewrite(template, language)` fourni par le
+  consommateur (typiquement `ChromeRewrite` + le catalogue de libellés de la
+  surface) ; `write` (dry pass) et `reportRoot` (chemins relatifs au projet).
+* `bakery.i18n.chrome.ChromeTreeReport` (`changed`/`unchanged`/`skipped`).
+* `ChromeTreeApplierTest` (5) : référence + variantes, variante absente sautée,
+  template absent ignoré, second run no-op, dry pass sans écriture.
+
+== Périmètre
+
+Les surfaces **multi-templates** (Article, Blog, Contact, Home) consomment
+l'applier (site −64 l.) ; les surfaces **mono-template à politique de saut**
+(Footer, Interface, ContactFormLegend) et le `Header` (variants seuls, labels
+propres, `write`) restent tels quels pour préserver leur sémantique de
+`skipped` — candidat US-9d-2 (option `skipWhenTemplateMissing`).
+
+== Release
+
+* MEMPHIS catalogue/BOM **`0.0.203`** (`bakery-plugin = "0.0.66"`) publié
+  Central (AUTOMATIC).
+* `bakery-plugin 0.0.66` publié Central + Portal.
+
+== Suite
+
+US-9d-2 (audits baked : `ArtifactIntegrity*`, contrats chrome, coverage,
+diagrammes) puis US-9e (`i18n.client` + talaria), 9f (SEO/search/plantuml),
+9g (tâches de modèle).

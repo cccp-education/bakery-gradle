@@ -1,20 +1,29 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin
-:session: 308
+:session: 309
 :date: 2026-12-13
-:etat: ✅ S-307 clôturée — `bakery.i18n.shared` (US-9c), `bakery-plugin 0.0.65` publiée (Central + Portal), catalogue MEMPHIS `0.0.202`.
-:epic_actif: CHE-SITE-MODELS (US-9a→9c livrées, pilotage cheroliv.com).
-:epic_suivant: US-9d `i18n.baked` ; dette fixture `cheroliv-com`.
+:etat: ✅ S-308 clôturée — `bakery.i18n.chrome.ChromeTreeApplier` (US-9d), `bakery-plugin 0.0.66` publiée (Central + Portal), catalogue MEMPHIS `0.0.203`.
+:epic_actif: CHE-SITE-MODELS (US-9a→9d livrées, pilotage cheroliv.com).
+:epic_suivant: US-9d-2 audits baked ; US-9e `i18n.client`.
 
-== Ordre du jour — prochaine session agentique (S-308)
+== Ordre du jour — prochaine session agentique (S-309)
 
-1. **CHE-SITE-MODELS** piloté par cheroliv.com : US-9d `i18n.baked`
-   (audits + chrome slots en data + repairs), puis 9e/9f/9g.
+1. **CHE-SITE-MODELS** piloté par cheroliv.com : US-9d-2 audits baked
+   (`ArtifactIntegrity*`, contrats chrome, coverage, diagrammes), puis 9e/9f/9g.
 
 
 2. **Maintenance** : dette `FixtureAlignmentAuditorTest` (chemin `cccp.education`
    erroné ; fixture `cheroliv-com` à resynchroniser, procédure S-222 + golden
    master).
 3. Ne pas relancer de traduction depuis bakery (pilotée par le site).
+
+== Session 308 (CLÔTURÉE)
+
+* **`ChromeTreeApplier`** : traversée générique du chrome (référence + variantes,
+  `write`, `reportRoot`), `ChromeTreeReport` ; 5 tests.
+* Site : Article/Blog/Contact/Home consomment (−64 l.) ; surfaces mono-template
+  et Header conservés (sémantique `skipped`).
+* **Release `0.0.66`** : catalogue `0.0.203` ; Central + Portal.
+  Rapport `.agents/sessions/308-chrome-tree-us9d.adoc`.
 
 == Session 307 (CLÔTURÉE)
 
