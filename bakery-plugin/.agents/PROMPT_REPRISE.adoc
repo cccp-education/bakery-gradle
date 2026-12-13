@@ -1,19 +1,30 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin
-:session: 307
+:session: 308
 :date: 2026-12-13
-:etat: ✅ S-306 clôturée — `i18n.mode` + `SiteModel` (US-9b), `bakery-plugin 0.0.64` publiée (Central + Portal), catalogue MEMPHIS `0.0.200` (0.0.63/0.0.199 = première paire, servie).
-:epic_actif: CHE-SITE-MODELS (US-9a/9b livrées, pilotage cheroliv.com).
-:epic_suivant: US-9c `i18n.shared` ; dette fixture `cheroliv-com`.
+:etat: ✅ S-307 clôturée — `bakery.i18n.shared` (US-9c), `bakery-plugin 0.0.65` publiée (Central + Portal), catalogue MEMPHIS `0.0.202`.
+:epic_actif: CHE-SITE-MODELS (US-9a→9c livrées, pilotage cheroliv.com).
+:epic_suivant: US-9d `i18n.baked` ; dette fixture `cheroliv-com`.
 
-== Ordre du jour — prochaine session agentique (S-307)
+== Ordre du jour — prochaine session agentique (S-308)
 
-1. **CHE-SITE-MODELS** piloté par cheroliv.com : US-9c `i18n.shared`
-   puis US-9d→9g
-   (baked, client/talaria, SEO/search/plantuml, tâches de modèle).
+1. **CHE-SITE-MODELS** piloté par cheroliv.com : US-9d `i18n.baked`
+   (audits + chrome slots en data + repairs), puis 9e/9f/9g.
+
+
 2. **Maintenance** : dette `FixtureAlignmentAuditorTest` (chemin `cccp.education`
    erroné ; fixture `cheroliv-com` à resynchroniser, procédure S-222 + golden
    master).
 3. Ne pas relancer de traduction depuis bakery (pilotée par le site).
+
+== Session 307 (CLÔTURÉE)
+
+* **`bakery.i18n.shared`** : `LabelCatalogReader` (chemin de ressource en data) ;
+  **`i18n.repair`** : `PageTitleTemplate` ; **`i18n.audit`** :
+  `ArticleProseExtractor`.
+* **Tests** : 22 migrés/créés VERT ; `ktlintCheck`/`validatePlugins` VERT.
+* **Release `0.0.65`** : catalogue MEMPHIS `0.0.202` (bundle `abb8f4cf`) ;
+  Central + Portal. Incident Central : catalogue ~40 min en `PUBLISHING`.
+  Rapport `.agents/sessions/307-shared-mechanics-us9c.adoc`.
 
 == Session 306 (CLÔTURÉE)
 

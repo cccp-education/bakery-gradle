@@ -1,5 +1,16 @@
 = Archive des tâches complétées — Décembre 2026
 
+== Session 307 — 2026-12-13 — `bakery.i18n.shared|audit|repair` (CHE-SITE-MODELS US-9c)
+
+=== Fait
+* `LabelCatalogReader` (chemin en data), `PageTitleTemplate` (repair),
+  `ArticleProseExtractor` (audit) ; 22 tests migrés/créés VERT.
+* Release `0.0.65` : MEMPHIS `0.0.202` (bundle `abb8f4cf`), Central + Portal.
+* Incident Central : catalogue ~40 min en `PUBLISHING` avant service.
+
+=== Prochaine session
+* US-9d `i18n.baked` ; dette fixture `cheroliv-com`.
+
 == Session 306 — 2026-12-13 — `i18n.mode` + `SiteModel` (CHE-SITE-MODELS US-9b)
 
 === Fait

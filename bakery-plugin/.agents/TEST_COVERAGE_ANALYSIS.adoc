@@ -1,6 +1,8 @@
 = TEST_COVERAGE_ANALYSIS — Bakery Gradle Plugin
 :description: Suivi de la couverture de tests (Kover, JUnit5, Cucumber, fonctionnels)
 
+_Dernière mise à jour : 2026-12-13 — Session 307 — **`bakery.i18n.shared|audit|repair` (US-9c)**. Tests **migrés/créés** : `LabelCatalogReaderTest` 3 (fixture `i18n/label-catalog-test.tsv`), `PageTitleTemplateTest` 4, `ArticleProseExtractorTest` 12, `ArticleProseCarriesTest` 3 — **22 tests** VERT. `ktlintCheck` + `validatePlugins` VERT. Release `0.0.65` (catalogue `0.0.202`). Preuve = CI du commit poussé.
+
 _Dernière mise à jour : 2026-12-13 — Session 306 — **`i18n.mode` + `SiteModel` (CHE-SITE-MODELS US-9b)**. Tests **créés** : `SiteModelResolverTest` (10 : auto baked/client/none, mode explicite contredit, dictionnaire déclaré absent, langues déclarées vs fallback, sourceLanguage invalide, parsing des valeurs) ; `VerifyConfigurationMappingTaskTest` **+3** (variante détectée `baked` sans section `i18n`, dictionnaires client déclarés, contradiction `i18n.mode=client` vs variantes → `GradleException`). `bakery.i18n.model.*` VERT ; `ktlintCheck` + `validatePlugins` VERT ; `publishToMavenLocal` VERT (le JAR porte `i18n/model`). Release `0.0.63` (catalogue `0.0.199`). Preuve de validité = CI du commit poussé (Local = Build).
 
 _Dernière mise à jour : 2026-12-13 — Session 305 — **`VariantLayout` complété (CHE-SITE-MODELS US-9a)**. Tests **créés** : `VariantLayoutTest` (3 : arbre de référence, variante/content/templates/blog/work-state, langue vide rejetée). `bakery.i18n.variant.*` VERT ; `ktlintCheck` + `validatePlugins` VERT. Release `0.0.62` (catalogue `0.0.197`). Preuve = CI du commit poussé.

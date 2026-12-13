@@ -1,0 +1,44 @@
+= Rapport de session 307 — `bakery.i18n.shared|audit|repair` : mécaniques neutres (CHE-SITE-MODELS US-9c)
+:session: 307
+:date: 2026-12-13
+:statut: CLOSE
+:epic: CHE-SITE-MODELS US-9c (piloté par cheroliv.com)
+
+== Mission
+
+Sortir du site les dernières mécaniques **neutres** (ni data, ni politique) que les
+deux stratégies i18n peuvent réutiliser : loader de catalogues TSV, titre de page
+depuis le `<h1>`, extraction des paragraphes de prose.
+
+== Livré (`0.0.65`)
+
+* `bakery.i18n.shared.LabelCatalogReader` — loader **quoted-TSV** générique : le
+  chemin de ressource est **data** (`i18n/interface-labels.tsv`), plus aucun
+  préfixe `/i18n/` codé ; header `#slot<TAB>…`, espaces de fin préservés,
+  catalogues malformés rejetés.
+* `bakery.i18n.repair.PageTitleTemplate` — `<h1>` d'un template de page en texte
+  plat (titre de variante, jamais généré).
+* `bakery.i18n.audit.ArticleProseExtractor` — paragraphes de prose d'un article
+  (marqueurs de fonction français, blocs non-prose exclus), `carriedParagraphs`
+  whitespace-insensible.
+
+== Tests
+
+* `LabelCatalogReaderTest` (3, fixture `i18n/label-catalog-test.tsv`) ;
+  `PageTitleTemplateTest` (4, migré) ; `ArticleProseExtractorTest` (12) +
+  `ArticleProseCarriesTest` (3), migrés → **22 tests** VERT.
+* `ktlintCheck` + `validatePlugins` VERT ; `publishToMavenLocal` VERT.
+
+== Release
+
+* MEMPHIS catalogue/BOM **`0.0.202`** (`bakery-plugin = "0.0.65"`), publié
+  Central (bundle `abb8f4cf`, propagation confirmée HTTP 200).
+* `bakery-plugin 0.0.65` publié Central + Portal.
+* **Incident Central** : le catalogue `0.0.202` est resté ~40 min en `PUBLISHING`
+  (404) avant de devenir servi ; aucune action de re-version nécessaire cette
+  fois (la publication a abouti).
+
+== Suite
+
+US-9d (`bakery.i18n.baked` : audits + chrome slots en data + repairs) puis 9e
+(`i18n.client` + talaria), 9f (SEO/search/plantuml), 9g (tâches de modèle).
