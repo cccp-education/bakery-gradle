@@ -1,15 +1,29 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin
 :session: 301
-:date: 2026-12-11
-:etat: Kotlin 2.5.0 aligné. ✅ S-299 clôturée — campagne traduction US-6/7/8 lancée (`ia.parseRepairEnabled=true`), bakery 0.0.54 publiée.
-:epic_actif: aucun (DOC-TRANSLATION-PIPELINE orchestré côté site)
-:epic_suivant: convergence cheroliv.com (S-107) ; BKY-NETLIFY US-8 (bloqué)
+:date: 2026-12-13
+:etat: ✅ S-300 clôturée — `bakery/langswitch` (mécanique du switcher extraite du site), `bakery-plugin 0.0.58` publiée (Central + Portal), catalogue MEMPHIS `0.0.191`.
+:epic_actif: CHE-BAKERY-EXTRACT (US-1→US-5 livrées, pilotage cheroliv.com)
+:epic_suivant: US-6 `StaticSiteServerMain` → `bakery/serve` ; US-7 repairers/audit ; US-8 hardcodes site en config.
 
-== Ordre du jour — prochaine session agentique (S-300)
+== Ordre du jour — prochaine session agentique (S-301)
 
-1. **Suivre la campagne de convergence** pilotée par cheroliv.com (lots de
-   langues, `PENDING`/refus, mesure artefact) — pas de release bakery prévue.
+1. **Suivre CHE-BAKERY-EXTRACT** piloté par cheroliv.com : US-6 (`serve`),
+   US-7 (`i18n/repair|audit`), US-8 (config) — livrer la mécanique dans le
+   plugin, la data/le contrat restent au site.
 2. Ne pas relancer de traduction depuis bakery (pilotée par le site).
+
+== Session 300 (CLÔTURÉE)
+
+* **`bakery.langswitch`** : `LangSwitchOption`, `LangSwitchBlockInjector`
+  (marqueurs paramétrés, migration du conteneur hérité), `LangSwitchDropdownRenderer`
+  (délègue à la règle unique `LangSwitchPath`), `LangSwitchTreeApplier` +
+  `LangSwitchTreeReport` (résolution `i18n/{lang}/` et `{lang}/`, reachability).
+* **Tests** : 4 classes portées du site, package `bakery.langswitch` VERT,
+  `ktlintCheck`/`validatePlugins` VERT.
+* **Release `0.0.58`** : catalogue MEMPHIS `0.0.191` (bundle `20e6718c`) ;
+  bakery Central `ce8ba4fe` + Portal. Site épinglé `0.0.58`,
+  `injectLangSwitch` réel `changed: 0`.
+  Rapport `.agents/sessions/300-dedupe-langswitch-us5.adoc`.
 
 == Session 299 (CLÔTURÉE)
 

@@ -1,5 +1,21 @@
 = Archive des tâches complétées — Décembre 2026
 
+== Session 300 — 2026-12-13 — `bakery/langswitch` (CHE-BAKERY-EXTRACT US-5)
+
+=== Fait
+* `LangSwitchOption`, `LangSwitchBlockInjector` (marqueurs paramétrés +
+  migration du conteneur hérité), `LangSwitchDropdownRenderer` (règle unique
+  `LangSwitchPath`), `LangSwitchTreeApplier` + `LangSwitchTreeReport`
+  (`i18n/{lang}/` et `{lang}/`, reachability).
+* 4 classes de tests portées du site ; `bakery.langswitch` + `ktlintCheck` +
+  `validatePlugins` VERT.
+* Release `0.0.58` : MEMPHIS `0.0.191` (bundle `20e6718c`), Central `ce8ba4fe`
+  + Portal ; site épinglé `0.0.58`, `injectLangSwitch` réel `changed: 0`.
+
+=== Prochaine session
+* US-6 `StaticSiteServerMain` → `bakery/serve` ; US-7 repairers/audit ; US-8
+  hardcodes du site en configuration.
+
 == Session 295 — 2026-12-10 — `site.yml` parsable + garde des refus
 
 === Fait

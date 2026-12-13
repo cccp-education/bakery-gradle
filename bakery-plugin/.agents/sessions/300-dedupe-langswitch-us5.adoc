@@ -1,0 +1,52 @@
+= Rapport de session 300 — `bakery/langswitch` : mécanique du switcher extraite du site (CHE-BAKERY-EXTRACT US-5)
+:session: 300
+:date: 2026-12-13
+:statut: CLOSE
+:epic: CHE-BAKERY-EXTRACT US-5 (piloté par cheroliv.com)
+
+== Mission
+
+Le site cheroliv.com portait la mécanique complète du language switcher
+(`LangSwitchSiteApplier`, renderer, injecteur idempotent, objet-valeur
+`LanguageOption`, plus un doublon exact de la règle `LangSwitchPath`). US-5
+déplace la **mécanique** dans le plugin ; le site ne garde que la data et le
+contrat de reachability.
+
+== Livré (nouveau code public, `0.0.58`)
+
+* `bakery.langswitch.LangSwitchOption` — objet-valeur (code 2 lettres, nom natif,
+  drapeau, `aria-label` natif) + invariants (code minuscule, libellés non vides).
+* `bakery.langswitch.LangSwitchBlockInjector` — injection idempotente derrière
+  des **marqueurs paramétrés** (défaut `bakery:` ; le site conserve son namespace
+  historique `che-i18n`, donc zéro réécriture d'arbre) ; migration unique du
+  conteneur hérité `lang-switcher-container` ; menu sans switcher rendu intact.
+* `bakery.langswitch.LangSwitchDropdownRenderer` — dropdown complet (bouton +
+  entrées natives + `aria-label`), `th:href` délégué à la règle unique
+  `bakery.langswitch.LangSwitchPath` (plus aucun doublon de règle côté site).
+* `bakery.langswitch.LangSwitchTreeApplier` + `LangSwitchTreeReport` — parcourt
+  l'arbre, résout chaque menu via `LangSwitchMenuLayout` (`i18n/{lang}/` puis
+  `{lang}/`), n'offre que `offeredLanguages` (reachability du consommateur),
+  saute et **rapporte** une langue absente ou non offerte (jamais réécrite).
+
+== Tests
+
+* `LangSwitchOptionTest`, `LangSwitchBlockInjectorTest`,
+  `LangSwitchDropdownRendererTest`, `LangSwitchTreeApplierTest` (portés des tests
+  site, adaptés au layout bakery) — package `bakery.langswitch` **VERT** ;
+  `ktlintCheck` VERT ; `validatePlugins` VERT ; `publishToMavenLocal` VERT (le
+  JAR porte les 4 classes).
+
+== Release
+
+* MEMPHIS catalogue/BOM **`0.0.191`** (`bakery-plugin = "0.0.58"`) publié Central
+  (bundle `20e6718c-321e-4651-a0a8-14c84712267d`).
+* `bakery-plugin 0.0.58` publié Central (bundle
+  `ce8ba4fe-dae1-4e38-8914-dd2fcb42e7bc`) + Gradle Plugin Portal
+  (`verifyPluginCompatibility` OK) ; propagation repo1 POM+JAR HTTP 200.
+* Site épinglé `bakery-plugin:0.0.58` ; `injectLangSwitch` réel `changed: 0`.
+
+== Suite
+
+US-6 (`StaticSiteServerMain` → `bakery/serve`), US-7
+(repairers/reopeners/refusal catalog → `bakery/i18n/repair|audit`), US-8
+(dépouillement des hardcodes du site en configuration).
