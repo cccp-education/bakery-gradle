@@ -5,6 +5,22 @@
 :icons: font
 :sectnums:
 
+== ✅ S-309 — Audits bakés + client i18n (2026-12-13)
+
+* **CHE-SITE-MODELS US-9d-2** : `bakery.i18n.audit` (`ArtifactIntegrity*`,
+  `ChromeContract`, `LanguageCoverageAuditor`, `DraftExclusionAudit`,
+  `ReferenceLanguageAudit`), `ChromeSlotCatalog` (slots en data),
+  `ChromeTreeApplier` + `skipWhenTemplateMissing`/`includeReference` ;
+  cheroliv.com consomme (8 347 → 7 606 l.).
+* **CHE-SITE-MODELS US-9e** : `bakery.i18n.client` (`ClientDictionary`,
+  `I18nKeyAudit`, `I18nCoverageAudit`, `TemplateI18nAudit`, `CatalogShapeAudit`) ;
+  talaria.school consomme.
+* Releases `0.0.67`, `0.0.68`, puis **`0.0.69` depuis le HEAD vert** (Central +
+  Portal) ; catalogues MEMPHIS `0.0.204`→`0.0.206` ; CI verte `49158558837`.
+* Reste : US-9f (SEO/search/langswitch + plantuml), US-9g (tâches + scaffold +
+  contrat mince).
+* Rapport `.agents/sessions/309-us9d2-us9e-audits-client.adoc`.
+
 == ✅ S-299 — Release `0.0.54` (parse-repair opt-in) + campagne traduction (2026-12-11)
 
 *Contexte* : session dédiée DOC-TRANSLATION-PIPELINE US-6/7/8. `bakery 0.0.53`
