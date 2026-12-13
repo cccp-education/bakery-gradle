@@ -1,0 +1,60 @@
+= Rapport de session 306 — `i18n.mode` + `SiteModel` (CHE-SITE-MODELS US-9b)
+:session: 306
+:date: 2026-12-13
+:statut: CLOSE
+:epic: CHE-SITE-MODELS US-9b (piloté par cheroliv.com)
+
+== Mission
+
+Déclarer formellement les **deux stratégies i18n** (variantes bakées / dictionnaires
+client) sans changer aucun comportement : un bloc `i18n:` optionnel dans `site.yml`,
+un modèle de site résolu (`auto` par layout), et une validation actionnable dans
+`verifyConfigurationMapping`.
+
+== Livré (`0.0.63`)
+
+* `bakery.i18n.model.I18nMode` — `auto|baked|client|none` (Jackson
+  `@JsonCreator`/`@JsonValue`, parsing insensible à la casse, message d'erreur
+  listant les valeurs).
+* `bakery.i18n.model.I18nSettings` — bloc `i18n:` : `mode` (défaut `auto`),
+  `sourceLanguage` (défaut `fr`), `languages` (vide = catalogue N0),
+  `dictionaries` (vide = détection par convention).
+* `bakery.i18n.model.SiteLayout` + `SiteModel` — layout `VARIANTS` |
+  `SINGLE_TREE` | `NONE`, mode effectif, langues, dictionnaires.
+* `bakery.i18n.model.SiteModelResolver` — `auto` mappe le layout
+  (variantes → `baked`, dictionnaires → `client`, sinon `none`) ; un mode
+  explicite **doit** correspondre à l'arbre (erreur actionnable, jamais de
+  fallback silencieux) ; dictionnaires par convention `i18n*.js` sous
+  `maquette/js`, `{bake}/assets/js`, `assets/js`.
+* `SiteConfiguration.i18n` (champ additif) ; `VerifyConfigurationMappingTask`
+  résout le modèle, journalise `i18n=<mode>/<layout> source=… languages=…` et
+  échoue sur contradiction.
+
+== Tests
+
+* `SiteModelResolverTest` (10) : auto baked/client/none, modes explicites
+  contredits, dictionnaire déclaré absent, langues déclarées vs fallback,
+  sourceLanguage invalide, parsing des valeurs.
+* `VerifyConfigurationMappingTaskTest` +3 : variante détectée `baked` sans
+  section `i18n`, dictionnaires client déclarés, contradiction
+  `i18n.mode=client` vs variantes → `GradleException`.
+* `bakery.i18n.model.*` + task tests VERT ; `ktlintCheck` + `validatePlugins`
+  VERT ; `publishToMavenLocal` VERT (le JAR porte `i18n/model`).
+
+== Compatibilité
+
+Aucun changement de comportement : sans bloc `i18n`, `auto` résout selon
+l'arbre ; cheroliv (variantes) → `baked`, talaria (dictionnaires) → `client`,
+un site monolingue → `none`. Aucun site n'est modifié par cette US.
+
+== Release
+
+* MEMPHIS catalogue/BOM **`0.0.199`** (bundle `cddc4060`, Central).
+* `bakery-plugin 0.0.63` publié Central (bundle `df6296fc`) + Portal.
+* Piège sessions concurrentes : `0.0.198` (video-kernel 0.11.1 + capsule 0.0.23)
+  publié par une session MEMPHIS parallèle → version suivante libre `0.0.199`.
+
+== Suite
+
+US-9c (`i18n.shared`), US-9d (`i18n.baked`), US-9e (`i18n.client` + talaria),
+US-9f (SEO/search/plantuml), US-9g (tâches de modèle + scaffold).

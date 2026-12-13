@@ -1,7 +1,10 @@
 package bakery
 
 import bakery.FileSystemManager.yamlMapper
+import bakery.i18n.model.SiteModel
+import bakery.i18n.model.SiteModelResolver
 import com.fasterxml.jackson.module.kotlin.readValue
+import contracts.i18n.LanguageCatalog
 import org.gradle.api.DefaultTask
 import org.gradle.api.GradleException
 import org.gradle.api.provider.Property
@@ -57,8 +60,31 @@ abstract class VerifyConfigurationMappingTask : DefaultTask() {
 
         validateRequiredFields(site)
 
+        val model = resolveI18nModel(site)
+        logger.lifecycle(
+            "[verifyConfigurationMapping] i18n=${model.mode.wire}/${model.layout.name.lowercase()} " +
+                "source=${model.sourceLanguage} languages=${model.languages.size}" +
+                if (model.dictionaries.isEmpty()) "" else " dictionaries=${model.dictionaries.size}",
+        )
+
         val maskedSummary = buildMaskedSummary(site)
         logger.lifecycle("[verifyConfigurationMapping] ✅ Configuration OK: $maskedSummary")
+    }
+
+    /**
+     * CHE-SITE-MODELS US-9b — resolves the site model and fails on a declared
+     * mode that contradicts the tree (never a silent fallback).
+     */
+    internal fun resolveI18nModel(site: SiteConfiguration): SiteModel {
+        val projectDir = project.projectDir
+        val bakeRoot = projectDir.resolve(site.bake.srcPath)
+        val supported =
+            site.supportedLanguages.ifEmpty { LanguageCatalog.ALL.map { it.code } }
+        return try {
+            SiteModelResolver.resolve(site.i18n, projectDir, bakeRoot, supported)
+        } catch (e: IllegalArgumentException) {
+            throw GradleException("[verifyConfigurationMapping] ${e.message}", e)
+        }
     }
 
     internal fun validateRequiredFields(site: SiteConfiguration) {

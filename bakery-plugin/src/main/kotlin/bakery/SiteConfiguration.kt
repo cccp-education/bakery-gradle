@@ -2,6 +2,7 @@ package bakery
 
 import bakery.contact.ContactSecConfig
 import bakery.dns.DnsConfig
+import bakery.i18n.model.I18nSettings
 import bakery.image.ImagesConfig
 import bakery.netlify.NetlifyConfig
 import bakery.seo.SeoConfig
@@ -64,6 +65,8 @@ data class SiteConfiguration(
     val language: String = "fr",
     val supportedLanguages: List<String> = listOf("fr"),
     val tree: SiteNodeDto? = null,
+    /** CHE-SITE-MODELS US-9b — i18n strategy (default: auto, layout-detected). */
+    val i18n: I18nSettings = I18nSettings(),
     val ollama: OllamaConfig? = null,
     /** DNS provisioning — null means no provisioning at all (BKY-DNS). */
     val dns: DnsConfig? = null,

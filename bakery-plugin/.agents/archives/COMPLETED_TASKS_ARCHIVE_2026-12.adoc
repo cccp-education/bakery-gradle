@@ -1,5 +1,18 @@
 = Archive des tâches complétées — Décembre 2026
 
+== Session 306 — 2026-12-13 — `i18n.mode` + `SiteModel` (CHE-SITE-MODELS US-9b)
+
+=== Fait
+* `I18nMode`/`I18nSettings`/`SiteLayout`/`SiteModel`/`SiteModelResolver` : `auto`
+  par layout, mode explicite vérifié, validation `verifyConfigurationMapping`.
+* `SiteModelResolverTest` 10 + `VerifyConfigurationMappingTaskTest` +3 ;
+  `ktlintCheck`/`validatePlugins` VERT.
+* Release `0.0.63` : MEMPHIS `0.0.199` (bundle `cddc4060`), Central `df6296fc` + Portal.
+* Piège sessions concurrentes : `0.0.198` pris → `0.0.199`.
+
+=== Prochaine session
+* US-9c `i18n.shared` ; dette fixture `cheroliv-com`.
+
 == Session 305 — 2026-12-13 — `VariantLayout` complété (CHE-SITE-MODELS US-9a)
 
 === Fait

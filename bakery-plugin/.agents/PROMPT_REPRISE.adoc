@@ -1,19 +1,31 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin
-:session: 306
+:session: 307
 :date: 2026-12-13
-:etat: ✅ S-305 clôturée — `VariantLayout` complété (US-9a), `bakery-plugin 0.0.62` publiée (Central + Portal), catalogue MEMPHIS `0.0.197`.
-:epic_actif: CHE-SITE-MODELS (US-9a livrée, pilotage cheroliv.com).
-:epic_suivant: US-9b `i18n.mode`/`SiteModel` ; dette fixture `cheroliv-com`.
+:etat: ✅ S-306 clôturée — `i18n.mode` + `SiteModel` (US-9b), `bakery-plugin 0.0.63` publiée (Central + Portal), catalogue MEMPHIS `0.0.199`.
+:epic_actif: CHE-SITE-MODELS (US-9a/9b livrées, pilotage cheroliv.com).
+:epic_suivant: US-9c `i18n.shared` ; dette fixture `cheroliv-com`.
 
-== Ordre du jour — prochaine session agentique (S-306)
+== Ordre du jour — prochaine session agentique (S-307)
 
-1. **CHE-SITE-MODELS** piloté par cheroliv.com : US-9b `i18n.mode`/`SiteModel`
-   (contract additif, aucun changement de comportement), puis US-9c→9g
-   (mécaniques neutres, baked, client/talaria, SEO/search/plantuml, tâches).
+1. **CHE-SITE-MODELS** piloté par cheroliv.com : US-9c `i18n.shared`
+   puis US-9d→9g
+   (baked, client/talaria, SEO/search/plantuml, tâches de modèle).
 2. **Maintenance** : dette `FixtureAlignmentAuditorTest` (chemin `cccp.education`
    erroné ; fixture `cheroliv-com` à resynchroniser, procédure S-222 + golden
    master).
 3. Ne pas relancer de traduction depuis bakery (pilotée par le site).
+
+== Session 306 (CLÔTURÉE)
+
+* **`i18n.mode` + `SiteModel`** : `I18nMode` (`auto|baked|client|none`),
+  `I18nSettings` (bloc `i18n:` de `site.yml`), `SiteLayout`/`SiteModel`,
+  `SiteModelResolver` (`auto` par layout, mode explicite vérifié), validation
+  dans `verifyConfigurationMapping`.
+* **Tests** : `SiteModelResolverTest` 10 + `VerifyConfigurationMappingTaskTest`
+  +3 ; `ktlintCheck`/`validatePlugins` VERT.
+* **Release `0.0.63`** : catalogue MEMPHIS `0.0.199` (bundle `cddc4060`) ;
+  Central `df6296fc` + Portal. Piège sessions concurrentes (`0.0.198` pris).
+  Rapport `.agents/sessions/306-i18n-mode-us9b.adoc`.
 
 == Session 305 (CLÔTURÉE)
 

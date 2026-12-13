@@ -1,5 +1,7 @@
 package bakery
 
+import bakery.i18n.model.I18nMode
+import bakery.i18n.model.SiteLayout
 import com.fasterxml.jackson.module.kotlin.readValue
 import org.assertj.core.api.Assertions.assertThat
 import org.gradle.api.GradleException
@@ -237,6 +239,38 @@ class VerifyConfigurationMappingTaskTest {
             task.configPath.set(siteYml.absolutePath)
             task.verify()
         }
+
+        @Test
+        fun `task resolves a variant tree as baked with no i18n section`() {
+            tempDir.resolve("site/i18n/en/content").mkdirs()
+            val siteYml = tempDir.resolve("site.yml")
+            writeValidSiteYml(siteYml)
+
+            val task = createTask()
+            val site = FileSystemManager.yamlMapper.readValue<SiteConfiguration>(siteYml)
+
+            val model = task.resolveI18nModel(site)
+
+            assertThat(model.mode).isEqualTo(I18nMode.BAKED)
+            assertThat(model.layout).isEqualTo(SiteLayout.VARIANTS)
+        }
+
+        @Test
+        fun `task resolves client dictionaries declared in site yml`() {
+            val siteYml = tempDir.resolve("site.yml")
+            writeValidSiteYml(siteYml)
+            tempDir.resolve("maquette/js").mkdirs()
+            tempDir.resolve("maquette/js/i18n.js").writeText("// dictionary")
+            siteYml.appendText("\ni18n:\n  mode: \"client\"\n  sourceLanguage: \"fr\"\n")
+
+            val task = createTask()
+            val site = FileSystemManager.yamlMapper.readValue<SiteConfiguration>(siteYml)
+
+            val model = task.resolveI18nModel(site)
+
+            assertThat(model.mode).isEqualTo(I18nMode.CLIENT)
+            assertThat(model.dictionaries).containsExactly("maquette/js/i18n.js")
+        }
     }
 
     @Nested
@@ -266,6 +300,23 @@ class VerifyConfigurationMappingTaskTest {
                     task.verify()
                 }
             assertThat(exception.message).contains("Failed to parse configuration file")
+        }
+
+        @Test
+        fun `task fails when the declared i18n mode contradicts the tree`() {
+            tempDir.resolve("site/i18n/en/content").mkdirs()
+            val siteYml = tempDir.resolve("site.yml")
+            writeValidSiteYml(siteYml)
+            siteYml.appendText("\ni18n:\n  mode: \"client\"\n")
+
+            val task = createTask()
+            task.configPath.set(siteYml.absolutePath)
+
+            val exception =
+                assertThrows<GradleException> {
+                    task.verify()
+                }
+            assertThat(exception.message).contains("i18n.mode=client requires")
         }
 
         @Test
