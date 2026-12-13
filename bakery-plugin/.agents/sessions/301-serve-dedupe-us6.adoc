@@ -49,3 +49,9 @@ que `--root` et `--port`.
 
 US-7 (repairers/reopeners/refusal catalog → `bakery/i18n/repair|audit`), puis
 US-8 (hardcodes du site en configuration).
+
+== CI
+
+* `Test` **`49096516113` VERTE** (commit `c9ba46e4`) + `Publish website` VERT.
+* Le run du commit US-5 (`ea217ccd`) était rouge sur un **404 de propagation**
+  du catalogue `0.0.191` sur le miroir Central, pas sur le code.
