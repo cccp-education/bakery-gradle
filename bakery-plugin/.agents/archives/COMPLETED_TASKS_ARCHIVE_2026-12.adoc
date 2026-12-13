@@ -1,5 +1,19 @@
 = Archive des tâches complétées — Décembre 2026
 
+== Session 302 — 2026-12-13 — `bakery/i18n/repair|audit` (CHE-BAKERY-EXTRACT US-7a)
+
+=== Fait
+* Repairers purs : `TocMacroCleaner`, `TocMacroRestorer`, `TableOptionsRestorer`,
+  `LlmSentinelStripper`, `DiagramQuoteCloser` ; `RefusalCatalog` (audit).
+* 67 tests migrés du site, VERT ; `ktlintCheck` + `validatePlugins` VERT.
+* Release `0.0.60` : MEMPHIS `0.0.193` (bundle `cd298671`), Central `8d3d4780`
+  + Portal.
+* Dette : `FixtureAlignmentAuditorTest` (chemin `cccp.education` erroné) →
+  resync fixture à planifier.
+
+=== Prochaine session
+* US-7b reopeners/work-state ; US-8 hardcodes du site en configuration.
+
 == Session 301 — 2026-12-13 — `bakery/serve` (CHE-BAKERY-EXTRACT US-6)
 
 === Fait

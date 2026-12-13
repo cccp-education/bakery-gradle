@@ -1,16 +1,29 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin
-:session: 302
+:session: 303
 :date: 2026-12-13
-:etat: ✅ S-301 clôturée — `bakery/serve` (serveur statique unique), `bakery-plugin 0.0.59` publiée (Central + Portal), catalogue MEMPHIS `0.0.192`.
-:epic_actif: CHE-BAKERY-EXTRACT (US-1→US-6 livrées, pilotage cheroliv.com)
-:epic_suivant: US-7 repairers/reopeners/refusal catalog → `bakery/i18n/repair|audit` ; US-8 hardcodes site en config.
+:etat: ✅ S-302 clôturée — `bakery/i18n/repair|audit` (repairers purs), `bakery-plugin 0.0.60` publiée (Central + Portal), catalogue MEMPHIS `0.0.193`.
+:epic_actif: CHE-BAKERY-EXTRACT (US-1→US-7a livrées, pilotage cheroliv.com)
+:epic_suivant: US-7b reopeners/work-state ; US-8 hardcodes site en config.
 
-== Ordre du jour — prochaine session agentique (S-302)
+== Ordre du jour — prochaine session agentique (S-303)
 
-1. **Suivre CHE-BAKERY-EXTRACT** piloté par cheroliv.com : US-7
-   (`i18n/repair|audit`), US-8 (config) — livrer la mécanique dans le
+1. **Suivre CHE-BAKERY-EXTRACT** piloté par cheroliv.com : US-7b
+   (reopeners/work-state), US-8 (config) — livrer la mécanique dans le
    plugin, la data/le contrat restent au site.
 2. Ne pas relancer de traduction depuis bakery (pilotée par le site).
+
+== Session 302 (CLÔTURÉE)
+
+* **`bakery.i18n.repair`** : `TocMacroCleaner`, `TocMacroRestorer`,
+  `TableOptionsRestorer`, `LlmSentinelStripper`, `DiagramQuoteCloser` ;
+  **`bakery.i18n.audit.RefusalCatalog`**.
+* **Tests** : 5 classes `repair` + `RefusalCatalogTest` (67 tests) VERTES ;
+  `ktlintCheck`/`validatePlugins` VERT.
+* **Release `0.0.60`** : catalogue MEMPHIS `0.0.193` (bundle `cd298671`) ;
+  Central `8d3d4780` + Portal.
+* **Dette locale** : `FixtureAlignmentAuditorTest` compare la fixture
+  `cheroliv-com` à `cccp.education` (chemin erroné) ; resync S-222 à faire.
+  Rapport `.agents/sessions/302-repairers-us7a.adoc`.
 
 == Session 301 (CLÔTURÉE)
 

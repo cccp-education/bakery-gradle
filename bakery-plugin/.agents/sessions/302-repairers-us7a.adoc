@@ -1,0 +1,54 @@
+= Rapport de session 302 — `bakery/i18n/repair|audit` : repairers purs extraits du site (CHE-BAKERY-EXTRACT US-7a)
+:session: 302
+:date: 2026-12-13
+:statut: CLOSE
+:epic: CHE-BAKERY-EXTRACT US-7a (piloté par cheroliv.com)
+
+== Mission
+
+US-7 du cadrage visait « repairers/reopeners/refusal catalog ». Découpage : les
+**repairs purs** (texte → texte, sans work-state ni I/O) sont génériques et
+partent dans le plugin ; les **reopeners** dépendent du store de checksums du
+site → US-7b.
+
+== Livré (nouveau code public, `0.0.60`)
+
+* `bakery.i18n.repair.TocMacroCleaner` — supprime les lignes `terme:: …`
+  parasites (TOC traduite en prose / sentinelle), conserve le vrai `toc::[]` une
+  fois, ignore les blocs délimités, s'appuie sur `RefusalCatalog`.
+* `bakery.i18n.repair.TocMacroRestorer` — restaure `toc::[]` avant la première
+  section (idempotent).
+* `bakery.i18n.repair.TableOptionsRestorer` — recopie `options="header"` (et
+  `cols` perdu) table par table, line-aware (fences, commentaires), `divergent`
+  si le compte de tables diffère.
+* `bakery.i18n.repair.LlmSentinelStripper` — retire les sentinelles méta du
+  modèle (parenthèses équilibrées, source-aware).
+* `bakery.i18n.repair.DiagramQuoteCloser` — referme un guillemet perdu / retire
+  un guillemet parasite dans le corps d'un bloc `[plantuml]`.
+* `bakery.i18n.audit.RefusalCatalog` — catalogue mesuré des refus du modèle
+  (anglais + 15 familles localisées).
+
+== Tests
+
+* 5 classes `bakery.i18n.repair.*` + `bakery.i18n.audit.RefusalCatalogTest`
+  (67 tests) **VERTES** ; `ktlintCheck` + `validatePlugins` VERTS ;
+  `publishToMavenLocal` VERT (20 classes `i18n/(repair|audit)` dans le JAR).
+
+== Dette locale préexistante (à traiter)
+
+`bakery.i18n.audit.FixtureAlignmentAuditorTest > cheroliv-com fixture is aligned
+with real cheroliv-com site` échoue **localement** : il compare la fixture
+`cheroliv-com` au site `cccp.education` (chemin erroné). Corrigé vers
+`cheroliv.com`, la fixture diverge de 10 templates → resync (procédure S-222) +
+golden master. Test remis tel quel ; en CI le site est absent (`assumeTrue`).
+
+== Release
+
+* MEMPHIS catalogue/BOM **`0.0.193`** (`bakery-plugin = "0.0.60"`) publié Central
+  (bundle `cd298671-5480-4a84-80c9-82188ce47279`).
+* `bakery-plugin 0.0.60` publié Central (bundle
+  `8d3d4780-6666-44af-b688-459bb8f7b78a`) + Gradle Plugin Portal.
+
+== Suite
+
+US-7b (reopeners/work-state), US-8 (hardcodes du site en configuration).
