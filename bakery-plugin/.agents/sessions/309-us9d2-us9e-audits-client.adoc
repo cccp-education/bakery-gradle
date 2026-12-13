@@ -104,3 +104,13 @@ TSV `updatedOn` portait un guillemet de trop, corrigée), `functionalTest` 69,
   faire — cadrage `.agents/CADRAGE_EPIC_CHE_BAKERY_EXTRACT_US9.adoc` section 5.
 * Dette connue conservée : `FixtureAlignmentAuditorTest` (fixture cheroliv.com vs
   site cccp.education), hors périmètre.
+
+== Addendum — `0.0.69` depuis le HEAD vert
+
+`0.0.67`/`0.0.68` ont été publiées avant le commit ; la CI a ensuite révélé deux
+défauts (style ktlint `function-signature` sur le délégué de couverture, ancre de
+slot invalide jetant `IllegalStateException` au lieu d'`IllegalArgumentException`).
+Corrigés (`3ecde7ec`, `40366dd1`), CI **`49158558837` VERTE 18/18** (Unit, 8 BDD,
+6 functional, node, E2E, coverage). `0.0.69` est publiée depuis le HEAD vert
+(`d0471465`, version-only au-dessus du code vert) : catalogue MEMPHIS `0.0.206`
+(bundle `35b92d78`), Central bundle `ade98d30` + Portal, tag `v0.0.69`.
