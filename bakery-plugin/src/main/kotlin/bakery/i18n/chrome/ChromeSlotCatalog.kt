@@ -56,7 +56,12 @@ object ChromeSlotCatalog {
                 require(names.add(name)) { "$source:${index + 1}: duplicate slot '$name'" }
                 val regex =
                     runCatching { Regex(anchor) }
-                        .getOrElse { error("$source:${index + 1}: invalid anchor for '$name': ${it.message}") }
+                        .getOrElse {
+                            throw IllegalArgumentException(
+                                "$source:${index + 1}: invalid anchor for '$name': ${it.message}",
+                                it,
+                            )
+                        }
                 slots += name to regex
             }
 
