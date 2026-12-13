@@ -1,17 +1,29 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin
-:session: 305
+:session: 306
 :date: 2026-12-13
-:etat: ✅ S-304 clôturée — **EPIC CHE-BAKERY-EXTRACT TERMINÉ** (US-8 livrée côté site, S-112 ; bakery inchangé, dernière version `0.0.61`).
-:epic_actif: aucun — EPIC CHE-BAKERY-EXTRACT clos.
-:epic_suivant: dette fixture `cheroliv-com` (chemin + resync S-222) ; maintenance.
+:etat: ✅ S-305 clôturée — `VariantLayout` complété (US-9a), `bakery-plugin 0.0.62` publiée (Central + Portal), catalogue MEMPHIS `0.0.197`.
+:epic_actif: CHE-SITE-MODELS (US-9a livrée, pilotage cheroliv.com).
+:epic_suivant: US-9b `i18n.mode`/`SiteModel` ; dette fixture `cheroliv-com`.
 
-== Ordre du jour — prochaine session agentique (S-305)
+== Ordre du jour — prochaine session agentique (S-306)
 
-1. **Maintenance** : dette `FixtureAlignmentAuditorTest` (chemin `cccp.education`
+1. **CHE-SITE-MODELS** piloté par cheroliv.com : US-9b `i18n.mode`/`SiteModel`
+   (contract additif, aucun changement de comportement), puis US-9c→9g
+   (mécaniques neutres, baked, client/talaria, SEO/search/plantuml, tâches).
+2. **Maintenance** : dette `FixtureAlignmentAuditorTest` (chemin `cccp.education`
    erroné ; fixture `cheroliv-com` à resynchroniser, procédure S-222 + golden
    master).
-2. Aucune livraison CHE-BAKERY-EXTRACT attendue : l'EPIC est clos (US-1→US-8).
-   Ne pas relancer de traduction depuis bakery (pilotée par le site).
+3. Ne pas relancer de traduction depuis bakery (pilotée par le site).
+
+== Session 305 (CLÔTURÉE)
+
+* **`VariantLayout`** complété : `referenceContent`, `blog`, `blockChecksums`
+  (+ constantes), `VariantLayoutTest` 3 ; tests `bakery.i18n.variant.*` VERT.
+* **Release `0.0.62`** : catalogue MEMPHIS `0.0.197` (bundle `d2477da5`) ;
+  Central `68b5dd7f` + Portal.
+* Piège sessions concurrentes : `0.0.196` pris par une session MEMPHIS parallèle
+  → `0.0.197`.
+  Rapport `.agents/sessions/305-layout-members-us9a.adoc`.
 
 == Session 304 (CLÔTURÉE)
 

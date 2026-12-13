@@ -29,6 +29,7 @@ class VariantLayout(
     bakeRoot: File,
 ) {
     val bakeRoot: File = bakeRoot
+    val referenceContent: File = bakeRoot.resolve(REFERENCE_CONTENT)
     val referenceTemplates: File = bakeRoot.resolve(REFERENCE_TEMPLATES)
     val sharedAssets: File = bakeRoot.resolve(SHARED_ASSETS)
     val jbakeProperties: File = bakeRoot.resolve(JBAKE_PROPERTIES)
@@ -42,6 +43,11 @@ class VariantLayout(
     fun templates(language: String): File = variant(language).resolve("templates")
 
     fun content(language: String): File = variant(language).resolve("content")
+
+    fun blog(language: String): File = content(language).resolve(BLOG_DIR)
+
+    /** The block-level translation work state of one variant (CHE-BAKERY-EXTRACT US-9a). */
+    fun blockChecksums(language: String): File = variant(language).resolve(CHECKSUM_DIR)
 
     /**
      * The language codes present as direct sub-directories of the i18n tree,
@@ -74,10 +80,13 @@ class VariantLayout(
             .sorted()
 
     companion object {
+        const val REFERENCE_CONTENT = "content"
         const val REFERENCE_TEMPLATES = "templates"
         const val SHARED_ASSETS = "assets"
         const val JBAKE_PROPERTIES = "jbake.properties"
         const val I18N_DIR = "i18n"
+        const val BLOG_DIR = "blog"
+        const val CHECKSUM_DIR = ".bakery-block-checksums"
         private const val BUNDLE_PREFIX = "messages_"
         private const val BUNDLE_SUFFIX = ".properties"
     }

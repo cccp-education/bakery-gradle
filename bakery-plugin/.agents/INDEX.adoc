@@ -2,6 +2,8 @@
 
 _Regles absolues_ : voir `AGENT.adoc` section "Regles Absolues"
 
+_Derniere mise a jour : 2026-12-13 — Session **305** — **`VariantLayout` complété (CHE-SITE-MODELS US-9a)** : `referenceContent`, `blog`, `blockChecksums` + `VariantLayoutTest` 3 ; release `0.0.62` (catalogue `0.0.197`, Central `68b5dd7f` + Portal). Rapport `.agents/sessions/305-layout-members-us9a.adoc`._
+
 _Derniere mise a jour : 2026-12-13 — Session **304** — **clôture EPIC CHE-BAKERY-EXTRACT** (gouvernance pure) : US-8 livrée côté site (S-112), bakery inchangé (`0.0.61`). Rapport `.agents/sessions/304-che-bakery-epic-closure.adoc`._
 
 _Derniere mise a jour : 2026-12-13 — Session **303** — **`bakery/i18n/variant` (CHE-BAKERY-EXTRACT US-7b)** : `VariantWorkState`, `BlockStateSynthesizer`, `PivotBlockText`, `PlantumlBlockLocator` ; 16 tests VERT, `ktlintCheck` + `validatePlugins` VERT ; release `0.0.61` (catalogue `0.0.194`, Central `4dafefd0` + Portal). Rapport `.agents/sessions/303-variant-work-state-us7b.adoc`._

@@ -1,0 +1,38 @@
+= Rapport de session 305 — `VariantLayout` complété (CHE-SITE-MODELS US-9a)
+:session: 305
+:date: 2026-12-13
+:statut: CLOSE
+:epic: CHE-SITE-MODELS US-9a (piloté par cheroliv.com)
+
+== Mission
+
+Donner à `bakery.i18n.variant.VariantLayout` les membres que le site dupliquait
+(`referenceContent`, `blog`, `blockChecksums`), afin que cheroliv.com puisse
+réduire son `I18nLayout` à un adaptateur.
+
+== Livré (`0.0.62`)
+
+* `VariantLayout` : `referenceContent`, `blog(lang)`, `blockChecksums(lang)` ;
+  constantes `REFERENCE_CONTENT`, `BLOG_DIR`, `CHECKSUM_DIR` (additif).
+* `VariantLayoutTest` (3) : arbre de référence, variante/content/templates/blog/
+  work-state, langue vide rejetée.
+* Tests `bakery.i18n.variant.*` VERT (deployability, vecteurs partagés,
+  assembleur, work state) ; `ktlintCheck` + `validatePlugins` VERT.
+
+== Release
+
+* MEMPHIS catalogue/BOM **`0.0.197`** (bundle `d2477da5`, Central).
+* `bakery-plugin 0.0.62` publié Central (bundle `68b5dd7f`) + Portal.
+
+== Incident de session concurrente (piège #25)
+
+La session MEMPHIS parallèle a publié `0.0.195` puis `0.0.196` (video-kernel
+0.11.0) pendant cette session ; un premier `publishAggregation` a échoué sur
+« `workspace-catalog:0.0.196` is currently being published in another
+deployment ». Résolution : **`0.0.197`** (version suivante libre), `0.0.196`
+laissée intacte.
+
+== Suite
+
+US-9b (`i18n.mode`/`SiteModel`), US-9c (`i18n.shared`), US-9d (`i18n.baked`),
+US-9e (`i18n.client` + talaria), US-9f (SEO/search/plantuml), US-9g (tâches).

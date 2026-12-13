@@ -1,5 +1,15 @@
 = Archive des tâches complétées — Décembre 2026
 
+== Session 305 — 2026-12-13 — `VariantLayout` complété (CHE-SITE-MODELS US-9a)
+
+=== Fait
+* `referenceContent`/`blog`/`blockChecksums` + `VariantLayoutTest` 3 ; tests VERT.
+* Release `0.0.62` : MEMPHIS `0.0.197` (bundle `d2477da5`), Central `68b5dd7f` + Portal.
+* Piège sessions concurrentes : `0.0.196` pris → `0.0.197`.
+
+=== Prochaine session
+* US-9b `i18n.mode`/`SiteModel` ; dette fixture `cheroliv-com`.
+
 == Session 304 — 2026-12-13 — clôture EPIC CHE-BAKERY-EXTRACT
 
 === Fait
