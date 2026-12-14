@@ -1,0 +1,38 @@
+= Rapport de session 322 — SS-8c : adoption talaria.school (mode `pos`)
+:session: 322
+:date: 2026-12-14
+:statut: CLOSE (preuve CI en attente — facturation `office`)
+:epic: BKY-SITE-STRUCTURES SS-8c
+
+== Mission
+
+Troisième consommateur de `BKY-SITE-STRUCTURES` : talaria.school (`pos`, i18n
+**client**). Le mode est déjà livré (ressource `site-pos`, SS-3) ; l'adoption
+consiste à versionner l'instance data-free et à la vérifier via le runner.
+
+== Livré
+
+* `office/sites/talaria.school/site.model.yml` : `mode: pos`,
+  `bakeRoot: jbake`, `i18n.mode: client` (`source: fr`, `[fr, en]`,
+  dictionnaires `maquette/js/i18n.js`, `i18n-extra-langs.js`,
+  `i18n-content.js`), 11 sections (home, catalogue, details, panier,
+  confirmation, suivi, contact, support, about, blog, post), 19 templates,
+  chrome header/footer, garde `langSwitchReachability`.
+* **Vérification runner** : `verifySiteStructure` → `OK — mode=pos`
+  (catalogue `0.0.212`, `bakery-plugin 0.0.71`).
+* **Bake réel** : `bake -PsiteName=talaria.school` → 10+ pages, `feed.xml`,
+  `sitemap`, assets.
+* `deploy-talaria.yml` : `site.model.yml` dans les `paths`, étape
+  `verifySiteStructure` avant `publishSite`, publication sans CC/IP
+  (`JBakeTask` non cache-compatible).
+
+== Reste (SS-8c complet)
+
+Extraction du build Gradle talaria (`nodeTest`, `cucumberTest`,
+`functionalTest`, `serve`, `translateI18nClient`) avant la bascule data-only.
+Preuve CI `Valider talaria (dry-run)` / `Déployer talaria` dès que la facturation
+GitHub Actions du dépôt `office` est rétablie.
+
+== Rapports liés
+
+`office/sites/talaria.school/.agents/sessions/093-site-model-pos-adoption-ss8c.adoc`.

@@ -1,9 +1,19 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin
-:session: 322
+:session: 323
 :date: 2026-12-14
 :etat: ✅ S-321 — US-9d-3 : extraction repairs/reopen livrée + release `0.0.72` (Central + Portal).
 :epic_actif: CHE-SITE-MODELS US-9d-3 (adoption site restante) → US-9g ; `BKY-SITE-STRUCTURES` SS-7/SS-8c.
 :epic_suivant: **adoption cheroliv.com** (délégations aux classes `bakery.i18n.repair`, suppression des 9 copies) dès que la CI `office` repart ; sinon SS-8c talaria ; puis US-9g.
+
+== Session 322 (CLÔTURÉE) — SS-8c talaria `pos` (adoption)
+
+* `office/sites/talaria.school/site.model.yml` (`pos`, `bakeRoot: jbake`,
+  i18n **client** 3 dictionnaires, 11 sections) ; `verifySiteStructure`
+  **OK — mode=pos** via runner (0.0.212 / bakery 0.0.71) ; **bake réel** OK.
+* `deploy-talaria.yml` : `site.model.yml` dans les `paths`, vérification avant
+  `publishSite`, publication sans CC/IP (`JBakeTask`).
+* **Reste** : extraction du build talaria, puis preuve CI (facturation `office`).
+* Rapport `.agents/sessions/322-ss8c-talaria-pos-adoption.adoc`.
 
 == Session 321 (CLÔTURÉE) — US-9d-3 extraction repairs/reopen + `0.0.72`
 

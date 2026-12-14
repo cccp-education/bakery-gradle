@@ -76,7 +76,7 @@ dans `content/`, les traductions dans le mode i18n du site.
 | SS-8a | Ressource `software-lib` + preuve generate/bake | ✅ S-318
 | SS-7 | Bascule cheroliv.com | 🟡 prérequis US-9d-3 (extraction bakery ✅ S-321, `0.0.72`) → adoption site → US-9g
 | SS-8b | Adoption cccp + magic-stick sous-site | ✅ S-320 (`0.0.71`)
-| SS-8c | Adoption talaria `pos` | 🟡 après extraction du build talaria
+| SS-8c | Adoption talaria `pos` | 🟡 partiel S-322 : modèle + vérif runner + deploy ; extraction du build restante
 |===
 
 **Prérequis de consommation** : les tâches `captureSiteStructure` /

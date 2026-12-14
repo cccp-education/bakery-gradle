@@ -34,7 +34,7 @@
   deux sites ; **bake réel** cccp OK ; étape de vérification câblée dans les
   deux workflows de déploiement.
 * **Dette** : `JBakeTask` incompatible Configuration Cache → `publishSite` des
-  deploys lancé sans CC/IP (cccp + magic-stick ; reste talaria, SS-8c).
+  deploys lancé sans CC/IP (cccp + magic-stick + talaria, S-322).
 * **Blocage externe** : CI `office` refuse de démarrer (facturation GitHub
   Actions) — preuve locale.
 * Rapport `.agents/sessions/320-release-0.0.71-ss8b-adoption.adoc`.
@@ -85,7 +85,7 @@ tâches + `DeploymentContract` mince).
 | SS-5 | `verifySiteStructure` (garde `check`) + fixture bake | SS-2 | ✅ S-316
 | SS-6 | `generateSite -Pstructure=…` déterministe + TestKit | SS-2/3 | ✅ S-317
 | SS-7 | Bascule cheroliv.com (US-9d-3→9g→adoption→retrait build) | SS-2/5 + US-9g | 🟡 À FAIRE
-| SS-8 | talaria `pos` + cccp `software-lib` + magic-stick sous-site `/magic-stick/` (2ᵉ/3ᵉ consommateurs) | SS-3/5 | 🟡 S-318 ressource `software-lib` ; **SS-8b ✅ S-320** (cccp + magic-stick : modèles + vérif runner + deploys) ; **SS-8c** talaria 🟡
+| SS-8 | talaria `pos` + cccp `software-lib` + magic-stick sous-site `/magic-stick/` (2ᵉ/3ᵉ consommateurs) | SS-3/5 | 🟡 S-318 ressource `software-lib` ; **SS-8b ✅ S-320** (cccp + magic-stick : modèles + vérif runner + deploys) ; **SS-8c partiel S-322** (talaria `pos` : modèle + vérif runner + deploy ; extraction du build restante)
 |===
 
 == ✅ S-309 — Audits bakés + client i18n (2026-12-13)
