@@ -42,6 +42,10 @@ Aucune tâche Gradle `generateSite`/`verifySiteStructure` n'est encore branchée
 
 * `compileKotlin` + `compileTestKotlin` VERTS ; `ktlintCheck` VERT.
 * Aucun test local (Local = Build) ; preuve = CI du push.
+* CI `Test` **verte `49218175760`** (commit `e9408f79`, après re-run) : 1er run
+  rouge sur un **flake préexistant** `ContentI18nParallelismFunctionalTest`
+  (erreur interne Tooling API `ExecutionException`, pas le delta SS-2) ; re-run
+  vert.
 * Zéro version bump, zéro publication, zéro secret.
 
 == Décisions
