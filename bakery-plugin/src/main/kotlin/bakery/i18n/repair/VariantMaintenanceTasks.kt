@@ -43,6 +43,7 @@ abstract class VariantDefectRepairTask : DefaultTask() {
     abstract val referenceLanguage: Property<String>
 
     @get:InputFile
+    @get:Optional
     @get:PathSensitive(PathSensitivity.RELATIVE)
     abstract val tocTitleLabels: RegularFileProperty
 

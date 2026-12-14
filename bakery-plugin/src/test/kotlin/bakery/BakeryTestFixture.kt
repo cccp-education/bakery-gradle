@@ -221,7 +221,6 @@ private fun mockProject(
     val gradleProperty = mock<Provider<String>>()
     val gradleProperties = mock<Provider<Map<String, String>>>()
     whenever(gradleProperty.orNull).thenReturn(null)
-    whenever(gradleProperty.orElse(any<String>())).thenAnswer { inv -> inv.arguments[0] as String }
     whenever(providers.gradleProperty(any<String>())).thenReturn(gradleProperty)
     whenever(gradleProperties.get()).thenReturn(emptyMap())
     whenever(providers.gradlePropertiesPrefixedBy(any<String>())).thenReturn(gradleProperties)

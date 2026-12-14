@@ -21,11 +21,10 @@ import org.gradle.api.Project
  */
 object VariantMaintenanceTaskRegistrar {
     fun Project.registerVariantMaintenanceTasks() {
-        val bakeRootProperty = providers.gradleProperty("variantBakeRoot").orElse("jbake")
-        val languages = providers.gradleProperty("variantLanguages").orElse("")
-        val reference = providers.gradleProperty("referenceLanguage").orElse("fr")
-        val labels =
-            providers.gradleProperty("variantTocTitleLabels").orElse("i18n/toc-title-labels.properties")
+        val bakeRootProperty = providers.gradleProperty("variantBakeRoot").orNull ?: "jbake"
+        val languages = providers.gradleProperty("variantLanguages").orNull ?: ""
+        val reference = providers.gradleProperty("referenceLanguage").orNull ?: "fr"
+        val labels = providers.gradleProperty("variantTocTitleLabels").orNull ?: "i18n/toc-title-labels.properties"
 
         tasks.register("scanVariantDefects", VariantDefectRepairTask::class.java) { task ->
             task.group = BakeryConstants.AUDIT_GROUP

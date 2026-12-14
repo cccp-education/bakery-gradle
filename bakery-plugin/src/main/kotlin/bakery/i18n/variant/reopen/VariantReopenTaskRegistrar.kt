@@ -17,9 +17,9 @@ import org.gradle.api.Project
  */
 object VariantReopenTaskRegistrar {
     fun Project.registerVariantReopenTasks() {
-        val bakeRoot = providers.gradleProperty("variantBakeRoot").orElse("jbake")
-        val languages = providers.gradleProperty("variantLanguages").orElse("")
-        val reference = providers.gradleProperty("referenceLanguage").orElse("fr")
+        val bakeRoot = providers.gradleProperty("variantBakeRoot").orNull ?: "jbake"
+        val languages = providers.gradleProperty("variantLanguages").orNull ?: ""
+        val reference = providers.gradleProperty("referenceLanguage").orNull ?: "fr"
 
         register("FrozenProse", VariantReopenTask.FROZEN_PROSE, "frozen reference prose", bakeRoot, languages, reference)
         register("BrokenDiagrams", VariantReopenTask.BROKEN_DIAGRAMS, "broken PlantUML labels", bakeRoot, languages, reference)
@@ -38,9 +38,9 @@ object VariantReopenTaskRegistrar {
         suffix: String,
         kind: String,
         what: String,
-        bakeRoot: org.gradle.api.provider.Provider<String>,
-        languages: org.gradle.api.provider.Provider<String>,
-        reference: org.gradle.api.provider.Provider<String>,
+        bakeRoot: String,
+        languages: String,
+        reference: String,
     ) {
         listOf(false to "scan$suffix", true to "reopen$suffix").forEach { (write, name) ->
             tasks.register(name, VariantReopenTask::class.java) { task ->
