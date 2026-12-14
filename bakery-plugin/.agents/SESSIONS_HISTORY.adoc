@@ -1,5 +1,7 @@
 = Historique des Sessions — Bakery Gradle Plugin
 
+  _Derniere mise a jour : 2026-12-14 — Session 324 — **US-9g partie 2** ✅ — réouverture (`FrozenProseReopener`, `BrokenDiagramReopener`, `RefusalReopener`, `IncompleteDiagramReopener`, `BrokenPlantumlBlock`) + 8 tâches `scan*`/`reopen*`, 3 TestKit, CI verte `49283648752` ; MEMPHIS `0.0.217` → bakery `0.0.74` Central `0127ed05` + Portal, tag `v0.0.74` ; READMEs rafraîchis. Rapport `.agents/sessions/324-us9g-reopen-tasks-release-0.0.74.adoc`._
+
   _Derniere mise a jour : 2026-12-14 — Session 323 — **US-9g partie 1** ✅ — tâches `scanVariantDefects`/`repairVariantDefects`/`scanCorruptedTranslations`/`purgeCorruptedTranslations`, labels `toc-title` en data, 4 TestKit, CI verte `49267878724` ; MEMPHIS `0.0.216` → bakery `0.0.73` Central `f143ec5e` + Portal, tag `v0.0.73`. Rapport `.agents/sessions/323-us9g-variant-maintenance-tasks.adoc`._
 
   _Derniere mise a jour : 2026-12-14 — Session 322 — **SS-8c talaria `pos`** ✅ — `site.model.yml` data-free (`pos`, i18n client 3 dictionnaires, 11 sections), `verifySiteStructure` OK + bake réel, `deploy-talaria.yml` vérifie la structure avant `publishSite` (sans CC/IP) ; reste extraction du build + preuve CI (`office`). Rapport `.agents/sessions/322-ss8c-talaria-pos-adoption.adoc`._

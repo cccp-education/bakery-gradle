@@ -1,9 +1,19 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin
-:session: 324
+:session: 325
 :date: 2026-12-14
-:etat: ✅ S-323 — US-9g partie 1 : tâches de maintenance des variantes + release `0.0.73` (Central + Portal).
+:etat: ✅ S-324 — US-9g partie 2 : tâches de réouverture + release `0.0.74` (Central + Portal) ; READMEs rafraîchis.
 :epic_actif: CHE-SITE-MODELS US-9g (partie 2) ; `BKY-SITE-STRUCTURES` SS-7/SS-8c.
 :epic_suivant: US-9g partie 2 (reopen/chrome/audits en tâches) + `DeploymentContract` mince, puis SS-7 cheroliv data-only ; SS-8c extraction du build talaria.
+
+== Session 324 (CLÔTURÉE) — US-9g partie 2 : réouverture + `0.0.74`
+
+* `bakery.i18n.variant.reopen` (4 politiques + `BrokenPlantumlBlock`) ; 8 tâches
+  `scan*`/`reopen*` (frozen prose, broken/incomplete diagrams, refusals) ;
+  3 TestKit, CI verte `49283648752`.
+* MEMPHIS `0.0.217` (bundle `e55848cf`) → bakery `0.0.74` Central `0127ed05` +
+  Portal, tag `v0.0.74` ; runner `0.0.217` (`scanFrozenProse` OK).
+* READMEs consommateur + plugin rafraîchis (0.0.74, structures, maintenance).
+* Rapport `.agents/sessions/324-us9g-reopen-tasks-release-0.0.74.adoc`.
 
 == Session 323 (CLÔTURÉE) — US-9g partie 1 : tâches de maintenance (release `0.0.73`)
 

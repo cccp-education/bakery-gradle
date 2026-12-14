@@ -2,6 +2,8 @@
 
 _Regles absolues_ : voir `AGENT.adoc` section "Regles Absolues"
 
+_Derniere mise a jour : 2026-12-14 — Session **324** — **US-9g partie 2** : package `bakery.i18n.variant.reopen` + 8 tâches `scan*`/`reopen*` (frozen prose, broken/incomplete diagrams, refusals), 3 TestKit, CI verte `49283648752` ; release `0.0.74` (MEMPHIS `0.0.217`, Central `0127ed05` + Portal, tag `v0.0.74`) ; READMEs rafraîchis. Rapport `.agents/sessions/324-us9g-reopen-tasks-release-0.0.74.adoc`._
+
 _Derniere mise a jour : 2026-12-14 — Session **323** — **US-9g partie 1** : `scanVariantDefects`/`repairVariantDefects`/`scanCorruptedTranslations`/`purgeCorruptedTranslations` (labels `toc-title` en data), `VariantMaintenanceTasksFunctionalTest` (4 TestKit), CI verte `49267878724` ; DAG `0.0.216` → bakery `0.0.73` (Central `f143ec5e` + Portal, tag `v0.0.73`) ; preuves : 0 défaut variante, 8 articles `hi` corrompus. Rapport `.agents/sessions/323-us9g-variant-maintenance-tasks.adoc`._
 
 _Derniere mise a jour : 2026-12-14 — Session **322** — **SS-8c talaria `pos`** : `site.model.yml` (`pos`, `bakeRoot: jbake`, i18n client 3 dictionnaires, 11 sections) ; `verifySiteStructure` **OK — mode=pos** + bake réel via runner ; `deploy-talaria.yml` vérifie la structure avant `publishSite` (sans CC/IP). Reste : extraction du build talaria + preuve CI (`office`, facturation). Rapport `.agents/sessions/322-ss8c-talaria-pos-adoption.adoc`._

@@ -1,0 +1,37 @@
+= Rapport de session 324 — US-9g (partie 2) : tâches de réouverture + release `0.0.74`
+:session: 324
+:date: 2026-12-14
+:statut: CLOSE
+:epic: CHE-SITE-MODELS US-9g (piloté cheroliv) — prérequis SS-7
+
+== Livré
+
+* Package `bakery.i18n.variant.reopen` (porté depuis cheroliv.com) :
+  `FrozenProseReopener`, `BrokenDiagramReopener`, `RefusalReopener`,
+  `IncompleteDiagramReopener`, `BrokenPlantumlBlock` — sur `VariantLayout`
+  (`referenceLanguage` paramétré, défaut `fr`).
+* Tâches (enregistrées inconditionnellement, paires scan/write) :
+  `scanFrozenProse`/`reopenFrozenProse`, `scanBrokenDiagrams`/`reopenBrokenDiagrams`,
+  `scanRefusals`/`reopenRefusals`, `scanIncompleteDiagrams`/`reopenIncompleteDiagrams`
+  (rapports `build/bakery/reopen-*.txt` ; divergent neutralisé à l'écriture).
+* `VariantReopenTasksFunctionalTest` (3 TestKit) ajouté au shard B ;
+  `BakeryTestFixture` : stub `Provider.orElse(fallback)` (les registrars lisent
+  `-P` avec défaut, les tests mockés n'en fournissaient pas).
+* READMEs rafraîchis : consommateur (`README.md`) et interne
+  (`bakery-plugin/README.md`) — version `0.0.74`, Java 25/Kotlin 2.5/Gradle 9.9.4,
+  structures de site, maintenance/réouverture, 22 langues, canaux de publication.
+
+== Preuves
+
+* CI **verte `49283648752`** (commit `fa815e9c`, 18/18).
+* DAG : MEMPHIS BOM/catalogue `0.0.216 → 0.0.217` (`bakery-plugin 0.0.74`,
+  bundle `e55848cf`) → bakery re-pin `v0.0.217` + toml `0.0.74` → **Central**
+  bundle `0127ed05` (POM 200) + **Portal** (marker 200), tag **`v0.0.74`**.
+* runner `0.0.217` : `scanFrozenProse` sur cheroliv (`de`) → **0 chemin**
+  (convergé), rapport produit.
+
+== Reste
+
+Adoption cheroliv de `0.0.74` : supprimer les 4 politiques reopen + 4 `*Main`,
+basculer les wrappers sur les tâches runner, `check` local ; puis reopen/chrome/
+audits restants et `DeploymentContract` mince (partie 3), SS-7 data-only.

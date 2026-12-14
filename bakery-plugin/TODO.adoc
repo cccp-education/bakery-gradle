@@ -1,7 +1,7 @@
 = TODO — Bakery Plugin
 :description: Pense-bête informel — idées, pas un plan. Voir BACKLOG.adoc pour les priorités.
 
-_Dernière mise à jour : 2026-12-14 — Session 321 (US-9d-3 extraction repairs/reopen, release `0.0.72` Central + Portal) ; restent adoption cheroliv (CI `office` bloquée), SS-8c talaria, US-9g, dette `JBakeTask` CC. ; restent SS-8c talaria `pos`, SS-7 cheroliv (US-9d-3 → US-9g), dette `JBakeTask` CC sur les deploys de sites, preuve CI `office` (facturation Actions)._
+_Dernière mise à jour : 2026-12-14 — Session 324 (US-9g partie 2 : reopen tasks, release `0.0.74`, READMEs) ; restent adoption cheroliv `0.0.74`, reopen/chrome/audits + `DeploymentContract`, SS-7, extraction build talaria.
 
 _Dernière mise à jour : 2026-12-13 — Session 309 (US-9d-2 audits bakés + US-9e client i18n ; releases `0.0.67`/`0.0.68` ; reste US-9f/9g)._
 

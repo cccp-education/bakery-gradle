@@ -5,6 +5,10 @@
 :icons: font
 :sectnums:
 
+== ✅ S-324 — US-9g partie 2 : réouverture + `0.0.74` (2026-12-14)
+
+* `bakery.i18n.variant.reopen` (4 politiques + `BrokenPlantumlBlock`) ; tâches `scanFrozenProse`/`reopenFrozenProse`, `scanBrokenDiagrams`/`reopenBrokenDiagrams`, `scanRefusals`/`reopenRefusals`, `scanIncompleteDiagrams`/`reopenIncompleteDiagrams` ; 3 TestKit, CI verte `49283648752`. Release `0.0.74` (MEMPHIS `0.0.217`, Central `0127ed05` + Portal, tag `v0.0.74`). READMEs rafraîchis. Rapport `.agents/sessions/324-us9g-reopen-tasks-release-0.0.74.adoc`.
+
 == ✅ S-323 — US-9g partie 1 : tâches de maintenance (2026-12-14)
 
 * `scanVariantDefects`/`repairVariantDefects`/`scanCorruptedTranslations`/`purgeCorruptedTranslations` (inconditionnelles, labels en data), 4 TestKit, CI verte `49267878724`. Release `0.0.73` (MEMPHIS `0.0.216`, Central `f143ec5e` + Portal, tag `v0.0.73`).
