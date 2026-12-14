@@ -318,3 +318,10 @@
   tâches `captureSiteStructure`/`verifySiteStructure`/`generateSite -Pstructure` ;
   garde `SiteStructurePrivacyGuard` ; 9 US ~45 pts.
 * Aucun code, aucun test, aucune release. Cadrage `.agents/CADRAGE_EPIC_BKY_SITE_STRUCTURES.adoc`.
+
+== Session 312 — 2026-12-14 — BKY-SITE-STRUCTURES SS-1
+
+* `bakery.site.structure` : `SiteStructureMode`, `SiteStructureModel` (+`subsite`),
+  `SiteStructureYaml` strict, `SiteStructureValidator` (findings accumulés).
+* 3 classes de tests (mode/YAML/validator) ; compiles + `ktlintCheck` VERTS.
+* Aucun test local, zéro bump/publication. Rapport `.agents/sessions/312-…`.

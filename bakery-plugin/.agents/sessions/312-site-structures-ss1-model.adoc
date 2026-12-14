@@ -1,0 +1,49 @@
+= Session 312 — `BKY-SITE-STRUCTURES` SS-1 : modèle de structure data-free
+:date: 2026-12-14
+:borough: bakery (N2) — domaine pur (cheroliv.com, talaria.school, cccp.education)
+:score: 9/10
+
+== Mission
+
+Livrer SS-1 du cadrage `BKY-SITE-STRUCTURES` : le domaine pur
+`bakery.site.structure` — mode de structure, modèle `site.model.yml` (data-free,
+placeholders), codec YAML strict et validateur. Aucun fichier de site n'est lu
+ni écrit ; aucune tâche Gradle n'est encore branchée.
+
+== Livré
+
+* `bakery.site.structure.SiteStructureMode` — slugs stables `basic`, `blog`,
+  `personal-brand`, `pos`, `software-lib` ; parsing strict (`from`) et wire
+  JSON/YAML (`@JsonValue`/`@JsonCreator`), mode inconnu = erreur.
+* `SiteStructureModel` + specs :
+  `SubSiteSpec` (`id`, `mount`, `parent`), `IdentitySpec` (placeholders),
+  `I18nSpec` (réutilise `I18nMode` : `auto|baked|client|none`),
+  `StructureDirectories` (jbake/content/templates/assets/i18n/maquette),
+  `SectionSpec`, `TemplateSpec` (required/fragments), `ChromeSpec`/`ChromeSlot`,
+  `GuardSpec` (artifact, couverture, référence, brouillons, langswitch).
+* `SiteStructureYaml` — codec YAML **strict** (`FAIL_ON_UNKNOWN_PROPERTIES`,
+  un typo dans un champ = échec), `serialize` (null omis), `parseOrNull`.
+* `SiteStructureValidator` — verdict `Valid`/`Invalid(findings)` accumulé :
+  version de schéma, identité/placeholders, i18n (source/langues/mode),
+  répertoires relatifs distincts, sections (ids/chemins uniques, chemins sûrs),
+  templates requis/fragments, slots/keys, cohérence des gardes avec le mode
+  i18n, et **sous-site** (D10) : parent `software-lib`, mode égal au parent,
+  mount slug, pas de collision avec un répertoire réservé.
+* Correction de cadrage : `site.model.yml` déclare `source`/`languages` en
+  données explicites (non privées) — un placeholder de liste n'est pas
+  désérialisable ; seules les valeurs d'identité restent en `{{…}}`.
+* Tests (CI) : `SiteStructureModeTest`, `SiteStructureYamlTest` (parse,
+  sous-site, round-trip, champ inconnu, mode inconnu, `parseOrNull`),
+  `SiteStructureValidatorTest` (cas valides + 15 violations).
+
+== Gates
+
+* `compileKotlin` + `compileTestKotlin` VERTS ; `ktlintCheck` VERT.
+* Aucun test local (Local = Build) ; la preuve est la CI du push.
+* Zéro version bump, zéro publication, zéro secret.
+
+== Suite
+
+* **SS-2** : ressource `site-personal-brand` (templates paramétrés + démo lorem
+  + `site.model.yml`), `SiteStructurePrivacyGuard`, fixture bake.
+* US-9d-3 reste le prérequis de la bascule cheroliv (SS-7).

@@ -148,8 +148,8 @@ identity:                # valeurs injectées depuis site.yml à l'exécution
   defaultLocale: "{{site.language}}"
 i18n:
   mode: baked            # baked | client | none
-  source: "{{i18n.source}}"
-  languages: "{{i18n.languages}}"   # liste fournie par site.yml
+  source: en             # langue de référence (donnée non privée)
+  languages: [en, fr]    # données de site explicites (non privées)
 structure:
   bakeRoot: jbake
   content: content

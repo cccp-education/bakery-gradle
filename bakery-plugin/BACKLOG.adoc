@@ -42,7 +42,7 @@ tâches + `DeploymentContract` mince).
 | US | Livrable | Dépend de | Statut
 
 | SS-0 | Cadrage + noms des modes | — | ✅ S-311
-| SS-1 | Domaine `bakery.site.structure` (mode, modèle YAML, validator) | SS-0 | 🟡 À FAIRE
+| SS-1 | Domaine `bakery.site.structure` (mode, modèle YAML, validator) | SS-0 | ✅ S-312
 | SS-2 | Ressource `site-personal-brand` + `SiteStructurePrivacyGuard` | SS-1 | 🟡 À FAIRE
 | SS-3 | Ressource `site-pos` (talaria) | SS-1 | 🟡 À FAIRE
 | SS-4 | `captureSiteStructure` (lecture seule, data-free) | SS-1/2 | 🟡 À FAIRE

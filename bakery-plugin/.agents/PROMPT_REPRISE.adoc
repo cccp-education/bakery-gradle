@@ -1,9 +1,21 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin
-:session: 312
+:session: 313
 :date: 2026-12-14
-:etat: ✅ S-311 clôturée — cadrage `BKY-SITE-STRUCTURES` (modes `personal-brand`, `pos`, `software-lib` ; magic-stick = sous-site `software-lib`).
-:epic_actif: CHE-SITE-MODELS (US-9a→9f livrées) + `BKY-SITE-STRUCTURES` (cadré S-311).
-:epic_suivant: US-9d-3 (repairs/reopen T2b) puis US-9g ; ensuite `BKY-SITE-STRUCTURES` SS-1.
+:etat: ✅ S-312 clôturée — SS-1 `bakery.site.structure` (modèle data-free, YAML strict, validator).
+:epic_actif: CHE-SITE-MODELS (US-9a→9f) + `BKY-SITE-STRUCTURES` (SS-0/SS-1 ✅).
+:epic_suivant: SS-2 (ressource `site-personal-brand` + privacy guard) ; US-9d-3 reste prérequis de SS-7.
+
+== Session 312 (CLÔTURÉE) — SS-1 modèle de structure
+
+* Domaine `bakery.site.structure` : `SiteStructureMode` (`basic|blog|personal-brand|pos|software-lib`),
+  `SiteStructureModel` (+ `subsite`, sections, templates, chrome, guards),
+  `SiteStructureYaml` strict (champ/mode inconnus = échec), `SiteStructureValidator`
+  (findings accumulés, sous-site `software-lib`/mount slug/répertoires réservés).
+* `I18nMode` réutilisé ; `source`/`languages` en données explicites, identité en
+  `{{placeholders}}`.
+* 3 classes de tests (mode, YAML, validator) ; compiles + `ktlintCheck` VERTS ;
+  aucun test local, zéro bump/publication.
+* Rapport `.agents/sessions/312-site-structures-ss1-model.adoc`.
 
 == Session 311 (CLÔTURÉE) — cadrage `BKY-SITE-STRUCTURES`
 
