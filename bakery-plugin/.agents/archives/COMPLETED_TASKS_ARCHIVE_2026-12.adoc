@@ -363,3 +363,12 @@
 * Tests : 11 verifier + 2 TestKit tâches + 1 TestKit fixture (verify + bake
   `site-personal-brand`).
 * Compiles 3 source sets + `ktlintCheck` VERTS ; zéro bump/publication.
+
+== Session 317 — 2026-12-14 — BKY-SITE-STRUCTURES SS-6
+
+* `generateSite -Pstructure=basic|blog|personal-brand|pos|software-lib` :
+  ressource `site-<mode>` copiée sous le target, `site.yml` pointant dessus,
+  maquette optionnelle, slug inconnu actionnable.
+* `verifySiteStructure -PsiteStructureRoot` ; TestKit generate → verify → bake
+  (`personal-brand`, index contient la marque) + slug inconnu.
+* CI verte `49236384407` ; zéro bump/publication.

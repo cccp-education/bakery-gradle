@@ -1,9 +1,21 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin
-:session: 317
+:session: 318
 :date: 2026-12-14
-:etat: ✅ S-316 clôturée — SS-5 `verifySiteStructure` + tâches capture/verify + bake de la fixture `personal-brand`.
-:epic_actif: CHE-SITE-MODELS (US-9a→9f) + `BKY-SITE-STRUCTURES` (SS-0→SS-5 ✅).
-:epic_suivant: SS-6 (`generateSite -Pstructure=…`) ; US-9d-3 prérequis de SS-7.
+:etat: ✅ S-317 clôturée — SS-6 `generateSite -Pstructure=…` + TestKit (generate → verify → bake).
+:epic_actif: CHE-SITE-MODELS (US-9a→9f) + `BKY-SITE-STRUCTURES` (SS-0→SS-6 ✅).
+:epic_suivant: SS-7 (bascule cheroliv.com : US-9d-3 → US-9g → adoption) ou SS-8 (talaria/cccp/magic-stick) ; US-9d-3 prérequis de SS-7.
+
+== Session 317 (CLÔTURÉE) — SS-6 generateSite structure
+
+* `-Pstructure=basic|blog|personal-brand|pos|software-lib` → ressource
+  `site-<mode>`, copiée sous le target ; `site.yml` pointe dessus ; slug inconnu
+  échoue ; maquette optionnelle (personal-brand/basic).
+* `verifySiteStructure` : `-PsiteStructureRoot` (défaut projectDir) + modèle
+  dérivé de la racine ; nécessaire après generate.
+* TestKit : generate `personal-brand` → verify → **bake** (index contient la
+  marque) ; slug inconnu. Shard B.
+* CI **verte `49236384407`** (commit `5ba1f4e7`) ; zéro bump/publication.
+* Rapport `.agents/sessions/317-site-structures-ss6-generate.adoc`.
 
 == Session 316 (CLÔTURÉE) — SS-5 garant + tâches
 

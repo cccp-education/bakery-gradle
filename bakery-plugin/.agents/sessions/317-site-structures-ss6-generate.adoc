@@ -1,0 +1,52 @@
+= Session 317 — `BKY-SITE-STRUCTURES` SS-6 : `generateSite -Pstructure=…` déterministe
+:date: 2026-12-14
+:borough: bakery (N2) — scaffold déterministe de mode
+:score: 9/10
+
+== Mission
+
+Livrer SS-6 : `generateSite -Pstructure=<slug>` (scaffold **déterministe**, sans
+LLM) qui copie la ressource `site-<mode>`, écrit un `site.yml` pointant dessus,
+puis permet `verifySiteStructure` et `bake`.
+
+== Livré
+
+* `GenerateSiteService` : `createAndConfigureStructureSiteYml` (bake `srcPath =
+  site-<mode>`, `destDirPath = bake`, push `from = site-<mode>`) ; l'API
+  `createAndConfigureSiteYml(SiteType)` reste inchangée.
+* `generateSite` :
+  * `-Pstructure=basic|blog|personal-brand|pos|software-lib` → ressource
+    `site-basic|site|site-personal-brand|site-pos|site-software-lib` ;
+  * slug inconnu = échec actionnable (liste des modes) ;
+  * la copie de `maquette` devient **optionnelle** (personal-brand n'en a pas ;
+    la branche blog/basic est inchangée, basic était fragile) ;
+  * `site.yml` est créé avec le chemin de ressource de la structure.
+* `verifySiteStructure` : `-PsiteStructureRoot=<dir>` (défaut projectDir) et
+  `-PsiteStructureModel` (défaut `<root>/site.model.yml`) — indispensable après
+  `generateSite`, qui copie sous `site-<mode>/`.
+* Tests (CI) : `SiteStructureGenerateFunctionalTest` (2 : generate
+  `personal-brand` → verify → **bake** avec `index.html` contenant la marque ;
+  slug inconnu = échec) ; ajouté au shard fonctionnel B.
+
+== Gates
+
+* `compileKotlin` + `compileTestKotlin` + `compileFunctionalTestKotlin` VERTS ;
+  `ktlintCheck` VERT.
+* CI `Test` **verte `49236384407`** (commit `5ba1f4e7`) — TestKit generate +
+  verify + bake VERT.
+* Zéro version bump, zéro publication, zéro secret.
+
+== Décisions
+
+* `generateSite` conserve sa sémantique : la ressource est copiée sous
+  `targetDir/<resource>` et `site.yml` pointe dessus. Pour `personal-brand`, la
+  structure vit donc dans `site-personal-brand/` (bakeRoot `.` du modèle).
+* Le mode `software-lib` échoue aujourd'hui faute de ressource — prévu en SS-8.
+* `basic` profite du correctif maquette optionnelle (ressource sans maquette).
+
+== Suite
+
+* **SS-7** : bascule cheroliv.com (US-9d-3 → US-9g → adoption `personal-brand` →
+  retrait build).
+* **SS-8** : talaria `pos` + cccp `software-lib` + magic-stick sous-site
+  `/magic-stick/`.
