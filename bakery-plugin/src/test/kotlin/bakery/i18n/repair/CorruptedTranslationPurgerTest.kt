@@ -90,7 +90,11 @@ class CorruptedTranslationPurgerTest {
     @Test
     fun `a corrupted template is rebuilt from its reference`() {
         val site = tempSite()
-        val reference = site.resolve("jbake/templates/menu.thyme").also { it.writeText("<span>Accueil</span>") }
+        val reference =
+            site.resolve("jbake/templates/menu.thyme").also {
+                it.parentFile.mkdirs()
+                it.writeText("<span>Accueil</span>")
+            }
         val target =
             site.resolve("jbake/i18n/de/templates/menu.thyme").also {
                 it.parentFile.mkdirs()

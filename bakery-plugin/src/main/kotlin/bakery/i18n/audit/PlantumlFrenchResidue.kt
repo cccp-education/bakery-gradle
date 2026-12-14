@@ -257,5 +257,42 @@ object PlantumlFrenchResidue {
 
     /** Unambiguous French stopwords usable alone on an English variant. */
     private val ENGLISH_SINGLE_CORE =
-        setOf("les", "des", "pour", "avec", "dans", "une", "aux", "être", "dont")
+        setOf(
+            "le",
+            "les",
+            "des",
+            "du",
+            "pour",
+            "avec",
+            "dans",
+            "sur",
+            "est",
+            "sont",
+            "une",
+            "qui",
+            "que",
+            "au",
+            "aux",
+            "cette",
+            "ces",
+            "nous",
+            "vous",
+            "elle",
+            "ils",
+            "elles",
+            "moins",
+            "être",
+            "avoir",
+            "fait",
+            "faire",
+            "tout",
+            "tous",
+            "toutes",
+            "dont",
+            "où",
+            "mais",
+            "donc",
+            "ni",
+            "car",
+        )
 }
