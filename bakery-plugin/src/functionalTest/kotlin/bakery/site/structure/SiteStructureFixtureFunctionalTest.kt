@@ -58,16 +58,26 @@ class SiteStructureFixtureFunctionalTest {
             """.trimIndent(),
         )
 
-        val result =
+        val verify =
             GradleRunner
                 .create()
                 .withProjectDir(projectDir)
                 .withPluginClasspath()
-                .withArguments("verifySiteStructure", "bake", "--stacktrace")
+                .withArguments("verifySiteStructure", "--stacktrace")
+                .forwardOutput()
+                .build()
+        assertThat(verify.output).contains("BUILD SUCCESSFUL")
+
+        val bake =
+            GradleRunner
+                .create()
+                .withProjectDir(projectDir)
+                .withPluginClasspath()
+                .withArguments("bake", "--stacktrace")
                 .forwardOutput()
                 .build()
 
-        assertThat(result.output).contains("BUILD SUCCESSFUL")
+        assertThat(bake.output).contains("BUILD SUCCESSFUL")
         val index = projectDir.resolve("build/bake/index.html")
         assertThat(index).exists()
         assertThat(index.readText()).contains("Personal Brand")

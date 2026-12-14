@@ -74,9 +74,9 @@ class BakeryCucumberShardCoverageTest {
             .toSet()
 
     private fun buildFunctionalClasses(): List<String> =
-        Regex("""includeTestsMatching\("bakery\.([A-Za-z0-9]+)"\)""")
+        Regex("""includeTestsMatching\("([A-Za-z0-9._]+)"\)""")
             .findAll(buildScript.readText())
-            .map { it.groupValues[1] }
+            .map { it.groupValues[1].substringAfterLast('.') }
             .toList()
 
     @Test
