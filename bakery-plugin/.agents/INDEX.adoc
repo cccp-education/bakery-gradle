@@ -2,6 +2,8 @@
 
 _Regles absolues_ : voir `AGENT.adoc` section "Regles Absolues"
 
+_Derniere mise a jour : 2026-12-14 — Session **315** — **`BKY-SITE-STRUCTURES` SS-4** : `SiteStructureCapturer` (structure depuis chemins + `jbake.properties`, sans corps de contenu ni `site.yml`) + `SiteStructureCaptureRequest/Result` ; sections home synthétique, types inférés/overrides, i18n variants/dictionnaires, templates requis/fragments ; validation + `SiteStructurePrivacyGuard` sur le YAML. 7 tests. Tâche Gradle différée SS-5 ; compiles + `ktlintCheck` VERTS ; zéro bump/publication. Rapport `.agents/sessions/315-site-structures-ss4-capture.adoc`._
+
 _Derniere mise a jour : 2026-12-14 — Session **314** — **`BKY-SITE-STRUCTURES` SS-3** : ressource `site-pos` (12 templates requis + 3 fragments, catalog/offer/checkout/payment-return/legal/contact, contenu lorem, dictionnaire client neutre) + `I18nSpec.dictionaries` (validator : client exige ≥1 `.js`, chemins sûrs, unicité). 9 tests + helper `SiteStructureResourceAssertions` (refactor SS-2/SS-3) ; compiles + `ktlintCheck` VERTS ; zéro bump/publication. Rapport `.agents/sessions/314-site-structures-ss3-pos.adoc`._
 
 _Derniere mise a jour : 2026-12-14 — Session **313** — **`BKY-SITE-STRUCTURES` SS-2** : ressource `site-personal-brand` (19 templates paramétrés `config.site_name`, contenu lorem, squelette i18n en/fr, `site.model.yml` baked) + `SiteStructurePrivacyGuard` (tokens/e-mails/chemins/termes/texte long, détails rédigés, `scanDirectory`). 12 tests ; compiles + `ktlintCheck` VERTS ; zéro bump/publication. Rapport `.agents/sessions/313-site-structures-ss2-personal-brand.adoc`._

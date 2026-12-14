@@ -1,0 +1,62 @@
+= Session 315 — `BKY-SITE-STRUCTURES` SS-4 : `captureSiteStructure` (domaine, lecture seule)
+:date: 2026-12-14
+:borough: bakery (N2) — capture data-free d'une structure de site
+:score: 9/10
+
+== Mission
+
+Livrer SS-4 : capturer la **structure** d'un site existant dans un
+`SiteStructureModel` data-free, **sans lire les corps de contenu**, puis
+valider et scanner le modèle avant de l'accepter. La tâche Gradle
+`captureSiteStructure` sera branchée avec `verifySiteStructure` en SS-5.
+
+== Livré
+
+* `SiteStructureCaptureRequest` — racine du site, mode cible, langue source,
+  langues, overrides de type (`path → type`), termes interdits.
+* `SiteStructureCapturer` — lecture **structurelle uniquement** :
+  * `jbake.properties` (folders, `template.<type>.file`) ;
+  * noms/chemins des templates et contenus (jamais leur corps) ;
+  * présence des variantes `i18n/{lang}/` et des dictionnaires `i18n*.js`
+    (`maquette/js`, `assets/js`, `{bake}/assets/js`) ;
+  * sections dérivées des chemins (type inféré : `blog/` → post, type mappé,
+    override explicite ; sinon page), section `home` synthétique si le template
+    `index` existe sans `content/index` ;
+  * i18n résolu en `BAKED`/`CLIENT`/`NONE` avec langues et dictionnaires ;
+  * `StructureDirectories` (`bakeRoot` "jbake" ou "."), templates requis vs
+    fragments (`*_section`, `hero`, `highlights`), gardes conservatrices.
+* `SiteStructureCaptureResult` — `Captured(model, notes)` ou
+  `Rejected(findings, notes)` ; jamais de modèle partiel.
+* Garde-fous : validation `SiteStructureValidator`, puis
+  `SiteStructurePrivacyGuard.scan` sur le YAML sérialisé (termes interdits).
+  Un chemin/template interdit rejette la capture.
+
+== Tests (CI)
+
+* `SiteStructureCapturerTest` (7) : blog sans prose (secret sentinel absent du
+  modèle), dictionnaires client, variantes bakées, override de type, rejet sans
+  templates, rejet d'un chemin interdit, capture de la ressource
+  `site-personal-brand` livrée.
+
+== Gates
+
+* `compileKotlin` + `compileTestKotlin` VERTS ; `ktlintCheck` VERT.
+* Aucun test local (Local = Build) ; preuve = CI du push.
+* Zéro version bump, zéro publication, zéro secret.
+
+== Décisions
+
+* La capture ne lit **ni** `site.yml` (gitignoré) **ni** le corps des contenus :
+  seuls les noms/chemins et `jbake.properties` sont lus. Le test « secret
+  sentinel » le prouve.
+* Le type d'une section ambiguë est fourni par `typeOverrides` (donnée de
+  pilotage), jamais deviné depuis la prose.
+* La tâche Gradle et l'écriture du fichier sont différées à SS-5 (câblage
+  `verifySiteStructure` + `captureSiteStructure` dans le même lot).
+
+== Suite
+
+* **SS-5** : `verifySiteStructure` + tâche `captureSiteStructure` (I/O mince) +
+  fixture bake.
+* **SS-6** : `generateSite -Pstructure=…`.
+* US-9d-3 reste le prérequis de la bascule cheroliv (SS-7).

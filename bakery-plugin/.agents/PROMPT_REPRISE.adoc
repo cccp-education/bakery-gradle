@@ -1,9 +1,21 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin
-:session: 315
+:session: 316
 :date: 2026-12-14
-:etat: ✅ S-314 clôturée — SS-3 ressource `site-pos` + `i18n.dictionaries` (mode client).
-:epic_actif: CHE-SITE-MODELS (US-9a→9f) + `BKY-SITE-STRUCTURES` (SS-0→SS-3 ✅).
-:epic_suivant: SS-4 (`captureSiteStructure`) puis SS-5/SS-6 ; US-9d-3 prérequis de SS-7.
+:etat: ✅ S-315 clôturée — SS-4 `captureSiteStructure` (domaine lecture seule, data-free).
+:epic_actif: CHE-SITE-MODELS (US-9a→9f) + `BKY-SITE-STRUCTURES` (SS-0→SS-3 ✅, SS-4 domaine ✅).
+:epic_suivant: SS-5 (`verifySiteStructure` + tâche `captureSiteStructure` I/O + fixture bake) ; US-9d-3 prérequis de SS-7.
+
+== Session 315 (CLÔTURÉE) — SS-4 capture
+
+* `SiteStructureCaptureRequest`/`SiteStructureCaptureResult` +
+  `SiteStructureCapturer` : structure depuis les chemins et `jbake.properties`,
+  **sans** corps de contenu ni `site.yml` ; sections (home synthétique), types
+  inférés/overrides, i18n variants/dictionnaires, templates requis/fragments.
+* Validation + `SiteStructurePrivacyGuard` sur le YAML sérialisé ; rejet si
+  chemin/template interdit. 7 tests (dont sentinel de prose absent du modèle).
+* Compiles + `ktlintCheck` VERTS ; aucun test local, zéro bump/publication.
+* Tâche Gradle différée à SS-5.
+* Rapport `.agents/sessions/315-site-structures-ss4-capture.adoc`.
 
 == Session 314 (CLÔTURÉE) — SS-3 ressource `pos`
 

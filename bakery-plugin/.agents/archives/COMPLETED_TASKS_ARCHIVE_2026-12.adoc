@@ -340,3 +340,11 @@
 * Ressource `site-pos` : 12 templates requis + 3 fragments, contenu lorem,
   dictionnaire client neutre, assets.
 * 9 tests + helper de ressource ; compiles + `ktlintCheck` VERTS ; zéro bump/publication.
+
+== Session 315 — 2026-12-14 — BKY-SITE-STRUCTURES SS-4
+
+* `SiteStructureCapturer` (chemins + jbake.properties, sans corps de contenu ni site.yml)
+  + `SiteStructureCaptureRequest/Result` ; sections home synthétique, types
+  inférés/overrides, i18n variants/dictionnaires ; validation + privacy guard.
+* 7 tests (dont sentinel de prose absent). Tâche Gradle différée SS-5.
+* Compiles + `ktlintCheck` VERTS ; zéro bump/publication.
