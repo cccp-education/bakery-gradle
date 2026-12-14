@@ -1,0 +1,110 @@
+= Vision — Bakery et ses consommateurs : structures de site data-free
+:date: 2026-12-14
+:statut: ACTÉE (S-319) — document de référence bakery
+:epic: `BKY-SITE-STRUCTURES`
+:cadrage: `.agents/CADRAGE_EPIC_BKY_SITE_STRUCTURES.adoc`
+
+== 1. Vision
+
+Bakery n'est pas seulement un moteur JBake : c'est un **portefeuille de
+structures de site** réutilisables. Une structure est un **mode** (`personal-brand`,
+`software-lib`, `pos`, `basic`, `blog`) qui porte les **fonctionnalités** d'un
+type de site — dossiers, templates, fragments, sections, slots de chrome, forme
+i18n, gardes — et **jamais les données** qui personnalisent un site (prose,
+identité, URLs, secrets).
+
+Un site instancié versionne un `site.model.yml` **data-free** (mode, sections,
+langues, dictionnaires, identité en `{{placeholders}}`). Ses valeurs réelles et
+ses secrets restent dans `site.yml` **gitignoré**. Résultat : un site peut être
+régénéré, vérifié et testé par bakery sans y laisser fuir les données d'un
+projet privé.
+
+== 2. Portefeuille et consommateurs
+
+[cols="2,2,3,2", options="header"]
+|===
+| Consommateur | Mode | État / cible | Étape
+
+| **cheroliv.com** | `personal-brand` | cible **data-only** : `site.yml` + `jbake/` + `maquette/` + `site.model.yml`, build Gradle retiré | prérequis **US-9d-3** (repairs/reopen) → **US-9g** (Mains→tâches, `DeploymentContract`) → **SS-7** bascule
+| **cccp.education** | `software-lib` (racine) | déjà **sans build Gradle** ; adoption = `site.model.yml` (`bakeRoot: jbake`, sections `plugins/about/blog`) + vérification runner | **SS-8b** (après release `0.0.71`)
+| **magic-stick** | `software-lib` (**sous-site** `/magic-stick/`) | même mode que cccp ; contenu/assets propres, templates partagés | **SS-8b** (avec cccp)
+| **talaria.school** | `pos` | i18n **client** (`maquette/js/i18n*.js`), catalogue/offre/checkout/legal ; build Gradle à extraire avant bascule | **SS-8c** (extraction puis adoption)
+| bakery interne | `basic`, `blog` | modes existants (blog = `site`, basic = `site-basic`) | maintenus
+|===
+
+== 3. Architecture (état implémenté)
+
+[cols="2,4", options="header"]
+|===
+| Élément | Rôle
+
+| Ressource `site-<mode>/` | contrat **data-free** du mode : `jbake.properties`, templates paramétrés, contenu de démonstration lorem, `site.model.yml` à placeholders, assets, squelette i18n
+| `site.model.yml` (site) | instance **versionnée** data-free : mode, sections, templates requis/fragments, chrome, gardes, i18n (langues + dictionnaires client)
+| `site.yml` (site) | valeurs réelles + secrets (hôte, marque, repo, tokens, providers) — **gitignoré**, jamais lu par la capture
+| `SiteStructureMode` / `SiteStructureValidator` | vocabulaire et contrat (slugs, sections, chemins sûrs, i18n, sous-site, gardes)
+| `captureSiteStructure` | dérive un `site.model.yml` depuis un site **sans lire les corps de contenu** (`jbake.properties`, chemins, variantes/dictionnaires)
+| `verifySiteStructure` | **garant** : contrat + dossiers/templates/contenus + i18n + collision sous-site + privacy
+| `generateSite -Pstructure=…` | scaffold **déterministe** (copie de la ressource + `site.yml`), sans LLM
+| `SiteStructurePrivacyGuard` | firewall anti-fuite (tokens, e-mails, chemins absolus, termes interdits, texte long)
+|===
+
+**Sous-site** : une instance du mode, pas un mode. Elle hérite des templates et
+des gardes, monte son arbre sous `mount` (`/magic-stick/`), possède son contenu
+et ses assets ; le modèle porte `subsite {id, mount, parent}`.
+
+== 4. État final recherché par consommateur
+
+Pour chaque site : **aucun build script Gradle**, aucun code Kotlin métier.
+Le site n'est que données (`site.yml`, `site.model.yml`, `jbake/`, `maquette/`)
+déployé par **runner/bakery**. Les tests de structure et la parité d'apparence
+sont exécutés par bakery (fixtures et `verifySiteStructure`) ; la prose reste
+dans `content/`, les traductions dans le mode i18n du site.
+
+== 5. Feuille de route et statut
+
+[cols="1,4,2"]
+|===
+| US | Livrable | Statut
+
+| SS-0 | Cadrage + noms des modes | ✅ S-311
+| SS-1 | Domaine `bakery.site.structure` (mode/modèle/validator) | ✅ S-312
+| SS-2 | Ressource `personal-brand` + privacy guard | ✅ S-313
+| SS-3 | Ressource `pos` + i18n client | ✅ S-314
+| SS-4 | `captureSiteStructure` (domaine) | ✅ S-315
+| SS-5 | `verifySiteStructure` + tâches + fixture bake | ✅ S-316
+| SS-6 | `generateSite -Pstructure` + TestKit | ✅ S-317
+| SS-8a | Ressource `software-lib` + preuve generate/bake | ✅ S-318
+| SS-7 | Bascule cheroliv.com | 🟡 bloquée : US-9d-3 → US-9g
+| SS-8b | Adoption cccp + magic-stick sous-site | 🟡 après release `0.0.71`
+| SS-8c | Adoption talaria `pos` | 🟡 après extraction du build talaria
+|===
+
+**Prérequis de consommation** : les tâches `captureSiteStructure` /
+`verifySiteStructure` ne sont pas dans `bakery-plugin 0.0.70`. Toute adoption
+réelle exige d'abord la release **`0.0.71`** (DAG MEMPHIS catalogue).
+
+== 6. Garde-fous et non-objectifs
+
+* **Zéro donnée privée** dans un mode, une fixture ou un `site.model.yml`
+  versionné ; le modèle d'identité reste en placeholders.
+* **Zéro secret** dans le modèle ou les logs ; `site.yml` n'est jamais lu par la
+  capture.
+* **Pas de pipeline universel** : un mode porte une sémantique ; les mécaniques
+  partagées vivent dans les domaines bakery existants.
+* **Pas de clonage pixel-perfect** : la parité est structurelle (rôles, slots,
+  sections), pas textuelle.
+* **Pas de LLM dans `generateSite -Pstructure`** : le scaffold est déterministe ;
+  l'IA reste opt-in (`generateSiteFromIntention`).
+* **Pas de build Gradle chez le site** : le mode et les tâches vivent dans
+  bakery ; le site reste data-only.
+
+== 7. Checklist d'adoption d'un consommateur
+
+. Choisir le mode (`personal-brand`, `software-lib`, `pos`).
+. Ajouter `site.model.yml` (data-free) au site ; `bakeRoot` selon la disposition
+   (`jbake` ou `.`).
+. Vérifier : `verifySiteStructure -PsiteStructureRoot=<site>` (0 finding).
+. Conserver `site.yml` gitignoré pour les valeurs/secrets ; ne jamais le lire.
+. Faire tourner le bake + le déploiement via runner/bakery ; comparer
+   l'apparence (rôles/slots) avant/après.
+. Retirer le code/build Gradle du site une fois la parité prouvée.

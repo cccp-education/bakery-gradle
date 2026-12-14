@@ -1,6 +1,7 @@
 = Cadrage — EPIC `BKY-SITE-STRUCTURES` : modes de structure de site et modèle data-free
 :date: 2026-12-14
-:statut: CADRÉ (aucun code modifié) — S-311
+:statut: CADRÉ (aucun code modifié) — S-311 ; implémentation SS-0→SS-6 + SS-8a
+:vision: `.agents/VISION_BAKERY_SITE_STRUCTURES.adoc`
 :propriétaire: bakery (N2)
 :consommateurs: cheroliv.com (`personal-brand`), talaria.school (`pos`), cccp.education (`software-lib`, racine), magic-stick (`software-lib`, **sous-site `/magic-stick/`**)
 :prérequis: `CHE-SITE-MODELS` US-9d-3 (repairs/reopen) + US-9g (Mains → tâches, `DeploymentContract` mince)
@@ -108,6 +109,19 @@ build script Gradle ni code Kotlin**, comme cccp.education.
 
 _Le mode `personal-brand` est une **généralisation** : un site personnel
 (branding + expertise + blog), pas « le site de cheroliv »._
+
+== 11bis. État d'implémentation (S-311 → S-318)
+
+* SS-0 → SS-6 ✅, SS-8a ✅ (ressource `software-lib` + preuve generate/verify/bake).
+* Le contrat de mode est porté par la **ressource `site-<mode>`** + le domaine
+  `SiteStructureMode`/`SiteStructureValidator` ; le `site.structure.yml` évoqué
+  en D3 n'a pas été matérialisé (l'instance `site.model.yml` + la ressource
+  suffisent).
+* Adoption réelle des consommateurs **bloquée par la release `bakery-plugin
+  0.0.71`** (les tâches capture/verify ne sont pas dans `0.0.70`), puis SS-8b
+  (cccp + magic-stick) et SS-8c (talaria). SS-7 (cheroliv) reste bloquée par
+  US-9d-3 → US-9g.
+* Vision consolidée : `.agents/VISION_BAKERY_SITE_STRUCTURES.adoc`.
 
 == 5. Structure d'un mode (arborescence)
 

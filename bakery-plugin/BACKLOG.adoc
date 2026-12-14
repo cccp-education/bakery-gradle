@@ -23,7 +23,9 @@
 == 🟡 EPIC BKY-SITE-STRUCTURES — Modes de structure de site data-free (CADRÉ S-311)
 
 _Cadrage_ : `.agents/CADRAGE_EPIC_BKY_SITE_STRUCTURES.adoc` (S-311, gouvernance
-pure). Objectif : bakery porte un **portefeuille de modes de structure** JBake
+pure) ; **vision consolidée** : `.agents/VISION_BAKERY_SITE_STRUCTURES.adoc`
+(consommateurs, états finaux, feuille de route). Objectif : bakery porte un
+**portefeuille de modes de structure** JBake
 (`basic`, `blog`, `personal-brand`, `pos`, `software-lib`) ; chaque mode est une
 structure **data-free** (templates paramétrés + démo lorem + `site.model.yml` à
 placeholders), jamais les données privées d'un site. Une tâche garante

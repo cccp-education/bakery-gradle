@@ -1,9 +1,22 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin
-:session: 319
+:session: 320
 :date: 2026-12-14
-:etat: ✅ S-318 clôturée — SS-8a ressource `site-software-lib` + preuve generate/verify/bake.
-:epic_actif: CHE-SITE-MODELS (US-9a→9f) + `BKY-SITE-STRUCTURES` (SS-0→SS-6 ✅, SS-8a ✅).
-:epic_suivant: release `bakery-plugin 0.0.71` (catalogue MEMPHIS) puis SS-8b adoption cccp (`site.model.yml` + runner verify) ; US-9d-3/US-9g prérequis de SS-7.
+:etat: ✅ S-319 clôturée — vision `VISION_BAKERY_SITE_STRUCTURES.adoc` (bakery + cheroliv/cccp/magic-stick/talaria).
+:epic_actif: CHE-SITE-MODELS (US-9a→9f) + `BKY-SITE-STRUCTURES` (SS-0→SS-6, SS-8a ✅).
+:epic_suivant: release `bakery-plugin 0.0.71` (catalogue MEMPHIS) → SS-8b cccp/magic-stick ; US-9d-3/US-9g → SS-7 cheroliv ; SS-8c talaria.
+
+== Session 319 (CLÔTURÉE) — vision bakery et consommateurs
+
+* `VISION_BAKERY_SITE_STRUCTURES.adoc` : modes (`personal-brand`, `pos`,
+  `software-lib` + sous-site, `basic/blog`), architecture data-free
+  (`site.model.yml` + `site.yml` gitignoré), capture/verify/generate, privacy,
+  état final (zéro build Gradle), feuille de route SS-0→SS-8c, garde-fous,
+  checklist d'adoption.
+* Cadrage + BACKLOG liés à la vision ; § état d'implémentation S-311→S-318.
+* **Prérequis adoption** : release `bakery-plugin 0.0.71` (tâches absentes de
+  `0.0.70`), puis cccp `site.model.yml` + runner verify.
+* Aucun test/code, zéro publication. Rapport
+  `.agents/sessions/319-vision-bakery-consumers.adoc`.
 
 == Session 318 (CLÔTURÉE) — SS-8a `software-lib`
 

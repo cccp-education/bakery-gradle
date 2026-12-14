@@ -380,3 +380,10 @@
 * `SoftwareLibStructureResourceTest` (4) + TestKit generate software-lib →
   verify → bake (`Software Library`).
 * CI verte `49237863795` ; adoption cccp à suivre après release 0.0.71.
+
+== Session 319 — 2026-12-14 — vision bakery + consommateurs
+
+* `VISION_BAKERY_SITE_STRUCTURES.adoc` : modes, architecture data-free,
+  capture/verify/generate, état final zéro Gradle, feuille SS-0→SS-8c,
+  garde-fous, checklist d'adoption (cheroliv/cccp/magic-stick/talaria).
+* Cadrage + BACKLOG liés ; aucun test/code, zéro publication.

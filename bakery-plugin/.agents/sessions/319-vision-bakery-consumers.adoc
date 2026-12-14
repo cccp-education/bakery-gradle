@@ -1,0 +1,44 @@
+= Session 319 — Vision consolidated : bakery et ses consommateurs
+:date: 2026-12-14
+:borough: bakery (N2) — gouvernance / vision transverse
+:score: 9/10
+
+== Mission
+
+Consolider la vision demandée par le pilote : bakery porte un **portefeuille de
+structures de site data-free** pour ses consommateurs **cheroliv.com**,
+**cccp.education**, **magic-stick** et **talaria.school** ; formaliser cette
+vision en EPIC + documentation agentique, puis clôturer la session du borough
+altéré (bakery) et pousser.
+
+== Livré
+
+* **`.agents/VISION_BAKERY_SITE_STRUCTURES.adoc`** — document de référence :
+  * vision (mode = fonctionnalités, instance = `site.model.yml` data-free,
+    `site.yml` gitignoré) ;
+  * portefeuille et table des consommateurs (mode, état, étape) ;
+  * architecture implémentée (ressource, modèle, capture/verify/generate,
+    privacy guard, sous-site) ;
+  * état final recherché (sites data-only, runner/bakery, zéro Gradle) ;
+  * feuille de route SS-0→SS-8c avec statuts ;
+  * garde-fous/non-objectifs et checklist d'adoption.
+* **Cadrage** `CADRAGE_EPIC_BKY_SITE_STRUCTURES.adoc` : lien vision + §
+  « État d'implémentation S-311→S-318 » (SS-0→SS-6 + SS-8a ✅, release `0.0.71`
+  requise avant adoption, SS-7 bloquée par US-9d-3/9g).
+* **BACKLOG** : l'EPIC `BKY-SITE-STRUCTURES` pointe désormais la vision.
+* Aucun test, aucun code, aucune publication.
+
+== Point de clôture
+
+* Les tâches `captureSiteStructure`/`verifySiteStructure` restent **non
+  publiées** (`0.0.70`) : l'adoption réelle des consommateurs exige la release
+  **`0.0.71`** (DAG MEMPHIS catalogue) avant SS-8b/SS-8c.
+* Aucun fichier d'un site consommateur n'a été modifié : leurs adoptions seront
+  des sessions dédiées (cccp/magic, talaria) avec leur propre clôture.
+
+== Suite
+
+* Release `bakery-plugin 0.0.71` + catalogue MEMPHIS.
+* SS-8b : cccp.education `site.model.yml` (`bakeRoot: jbake`, plugins/about/blog)
+  + vérification runner ; magic-stick sous-site `/magic-stick/`.
+* US-9d-3 → US-9g → SS-7 cheroliv ; SS-8c talaria `pos`.

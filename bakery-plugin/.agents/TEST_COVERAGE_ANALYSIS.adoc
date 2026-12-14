@@ -1,6 +1,8 @@
 = TEST_COVERAGE_ANALYSIS — Bakery Gradle Plugin
 :description: Suivi de la couverture de tests (Kover, JUnit5, Cucumber, fonctionnels)
 
+_Dernière mise à jour : 2026-12-14 — Session 319 — **vision bakery + consommateurs**. Aucun test créé/modifié/supprimé (documentation seule). Couverture inchangée. Aucun run local (Local = Build, Tests = CI) ; aucune publication. Preuve de la vision = revue du document `.agents/VISION_BAKERY_SITE_STRUCTURES.adoc` + cadrage/BACKLOG liés.
+
 _Dernière mise à jour : 2026-12-14 — Session 318 — **`BKY-SITE-STRUCTURES` SS-8a**. Tests **créés** : `SoftwareLibStructureResourceTest` (4 : modèle + verifier valides, templates/contenus, marque paramétrée, zéro fuite cccp/cheroliv/talaria/magic-stick) ; `SiteStructureGenerateFunctionalTest` **+1** (generate `software-lib` → verify → bake, `Software Library`). Total **+5**. Compiles 3 source sets + `ktlintCheck` VERTS ; aucun test local (Local = Build). **CI `Test` verte `49237863795`** (commit `ca80185f`).
 
 _Dernière mise à jour : 2026-12-14 — Session 317 — **`BKY-SITE-STRUCTURES` SS-6**. Test **créé** : `SiteStructureGenerateFunctionalTest` (2 : `generateSite -Pstructure=personal-brand` → `verifySiteStructure -PsiteStructureRoot=site-personal-brand` → `bake` avec `index.html` contenant la marque ; slug inconnu = échec actionnable). Total **+2**. Compiles 3 source sets + `ktlintCheck` VERTS ; aucun test local (Local = Build). **CI `Test` verte `49236384407`** (commit `5ba1f4e7`).
