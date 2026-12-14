@@ -38,6 +38,7 @@ import bakery.SiteTaskRegistrar.registerServeTask
 import bakery.SiteTaskRegistrar.registerValidateSearchIndexTask
 import bakery.a11y.AccessibilityTaskRegistrar.registerAccessibilityAuditTask
 import bakery.i18n.repair.VariantMaintenanceTaskRegistrar.registerVariantMaintenanceTasks
+import bakery.i18n.variant.reopen.VariantReopenTaskRegistrar.registerVariantReopenTasks
 import bakery.image.ImageTaskRegistrar.registerGenerateArticleImagesTask
 import bakery.image.ImagesConfigResolver
 import bakery.netlify.NetlifyConfigResolver
@@ -74,6 +75,7 @@ class BakeryPlugin : Plugin<Project> {
         project.registerGeneratePivotYamlTask()
         project.registerSiteStructureTasks()
         project.registerVariantMaintenanceTasks()
+        project.registerVariantReopenTasks()
 
         project.afterEvaluate {
             // CS-FIN-1 (CS-16) — `isGradlePropertiesEnabled` doit être évalué ICI,
