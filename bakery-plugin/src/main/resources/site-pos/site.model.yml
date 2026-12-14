@@ -1,0 +1,68 @@
+schemaVersion: 1
+mode: pos
+identity:
+  name: "{{site.name}}"
+  host: "{{site.host}}"
+  defaultLocale: en
+i18n:
+  mode: client
+  source: en
+  languages: [en, fr]
+  dictionaries: [maquette/js/i18n.js]
+structure:
+  bakeRoot: jbake
+  content: content
+  templates: templates
+  assets: assets
+  i18n: i18n
+  maquette: maquette
+sections:
+  - id: home
+    path: ""
+    type: page
+    template: index
+  - id: catalog
+    path: catalog
+    type: catalog
+    template: catalog
+    content: catalog.adoc
+  - id: offer
+    path: catalog/sample-offer
+    type: offer
+    template: offer
+    content: catalog/sample-offer.adoc
+  - id: checkout
+    path: checkout
+    type: checkout
+    template: checkout
+    content: checkout.adoc
+  - id: payment-return
+    path: payment-return
+    type: payment-return
+    template: payment-return
+    content: payment-return.adoc
+  - id: legal
+    path: legal
+    type: legal
+    template: legal
+    content: legal.adoc
+  - id: contact
+    path: contact
+    type: contact
+    template: contact
+    content: contact.adoc
+templates:
+  required: [index, page, catalog, offer, checkout, payment-return, legal, contact, header, menu, footer, sitemap]
+  fragments: [hero, highlights, contact_section]
+chrome:
+  slots:
+    header:
+      keys: [nav.catalog, nav.legal, nav.contact]
+    footer:
+      keys: [footer.legal, footer.contact]
+guards:
+  artifactIntegrity: false
+  languageCoverage: false
+  referenceLanguage: false
+  draftExclusion: true
+  langSwitchReachability: true

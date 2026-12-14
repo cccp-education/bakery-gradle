@@ -57,6 +57,7 @@ data class I18nSpec(
     val mode: I18nMode = I18nMode.AUTO,
     val source: String = "fr",
     val languages: List<String> = emptyList(),
+    val dictionaries: List<String> = emptyList(),
 )
 
 /**

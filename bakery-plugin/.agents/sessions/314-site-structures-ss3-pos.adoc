@@ -1,0 +1,59 @@
+= Session 314 — `BKY-SITE-STRUCTURES` SS-3 : ressource `site-pos` + i18n client
+:date: 2026-12-14
+:borough: bakery (N2) — ressource de structure data-free (talaria.school)
+:score: 9/10
+
+== Mission
+
+Livrer SS-3 : la ressource `site-pos` (structure commerciale data-free pour
+talaria.school) et l'extension du modèle i18n au mode `client`
+(`i18n.dictionaries`). Aucun câblage Gradle `generateSite`/`verifySiteStructure`
+n'est encore fait (SS-5/SS-6).
+
+== Livré
+
+* **`I18nSpec.dictionaries`** — le modèle data-free déclare les dictionnaires
+  client ; `SiteStructureValidator` exige au moins un `.js` pour
+  `i18n.mode=client`, interdit les dictionnaires hors mode client, vérifie les
+  chemins relatifs, l'extension `.js` et l'unicité.
+* **`src/main/resources/site-pos/`** — mode `pos` :
+  * `jbake.properties` (master index, catalog, offer, checkout,
+    payment-return, legal, contact, sitemap ; blog/archive/feed/tags désactivés) ;
+  * `site.model.yml` data-free : mode `pos`, i18n `client` (`en`, `fr`,
+    `dictionaries: [maquette/js/i18n.js]`), 7 sections, 12 templates requis +
+    3 fragments, slots chrome, gardes ;
+  * 15 templates `.thyme` (index, page, catalog, offer, checkout,
+    payment-return, legal, contact, header, menu, footer, sitemap + hero,
+    highlights, contact_section) — marque via `config.site_name`, aucun secret,
+    formulaire de paiement neutre (`action="#"`) ;
+  * contenu lorem (`catalog`, `catalog/sample-offer`, `checkout`,
+    `payment-return`, `legal`, `contact`) ;
+  * dictionnaire client neutre `maquette/js/i18n.js` (`en`/`fr`) ;
+  * assets neutres.
+* **Tests** : `SiteStructureValidatorTest` +4 (client valide, client sans
+  dictionnaire, chemins/extension/doublons, dictionnaires hors client) ;
+  `PosStructureResourceTest` (5 : modèle/mode, dictionnaire client déclaré et
+  présent, templates/contenus, marque paramétrée, zéro fuite `talaria`/
+  `cheroliv`). Factorisation des assertions de ressource à 2 consommateurs
+  (`SiteStructureResourceAssertions`), `PersonalBrandStructureResourceTest`
+  refactoré.
+
+== Gates
+
+* `compileKotlin` + `compileTestKotlin` VERTS ; `ktlintCheck` VERT.
+* Aucun test local (Local = Build) ; preuve = CI du push.
+* Zéro version bump, zéro publication, zéro secret.
+
+== Décisions
+
+* Le mode `pos` ne porte **aucun** secret de paiement : le formulaire est un
+  squelette (`action="#"`), les providers restent dans `site.yml`/secrets CI.
+* La garde anti-fuite est réutilisée (`talaria`, `cheroliv` interdits) ; les
+  assertions communes évitent la duplication SS-2/SS-3.
+
+== Suite
+
+* **SS-4** : `captureSiteStructure` (lecture seule, data-free).
+* **SS-5/SS-6** : `verifySiteStructure` + `generateSite -Pstructure` + bake
+  TestKit (`personal-brand`, `pos`).
+* US-9d-3 reste le prérequis de la bascule cheroliv (SS-7).

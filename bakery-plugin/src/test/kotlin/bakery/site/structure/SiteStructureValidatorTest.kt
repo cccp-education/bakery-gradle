@@ -168,6 +168,68 @@ class SiteStructureValidatorTest {
     }
 
     @Test
+    fun `accepts a client mode with declared dictionaries`() {
+        val model =
+            validModel(
+                mode = SiteStructureMode.POS,
+                i18n =
+                    I18nSpec(
+                        mode = I18nMode.CLIENT,
+                        source = "en",
+                        languages = listOf("en", "fr"),
+                        dictionaries = listOf("maquette/js/i18n.js"),
+                    ),
+            )
+
+        assertThat(SiteStructureValidator.validate(model)).isEqualTo(SiteStructureValidation.Valid)
+    }
+
+    @Test
+    fun `rejects a client mode without dictionaries`() {
+        val model = validModel(mode = SiteStructureMode.POS, i18n = I18nSpec(I18nMode.CLIENT, "en", listOf("en")))
+
+        assertThat(findings(model))
+            .contains("i18n.dictionaries: must list at least one dictionary for i18n.mode=client")
+    }
+
+    @Test
+    fun `rejects unsafe, non-js and duplicated dictionaries`() {
+        val model =
+            validModel(
+                mode = SiteStructureMode.POS,
+                i18n =
+                    I18nSpec(
+                        mode = I18nMode.CLIENT,
+                        source = "en",
+                        languages = listOf("en"),
+                        dictionaries = listOf("../i18n.js", "maquette/js/i18n.txt", "maquette/js/i18n.js", "maquette/js/i18n.js"),
+                    ),
+            )
+
+        assertThat(findings(model))
+            .contains("i18n.dictionaries: '../i18n.js' must be relative without '..'")
+            .contains("i18n.dictionaries: 'maquette/js/i18n.txt' must be a .js file")
+            .contains("i18n.dictionaries: must not contain duplicates")
+    }
+
+    @Test
+    fun `rejects dictionaries on a baked mode`() {
+        val model =
+            validModel(
+                i18n =
+                    I18nSpec(
+                        mode = I18nMode.BAKED,
+                        source = "en",
+                        languages = listOf("en"),
+                        dictionaries = listOf("maquette/js/i18n.js"),
+                    ),
+            )
+
+        assertThat(findings(model))
+            .contains("i18n.dictionaries: only i18n.mode=client declares dictionaries")
+    }
+
+    @Test
     fun `rejects a sub-site on a non software-lib mode`() {
         val model = validModel(subsite = SubSiteSpec("magic-stick", "magic-stick"))
 

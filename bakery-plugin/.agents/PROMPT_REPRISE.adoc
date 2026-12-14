@@ -1,9 +1,21 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin
-:session: 314
+:session: 315
 :date: 2026-12-14
-:etat: ✅ S-313 clôturée — SS-2 ressource `site-personal-brand` + `SiteStructurePrivacyGuard`.
-:epic_actif: CHE-SITE-MODELS (US-9a→9f) + `BKY-SITE-STRUCTURES` (SS-0→SS-2 ✅).
-:epic_suivant: SS-3 (ressource `site-pos`) ; puis SS-4/5/6 ; US-9d-3 prérequis de SS-7.
+:etat: ✅ S-314 clôturée — SS-3 ressource `site-pos` + `i18n.dictionaries` (mode client).
+:epic_actif: CHE-SITE-MODELS (US-9a→9f) + `BKY-SITE-STRUCTURES` (SS-0→SS-3 ✅).
+:epic_suivant: SS-4 (`captureSiteStructure`) puis SS-5/SS-6 ; US-9d-3 prérequis de SS-7.
+
+== Session 314 (CLÔTURÉE) — SS-3 ressource `pos`
+
+* `I18nSpec.dictionaries` + validator : client exige ≥1 `.js`, chemins relatifs,
+  unicité ; dictionnaires interdits hors client.
+* `src/main/resources/site-pos/` : `jbake.properties` (catalog/offer/checkout/
+  payment-return/legal/contact), `site.model.yml` (client `en`/`fr`), 15
+  templates paramétrés, contenu lorem, `maquette/js/i18n.js` neutre, assets.
+* 4 tests validator + `PosStructureResourceTest` (5) + helper
+  `SiteStructureResourceAssertions` (refactor SS-2/SS-3).
+* Compiles + `ktlintCheck` VERTS ; aucun test local, zéro bump/publication.
+* Rapport `.agents/sessions/314-site-structures-ss3-pos.adoc`.
 
 == Session 313 (CLÔTURÉE) — SS-2 ressource `personal-brand`
 

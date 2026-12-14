@@ -179,7 +179,9 @@ guards:
 
 `pos` remplace `sections`/`templates` par le catalogue commercial
 (`catalog`, `offer`, `checkout`, `payment-return`, `legal`) et `i18n.mode:
-client` ; `basic`/`blog` sont les sous-ensembles existants.
+client` avec `i18n.dictionaries: [maquette/js/i18n.js]` (le validateur exige au
+moins un dictionnaire `.js` pour ce mode) ; `basic`/`blog` sont les
+sous-ensembles existants.
 
 == 7. Contrat des tâches
 

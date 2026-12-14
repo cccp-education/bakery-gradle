@@ -83,6 +83,24 @@ object SiteStructureValidator {
         if (i18n.languages.isNotEmpty() && i18n.source !in i18n.languages) {
             findings += "i18n.source: '${i18n.source}' must belong to i18n.languages"
         }
+        if (i18n.mode == I18nMode.CLIENT && i18n.dictionaries.isEmpty()) {
+            findings += "i18n.dictionaries: must list at least one dictionary for i18n.mode=client"
+        }
+        if (i18n.mode != I18nMode.CLIENT && i18n.dictionaries.isNotEmpty()) {
+            findings += "i18n.dictionaries: only i18n.mode=client declares dictionaries"
+        }
+        i18n.dictionaries.forEach { dictionary ->
+            if (dictionary.isBlank()) {
+                findings += "i18n.dictionaries: entries must not be blank"
+            } else if (!isSafeRelativePath(dictionary)) {
+                findings += "i18n.dictionaries: '$dictionary' must be relative without '..'"
+            } else if (!dictionary.endsWith(".js")) {
+                findings += "i18n.dictionaries: '$dictionary' must be a .js file"
+            }
+        }
+        if (i18n.dictionaries.toSet().size != i18n.dictionaries.size) {
+            findings += "i18n.dictionaries: must not contain duplicates"
+        }
     }
 
     private fun validateDirectories(

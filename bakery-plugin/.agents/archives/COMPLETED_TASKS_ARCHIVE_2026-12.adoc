@@ -333,3 +333,10 @@
 * `SiteStructurePrivacyGuard` : tokens, e-mails, chemins absolus, termes
   interdits, texte long ; détails rédigés ; `scanDirectory`.
 * 12 tests ; compiles + `ktlintCheck` VERTS ; zéro bump/publication.
+
+== Session 314 — 2026-12-14 — BKY-SITE-STRUCTURES SS-3
+
+* `I18nSpec.dictionaries` + validator client (≥1 `.js`, chemins relatifs, unicité).
+* Ressource `site-pos` : 12 templates requis + 3 fragments, contenu lorem,
+  dictionnaire client neutre, assets.
+* 9 tests + helper de ressource ; compiles + `ktlintCheck` VERTS ; zéro bump/publication.

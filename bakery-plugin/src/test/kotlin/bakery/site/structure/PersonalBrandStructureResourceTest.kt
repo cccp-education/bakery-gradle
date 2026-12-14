@@ -22,22 +22,12 @@ class PersonalBrandStructureResourceTest {
 
     @Test
     fun `every declared template exists`() {
-        val names = model.templates.required + model.templates.fragments
-
-        names.forEach { name ->
-            assertThat(root.resolve("templates/$name.thyme"))
-                .describedAs("template %s", name)
-                .exists()
-        }
+        SiteStructureResourceAssertions.assertTemplates(root, model)
     }
 
     @Test
     fun `every declared content file exists`() {
-        model.sections.mapNotNull { it.content }.forEach { content ->
-            assertThat(root.resolve("content/$content"))
-                .describedAs("content %s", content)
-                .exists()
-        }
+        SiteStructureResourceAssertions.assertContent(root, model)
     }
 
     @Test
@@ -51,15 +41,6 @@ class PersonalBrandStructureResourceTest {
 
     @Test
     fun `no private value leaks into the resource`() {
-        val report =
-            SiteStructurePrivacyGuard.scanDirectory(
-                root = root,
-                forbiddenTerms = listOf("cheroliv"),
-                maxTextLength = SiteStructurePrivacyGuard.DEFAULT_MAX_TEXT_LENGTH,
-            )
-
-        assertThat(report)
-            .describedAs("privacy findings: %s", report)
-            .isEqualTo(SiteStructurePrivacyReport.Clean)
+        SiteStructureResourceAssertions.assertNoLeak(root, listOf("cheroliv"))
     }
 }

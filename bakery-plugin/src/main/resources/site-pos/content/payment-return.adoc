@@ -1,0 +1,6 @@
+= Payment confirmation
+:jbake-type: payment-return
+:jbake-title: Payment confirmation
+:jbake-status: published
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec sed odio dui.

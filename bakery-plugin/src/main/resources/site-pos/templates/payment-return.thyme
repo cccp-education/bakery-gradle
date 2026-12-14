@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="header.thyme::head"></head>
+<body>
+<div th:replace="menu.thyme::menu"></div>
+<main class="page">
+    <h1 th:text="${content.title}">Payment confirmation</h1>
+    <div th:utext="${content.body}">Body</div>
+</main>
+<div th:replace="footer.thyme::footer"></div>
+</body>
+</html>

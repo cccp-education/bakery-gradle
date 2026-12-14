@@ -1,0 +1,6 @@
+= Legal
+:jbake-type: legal
+:jbake-title: Legal
+:jbake-status: published
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum id ligula porta felis euismod semper.

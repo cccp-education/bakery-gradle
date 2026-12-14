@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<footer th:fragment="footer" class="footer">
+    <p>© <span th:text="${config.site_name}">Commerce Site</span></p>
+    <a th:href="${content.rootpath} + 'legal.html'">Legal</a>
+    <a th:href="${content.rootpath} + 'contact.html'">Contact</a>
+</footer>
+</body>
+</html>

@@ -1,0 +1,7 @@
+= Sample offer
+:jbake-type: offer
+:jbake-title: Sample offer
+:jbake-price: 49 EUR
+:jbake-status: published
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas faucibus mollis interdum. Cras mattis consectetur purus sit amet fermentum.

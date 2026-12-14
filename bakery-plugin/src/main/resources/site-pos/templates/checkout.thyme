@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="header.thyme::head"></head>
+<body>
+<div th:replace="menu.thyme::menu"></div>
+<main class="page">
+    <h1 th:text="${content.title}">Checkout</h1>
+    <form action="#" method="post">
+        <label>Name <input type="text" name="name"/></label>
+        <label>Email <input type="email" name="email"/></label>
+        <label>Offer <input type="text" name="offer" th:value="${content.title}"/></label>
+        <button type="submit">Pay</button>
+    </form>
+</main>
+<div th:replace="footer.thyme::footer"></div>
+</body>
+</html>

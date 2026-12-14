@@ -1,0 +1,6 @@
+= Contact
+:jbake-type: contact
+:jbake-title: Contact
+:jbake-status: published
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur blandit tempus porttitor.

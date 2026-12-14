@@ -1,0 +1,6 @@
+= Checkout
+:jbake-type: checkout
+:jbake-title: Checkout
+:jbake-status: published
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla vitae elit libero, a pharetra augue.

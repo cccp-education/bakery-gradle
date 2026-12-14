@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="header.thyme::head"></head>
+<body>
+<div th:replace="menu.thyme::menu"></div>
+<main class="page">
+    <h1 th:text="${content.title}">Contact</h1>
+    <div th:utext="${content.body}">Body</div>
+    <div th:replace="contact_section.thyme::contact-section"></div>
+</main>
+<div th:replace="footer.thyme::footer"></div>
+</body>
+</html>
