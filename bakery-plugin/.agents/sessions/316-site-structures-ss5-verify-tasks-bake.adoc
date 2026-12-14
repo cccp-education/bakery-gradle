@@ -45,6 +45,15 @@ Gradle `captureSiteStructure` (I/O mince sur le domaine SS-4) et
 * `compileKotlin` + `compileTestKotlin` + `compileFunctionalTestKotlin` VERTS ;
   `ktlintCheck` VERT.
 * Aucun test local (Local = Build) ; preuve = CI du push.
+* CI `Test` **verte `49232135064`** (commit `bf2f57c9`) : 2 604 tests unitaires,
+  TestKit capture→verify et **fixture `personal-brand` vérifiée + bakée**
+  (`build/bake/index.html`).
+* Corrections pendant la preuve : `bakeRoot: .` (les ressources sont des
+  projets JBake plats, pas nichés sous `jbake/`), `destination.folder` legacy
+  retiré (la tâche `bake` possède `build/bake`), garde de shards étendue aux
+  packages pointés (`bakery.site.structure.*`), `verify` et `bake` exécutés
+  dans deux invocations (le `siteRoot` contient `build/bake` — validation
+  Gradle d'output overlap).
 * Zéro version bump, zéro publication, zéro secret.
 
 == Limites
