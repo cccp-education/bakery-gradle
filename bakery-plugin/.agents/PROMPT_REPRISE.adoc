@@ -1,9 +1,22 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin
-:session: 318
+:session: 319
 :date: 2026-12-14
-:etat: ✅ S-317 clôturée — SS-6 `generateSite -Pstructure=…` + TestKit (generate → verify → bake).
-:epic_actif: CHE-SITE-MODELS (US-9a→9f) + `BKY-SITE-STRUCTURES` (SS-0→SS-6 ✅).
-:epic_suivant: SS-7 (bascule cheroliv.com : US-9d-3 → US-9g → adoption) ou SS-8 (talaria/cccp/magic-stick) ; US-9d-3 prérequis de SS-7.
+:etat: ✅ S-318 clôturée — SS-8a ressource `site-software-lib` + preuve generate/verify/bake.
+:epic_actif: CHE-SITE-MODELS (US-9a→9f) + `BKY-SITE-STRUCTURES` (SS-0→SS-6 ✅, SS-8a ✅).
+:epic_suivant: release `bakery-plugin 0.0.71` (catalogue MEMPHIS) puis SS-8b adoption cccp (`site.model.yml` + runner verify) ; US-9d-3/US-9g prérequis de SS-7.
+
+== Session 318 (CLÔTURÉE) — SS-8a `software-lib`
+
+* Ressource `site-software-lib` : `jbake.properties`, `site.model.yml`
+  (software-lib, i18n none, modules/module-detail/about/blog/post), 13
+  templates paramétrés, contenu lorem, assets ; zéro marque.
+* `SoftwareLibStructureResourceTest` (4) + `SiteStructureGenerateFunctionalTest`
+  **+1** : generate `software-lib` → verify → **bake** (`Software Library`).
+* CI **verte `49237863795`** (commit `ca80185f`) ; zéro bump/publication.
+* **Adoption cccp non faite** : nécessite la release `0.0.71` (les tâches ne
+  sont pas dans `0.0.70`) puis un `site.model.yml` propre au site
+  (`bakeRoot: jbake`, plugins/about/blog) et la vérification runner.
+* Rapport `.agents/sessions/318-site-structures-ss8a-software-lib.adoc`.
 
 == Session 317 (CLÔTURÉE) — SS-6 generateSite structure
 

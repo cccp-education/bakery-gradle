@@ -1,0 +1,48 @@
+= Session 318 — `BKY-SITE-STRUCTURES` SS-8a : mode `software-lib` + preuve generate/bake
+:date: 2026-12-14
+:borough: bakery (N2) — ressource `software-lib` (cccp.education)
+:score: 9/10
+
+== Mission
+
+Ouvrir SS-8 par le consommateur le plus sûr : **cccp.education** (site déjà
+sans build Gradle). Livrer la ressource `site-software-lib`, la prouver
+(generate → verify → bake) et laisser l'adoption réelle de cccp à SS-8b.
+
+== Livré
+
+* **`src/main/resources/site-software-lib/`** — mode `software-lib` :
+  * `jbake.properties` (index, page, blog, post, modules, module, archive,
+    tags, feed, sitemap) ;
+  * `site.model.yml` data-free : mode `software-lib`, i18n `none`, sections
+    home/modules/module-detail/about/blog/post, 13 templates requis, slots
+    chrome, gardes (`draftExclusion`) ;
+  * 13 templates paramétrés (`config.site_name`) — aucune marque en dur ;
+  * contenu lorem (`modules`, `modules/demo-module`, `about`, `blog`,
+    `blog/0001-demo`) ;
+  * assets neutres.
+* **Tests** :
+  * `SoftwareLibStructureResourceTest` (4 : modèle + `SiteStructureVerifier`
+    valides, templates/contenus, marque paramétrée, zéro fuite
+    `cccp|cheroliv|talaria|magic-stick`) ;
+  * `SiteStructureGenerateFunctionalTest` **+1** : `generateSite
+    -Pstructure=software-lib` → `verifySiteStructure` → `bake` (`index.html`
+    contient `Software Library`).
+
+== Gates
+
+* `compileKotlin` + `compileTestKotlin` + `compileFunctionalTestKotlin` VERTS ;
+  `ktlintCheck` VERT.
+* CI `Test` **verte `49237863795`** (commit `ca80185f`).
+* Zéro version bump, zéro publication, zéro secret.
+
+== Limites / suite
+
+* **Adoption cccp non faite** : elle exige un `site.model.yml` propre au site
+  (`bakeRoot: jbake`, sections `plugins/about/blog`) et une vérification par
+  runner/bakery **publié** — les tâches `captureSiteStructure`/
+  `verifySiteStructure` ne sont pas encore dans `bakery-plugin 0.0.70`.
+* Donc ordre suivant : **release `bakery-plugin 0.0.71`** (catalogue MEMPHIS)
+  → **SS-8b adoption cccp** (`site.model.yml` + runner verify) → talaria `pos`
+  → magic-stick sous-site.
+* US-9d-3/US-9g restent les prérequis de la bascule cheroliv (SS-7).

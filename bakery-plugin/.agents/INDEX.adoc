@@ -2,6 +2,8 @@
 
 _Regles absolues_ : voir `AGENT.adoc` section "Regles Absolues"
 
+_Derniere mise a jour : 2026-12-14 — Session **318** — **`BKY-SITE-STRUCTURES` SS-8a** : ressource `site-software-lib` (mode `software-lib`, i18n `none`, modules/module-detail/about/blog/post, 13 templates paramétrés, contenu lorem) + `SoftwareLibStructureResourceTest` (4) + TestKit generate `software-lib` → verify → **bake**. CI **verte `49237863795`**. Adoption cccp à suivre après release `0.0.71`. Rapport `.agents/sessions/318-site-structures-ss8a-software-lib.adoc`._
+
 _Derniere mise a jour : 2026-12-14 — Session **317** — **`BKY-SITE-STRUCTURES` SS-6** : `generateSite -Pstructure=basic|blog|personal-brand|pos|software-lib` (ressource `site-<mode>`, `site.yml` pointant dessus, maquette optionnelle, slug inconnu actionnable) + `verifySiteStructure -PsiteStructureRoot`. TestKit generate → verify → **bake** de `personal-brand` ; CI **verte `49236384407`**. Zéro bump/publication. Rapport `.agents/sessions/317-site-structures-ss6-generate.adoc`._
 
 _Derniere mise a jour : 2026-12-14 — Session **316** — **`BKY-SITE-STRUCTURES` SS-5** : `SiteStructureVerifier` (contrat, dirs/templates/contents, home, i18n variantes/dictionnaires, collision sous-site, privacy) + tâches `captureSiteStructure`/`verifySiteStructure` enregistrées inconditionnellement ; 11 tests verifier + 2 TestKit tâches + 1 TestKit fixture (**verify + bake** `site-personal-brand`). Compiles 3 source sets + `ktlintCheck` VERTS ; zéro bump/publication. Rapport `.agents/sessions/316-site-structures-ss5-verify-tasks-bake.adoc`._

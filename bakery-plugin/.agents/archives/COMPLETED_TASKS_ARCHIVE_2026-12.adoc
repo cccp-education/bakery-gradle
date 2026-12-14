@@ -372,3 +372,11 @@
 * `verifySiteStructure -PsiteStructureRoot` ; TestKit generate → verify → bake
   (`personal-brand`, index contient la marque) + slug inconnu.
 * CI verte `49236384407` ; zéro bump/publication.
+
+== Session 318 — 2026-12-14 — BKY-SITE-STRUCTURES SS-8a
+
+* Ressource `site-software-lib` (mode software-lib, i18n none, modules/
+  module-detail/about/blog/post, 13 templates, contenu lorem, assets).
+* `SoftwareLibStructureResourceTest` (4) + TestKit generate software-lib →
+  verify → bake (`Software Library`).
+* CI verte `49237863795` ; adoption cccp à suivre après release 0.0.71.
