@@ -1,0 +1,4 @@
+<section th:fragment="hero" id="home" class="hero">
+    <h1 th:text="${config.site_name}">Personal Brand</h1>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+</section>

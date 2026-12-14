@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="header.thyme::head"></head>
+<body>
+<div th:replace="menu.thyme::menu"></div>
+<main class="page">
+    <h1 th:text="${tag}">Tag</h1>
+    <ul class="posts">
+        <li th:each="post : ${tag_posts}">
+            <a th:href="${content.rootpath} + ${post.uri}" th:text="${post.title}">Post</a>
+        </li>
+    </ul>
+</main>
+<div th:replace="footer.thyme::footer"></div>
+</body>
+</html>

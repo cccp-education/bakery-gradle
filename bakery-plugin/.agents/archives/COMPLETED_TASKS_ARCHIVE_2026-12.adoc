@@ -325,3 +325,11 @@
   `SiteStructureYaml` strict, `SiteStructureValidator` (findings accumulés).
 * 3 classes de tests (mode/YAML/validator) ; compiles + `ktlintCheck` VERTS.
 * Aucun test local, zéro bump/publication. Rapport `.agents/sessions/312-…`.
+
+== Session 313 — 2026-12-14 — BKY-SITE-STRUCTURES SS-2
+
+* Ressource `site-personal-brand` : 19 templates paramétrés, contenu lorem,
+  squelette i18n en/fr, `site.model.yml` baked.
+* `SiteStructurePrivacyGuard` : tokens, e-mails, chemins absolus, termes
+  interdits, texte long ; détails rédigés ; `scanDirectory`.
+* 12 tests ; compiles + `ktlintCheck` VERTS ; zéro bump/publication.

@@ -1,0 +1,4 @@
+= Blog
+:jbake-type: blog
+:jbake-title: Blog
+:jbake-status: published

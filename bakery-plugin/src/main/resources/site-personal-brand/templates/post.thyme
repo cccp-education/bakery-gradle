@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="header.thyme::head"></head>
+<body>
+<div th:replace="menu.thyme::menu"></div>
+<main class="page">
+    <article>
+        <h1 th:text="${content.title}">Post</h1>
+        <p class="date" th:text="${content.date}">2026-01-01</p>
+        <div th:utext="${content.body}">Body</div>
+    </article>
+</main>
+<div th:replace="footer.thyme::footer"></div>
+</body>
+</html>

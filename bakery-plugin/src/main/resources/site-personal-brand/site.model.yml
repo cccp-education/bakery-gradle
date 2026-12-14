@@ -1,0 +1,46 @@
+schemaVersion: 1
+mode: personal-brand
+identity:
+  name: "{{site.name}}"
+  host: "{{site.host}}"
+  defaultLocale: en
+i18n:
+  mode: baked
+  source: en
+  languages: [en, fr]
+structure:
+  bakeRoot: jbake
+  content: content
+  templates: templates
+  assets: assets
+  i18n: i18n
+  maquette: maquette
+sections:
+  - id: home
+    path: ""
+    type: page
+    template: index
+  - id: blog
+    path: blog
+    type: index
+    template: blog
+  - id: about
+    path: about
+    type: page
+    template: page
+    content: about.adoc
+templates:
+  required: [index, page, post, blog, header, menu, footer, contact, archive, tags, sitemap, feed]
+  fragments: [hero_section, about_section, services_section, expertise_section, portfolio_section, formations_section, blog_section]
+chrome:
+  slots:
+    header:
+      keys: [nav.blog, nav.contact]
+    footer:
+      keys: [footer.legal, footer.contact]
+guards:
+  artifactIntegrity: true
+  languageCoverage: true
+  referenceLanguage: true
+  draftExclusion: true
+  langSwitchReachability: true

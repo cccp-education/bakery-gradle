@@ -2,6 +2,8 @@
 
 _Regles absolues_ : voir `AGENT.adoc` section "Regles Absolues"
 
+_Derniere mise a jour : 2026-12-14 — Session **313** — **`BKY-SITE-STRUCTURES` SS-2** : ressource `site-personal-brand` (19 templates paramétrés `config.site_name`, contenu lorem, squelette i18n en/fr, `site.model.yml` baked) + `SiteStructurePrivacyGuard` (tokens/e-mails/chemins/termes/texte long, détails rédigés, `scanDirectory`). 12 tests ; compiles + `ktlintCheck` VERTS ; zéro bump/publication. Rapport `.agents/sessions/313-site-structures-ss2-personal-brand.adoc`._
+
 _Derniere mise a jour : 2026-12-14 — Session **312** — **`BKY-SITE-STRUCTURES` SS-1** : domaine `bakery.site.structure` (`SiteStructureMode` `basic|blog|personal-brand|pos|software-lib`, `SiteStructureModel` + `subsite`, `SiteStructureYaml` strict, `SiteStructureValidator` findings accumulés). Tests mode/YAML/validator ; compiles + `ktlintCheck` VERTS ; zéro bump/publication. Rapport `.agents/sessions/312-site-structures-ss1-model.adoc`._
 
 _Derniere mise a jour : 2026-12-14 — Session **311** — **cadrage `BKY-SITE-STRUCTURES`** : modes de structure data-free `personal-brand` (cheroliv.com), `pos` (talaria.school), `software-lib` (cccp.education, racine) + **magic-stick sous-site `/magic-stick/`** + `basic`/`blog` ; deux artefacts (`site.structure.yml` mode / `site.model.yml` instance placeholders + bloc `subsite`), tâches `captureSiteStructure`/`verifySiteStructure`/`generateSite -Pstructure`, `SiteStructurePrivacyGuard`, 9 US ~45 pts. Aucun code, aucun test, aucune release. Rapport `.agents/sessions/311-site-structures-cadrage.adoc`._

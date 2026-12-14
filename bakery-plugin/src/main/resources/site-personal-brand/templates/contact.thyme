@@ -1,0 +1,8 @@
+<section th:fragment="contact-section" id="contact" class="section">
+    <h2>Contact</h2>
+    <form action="#" method="post">
+        <label>Name <input type="text" name="name"/></label>
+        <label>Message <textarea name="message"></textarea></label>
+        <button type="submit">Send</button>
+    </form>
+</section>

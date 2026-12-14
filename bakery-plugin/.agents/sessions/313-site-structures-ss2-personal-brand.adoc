@@ -1,0 +1,61 @@
+= Session 313 — `BKY-SITE-STRUCTURES` SS-2 : ressource `site-personal-brand` + garde anti-fuite
+:date: 2026-12-14
+:borough: bakery (N2) — ressource de structure data-free
+:score: 9/10
+
+== Mission
+
+Livrer SS-2 : la ressource `site-personal-brand` (structure JBake complète,
+templates paramétrés, démo lorem, `site.model.yml`) et
+`SiteStructurePrivacyGuard` (firewall anti-fuite), avec les tests de ressources.
+Aucune tâche Gradle `generateSite`/`verifySiteStructure` n'est encore branchée
+(SS-5/SS-6).
+
+== Livré
+
+* **`src/main/resources/site-personal-brand/`** — mode `personal-brand` :
+  * `jbake.properties` (master index, blog, archive, tags, sitemap, feed) ;
+  * `site.model.yml` data-free : identité en `{{placeholders}}`, i18n `baked`
+    (`en`, `fr`, source `en`), sections `home`/`blog`/`about`, 12 templates
+    requis + 7 fragments, slots chrome, gardes ;
+  * 19 templates `.thyme` (index, page, post, blog, archive, tags, sitemap,
+    feed, header, menu, footer, contact + fragments hero/about/services/
+    expertise/portfolio/formations/blog) — **aucune marque en dur**, titre et
+    liens lisent `config.site_name`/`content.rootpath` ;
+  * contenu de démonstration lorem (`about.adoc`, `blog.adoc`,
+    `blog/0001-demo.adoc`) ;
+  * squelette `i18n/en/` + `i18n/fr/` (variantes à matérialiser) ;
+  * assets neutres (`styles.css`, `script.js`).
+* **`SiteStructurePrivacyGuard`** (`bakery.site.structure`) :
+  * détecte tokens `gh*_`, `AIza`, `sk-`, `xox[baprs]-`, clé privée PEM,
+    e-mails, chemins absolus `/home/`, `/Users/`, `C:\Users\`, termes interdits
+    (configurables) et fichiers texte surdimensionnés ;
+  * **détails rédigés** : la valeur détectée n'est jamais recopiée dans le
+    rapport ; `scanDirectory` ignore les assets binaires et rend les chemins
+    relatifs ; verdict `Clean`/`Violations`.
+* Tests (CI) : `SiteStructurePrivacyGuardTest` (7 : texte neutre, 5 secrets,
+  e-mail/chemins, terme interdit, texte trop long, arbre sale, arbre propre) +
+  `PersonalBrandStructureResourceTest` (5 : modèle valide, templates présents,
+  contenus présents, marque paramétrée, zéro fuite).
+
+== Gates
+
+* `compileKotlin` + `compileTestKotlin` VERTS ; `ktlintCheck` VERT.
+* Aucun test local (Local = Build) ; preuve = CI du push.
+* Zéro version bump, zéro publication, zéro secret.
+
+== Décisions
+
+* La démo du modèle utilise `i18n.mode: baked` avec deux langues et un
+  squelette de variantes ; le bake de la ressource reste à SS-5/SS-6 (le mode
+  n'est pas encore câblé à `generateSite`).
+* La garde de fuite est **générique** (pas de liste « cheroliv » en dur) :
+  le test de ressource passe `forbiddenTerms = ["cheroliv"]`, le futur
+  `captureSiteStructure` réutilisera la même API.
+
+== Suite
+
+* **SS-3** : ressource `site-pos` (talaria) + i18n `client`.
+* **SS-5/SS-6** : `verifySiteStructure` + `generateSite -Pstructure` + bake
+  TestKit de la fixture `personal-brand`.
+* US-9d-3 reste le prérequis de la bascule cheroliv (SS-7).

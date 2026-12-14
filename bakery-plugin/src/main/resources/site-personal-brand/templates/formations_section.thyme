@@ -1,0 +1,4 @@
+<section th:fragment="formations-section" id="formations" class="section">
+    <h2>Formations</h2>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+</section>

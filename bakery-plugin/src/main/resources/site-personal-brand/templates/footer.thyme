@@ -1,0 +1,8 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<footer th:fragment="footer" class="footer">
+    <p>© <span th:text="${config.site_name}">Personal Brand</span></p>
+</footer>
+</body>
+</html>

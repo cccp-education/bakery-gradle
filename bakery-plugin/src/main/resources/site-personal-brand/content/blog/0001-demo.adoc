@@ -1,0 +1,10 @@
+= Demo post
+:jbake-type: post
+:jbake-title: Demo post
+:jbake-date: 2026-01-01
+:jbake-status: published
+:jbake-tags: demo, sample
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum id ligula porta felis euismod semper. Curabitur blandit tempus porttitor.
+
+Donec sed odio dui. Nulla vitae elit libero, a pharetra augue. Morbi leo risus, porta ac consectetur ac, vestibulum at eros.

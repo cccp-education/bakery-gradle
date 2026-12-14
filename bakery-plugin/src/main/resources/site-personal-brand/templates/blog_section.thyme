@@ -1,0 +1,8 @@
+<section th:fragment="blog-section" id="blog" class="section">
+    <h2>Blog</h2>
+    <ul>
+        <li th:each="post : ${published_posts}">
+            <a th:href="${content.rootpath} + ${post.uri}" th:text="${post.title}">Post</a>
+        </li>
+    </ul>
+</section>

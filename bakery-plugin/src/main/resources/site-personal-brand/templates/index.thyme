@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="header.thyme::head"></head>
+<body>
+<div th:replace="menu.thyme::menu"></div>
+<main>
+    <div th:replace="hero_section.thyme::hero"></div>
+    <div th:replace="about_section.thyme::about-section"></div>
+    <div th:replace="services_section.thyme::services-section"></div>
+    <div th:replace="expertise_section.thyme::expertise-section"></div>
+    <div th:replace="portfolio_section.thyme::portfolio-section"></div>
+    <div th:replace="formations_section.thyme::formations-section"></div>
+    <div th:replace="blog_section.thyme::blog-section"></div>
+    <div th:replace="contact.thyme::contact-section"></div>
+</main>
+<div th:replace="footer.thyme::footer"></div>
+</body>
+</html>
