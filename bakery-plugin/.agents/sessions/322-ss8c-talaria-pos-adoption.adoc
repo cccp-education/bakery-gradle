@@ -46,3 +46,15 @@ GitHub Actions du dépôt `office` est rétablie.
   0 échec.
 * Bakes réels via runner `0.0.214` / `bakery 0.0.72` : talaria (12 pages) et cccp
   (5 pages) **OK**.
+
+== Addendum 2 — alignement `0.0.72` + outillage
+
+* talaria pin `bakery-plugin 0.0.69 → 0.0.72` ; `check --rerun-tasks` **SUCCESS
+  1m55s** (0 échec).
+* `translateI18nClient` (wrapper site → runner → bakery) en **dry-run** :
+  `0 cles manquantes`, `aucun appel LLM` (Économie d'encre) — chaîne prouvée.
+* L'extraction complète du build talaria (data-only, D9) est un **EPIC séparé** :
+  59 fichiers Kotlin métier (`deploy`/`forms`/`orders`) + tests Cucumber/node
+  restent côté site, et les arbitrages du cadrage `CHE_BAKERY_EXTRACT_US9`
+  (Mains → tâches vs wrappers, taille du `DeploymentContract`, destination du
+  métier) sont ouverts.
