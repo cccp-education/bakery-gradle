@@ -1,9 +1,24 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin
-:session: 321
+:session: 322
 :date: 2026-12-14
-:etat: ✅ S-320 — release `0.0.71` (Central + Portal) + adoption SS-8b cccp/magic-stick.
-:epic_actif: `BKY-SITE-STRUCTURES` (SS-0→SS-6, SS-8a, SS-8b ✅) + CHE-SITE-MODELS US-9d-3/9g.
-:epic_suivant: SS-8c talaria `pos` (extraire le build + modèle + verify + CC off) puis SS-7 cheroliv (US-9d-3 → US-9g).
+:etat: ✅ S-321 — US-9d-3 : extraction repairs/reopen livrée + release `0.0.72` (Central + Portal).
+:epic_actif: CHE-SITE-MODELS US-9d-3 (adoption site restante) → US-9g ; `BKY-SITE-STRUCTURES` SS-7/SS-8c.
+:epic_suivant: **adoption cheroliv.com** (délégations aux classes `bakery.i18n.repair`, suppression des 9 copies) dès que la CI `office` repart ; sinon SS-8c talaria ; puis US-9g.
+
+== Session 321 (CLÔTURÉE) — US-9d-3 extraction repairs/reopen + `0.0.72`
+
+* Domaine `bakery.i18n.repair` : `PlantumlLabelJoiner`,
+  `PlantumlProseFragmentExtractor`, `CorruptedTranslationDetector`/`Scanner`/
+  `Purger` (sur `VariantLayout`), `VariantFrontMatterRepairer` (labels injectés),
+  `VariantDefectRepairer`, `HeaderChromeRepair` (+ `HeaderChromeMarkers`) ;
+  `bakery.i18n.audit.PlantumlFrenchResidue` (lexiques + `referenceLanguage`).
+* **7 classes de tests** (85 tests) ; CI verte `49247477560` (2 itérations).
+* **DAG** : MEMPHIS catalogue `0.0.214` (bundle `1d99398f`) → bakery `0.0.72`
+  Central `b2ca182a` (POM 200) + Portal (marker 200) + tag `v0.0.72`.
+* **Reste** : adoption cheroliv (délégations + suppression des copies) —
+  bloquée par la facturation CI `office` ; puis US-9g (`DeploymentContract`,
+  Mains → tâches) et SS-7.
+* Rapport `.agents/sessions/321-us9d3-repairs-reopen-extraction.adoc`.
 
 == Session 320 (CLÔTURÉE) — release `0.0.71` + SS-8b
 

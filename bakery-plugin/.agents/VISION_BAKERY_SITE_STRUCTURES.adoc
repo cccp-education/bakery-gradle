@@ -74,14 +74,16 @@ dans `content/`, les traductions dans le mode i18n du site.
 | SS-5 | `verifySiteStructure` + tâches + fixture bake | ✅ S-316
 | SS-6 | `generateSite -Pstructure` + TestKit | ✅ S-317
 | SS-8a | Ressource `software-lib` + preuve generate/bake | ✅ S-318
-| SS-7 | Bascule cheroliv.com | 🟡 bloquée : US-9d-3 → US-9g
-| SS-8b | Adoption cccp + magic-stick sous-site | 🟡 après release `0.0.71`
+| SS-7 | Bascule cheroliv.com | 🟡 prérequis US-9d-3 (extraction bakery ✅ S-321, `0.0.72`) → adoption site → US-9g
+| SS-8b | Adoption cccp + magic-stick sous-site | ✅ S-320 (`0.0.71`)
 | SS-8c | Adoption talaria `pos` | 🟡 après extraction du build talaria
 |===
 
 **Prérequis de consommation** : les tâches `captureSiteStructure` /
-`verifySiteStructure` ne sont pas dans `bakery-plugin 0.0.70`. Toute adoption
-réelle exige d'abord la release **`0.0.71`** (DAG MEMPHIS catalogue).
+`verifySiteStructure` sont servies depuis `bakery-plugin 0.0.71` (SS-8b ✅ S-320).
+Pour cheroliv, les réparations déterministes sont servies depuis **`0.0.72`**
+(US-9d-3, S-321) : l'adoption du site (délégations + suppression des copies) reste
+à faire avant US-9g.
 
 == 6. Garde-fous et non-objectifs
 

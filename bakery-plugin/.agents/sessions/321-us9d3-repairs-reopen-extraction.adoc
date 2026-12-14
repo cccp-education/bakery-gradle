@@ -1,0 +1,82 @@
+= Rapport de session 321 — US-9d-3 : extraction repairs/reopen (release `0.0.72`)
+:session: 321
+:date: 2026-12-14
+:statut: CLOSE
+:epic: CHE-SITE-MODELS US-9d-3 (prérequis de US-9g → SS-7 cheroliv)
+
+== Mission
+
+Débloquer SS-7 (bascule data-only de cheroliv.com) en livrant US-9d-3 : extraire
+vers bakery le lot de **réparations déterministes** que le delta de traduction
+ne peut pas atteindre, en gardant la **politique de sélection en données côté
+site** (`policy in data`).
+
+== Livré (domaine, packages `bakery.i18n.repair` / `bakery.i18n.audit`)
+
+[cols="2,3"]
+|===
+| Élément | Rôle
+
+| `PlantumlLabelJoiner` | rejoint un label PlantUML cassé par un saut de ligne
+réel (`\n`), y compris les notes mono-ligne ; refuse un bloc à quotes impaires
+(byte-identique) ; ne touche que le corps d'un bloc `[plantuml]`
+| `PlantumlProseFragmentExtractor` | surfaces traduisibles d'un bloc PlantUML
+(labels quotés, directives, notes, messages, activités, états, cas d'usage,
+mindmap, légendes)
+| `CorruptedTranslationDetector` | corruption d'une traduction (fuite de la
+référence, sentinelles LLM), source-aware
+| `CorruptedTranslationScanner` / `CorruptedTranslationPurger` | scan
+articles + templates sur `VariantLayout` ; purge de l'état de travail gelé
+(checksums) et reconstruction d'un template corrompu depuis la référence
+| `VariantFrontMatterRepairer` | `:toc-title:` localisé (lookup injecté),
+`:jbake-lang:`, direction RTL, titre de page vidé (depuis le `<h1>` du template)
+| `VariantDefectRepairer` | walker dry-run/write des variantes (no-op
+byte-identique, exclusions `draft`/`.well-known`, divergences structurelles
+signalées)
+| `HeaderChromeRepair` | head chrome : fallback Thymeleaf, JSON-LD
+`name`/`jobTitle`/`inLanguage`, `pageDesc`, breadcrumb, `alt` héro ;
+marqueurs de référence injectés (`HeaderChromeMarkers`, données du site)
+| `PlantumlFrenchResidue` (`audit`) | résidu de langue de référence dans un
+diagramme traduit (lexiques français, codes/chemins/salt ignorés,
+`referenceLanguage` paramétré)
+|===
+
+Aucune règle métier n'est modifiée : les mécaniques sont **portées verbatim**, la
+donnée du site (libellés `toc-title`, marqueurs de chrome) est injectée.
+
+== Tests (Local = Build, Tests = CI)
+
+* 9 classes de production, **7 classes de tests** portées/créées :
+`PlantumlLabelJoinerTest` (13), `PlantumlProseFragmentExtractorTest` (9),
+`CorruptedTranslationDetectorTest` (7), `CorruptedTranslationScannerTest` (8),
+`CorruptedTranslationPurgerTest` (5), `VariantFrontMatterRepairerTest` (16),
+`VariantDefectRepairerTest` (9), `HeaderChromeRepairTest` (7),
+`PlantumlFrenchResidueTest` (12).
+* Deux itérations CI : `49246312149` rouge (`ENGLISH_SINGLE_CORE` incomplet,
+fixture de purge sans `mkdirs`) → correctif `d7082da4` → **CI verte
+`49247477560`** (18/18 jobs).
+
+== Release (DAG N0 → N2)
+
+* MEMPHIS BOM/catalogue `0.0.213 → 0.0.214` (`bakery-plugin = 0.0.72`) — Central
+AUTOMATIC bundle `1d99398f-efd1-4268-92c4-f5353ba63613`, propagation repo1 200.
+* Bakery re-pin `v0.0.214` + toml `0.0.72` ; **Central** bundle
+`b2ca182a-af96-440f-9907-d139d2f63e93` (POM 200) + **Portal** `publishPlugins`
+(garde `verifyPluginCompatibility` OK, marker 200) ; tag **`v0.0.72`**.
+
+== Reste à faire (US-9d-3 adoption site)
+
+L'**adoption côté cheroliv.com** (suppression des 9 copies + délégations,
+`VariantDefectRepairer(layout.variantLayout, TocTitleLabelCatalog::labelFor)`,
+`HeaderChromeMarkers` en données) est **différée** : la CI du dépôt `office`
+refuse de démarrer (facturation GitHub Actions, runs en 2-4 s depuis le
+2026-11-15), donc aucun `check` site ne peut être prouvé. Le code bakery est
+publié et prouvé (CI verte + deux canaux) ; l'adoption sera faite dès que la CI
+`office` repart, avant US-9g.
+
+== Fichiers
+
+`bakery-plugin/src/main/kotlin/bakery/i18n/repair/*` (8 fichiers),
+`.../bakery/i18n/audit/PlantumlFrenchResidue.kt`,
+`src/test/kotlin/bakery/i18n/{repair,audit}/**` (7 fichiers),
+`gradle/libs.versions.toml`, `gradle.properties`.

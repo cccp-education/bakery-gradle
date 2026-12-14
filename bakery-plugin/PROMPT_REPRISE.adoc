@@ -1,18 +1,20 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin (résumé)
-:session: 321
+:session: 322
 :date: 2026-12-14
-:etat: ✅ S-320 clôturée — release `0.0.71` (Central + Portal) + adoption SS-8b cccp/magic-stick.
+:etat: ✅ S-321 clôturée — US-9d-3 (extraction repairs/reopen) + release `0.0.72` (Central + Portal).
 
-La source canonique est **`.agents/PROMPT_REPRISE.adoc`** (session 321).
+La source canonique est **`.agents/PROMPT_REPRISE.adoc`** (session 322).
 
-Résumé : DAG MEMPHIS catalogue `0.0.212` (`bakery-plugin 0.0.71`) → bakery
-`0.0.71` publié Central (bundle `3f9d7240`) + Portal, tag `v0.0.71` ; SS-8b :
-`site.model.yml` data-free (cccp `software-lib` racine, magic-stick sous-site)
-vérifiés par `verifySiteStructure` via le runner (catalogue `0.0.212`), étape de
-vérification ajoutée aux workflows de déploiement. Blocage externe : CI `office`
-(facturation Actions). Dette : `JBakeTask` incompatible Configuration Cache
-(`publishSite` des deploys sans CC/IP).
+Résumé : `bakery.i18n.repair` porte désormais les réparations déterministes
+extirpées de cheroliv.com (`PlantumlLabelJoiner`, `PlantumlProseFragmentExtractor`,
+`CorruptedTranslation{Detector,Scanner,Purger}`, `VariantFrontMatterRepairer`,
+`VariantDefectRepairer`, `HeaderChromeRepair` avec `HeaderChromeMarkers` en
+données) et `bakery.i18n.audit.PlantumlFrenchResidue` ; 85 tests, CI verte
+`49247477560`. DAG MEMPHIS `0.0.214` → bakery `0.0.72` (Central `b2ca182a` +
+Portal, tag `v0.0.72`).
 
-Prochaine session : **SS-8c talaria `pos`** (extraction du build, modèle,
-vérification runner, `deploy-talaria.yml` sans CC) puis **SS-7 cheroliv**
-(US-9d-3 repairs/reopen → US-9g Mains→tâches + `DeploymentContract`).
+Prochaine session : **adoption cheroliv.com** (délégations aux classes bakery,
+suppression des 9 copies, `VariantDefectRepairer(layout.variantLayout,
+TocTitleLabelCatalog::labelFor)`, `HeaderChromeMarkers`) — dès que la CI `office`
+repart (facturation GitHub Actions) ; sinon **SS-8c talaria `pos`** ; puis
+**US-9g** (Mains → tâches + `DeploymentContract` mince) et **SS-7**.

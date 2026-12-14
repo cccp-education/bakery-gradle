@@ -5,6 +5,22 @@
 :icons: font
 :sectnums:
 
+== ✅ S-321 — US-9d-3 extraction repairs/reopen + release `0.0.72` — 2026-12-14
+
+* Domaine `bakery.i18n.repair` : `PlantumlLabelJoiner`,
+  `PlantumlProseFragmentExtractor`, `CorruptedTranslation{Detector,Scanner,Purger}`
+  (sur `VariantLayout`), `VariantFrontMatterRepairer` (lookup `toc-title`
+  injecté), `VariantDefectRepairer`, `HeaderChromeRepair` + `HeaderChromeMarkers`
+  (données du site) ; `bakery.i18n.audit.PlantumlFrenchResidue`.
+* 7 classes de tests (85 tests) ; CI verte `49247477560` (2 itérations :
+  lexique `ENGLISH_SINGLE_CORE`, fixture purge `mkdirs`).
+* **DAG** : MEMPHIS catalogue `0.0.214` (bundle `1d99398f`) → bakery `0.0.72`
+  Central `b2ca182a` (POM 200) + Portal (marker 200), tag `v0.0.72`.
+* **US-9d-3** 🟡 : extraction bakery **faite** ; adoption site (délégations +
+  suppression des 9 copies) **bloquée** par la facturation CI `office`
+  (aucun `check` site prouvable) — à reprendre avant US-9g.
+* Rapport `.agents/sessions/321-us9d3-repairs-reopen-extraction.adoc`.
+
 == ✅ S-320 — release `0.0.71` + adoption SS-8b (cccp + magic-stick) — 2026-12-14
 
 * **DAG** : MEMPHIS catalogue `0.0.212` (`bakery-plugin 0.0.71`, bundle
@@ -30,10 +46,10 @@
   `bakery.langswitch.LangSwitchReachability` ; 17 tests.
 * Site cheroliv : délégations, **7 606 → 7 306 l.**, `check` VERT ; release
   `0.0.70` (catalogue `0.0.208`), CI verte `49190860407`.
-* **US-9d-3 (découverte)** 🟡 : repairs/reopen T2b non extraits
-  (`VariantDefectRepairer`, `VariantFrontMatterRepairer`, `HeaderChromeRepair`,
-  `PlantumlLabelJoiner`, `PlantumlProseFragmentExtractor`,
-  `CorruptedTranslation*`, `DiagramFrenchResidue`) — prérequis de US-9g.
+* **US-9d-3** 🟡 (découverte S-310) : extraction **livrée S-321** dans
+  `bakery.i18n.repair`/`audit` (release `0.0.72`) ; reste l'adoption côté
+  cheroliv.com (délégations + suppression des copies), bloquée par la CI
+  `office` (facturation) — prérequis de US-9g.
 * **US-9g** 🟡 BLOQUÉE : Mains → tâches (dépend de 9d-3) + `DeploymentContract`
   mince.
 * Rapport `.agents/sessions/310-seo-search-langswitch-us9f.adoc`.
