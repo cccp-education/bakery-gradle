@@ -1548,6 +1548,20 @@ recrée le drift à chaque refonte (FLAKY-4 S-222, FLAKY-5 S-241) — candidat E
 
 '''
 
+== FLAKY-6 — `ContentI18nParallelismFunctionalTest` full-pool ceiling (Tooling API) — 🟡 OUVERT (S-313/S-314)
+
+* Test intermittent : `ContentI18nParallelismFunctionalTest > the CLI accepts the
+  full-pool ceiling()` échoue avec une erreur interne Tooling API
+  (`ExecutionException cannot be cast to RuntimeException`) sur un build TestKit
+  `migrateContentI18n --contentI18nParallelism=25` ; re-run vert.
+* Observé S-313 (run `49218175760`) et S-314 (`49219506492`), deux commits
+  distincts ; le delta SS-2/SS-3 (ressources/fixtures) n'est pas en cause.
+* Hypothèse : pression ressources (25 tâches parallèles + daemon TestKit) sur
+  runner CI ; à stabiliser (pool réduit en test ou retry ciblé) en session
+  dédiée.
+
+'''
+
 == EPIC BKY-FPA-SITE — Site navigable du corpus FPA (GBL-003.5) ✅ TRANSFÉRÉ (S-216 → TRN-11 training)
 
 _Origine : BACKLOG.adoc racine § GBL-003 (critical path MVP0, arbitrage pilote 2026-09-07)._

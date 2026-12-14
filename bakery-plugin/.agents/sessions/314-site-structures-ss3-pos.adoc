@@ -42,6 +42,10 @@ n'est encore fait (SS-5/SS-6).
 
 * `compileKotlin` + `compileTestKotlin` VERTS ; `ktlintCheck` VERT.
 * Aucun test local (Local = Build) ; preuve = CI du push.
+* CI `Test` **verte `49219506492`** (commit `67a25684`, après re-run) : 1er run
+  rouge sur le **flake `FLAKY-6`** `ContentI18nParallelismFunctionalTest`
+  (erreur interne Tooling API, récurrent S-313/S-314, sans lien avec SS-3) ;
+  re-run vert. Flake tracé au BACKLOG.
 * Zéro version bump, zéro publication, zéro secret.
 
 == Décisions
