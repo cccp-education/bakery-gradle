@@ -36,3 +36,13 @@ GitHub Actions du dépôt `office` est rétablie.
 == Rapports liés
 
 `office/sites/talaria.school/.agents/sessions/093-site-model-pos-adoption-ss8c.adoc`.
+
+== Addendum — preuve locale (exception pilote, CI `office` bloquée)
+
+* talaria `./gradlew check --rerun-tasks` : **SUCCESS 2m23s** — 542 unit + 142
+  cucumber + 48 functional + 189 node, 0 échec.
+* cheroliv `./gradlew check` (adoption S-118, même exception) : **SUCCESS
+  5m28s** — 496 unit + 72 cucumber + 69 functional (1 skipped) + 10 node,
+  0 échec.
+* Bakes réels via runner `0.0.214` / `bakery 0.0.72` : talaria (12 pages) et cccp
+  (5 pages) **OK**.
