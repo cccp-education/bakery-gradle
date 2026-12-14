@@ -705,6 +705,8 @@ val functionalTestShardB =
         includeTestsMatching("bakery.TreeBakeFunctionalTest")
         includeTestsMatching("bakery.VerifyConfigurationMappingFunctionalTest")
         includeTestsMatching("bakery.SiteOllamaActivatesTranslationPoolFunctionalTest")
+        includeTestsMatching("bakery.site.structure.SiteStructureTasksFunctionalTest")
+        includeTestsMatching("bakery.site.structure.SiteStructureFixtureFunctionalTest")
     }
 
 val functionalTestShardC =
