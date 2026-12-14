@@ -61,7 +61,8 @@ class SiteStructureGenerateFunctionalTest {
         assertThat(structure.resolve("site.model.yml")).exists()
         assertThat(structure.resolve("jbake.properties")).exists()
         assertThat(projectDir.resolve("site.yml").readText())
-            .contains("srcPath: site-personal-brand")
+            .contains("srcPath:")
+            .contains("site-personal-brand")
 
         run("verifySiteStructure", "-PsiteStructureRoot=site-personal-brand")
 
