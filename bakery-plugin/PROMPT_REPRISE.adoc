@@ -1,21 +1,18 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin (résumé)
-:session: 296
-:date: 2026-12-10
-:etat: ✅ S-295 clôturée — bakery 0.0.52 (site.yml) + 0.0.53 (garde refus) ; CI GHA verte.
+:session: 321
+:date: 2026-12-14
+:etat: ✅ S-320 clôturée — release `0.0.71` (Central + Portal) + adoption SS-8b cccp/magic-stick.
 
-La source canonique est **`.agents/PROMPT_REPRISE.adoc`** (session 296).
+La source canonique est **`.agents/PROMPT_REPRISE.adoc`** (session 321).
 
-Résumé : `collectSiteConfig` round-trip corrigé (mixin YAML, `0.0.52`) ;
-garde des refus LLM `LlmResponseQuality` (`0.0.53`) ; MEMPHIS `0.0.166`/`0.0.167`,
-runner `0.0.166`/`0.0.167`. Workflow `foundry/public` : tests + publication via
-GitHub Actions, pas de tests locaux.
+Résumé : DAG MEMPHIS catalogue `0.0.212` (`bakery-plugin 0.0.71`) → bakery
+`0.0.71` publié Central (bundle `3f9d7240`) + Portal, tag `v0.0.71` ; SS-8b :
+`site.model.yml` data-free (cccp `software-lib` racine, magic-stick sous-site)
+vérifiés par `verifySiteStructure` via le runner (catalogue `0.0.212`), étape de
+vérification ajoutée aux workflows de déploiement. Blocage externe : CI `office`
+(facturation Actions). Dette : `JBakeTask` incompatible Configuration Cache
+(`publishSite` des deploys sans CC/IP).
 
-== Backlog
-
-* Vérifier/clore la dette S-292 (CI `0.0.46` rouge).
-* `BKY-NETLIFY` US-8 (bloquée token/siteId).
-
-== Rappels
-
-* Local = Build, Tests = CI ; zéro Python ; English only code/tests/features.
-* Ne pas lire les fichiers gitignorés (`site.yml`).
+Prochaine session : **SS-8c talaria `pos`** (extraction du build, modèle,
+vérification runner, `deploy-talaria.yml` sans CC) puis **SS-7 cheroliv**
+(US-9d-3 repairs/reopen → US-9g Mains→tâches + `DeploymentContract`).

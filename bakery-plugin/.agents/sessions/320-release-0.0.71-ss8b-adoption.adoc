@@ -1,0 +1,115 @@
+= Rapport de session 320 — release `0.0.71` + adoption SS-8b (cccp + magic-stick)
+:session: 320
+:date: 2026-12-14
+:statut: CLOSE
+:epic: BKY-SITE-STRUCTURES (SS-8b) + release
+
+== Mission
+
+Reprise du travail bakery et de ses consommateurs (cheroliv.com,
+cccp.education, magic-stick, talaria.school), telle que fixée par S-319 :
+livrer la **release `bakery-plugin 0.0.71`** (les tâches `captureSiteStructure` /
+`verifySiteStructure` n'existaient pas dans `0.0.70`), puis réaliser l'**adoption
+SS-8b** : `cccp.education` (`software-lib`, racine) et `magic-stick`
+(`software-lib`, sous-site `/magic-stick/`).
+
+== Livré — release `0.0.71`
+
+* **DAG N0 → N2** : MEMPHIS `workspace-bom` / `workspace-catalog`
+  `0.0.211 → 0.0.212` (`bakery-plugin = "0.0.71"`), publication Central nmcp
+  **AUTOMATIC** bundle `81feb678-167d-488d-831a-64e12f23c2d5`, propagation
+  repo1 200 (BOM POM + catalogue `.toml`), `PlatformCatalogAlignmentTest`
+  réalignée (0.0.212 / bakery 0.0.71).
+* **Bakery** : re-pin `workspaceCatalogVersion=v0.0.212` /
+  `workspaceBomVersion=0.0.212`, toml local `bakery = "0.0.71"` (garde
+  `BakeryPluginPublicationTest` : toml local == catalogue ws).
+* **Publication `bakery-plugin 0.0.71`** : `publishToMavenLocal` VERT, Central
+  nmcp **AUTOMATIC** (propagation repo1 200 : POM + marker
+  `education.cccp.bakery.gradle.plugin`), **Portal** `publishPlugins` VERT
+  (garde `verifyPluginCompatibility` OK), tag annoté **`v0.0.71`**.
+* **CI bakery** : `Test` verte `49243719591` (5m53s) + `Publish website`
+  `49243719684` sur le commit `88789461`.
+
+**Contenu depuis `0.0.70`** : `bakery.site.structure` (`SiteStructureMode`,
+`SiteStructureModel` + `subsite`, `SiteStructureYaml`, `SiteStructureValidator`,
+`SiteStructurePrivacyGuard`, `SiteStructureCapturer`, `SiteStructureVerifier`),
+tâches `captureSiteStructure` / `verifySiteStructure` (enregistrées
+inconditionnellement), `generateSite -Pstructure=basic|blog|personal-brand|pos|software-lib`,
+ressources `site-personal-brand`, `site-pos`, `site-software-lib`.
+
+== Livré — SS-8b (adoption cccp + magic-stick)
+
+* **Runner N3** : catalogue ws `0.0.184 → 0.0.212` (`settings.gradle.kts`) et
+  `force(workspace-bom:0.0.212)` → le runner résout `bakery-plugin 0.0.71` ;
+  commit `033b431` (New Jersey).
+* **`site.model.yml` versionnés data-free** (identité en `{{placeholders}}`,
+  zéro prose, zéro secret) :
+  **`office/sites/cccp.education/site.model.yml`** — `mode: software-lib`,
+  `bakeRoot: jbake`, sections `home`/`plugins`/`about`/`blog`, 11 templates
+  requis, `i18n.mode: auto` (le variant `en` est **matérialisé** au déploiement
+  depuis `templates/messages_en.properties` gelé).
+  **`office/sites/magic-stick/site.model.yml`** — même mode + `subsite {id:
+  magic-stick, mount: magic-stick, parent: software-lib}`, 10 sections
+  (quick-start, flash-guide, docker-cli, scripts, ab-partition, releases,
+  about, blog, post), 12 templates requis (dont `release`).
+* **Vérification runner** (preuve locale, `bakery 0.0.71`) :
+  `verifySiteStructure -PsiteStructureRoot=<site>` → **OK — mode=software-lib**
+  pour les deux sites ; **bake réel** `bake -PsiteName=cccp.education` →
+  `build/bake/{index,about,plugins,blog}.html` + `feed.xml` + `sitemap.xml`.
+* **Pipeline de déploiement** : `deploy-cccp-education.yml` et
+  `deploy-magic-stick.yml` gagnent une étape **« Vérifier la structure du site
+  (site.model.yml) »** (avant matérialisation/bake) et `site.model.yml` entre
+  dans les `paths` de déclenchement. Le `publishSite` est lancé avec
+  `-Dorg.gradle.configuration-cache=false -Dorg.gradle.unsafe.isolated-projects=false`
+  (cf. dette ci-dessous).
+
+== Dette découverte — `JBakeTask` incompatible Configuration Cache
+
+Le runner active Configuration Cache + Isolated Projects depuis le 2026-12-13
+(`4735669`). `org.jbake.gradle.JBakeTask` n'est **pas** CC-compatible : la
+sérialisation du `Project`/`Configuration` échoue et **fait échouer le build**
+(« Configuration cache problems found »), donc la chaîne
+`materializeTemplates → bake → bakeVariants → deploySite` ne peut pas tourner
+sous CC. Les 4 workflows de déploiement des sites sont concernés.
+Correctif de session (workflow-only, cccp + magic-stick) : désactivation
+explicite de CC/IP sur l'invocation one-shot de publication. **Reste à faire** :
+`deploy-talaria.yml` (et le déploiement cheroliv) — US SS-8c.
+
+== Blocage externe — preuve CI de déploiement
+
+Les runs `Déployer cccp.education` (`49244645224`) et `Déployer magic-stick`
+(`49244645257`) échouent **en 2 s** au job `detect` :
+« The job was not started because recent account payments have failed or your
+spending limit needs to be increased » (facturation GitHub Actions du dépôt
+`office`). Le même blocage explique les échecs 4 s depuis le 2026-11-15. La
+preuve de session est donc **locale** (verify + bake) ; le run CI sera la
+preuve dès le rétablissement de la facturation.
+
+== Gates locaux (Local = Build)
+
+`compileKotlin` + `compileTestKotlin` + `compileFunctionalTestKotlin` VERT,
+`ktlintCheck` VERT, `validatePlugins` VERT, `publishToMavenLocal` VERT (0.0.71).
+Aucun test lancé (règle EAGER). Zéro secret.
+
+== Fichiers touchés
+
+[cols="2,3"]
+|===
+| Dépôt | Fichiers
+
+| `workspace-bom` | `gradle/libs.versions.toml`, `gradle/central/libs.versions.toml`,
+`agent-contracts/src/test/kotlin/contracts/catalog/PlatformCatalogAlignmentTest.kt`
+| `bakery-gradle` | `bakery-plugin/gradle/libs.versions.toml`, `bakery-plugin/gradle.properties`
+| `runner-gradle` | `settings.gradle.kts`, `build.gradle.kts`
+| `office` | `sites/cccp.education/site.model.yml` (nouveau),
+`sites/magic-stick/site.model.yml` (nouveau),
+`.github/workflows/deploy-cccp-education.yml`, `.github/workflows/deploy-magic-stick.yml`
+|===
+
+== Suite
+
+1. Reprise CI de déploiement dès facturation rétablie (preuve live des deux sites).
+2. **SS-8c** : talaria `pos` — extraction du build Gradle du site puis
+   `site.model.yml` + vérification runner (+ CC off sur `deploy-talaria.yml`).
+3. **SS-7** cheroliv.com : US-9d-3 (repairs/reopen) → US-9g (Mains → tâches,
+   `DeploymentContract` mince) → bascule data-only.

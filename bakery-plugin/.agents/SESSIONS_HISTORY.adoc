@@ -1,5 +1,11 @@
 = Historique des Sessions — Bakery Gradle Plugin
 
+  _Derniere mise a jour : 2026-12-14 — Session 320 — **release `0.0.71` + adoption SS-8b (cccp + magic-stick)** ✅ — DAG MEMPHIS catalogue `0.0.212` (bundle `81feb678`) → bakery re-pin `v0.0.212`, toml `0.0.71` → Central bundle `3f9d7240` (repo1 POM + marker 200) + Portal `publishPlugins`, tag `v0.0.71`, CI `Test` verte `49243719591` ; `site.model.yml` data-free pour `office/sites/cccp.education` (`software-lib`, `bakeRoot: jbake`, `i18n: auto`) et `office/sites/magic-stick` (`subsite {mount: magic-stick, parent: software-lib}`) ; runner catalogue `0.0.184 → 0.0.212` ; `verifySiteStructure` OK ×2 + bake réel ; vérification câblée dans les deux workflows de deploy ; dette `JBakeTask` CC (publish sans CC/IP) ; blocage CI `office` (facturation Actions). Rapport `.agents/sessions/320-release-0.0.71-ss8b-adoption.adoc`._
+
+  _Derniere mise a jour : 2026-12-14 — Session 319 — **vision consolidée bakery + consommateurs** ✅ — `VISION_BAKERY_SITE_STRUCTURES.adoc` (modes, data-free, capture/verify/generate, feuille SS-0→SS-8c, checklist d'adoption) ; aucun code/test. Rapport `.agents/sessions/319-vision-bakery-consumers.adoc`._
+
+  _Derniere mise a jour : 2026-12-13 — Session 318 — **SS-8a `software-lib`** ✅ — ressource `site-software-lib` + TestKit generate → verify → bake ; CI verte `49237863795`. Rapport `.agents/sessions/318-site-structures-ss8a-software-lib.adoc`._
+
   _Derniere mise a jour : 2026-12-13 — Session 308 — **`ChromeTreeApplier` (CHE-SITE-MODELS US-9d) + release `0.0.66`** ✅ — traversée générique du chrome (référence + variantes, `write`, `reportRoot`) ; `ChromeTreeApplierTest` 5 VERT ; MEMPHIS `0.0.203`, Central + Portal. Rapport `.agents/sessions/308-chrome-tree-us9d.adoc`._
 
   _Derniere mise a jour : 2026-12-13 — Session 307 — **`bakery.i18n.shared|audit|repair` (CHE-SITE-MODELS US-9c) + release `0.0.65`** ✅ — `LabelCatalogReader` (chemin de ressource en data), `PageTitleTemplate` (repair), `ArticleProseExtractor` (audit) ; 22 tests migrés/créés VERT ; MEMPHIS `0.0.202` (bundle `abb8f4cf`), Central + Portal ; incident Central (~40 min `PUBLISHING`). Rapport `.agents/sessions/307-shared-mechanics-us9c.adoc`._

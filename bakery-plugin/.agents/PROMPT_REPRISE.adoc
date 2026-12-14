@@ -1,22 +1,35 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin
-:session: 320
+:session: 321
 :date: 2026-12-14
-:etat: ✅ S-319 clôturée — vision `VISION_BAKERY_SITE_STRUCTURES.adoc` (bakery + cheroliv/cccp/magic-stick/talaria).
-:epic_actif: CHE-SITE-MODELS (US-9a→9f) + `BKY-SITE-STRUCTURES` (SS-0→SS-6, SS-8a ✅).
-:epic_suivant: release `bakery-plugin 0.0.71` (catalogue MEMPHIS) → SS-8b cccp/magic-stick ; US-9d-3/US-9g → SS-7 cheroliv ; SS-8c talaria.
+:etat: ✅ S-320 — release `0.0.71` (Central + Portal) + adoption SS-8b cccp/magic-stick.
+:epic_actif: `BKY-SITE-STRUCTURES` (SS-0→SS-6, SS-8a, SS-8b ✅) + CHE-SITE-MODELS US-9d-3/9g.
+:epic_suivant: SS-8c talaria `pos` (extraire le build + modèle + verify + CC off) puis SS-7 cheroliv (US-9d-3 → US-9g).
+
+== Session 320 (CLÔTURÉE) — release `0.0.71` + SS-8b
+
+* **DAG** : MEMPHIS catalogue `0.0.212` (`bakery-plugin 0.0.71`, bundle
+  `81feb678`) → bakery re-pin `v0.0.212` + toml `0.0.71` → **Central** bundle
+  `3f9d7240` (repo1 POM + marker 200) + **Portal** `publishPlugins`, tag
+  `v0.0.71`. CI `Test` verte `49243719591`.
+* **SS-8b** : `site.model.yml` data-free pour `office/sites/cccp.education`
+  (`software-lib`, `bakeRoot: jbake`, `i18n: auto`) et `office/sites/magic-stick`
+  (`subsite {mount: magic-stick}`) ; runner catalogue `0.0.212`
+  (`bakery 0.0.71`) ; `verifySiteStructure` **OK** sur les deux sites ; bake
+  réel cccp OK ; étape de vérification ajoutée aux deux workflows de deploy.
+* **Blocage externe** : les déploiements CI `office` échouent en 2 s
+  (facturation GitHub Actions) — preuve locale uniquement.
+* **Dette** : `JBakeTask` incompatible Configuration Cache → `publishSite` des
+  deploys lancé avec `-Dorg.gradle.configuration-cache=false` (+ IP off) ;
+  reste `deploy-talaria.yml` (SS-8c).
+* Rapport `.agents/sessions/320-release-0.0.71-ss8b-adoption.adoc`.
 
 == Session 319 (CLÔTURÉE) — vision bakery et consommateurs
 
 * `VISION_BAKERY_SITE_STRUCTURES.adoc` : modes (`personal-brand`, `pos`,
-  `software-lib` + sous-site, `basic/blog`), architecture data-free
-  (`site.model.yml` + `site.yml` gitignoré), capture/verify/generate, privacy,
-  état final (zéro build Gradle), feuille de route SS-0→SS-8c, garde-fous,
-  checklist d'adoption.
-* Cadrage + BACKLOG liés à la vision ; § état d'implémentation S-311→S-318.
-* **Prérequis adoption** : release `bakery-plugin 0.0.71` (tâches absentes de
-  `0.0.70`), puis cccp `site.model.yml` + runner verify.
-* Aucun test/code, zéro publication. Rapport
-  `.agents/sessions/319-vision-bakery-consumers.adoc`.
+  `software-lib` + sous-site, `basic/blog`), `site.model.yml` data-free + `site.yml`
+  gitignoré, capture/verify/generate, privacy, état final zéro Gradle,
+  feuille SS-0→SS-8c, garde-fous, checklist d'adoption.
+* Rapport `.agents/sessions/319-vision-bakery-consumers.adoc`.
 
 == Session 318 (CLÔTURÉE) — SS-8a `software-lib`
 
@@ -26,9 +39,8 @@
 * `SoftwareLibStructureResourceTest` (4) + `SiteStructureGenerateFunctionalTest`
   **+1** : generate `software-lib` → verify → **bake** (`Software Library`).
 * CI **verte `49237863795`** (commit `ca80185f`) ; zéro bump/publication.
-* **Adoption cccp non faite** : nécessite la release `0.0.71` (les tâches ne
-  sont pas dans `0.0.70`) puis un `site.model.yml` propre au site
-  (`bakeRoot: jbake`, plugins/about/blog) et la vérification runner.
+* **Adoption cccp** : faite en S-320 (release `0.0.71` + `site.model.yml` +
+  vérification runner).
 * Rapport `.agents/sessions/318-site-structures-ss8a-software-lib.adoc`.
 
 == Session 317 (CLÔTURÉE) — SS-6 generateSite structure
