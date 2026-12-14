@@ -39,7 +39,11 @@ ni écrit ; aucune tâche Gradle n'est encore branchée.
 == Gates
 
 * `compileKotlin` + `compileTestKotlin` VERTS ; `ktlintCheck` VERT.
-* Aucun test local (Local = Build) ; la preuve est la CI du push.
+* Aucun test local (Local = Build) ; preuve = CI du push.
+* CI `Test` **verte `49217193828`** (commit `65a942d3`) — 2 565 tests, 0 échec.
+  Premier run `49216610067` : 1 test rouge sur une **prémisse de fixture**
+  (`content=/etc` vs `templates=content` ne sont pas un doublon) ; corrigé en
+  `assets=/etc` (doublon réel) et re-poussé.
 * Zéro version bump, zéro publication, zéro secret.
 
 == Suite
