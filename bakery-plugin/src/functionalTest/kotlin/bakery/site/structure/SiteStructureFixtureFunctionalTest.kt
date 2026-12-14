@@ -53,7 +53,7 @@ class SiteStructureFixtureFunctionalTest {
             "site.yml",
             """
             bake:
-              srcPath: jbake
+              srcPath: .
               destDirPath: bake
             """.trimIndent(),
         )

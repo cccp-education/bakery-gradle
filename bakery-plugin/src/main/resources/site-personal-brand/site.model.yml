@@ -9,7 +9,7 @@ i18n:
   source: en
   languages: [en, fr]
 structure:
-  bakeRoot: jbake
+  bakeRoot: .
   content: content
   templates: templates
   assets: assets

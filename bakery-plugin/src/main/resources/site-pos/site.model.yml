@@ -10,7 +10,7 @@ i18n:
   languages: [en, fr]
   dictionaries: [maquette/js/i18n.js]
 structure:
-  bakeRoot: jbake
+  bakeRoot: .
   content: content
   templates: templates
   assets: assets
