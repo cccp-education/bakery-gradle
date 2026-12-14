@@ -5,6 +5,11 @@
 :icons: font
 :sectnums:
 
+== ✅ S-323 — US-9g partie 1 : tâches de maintenance (2026-12-14)
+
+* `scanVariantDefects`/`repairVariantDefects`/`scanCorruptedTranslations`/`purgeCorruptedTranslations` (inconditionnelles, labels en data), 4 TestKit, CI verte `49267878724`. Release `0.0.73` (MEMPHIS `0.0.216`, Central `f143ec5e` + Portal, tag `v0.0.73`).
+* Preuves : 0 défaut (convergé), 8 articles `hi` corrompus. Rapport `.agents/sessions/323-us9g-variant-maintenance-tasks.adoc`.
+
 == ✅ S-321 — US-9d-3 extraction repairs/reopen + release `0.0.72` — 2026-12-14
 
 * Domaine `bakery.i18n.repair` : `PlantumlLabelJoiner`,

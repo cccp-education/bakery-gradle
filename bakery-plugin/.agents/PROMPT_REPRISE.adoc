@@ -1,9 +1,21 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin
-:session: 323
+:session: 324
 :date: 2026-12-14
-:etat: ✅ S-321 — US-9d-3 : extraction repairs/reopen livrée + release `0.0.72` (Central + Portal).
-:epic_actif: CHE-SITE-MODELS US-9d-3 (adoption site restante) → US-9g ; `BKY-SITE-STRUCTURES` SS-7/SS-8c.
-:epic_suivant: **adoption cheroliv.com** (délégations aux classes `bakery.i18n.repair`, suppression des 9 copies) dès que la CI `office` repart ; sinon SS-8c talaria ; puis US-9g.
+:etat: ✅ S-323 — US-9g partie 1 : tâches de maintenance des variantes + release `0.0.73` (Central + Portal).
+:epic_actif: CHE-SITE-MODELS US-9g (partie 2) ; `BKY-SITE-STRUCTURES` SS-7/SS-8c.
+:epic_suivant: US-9g partie 2 (reopen/chrome/audits en tâches) + `DeploymentContract` mince, puis SS-7 cheroliv data-only ; SS-8c extraction du build talaria.
+
+== Session 323 (CLÔTURÉE) — US-9g partie 1 : tâches de maintenance (release `0.0.73`)
+
+* `scanVariantDefects` / `repairVariantDefects` / `scanCorruptedTranslations` /
+  `purgeCorruptedTranslations` enregistrées inconditionnellement ; labels
+  `toc-title` en data (`-PvariantTocTitleLabels`, échec actionnable).
+* `VariantMaintenanceTasksFunctionalTest` (4 TestKit) ; CI verte `49267878724`.
+* DAG MEMPHIS `0.0.216` (bundle `df2cdc63`) → bakery `0.0.73` Central `f143ec5e`
+  + Portal, tag `v0.0.73`.
+* Preuves réelles : `scanVariantDefects` = 0 défaut (convergé) ;
+  `scanCorruptedTranslations` = 8 articles `hi`.
+* Rapport `.agents/sessions/323-us9g-variant-maintenance-tasks.adoc`.
 
 == Session 322 (CLÔTURÉE) — SS-8c talaria `pos` (adoption)
 

@@ -1,5 +1,7 @@
 = Historique des Sessions — Bakery Gradle Plugin
 
+  _Derniere mise a jour : 2026-12-14 — Session 323 — **US-9g partie 1** ✅ — tâches `scanVariantDefects`/`repairVariantDefects`/`scanCorruptedTranslations`/`purgeCorruptedTranslations`, labels `toc-title` en data, 4 TestKit, CI verte `49267878724` ; MEMPHIS `0.0.216` → bakery `0.0.73` Central `f143ec5e` + Portal, tag `v0.0.73`. Rapport `.agents/sessions/323-us9g-variant-maintenance-tasks.adoc`._
+
   _Derniere mise a jour : 2026-12-14 — Session 322 — **SS-8c talaria `pos`** ✅ — `site.model.yml` data-free (`pos`, i18n client 3 dictionnaires, 11 sections), `verifySiteStructure` OK + bake réel, `deploy-talaria.yml` vérifie la structure avant `publishSite` (sans CC/IP) ; reste extraction du build + preuve CI (`office`). Rapport `.agents/sessions/322-ss8c-talaria-pos-adoption.adoc`._
 
   _Derniere mise a jour : 2026-12-14 — Session 321 — **US-9d-3 extraction repairs/reopen + release `0.0.72`** ✅ — domaine `bakery.i18n.repair` (`PlantumlLabelJoiner`, `PlantumlProseFragmentExtractor`, `CorruptedTranslation{Detector,Scanner,Purger}` sur `VariantLayout`, `VariantFrontMatterRepairer` à lookup injecté, `VariantDefectRepairer`, `HeaderChromeRepair` + `HeaderChromeMarkers`) + `bakery.i18n.audit.PlantumlFrenchResidue` ; 85 tests, CI verte `49247477560` (2 itérations) ; MEMPHIS `0.0.214` (bundle `1d99398f`) → bakery `0.0.72` Central `b2ca182a` + Portal, tag `v0.0.72` ; adoption site bloquée (CI `office`, facturation Actions). Rapport `.agents/sessions/321-us9d3-repairs-reopen-extraction.adoc`._

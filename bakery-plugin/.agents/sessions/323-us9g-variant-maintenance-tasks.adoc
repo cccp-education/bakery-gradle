@@ -1,0 +1,57 @@
+= Rapport de session 323 — US-9g (partie 1) : tâches de maintenance des variantes
+:session: 323
+:date: 2026-12-14
+:statut: CLOSE
+:epic: CHE-SITE-MODELS US-9g (piloté cheroliv) — prérequis SS-7
+
+== Mission
+
+Décision pilote : **tâches bakery** (et non wrappers). Porter les béquilles
+`*Main` de maintenance des variantes (scan/repair des défauts, scan/purge des
+traductions corrompues) en tâches Gradle bakery, pour que le site n'ait plus de
+point d'entrée Kotlin.
+
+== Livré (release `0.0.73`)
+
+[cols="2,3"]
+|===
+| Tâche | Rôle
+
+| `scanVariantDefects` | dry-run : articles qu'une réparation déterministe changerait
+| `repairVariantDefects` | écrit uniquement les fichiers réellement modifiés (2ᵉ passage no-op)
+| `scanCorruptedTranslations` | articles + templates corrompus (fuite de référence, sentinelles LLM)
+| `purgeCorruptedTranslations` | purge l'état de travail gelé / reconstruit un template depuis la référence
+|===
+
+* `VariantDefectRepairTask` + `CorruptedTranslationTask` (`@DisableCachingByDefault`,
+  `bakeRoot` `@InputDirectory`, `languages` CSV, `referenceLanguage` défaut `fr`,
+  rapport `build/bakery/*.txt`).
+* `VariantMaintenanceTaskRegistrar` enregistré **inconditionnellement** (aucun
+  `site.yml`), à côté de `captureSiteStructure`/`verifySiteStructure`.
+* **Les libellés `toc-title` restent données du site** : fichier properties
+  (`-PvariantTocTitleLabels`), jamais dans le moteur ; fichier absent → échec
+  actionnable.
+* `VariantMaintenanceTasksFunctionalTest` (4 TestKit : dry-run puis repair
+  idempotent, labels manquants, restriction `variantLanguages`, scan/purge
+  article + template) — ajouté au shard B (partition fonctionnelle gardée).
+* CI **verte `49267878724`** (commit `877acfb2`).
+
+== DAG
+
+MEMPHIS BOM/catalogue `0.0.215 → 0.0.216` (`bakery-plugin 0.0.73`, bundle
+`df2cdc63`) → bakery re-pin `v0.0.216` + toml `0.0.73` → **Central** bundle
+`f143ec5e` (POM 200) + **Portal** (marker 200), tag **`v0.0.73`**.
+
+== Preuves réelles (runner `0.0.216`)
+
+* `scanVariantDefects` sur cheroliv.com (21 variantes) : **0 défaut** (corpus
+  convergé) ; rapport `build/bakery/variant-defects.txt`.
+* `scanCorruptedTranslations` : **8 articles `hi`** (fuite de référence) —
+  rapport `build/bakery/corrupted-translations.txt` ; preuve que la tâche
+  détecte le corpus réel.
+
+== Reste US-9g
+
+* Porter les autres `*Main` (reopen : prose gelée / diagrammes incomplets /
+  refus ; chrome appliers ; audits) et `DeploymentContract` mince (~200 l.).
+* Site : suppression du build (data-only) après `check` vert et parité d'apparence.

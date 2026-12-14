@@ -2,6 +2,8 @@
 
 _Regles absolues_ : voir `AGENT.adoc` section "Regles Absolues"
 
+_Derniere mise a jour : 2026-12-14 — Session **323** — **US-9g partie 1** : `scanVariantDefects`/`repairVariantDefects`/`scanCorruptedTranslations`/`purgeCorruptedTranslations` (labels `toc-title` en data), `VariantMaintenanceTasksFunctionalTest` (4 TestKit), CI verte `49267878724` ; DAG `0.0.216` → bakery `0.0.73` (Central `f143ec5e` + Portal, tag `v0.0.73`) ; preuves : 0 défaut variante, 8 articles `hi` corrompus. Rapport `.agents/sessions/323-us9g-variant-maintenance-tasks.adoc`._
+
 _Derniere mise a jour : 2026-12-14 — Session **322** — **SS-8c talaria `pos`** : `site.model.yml` (`pos`, `bakeRoot: jbake`, i18n client 3 dictionnaires, 11 sections) ; `verifySiteStructure` **OK — mode=pos** + bake réel via runner ; `deploy-talaria.yml` vérifie la structure avant `publishSite` (sans CC/IP). Reste : extraction du build talaria + preuve CI (`office`, facturation). Rapport `.agents/sessions/322-ss8c-talaria-pos-adoption.adoc`._
 
 _Derniere mise a jour : 2026-12-14 — Session **321** — **US-9d-3 : extraction repairs/reopen + release `0.0.72`** : `bakery.i18n.repair` (`PlantumlLabelJoiner`, `PlantumlProseFragmentExtractor`, `CorruptedTranslation{Detector,Scanner,Purger}`, `VariantFrontMatterRepairer`, `VariantDefectRepairer`, `HeaderChromeRepair` + `HeaderChromeMarkers`) + `bakery.i18n.audit.PlantumlFrenchResidue` ; 7 classes de tests (85 tests), CI verte `49247477560` ; MEMPHIS `0.0.214` (bundle `1d99398f`) → bakery `0.0.72` Central `b2ca182a` + Portal, tag `v0.0.72` ; adoption site bloquée (CI `office`, facturation). Rapport `.agents/sessions/321-us9d3-repairs-reopen-extraction.adoc`._
