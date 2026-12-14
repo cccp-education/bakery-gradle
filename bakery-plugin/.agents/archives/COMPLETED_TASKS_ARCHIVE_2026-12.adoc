@@ -348,3 +348,9 @@
   inférés/overrides, i18n variants/dictionnaires ; validation + privacy guard.
 * 7 tests (dont sentinel de prose absent). Tâche Gradle différée SS-5.
 * Compiles + `ktlintCheck` VERTS ; zéro bump/publication.
+
+== Bonus S-315 — FLAKY-6 soldé
+
+* `ContentI18nParallelismFunctionalTest` : metaspace du daemon TestKit épuisé
+  (384 MiB) ; `org.gradle.jvmargs=-Xmx1g -XX:MaxMetaspaceSize=1g` dans le projet
+  de test. CI `Test` verte `49226719792` sans re-run.

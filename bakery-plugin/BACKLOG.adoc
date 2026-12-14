@@ -1548,17 +1548,20 @@ recrée le drift à chaque refonte (FLAKY-4 S-222, FLAKY-5 S-241) — candidat E
 
 '''
 
-== FLAKY-6 — `ContentI18nParallelismFunctionalTest` full-pool ceiling (Tooling API) — 🟡 OUVERT (S-313/S-314)
+== FLAKY-6 — `ContentI18nParallelismFunctionalTest` full-pool ceiling (metaspace TestKit) — ✅ SOLDÉ (S-315)
 
 * Test intermittent : `ContentI18nParallelismFunctionalTest > the CLI accepts the
   full-pool ceiling()` échoue avec une erreur interne Tooling API
   (`ExecutionException cannot be cast to RuntimeException`) sur un build TestKit
   `migrateContentI18n --contentI18nParallelism=25` ; re-run vert.
 * Observé S-313 (run `49218175760`) et S-314 (`49219506492`), deux commits
-  distincts ; le delta SS-2/SS-3 (ressources/fixtures) n'est pas en cause.
-* Hypothèse : pression ressources (25 tâches parallèles + daemon TestKit) sur
-  runner CI ; à stabiliser (pool réduit en test ou retry ciblé) en session
-  dédiée.
+  distincts ; le delta SS-2/SS-3 (ressources/fixtures) n'était pas en cause.
+* **Cause racine (S-315)** : exhaustion du **metaspace** du daemon TestKit
+  réutilisé (384 MiB par défaut) — `Failed to notify task execution access
+  listener > Metaspace`.
+* **Correctif** : `gradle.properties` du projet de test avec
+  `org.gradle.jvmargs=-Xmx1g -XX:MaxMetaspaceSize=1g` (daemon neuf avec marge).
+  CI **verte `49226719792` sans re-run**.
 
 '''
 

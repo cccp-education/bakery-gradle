@@ -42,6 +42,11 @@ valider et scanner le modèle avant de l'accepter. La tâche Gradle
 
 * `compileKotlin` + `compileTestKotlin` VERTS ; `ktlintCheck` VERT.
 * Aucun test local (Local = Build) ; preuve = CI du push.
+* CI `Test` **verte `49226719792`** (commit `d787266c`, sans re-run).
+* **Bonus FLAKY-6** : le test `ContentI18nParallelismFunctionalTest` épuisait le
+  **metaspace** du daemon TestKit réutilisé (384 MiB) ; correctif test-only
+  (`org.gradle.jvmargs=-Xmx1g -XX:MaxMetaspaceSize=1g` dans son projet de test),
+  CI verte sans re-run. Flake tracé/soldé au BACKLOG.
 * Zéro version bump, zéro publication, zéro secret.
 
 == Décisions
