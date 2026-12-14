@@ -2,6 +2,8 @@
 
 _Regles absolues_ : voir `AGENT.adoc` section "Regles Absolues"
 
+_Derniere mise a jour : 2026-12-14 — Session **316** — **`BKY-SITE-STRUCTURES` SS-5** : `SiteStructureVerifier` (contrat, dirs/templates/contents, home, i18n variantes/dictionnaires, collision sous-site, privacy) + tâches `captureSiteStructure`/`verifySiteStructure` enregistrées inconditionnellement ; 11 tests verifier + 2 TestKit tâches + 1 TestKit fixture (**verify + bake** `site-personal-brand`). Compiles 3 source sets + `ktlintCheck` VERTS ; zéro bump/publication. Rapport `.agents/sessions/316-site-structures-ss5-verify-tasks-bake.adoc`._
+
 _Derniere mise a jour : 2026-12-14 — Session **315** — **`BKY-SITE-STRUCTURES` SS-4** : `SiteStructureCapturer` (structure depuis chemins + `jbake.properties`, sans corps de contenu ni `site.yml`) + `SiteStructureCaptureRequest/Result` ; sections home synthétique, types inférés/overrides, i18n variants/dictionnaires, templates requis/fragments ; validation + `SiteStructurePrivacyGuard` sur le YAML. 7 tests. Tâche Gradle différée SS-5 ; compiles + `ktlintCheck` VERTS ; zéro bump/publication. Rapport `.agents/sessions/315-site-structures-ss4-capture.adoc`._
 
 _Derniere mise a jour : 2026-12-14 — Session **314** — **`BKY-SITE-STRUCTURES` SS-3** : ressource `site-pos` (12 templates requis + 3 fragments, catalog/offer/checkout/payment-return/legal/contact, contenu lorem, dictionnaire client neutre) + `I18nSpec.dictionaries` (validator : client exige ≥1 `.js`, chemins sûrs, unicité). 9 tests + helper `SiteStructureResourceAssertions` (refactor SS-2/SS-3) ; compiles + `ktlintCheck` VERTS ; zéro bump/publication. Rapport `.agents/sessions/314-site-structures-ss3-pos.adoc`._

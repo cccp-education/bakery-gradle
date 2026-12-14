@@ -354,3 +354,12 @@
 * `ContentI18nParallelismFunctionalTest` : metaspace du daemon TestKit épuisé
   (384 MiB) ; `org.gradle.jvmargs=-Xmx1g -XX:MaxMetaspaceSize=1g` dans le projet
   de test. CI `Test` verte `49226719792` sans re-run.
+
+== Session 316 — 2026-12-14 — BKY-SITE-STRUCTURES SS-5
+
+* `SiteStructureVerifier` (contrat, dirs/templates/contents, home, i18n,
+  sous-site, privacy) + `captureSiteStructure`/`verifySiteStructure` tâches
+  inconditionnelles (options CLI).
+* Tests : 11 verifier + 2 TestKit tâches + 1 TestKit fixture (verify + bake
+  `site-personal-brand`).
+* Compiles 3 source sets + `ktlintCheck` VERTS ; zéro bump/publication.

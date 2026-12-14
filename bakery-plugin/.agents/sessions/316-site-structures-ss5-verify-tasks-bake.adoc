@@ -1,0 +1,62 @@
+= Session 316 — `BKY-SITE-STRUCTURES` SS-5 : `verifySiteStructure` + tâches Gradle + fixture bake
+:date: 2026-12-14
+:borough: bakery (N2) — garant de mode + entrées CLI
+:score: 9/10
+
+== Mission
+
+Livrer SS-5 : le garant `verifySiteStructure` (modèle + arbre), les tâches
+Gradle `captureSiteStructure` (I/O mince sur le domaine SS-4) et
+`verifySiteStructure`, et la preuve de **bake** de la fixture `personal-brand`.
+
+== Livré
+
+* **`SiteStructureVerifier`** (pur) — verdict `Valid`/`Invalid(findings)` :
+  * contrat du modèle ([SiteStructureValidator]) ;
+  * `bakeRoot`, `content`, `templates`, `assets` présents ;
+  * chaque template requis/fragment et chaque template de section existe
+    (`.thyme|.html|.ftl|.peb`) ;
+  * chaque `content` de section existe ; section `home` (path "") requise ;
+  * i18n : variantes `i18n/{lang}` présentes en `baked` ; dictionnaires présents
+    en `client` ; `none` contredit variantes/dictionnaires ;
+  * sous-site : `mount` sans collision avec une section ;
+  * **privacy** : le YAML sérialisé est scanné (`forbiddenTerms`).
+* **`captureSiteStructure`** (`CaptureSiteStructureTask`) — tâche CLI I/O
+  mince : `--mode`, `--sourceLanguage`, `--languages`, `--typeOverrides`,
+  `--forbiddenTerms` ; écrit `build/bakery/site-structure/site.model.yml` ;
+  rejette avec findings.
+* **`verifySiteStructure`** (`VerifySiteStructureTask`) — `siteRoot`
+  (défaut projectDir) + `modelFile` (défaut `site.model.yml`, ou
+  `-PsiteStructureModel=…`) + `-PsiteStructureForbiddenTerms=…` ; échec
+  actionnable listant **tous** les findings.
+* Les deux tâches sont enregistrées **inconditionnellement** (pas de `site.yml`)
+  dans `BakeryPlugin`, avant le branchement scaffold/full pipeline.
+* Tests (CI) :
+  * `SiteStructureVerifierTest` (11 : ressources personal-brand/pos valides,
+    template/content/variante/dictionnaire manquants, mode none contradictoire,
+    home absent, collision sous-site, terme interdit, schéma invalide) ;
+  * `SiteStructureTasksFunctionalTest` (2 : capture → verify ; verify échoue
+    quand un template déclaré disparaît) ;
+  * `SiteStructureFixtureFunctionalTest` (1 : la fixture `personal-brand` est
+    vérifiée **et bakée** — `build/bake/index.html` contient la marque injectée).
+
+== Gates
+
+* `compileKotlin` + `compileTestKotlin` + `compileFunctionalTestKotlin` VERTS ;
+  `ktlintCheck` VERT.
+* Aucun test local (Local = Build) ; preuve = CI du push.
+* Zéro version bump, zéro publication, zéro secret.
+
+== Limites
+
+* La vérification ne lit **aucun corps de contenu** (existence seule).
+* `i18n.mode=auto` n'est pas résolu par le vérificateur (le runtime
+  `SiteModelResolver` reste l'autorité) ; les modes explicites sont contrôlés.
+
+== Suite
+
+* **SS-6** : `generateSite -Pstructure=<mode>` déterministe (réutilise les
+  ressources `site-<mode>`) + TestKit.
+* **SS-7** : bascule cheroliv.com (US-9d-3 → US-9g → adoption `personal-brand` →
+  retrait build).
+* **SS-8** : talaria `pos` + cccp `software-lib` + magic-stick sous-site.

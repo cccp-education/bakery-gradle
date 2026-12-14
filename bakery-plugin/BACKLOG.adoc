@@ -46,7 +46,7 @@ tâches + `DeploymentContract` mince).
 | SS-2 | Ressource `site-personal-brand` + `SiteStructurePrivacyGuard` | SS-1 | ✅ S-313
 | SS-3 | Ressource `site-pos` (talaria) | SS-1 | ✅ S-314
 | SS-4 | `captureSiteStructure` (lecture seule, data-free) | SS-1/2 | 🟡 domaine ✅ S-315 (tâche Gradle SS-5)
-| SS-5 | `verifySiteStructure` (garde `check`) + fixture bake | SS-2 | 🟡 À FAIRE
+| SS-5 | `verifySiteStructure` (garde `check`) + fixture bake | SS-2 | ✅ S-316
 | SS-6 | `generateSite -Pstructure=…` déterministe + TestKit | SS-2/3 | 🟡 À FAIRE
 | SS-7 | Bascule cheroliv.com (US-9d-3→9g→adoption→retrait build) | SS-2/5 + US-9g | 🟡 À FAIRE
 | SS-8 | talaria `pos` + cccp `software-lib` + magic-stick sous-site `/magic-stick/` (2ᵉ/3ᵉ consommateurs) | SS-3/5 | 🟡 À FAIRE

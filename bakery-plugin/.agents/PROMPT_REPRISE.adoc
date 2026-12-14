@@ -1,9 +1,20 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin
-:session: 316
+:session: 317
 :date: 2026-12-14
-:etat: ✅ S-315 clôturée — SS-4 `captureSiteStructure` (domaine lecture seule, data-free).
-:epic_actif: CHE-SITE-MODELS (US-9a→9f) + `BKY-SITE-STRUCTURES` (SS-0→SS-3 ✅, SS-4 domaine ✅).
-:epic_suivant: SS-5 (`verifySiteStructure` + tâche `captureSiteStructure` I/O + fixture bake) ; US-9d-3 prérequis de SS-7.
+:etat: ✅ S-316 clôturée — SS-5 `verifySiteStructure` + tâches capture/verify + bake de la fixture `personal-brand`.
+:epic_actif: CHE-SITE-MODELS (US-9a→9f) + `BKY-SITE-STRUCTURES` (SS-0→SS-5 ✅).
+:epic_suivant: SS-6 (`generateSite -Pstructure=…`) ; US-9d-3 prérequis de SS-7.
+
+== Session 316 (CLÔTURÉE) — SS-5 garant + tâches
+
+* `SiteStructureVerifier` : contrat, dirs, templates, contents, home, i18n
+  (variantes/dictionnaires), collision sous-site, privacy.
+* `captureSiteStructure` / `verifySiteStructure` enregistrées inconditionnellement
+  (aucun `site.yml` requis) ; options CLI ; échec actionnable.
+* Tests : 11 verifier + 2 TestKit tâches + 1 TestKit fixture (verify + **bake**
+  de `site-personal-brand`).
+* Compiles 3 source sets + `ktlintCheck` VERTS ; zéro bump/publication.
+* Rapport `.agents/sessions/316-site-structures-ss5-verify-tasks-bake.adoc`.
 
 == Session 315 (CLÔTURÉE) — SS-4 capture
 

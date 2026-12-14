@@ -42,6 +42,7 @@ import bakery.image.ImagesConfigResolver
 import bakery.netlify.NetlifyConfigResolver
 import bakery.netlify.NetlifyTaskRegistrar.registerNetlifyTasks
 import bakery.pivot.PivotTaskRegistrar.registerGeneratePivotYamlTask
+import bakery.site.structure.SiteStructureTaskRegistrar.registerSiteStructureTasks
 import com.fasterxml.jackson.module.kotlin.readValue
 import org.gradle.api.Plugin
 import org.gradle.api.Project
@@ -70,6 +71,7 @@ class BakeryPlugin : Plugin<Project> {
         // (pas de site.yml requis). Enregistrée avant afterEvaluate pour être
         // disponible dans tous les modes (scaffold + full pipeline).
         project.registerGeneratePivotYamlTask()
+        project.registerSiteStructureTasks()
 
         project.afterEvaluate {
             // CS-FIN-1 (CS-16) — `isGradlePropertiesEnabled` doit être évalué ICI,
