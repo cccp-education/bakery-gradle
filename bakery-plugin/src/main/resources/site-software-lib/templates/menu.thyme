@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<nav th:fragment="menu" class="menu">
+    <a class="brand" th:href="${content.rootpath} + 'index.html'" th:text="${config.site_name}">Software Library</a>
+    <a th:href="${content.rootpath} + 'modules.html'">Modules</a>
+    <a th:href="${content.rootpath} + 'about.html'">About</a>
+    <a th:href="${content.rootpath} + 'blog.html'">Blog</a>
+</nav>
+</body>
+</html>

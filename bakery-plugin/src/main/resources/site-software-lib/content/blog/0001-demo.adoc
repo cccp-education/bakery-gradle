@@ -1,0 +1,8 @@
+= Release notes
+:jbake-type: post
+:jbake-title: Release notes
+:jbake-date: 2026-01-01
+:jbake-status: published
+:jbake-tags: release
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla vitae elit libero, a pharetra augue.

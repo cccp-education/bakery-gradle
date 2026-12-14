@@ -74,6 +74,25 @@ class SiteStructureGenerateFunctionalTest {
     }
 
     @Test
+    fun `generate software-lib then verify and bake`() {
+        createProject()
+
+        run("generateSite", "-Pstructure=software-lib")
+
+        val structure = projectDir.resolve("site-software-lib")
+        assertThat(structure.resolve("site.model.yml")).exists()
+        assertThat(structure.resolve("jbake.properties")).exists()
+
+        run("verifySiteStructure", "-PsiteStructureRoot=site-software-lib")
+
+        run("bake")
+
+        val index = projectDir.resolve("build/bake/index.html")
+        assertThat(index).exists()
+        assertThat(index.readText()).contains("Software Library")
+    }
+
+    @Test
     fun `an unknown structure fails actionably`() {
         createProject()
 

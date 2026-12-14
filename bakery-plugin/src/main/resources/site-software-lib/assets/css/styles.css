@@ -1,0 +1,41 @@
+:root {
+    --brand-bg: #ffffff;
+    --brand-fg: #111827;
+    --brand-accent: #7c3aed;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    color: var(--brand-fg);
+    background: var(--brand-bg);
+}
+
+.menu,
+.footer,
+.section,
+.hero,
+.page {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 1.5rem;
+}
+
+.menu {
+    display: flex;
+    gap: 1rem;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.menu .brand {
+    font-weight: 700;
+    margin-right: auto;
+}
+
+a {
+    color: var(--brand-accent);
+}

@@ -1,0 +1,6 @@
+= Modules
+:jbake-type: modules
+:jbake-title: Modules
+:jbake-status: published
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus posuere velit aliquet.

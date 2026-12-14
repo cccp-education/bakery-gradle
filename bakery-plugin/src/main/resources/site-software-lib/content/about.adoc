@@ -1,0 +1,6 @@
+= About
+:jbake-type: page
+:jbake-title: About
+:jbake-status: published
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras mattis consectetur purus sit amet fermentum.

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:th="http://www.thymeleaf.org">
+    <channel>
+        <title th:text="${config.site_name}">Software Library</title>
+        <link th:text="${config.site_host}">link</link>
+        <description th:text="${config.site_name}">description</description>
+        <item th:each="post : ${published_posts}">
+            <title th:text="${post.title}">Post</title>
+            <link th:text="${config.site_host} + '/' + ${post.uri}">link</link>
+            <guid th:text="${post.uri}" isPermaLink="false">guid</guid>
+            <description th:text="${#strings.escapeXml(post.body)}">description</description>
+        </item>
+    </channel>
+</rss>

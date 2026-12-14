@@ -1,0 +1,60 @@
+schemaVersion: 1
+mode: software-lib
+identity:
+  name: "{{site.name}}"
+  host: "{{site.host}}"
+  defaultLocale: en
+i18n:
+  mode: none
+structure:
+  bakeRoot: .
+  content: content
+  templates: templates
+  assets: assets
+  i18n: i18n
+  maquette: maquette
+sections:
+  - id: home
+    path: ""
+    type: page
+    template: index
+  - id: modules
+    path: modules
+    type: modules
+    template: modules
+    content: modules.adoc
+  - id: module
+    path: modules/demo-module
+    type: module
+    template: module
+    content: modules/demo-module.adoc
+  - id: about
+    path: about
+    type: page
+    template: page
+    content: about.adoc
+  - id: blog
+    path: blog
+    type: blog
+    template: blog
+    content: blog.adoc
+  - id: post
+    path: blog/0001-demo
+    type: post
+    template: post
+    content: blog/0001-demo.adoc
+templates:
+  required: [index, page, modules, module, blog, post, header, menu, footer, archive, tags, sitemap, feed]
+  fragments: []
+chrome:
+  slots:
+    header:
+      keys: [nav.modules, nav.about, nav.blog]
+    footer:
+      keys: [footer.legal, footer.contact]
+guards:
+  artifactIntegrity: false
+  languageCoverage: false
+  referenceLanguage: false
+  draftExclusion: true
+  langSwitchReachability: false

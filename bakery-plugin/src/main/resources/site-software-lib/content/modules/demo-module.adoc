@@ -1,0 +1,7 @@
+= Demo module
+:jbake-type: module
+:jbake-title: Demo module
+:jbake-version: 0.0.1
+:jbake-status: published
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas faucibus mollis interdum.

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="header.thyme::head"></head>
+<body>
+<div th:replace="menu.thyme::menu"></div>
+<main>
+    <section class="hero">
+        <h1 th:text="${config.site_name}">Software Library</h1>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+        <a th:href="${content.rootpath} + 'modules.html'">Browse the modules</a>
+    </section>
+    <section class="section">
+        <h2>Modules</h2>
+        <ul>
+            <li>
+                <a th:href="${content.rootpath} + 'modules/demo-module.html'">Demo module</a>
+                <span>0.0.1</span>
+            </li>
+        </ul>
+    </section>
+</main>
+<div th:replace="footer.thyme::footer"></div>
+</body>
+</html>
