@@ -35,3 +35,21 @@
 Adoption cheroliv de `0.0.74` : supprimer les 4 politiques reopen + 4 `*Main`,
 basculer les wrappers sur les tâches runner, `check` local ; puis reopen/chrome/
 audits restants et `DeploymentContract` mince (partie 3), SS-7 data-only.
+
+== Addendum — réparation CI post-clôture (2026-12-14)
+
+* **Unit** : les registrars lisaient `-P` via `Provider.orElse(...)`, mal stubbé
+  dans les tests mockés (`ClassCastException` Provider/String) → lecture
+  `orNull ?: défaut` (stub de fixture retiré).
+* **Functional** : `tocTitleLabels` était `@InputFile`, donc Gradle échouait en
+  validation d'input avant l'action → `@Internal` + validation actionnable dans
+  l'action (fichier absent = `GradleException` explicite).
+* **Couverture** : le code `bakery.i18n.variant.reopen` sans tests bakery faisait
+  passer la couverture fusionnée sous 85 % → suites du site portées
+  (`FrozenProseReopenerTest`, `BrokenDiagramReopenerTest`, `RefusalReopenerTest`,
+  `IncompleteDiagramReopenerTest`, `BrokenPlantumlBlockTest`).
+* **Transitoire** : échecs `Functional · B` sur `jbake-core:2.6.6`/`asciidoctorj`
+  (404 CDN Maven Central) — artefacts servis, re-run vert.
+* Commits `ded6774d`, `0bb42c75`, `d21d2878` ; CI `Test` **verte `49293397021`**
+  (re-run ; coverage fusionnée OK). `runAllTests` MEMPHIS `49268756600` et
+  `49284700097` re-runs verts.
