@@ -26,15 +26,39 @@ object SiteTaskRegistrar {
 
                 doLast {
                     val targetDir = siteTargetDir.also { it.mkdirs() }
-                    val resourcePath = bakery.site.GenerateSiteService.resourcePathForType(siteType)
+                    val requestedStructure = project.findProperty("structure")?.toString()?.trim()
+                    val resourcePath =
+                        if (requestedStructure.isNullOrEmpty()) {
+                            bakery.site.GenerateSiteService.resourcePathForType(siteType)
+                        } else {
+                            structureResourcePath(requestedStructure)
+                        }
+                    if (BakeryPlugin::class.java.classLoader.getResource(resourcePath) == null) {
+                        throw IllegalStateException(
+                            "Unknown site structure '$requestedStructure' (no resource '$resourcePath'); " +
+                                "expected basic|blog|personal-brand|pos|software-lib.",
+                        )
+                    }
                     val props = extension?.let { ConfigResolver.loadProperties(this@registerGenerateSiteTask) } ?: emptyMap()
                     val siteYmlFile = targetDir.resolve("site.yml")
                     if (!siteYmlFile.exists()) {
-                        bakery.site.GenerateSiteService.createAndConfigureSiteYml(siteYmlFile, siteType)
+                        if (requestedStructure.isNullOrEmpty()) {
+                            bakery.site.GenerateSiteService.createAndConfigureSiteYml(siteYmlFile, siteType)
+                        } else {
+                            bakery.site.GenerateSiteService.createAndConfigureStructureSiteYml(siteYmlFile, resourcePath)
+                        }
                     }
                     bakery.site.GenerateSiteService.setupGitIgnore(targetDir)
                     bakery.site.GenerateSiteService.setupGitAttributes(targetDir)
-                    copySiteResources(targetDir, siteYmlFile, resourcePath, siteType, extension, props)
+                    copySiteResources(
+                        targetDir,
+                        siteYmlFile,
+                        resourcePath,
+                        siteType,
+                        extension,
+                        props,
+                        label = if (requestedStructure.isNullOrEmpty()) siteType.alias else requestedStructure,
+                    )
                 }
             }
         }
@@ -47,6 +71,7 @@ object SiteTaskRegistrar {
         siteType: SiteType = SiteType.BLOG,
         extension: BakeryExtension? = null,
         props: Map<String, String> = emptyMap(),
+        label: String = siteType.alias,
     ) {
         val site =
             from(configFile.absolutePath)
@@ -62,10 +87,17 @@ object SiteTaskRegistrar {
             logger.error("Failed to copy resource '$resourcePath': ${result1.value}")
             throw IllegalStateException(result1.value)
         }
-        val result2 = copyResourceDirectory(site.pushMaquette.from, targetDir, project)
-        if (result2 is Either.Left) {
-            logger.error("Failed to copy maquette '${site.pushMaquette.from}': ${result2.value}")
-            throw IllegalStateException(result2.value)
+        val maquettePath = site.pushMaquette.from
+        if (maquettePath.isNotBlank() &&
+            BakeryPlugin::class.java.classLoader.getResource(maquettePath) != null
+        ) {
+            val result2 = copyResourceDirectory(maquettePath, targetDir, project)
+            if (result2 is Either.Left) {
+                logger.error("Failed to copy maquette '$maquettePath': ${result2.value}")
+                throw IllegalStateException(result2.value)
+            }
+        } else {
+            logger.info("[generateSite] no '$maquettePath' resource for mode '$label' — maquette copy skipped")
         }
 
         val ext = extension ?: BakeryExtension(project.objects)
@@ -78,8 +110,24 @@ object SiteTaskRegistrar {
             ext.augmentedContext.takeIf { it.enabled },
         )
 
-        logger.lifecycle("✓ Site scaffolded (type: ${siteType.alias}) from resource: $resourcePath")
+        logger.lifecycle("✓ Site scaffolded (type: $label) from resource: $resourcePath")
     }
+
+    /**
+     * BKY-SITE-STRUCTURES SS-6 — structure slug → classpath resource. The
+     * resource directory is the bake root copied under the target directory.
+     */
+    private fun structureResourcePath(structure: String): String =
+        when (structure.trim().lowercase()) {
+            "basic" -> "site-basic"
+            "blog" -> "site"
+            "personal-brand" -> "site-personal-brand"
+            "pos" -> "site-pos"
+            "software-lib" -> "site-software-lib"
+            else -> throw IllegalArgumentException(
+                "Unknown site structure '$structure' (expected basic|blog|personal-brand|pos|software-lib)",
+            )
+        }
 
     internal fun Project.configureJBakePlugin(site: SiteConfiguration) {
         plugins.apply(JBakePlugin::class.java)

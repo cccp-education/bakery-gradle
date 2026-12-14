@@ -19,12 +19,11 @@ object SiteStructureTaskRegistrar {
             task.outputFile.convention(layout.buildDirectory.file("bakery/site-structure/site.model.yml"))
         }
         tasks.register("verifySiteStructure", VerifySiteStructureTask::class.java) { task ->
-            task.siteRoot.convention(layout.projectDirectory)
-            task.modelFile.convention(
-                layout.projectDirectory.file(
-                    providers.gradleProperty("siteStructureModel").getOrElse("site.model.yml"),
-                ),
-            )
+            val structureRoot = providers.gradleProperty("siteStructureRoot").getOrElse(".")
+            val modelProperty = providers.gradleProperty("siteStructureModel")
+            val modelPath = modelProperty.getOrElse("$structureRoot/site.model.yml")
+            task.siteRoot.convention(layout.projectDirectory.dir(structureRoot))
+            task.modelFile.convention(layout.projectDirectory.file(modelPath))
             task.forbiddenTerms.convention(providers.gradleProperty("siteStructureForbiddenTerms").getOrElse(""))
         }
     }

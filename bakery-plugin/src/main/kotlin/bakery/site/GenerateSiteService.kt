@@ -29,8 +29,26 @@ object GenerateSiteService {
         siteYmlFile: File,
         siteType: SiteType,
     ) {
+        createAndConfigureSiteYml(siteYmlFile, resourcePathForType(siteType))
+    }
+
+    /**
+     * BKY-SITE-STRUCTURES SS-6 — deterministic structure scaffolding: the
+     * resource path (`site-personal-brand`, `site-pos`, ...) is the bake root
+     * copied under the target directory.
+     */
+    fun createAndConfigureStructureSiteYml(
+        siteYmlFile: File,
+        resourcePath: String,
+    ) {
+        createAndConfigureSiteYml(siteYmlFile, resourcePath)
+    }
+
+    private fun createAndConfigureSiteYml(
+        siteYmlFile: File,
+        resourcePath: String,
+    ) {
         siteYmlFile.createNewFile()
-        val resourcePath = resourcePathForType(siteType)
         SiteConfiguration(
             bake = bakery.BakeConfiguration(resourcePath, "bake"),
             pushPage = bakery.GitPushConfiguration(from = resourcePath, to = "cvs"),
