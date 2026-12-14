@@ -68,12 +68,12 @@ class HreflangTreeApplierTest {
     ): File {
         val bake = root.resolve("jbake")
         bake.resolve("templates").mkdirs()
-        bake.resolve("templates/header.thyme").writeText("<head></head>")
+        bake.resolve("templates/header.thyme").writeText("<head>\n</head>\n")
         bake.resolve("content").mkdirs()
         bake.resolve("content/robots.txt").writeText("User-agent: *")
         languages.forEach { language ->
             bake.resolve("i18n/$language/templates").mkdirs()
-            bake.resolve("i18n/$language/templates/header.thyme").writeText("<head></head>")
+            bake.resolve("i18n/$language/templates/header.thyme").writeText("<head>\n</head>\n")
         }
         return bake
     }
