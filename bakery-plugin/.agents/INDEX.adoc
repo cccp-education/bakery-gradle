@@ -2,6 +2,8 @@
 
 _Regles absolues_ : voir `AGENT.adoc` section "Regles Absolues"
 
+_Derniere mise a jour : 2026-12-14 — Session **310** — **SEO/search/langswitch (CHE-SITE-MODELS US-9f)** : `bakery.seo.HreflangBlockInjector` + `HreflangTreeApplier`, `bakery.search.SearchWiring` + `PagefindScope` + `SearchTreeApplier`, `bakery.langswitch.LangSwitchReachability` ; site cheroliv −300 l. (`check` VERT) ; release `0.0.70` (catalogue `0.0.208`, Central + Portal) ; CI verte `49190860407`. US-9g bloquée (prérequis US-9d-3). Rapport `.agents/sessions/310-seo-search-langswitch-us9f.adoc`._
+
 _Derniere mise a jour : 2026-12-13 — Session **309** — **audits bakés + client i18n (CHE-SITE-MODELS US-9d-2 + US-9e)** : `bakery.i18n.audit` (`ArtifactIntegrity*`, `ChromeContract`, `LanguageCoverageAuditor`, `DraftExclusionAudit`, `ReferenceLanguageAudit`), `ChromeSlotCatalog` (slots en data), `ChromeTreeApplier` (+`skipWhenTemplateMissing`/`includeReference`), `bakery.i18n.client` (`ClientDictionary`, `I18nKeyAudit`, `I18nCoverageAudit`, `TemplateI18nAudit`, `CatalogShapeAudit`) ; cheroliv.com + talaria.school consomment (`check` VERTS) ; releases `0.0.67`/`0.0.68` (catalogues `0.0.204`/`0.0.205`, Central + Portal). Rapport `.agents/sessions/309-us9d2-us9e-audits-client.adoc`._
 
 _Derniere mise a jour : 2026-12-13 — Session **308** — **`bakery.i18n.chrome.ChromeTreeApplier` (CHE-SITE-MODELS US-9d)** : traversée générique (référence + variantes, `write`, `reportRoot`) ; 5 tests VERT ; release `0.0.66` (catalogue `0.0.203`, Central + Portal). Rapport `.agents/sessions/308-chrome-tree-us9d.adoc`._

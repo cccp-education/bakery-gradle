@@ -5,6 +5,21 @@
 :icons: font
 :sectnums:
 
+== ✅ S-310 — SEO/search/langswitch (US-9f) — 2026-12-14
+
+* `bakery.seo.HreflangBlockInjector` + `HreflangTreeApplier` ;
+  `bakery.search.SearchWiring` + `PagefindScope` + `SearchTreeApplier` ;
+  `bakery.langswitch.LangSwitchReachability` ; 17 tests.
+* Site cheroliv : délégations, **7 606 → 7 306 l.**, `check` VERT ; release
+  `0.0.70` (catalogue `0.0.208`), CI verte `49190860407`.
+* **US-9d-3 (découverte)** 🟡 : repairs/reopen T2b non extraits
+  (`VariantDefectRepairer`, `VariantFrontMatterRepairer`, `HeaderChromeRepair`,
+  `PlantumlLabelJoiner`, `PlantumlProseFragmentExtractor`,
+  `CorruptedTranslation*`, `DiagramFrenchResidue`) — prérequis de US-9g.
+* **US-9g** 🟡 BLOQUÉE : Mains → tâches (dépend de 9d-3) + `DeploymentContract`
+  mince.
+* Rapport `.agents/sessions/310-seo-search-langswitch-us9f.adoc`.
+
 == ✅ S-309 — Audits bakés + client i18n (2026-12-13)
 
 * **CHE-SITE-MODELS US-9d-2** : `bakery.i18n.audit` (`ArtifactIntegrity*`,

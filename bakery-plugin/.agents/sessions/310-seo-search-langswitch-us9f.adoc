@@ -1,0 +1,65 @@
+= Rapport de session 310 — SEO/search/langswitch (CHE-SITE-MODELS US-9f)
+:session: 310
+:date: 2026-12-14
+:statut: CLOSE
+:epic: CHE-SITE-MODELS (piloté par cheroliv.com)
+
+== Mission
+
+US-9f : déporter les mécaniques SEO (hreflang/canonical, sitemap, robots), la
+mise en place Pagefind (wiring + scope) et la règle de reachability du sélecteur
+de langue, puis faire consommer le site sans changer son comportement. US-9g
+(Mains → tâches + contrat mince) a été évaluée et **bloquée** (voir plus bas).
+
+== Livré (`0.0.70`)
+
+* `bakery.seo.HreflangBlockInjector` — bloc marqué, forme moderne (canonical +
+  alternates) vs héritée (bloc 3 langues), insertion legacy, idempotence ; la
+  garde d'alternate reste une donnée appelante.
+* `bakery.seo.HreflangTreeApplier` — traversée référence + variantes, artefacts
+  en data (`path` + `render`), fichier absent ignoré, no-op d'encre.
+* `bakery.search.SearchWiring` — id de formulaire, script `pagefind/pagefind.js`
+  préfixé par variante, conteneur de résultats (libellé vide en data), footer
+  après `contact.js`, déduplication des conteneurs.
+* `bakery.search.PagefindScope` — attributs `data-pagefind-body/-ignore` sur les
+  ancres fournies (règles en data), idempotent.
+* `bakery.search.SearchTreeApplier` — traversée référence + variantes des
+  templates de recherche.
+* `bakery.langswitch.LangSwitchReachability` — langues offertes = référence +
+  variantes existantes **déployables** (`VariantDeployability`) ; langues du menu
+  hors offre = liens morts.
+* Tests : `HreflangBlockInjectorTest` (4 + 2 tree), `SearchWiringTest` (5 + 2
+  scope + 2 tree), `LangSwitchReachabilityTest` (2).
+* `ktlintCheck` + compiles 3 source sets VERT ; CI **`49190860407` VERTE 18/18**.
+
+== Site cheroliv.com
+
+* `HreflangHeaderInjector`, `HreflangSiteApplier` (3 artefacts en data),
+  `SearchWiringApplier`, `PagefindScopeApplier`, `SearchWiringSiteApplier`,
+  `PagefindScopeSiteApplier`, `LangSwitchOfferedLanguages` délèguent aux
+  mécaniques bakery ; le site garde `SiteSeoExpressions`, l'hôte, le conteneur de
+  résultats et ses ancres.
+* **7 606 → 7 306 l.** (`src/main/kotlin`, −300) ; `check` **VERT** 5m28s
+  (`test` 496/0, `functionalTest` 69/0, `cucumberTest` 72/0, node).
+* Pin `bakery-plugin 0.0.70` (catalogue MEMPHIS `0.0.208`, bundle `4d7babf6`).
+
+== Écart assumé — `DiagramFrenchResidue`
+
+Le cadrage prévoyait `DiagramFrenchResidue` → `plantuml.SourceLanguageResidue`.
+Le détecteur du site n'est **pas** la règle du port : c'est une **politique de
+sélection de reopen** (extraction de fragments de prose, gardes sel/code/langue,
+règle anglaise stricte) consommée par `IncompleteDiagramReopener`. Le port
+plantuml (`SourceLanguageResidue`, PLT-OUT-3) possède déjà la règle de résidu sur
+le texte complet. Déléguer changerait les décisions de reopen (plus de blocs
+rouverts, churn de traduction) sans preuve — conservé tel quel, à trancher par un
+EPIC dédié si le pilote le souhaite.
+
+== US-9g — bloquée (prérequis manquant)
+
+`Mains → tâches bakery` suppose que les **mécaniques de réparation/reopen**
+soient dans bakery. Elles ne le sont pas : la re-scope de US-9d-2 (audits + slots)
+et de US-9e (client) n'a pas extrait le lot T2b du cadrage
+(`VariantDefectRepairer`, `VariantFrontMatterRepairer`, `HeaderChromeRepair`,
+`PlantumlLabelJoiner`, `PlantumlProseFragmentExtractor`, `CorruptedTranslation*`,
+`DiagramFrenchResidue`). US **9d-3** est donc ouverte dans le BACKLOG ; US-9g
+(tâches + `DeploymentContract` mince) la suit.

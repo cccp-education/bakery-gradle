@@ -300,3 +300,11 @@
 * Releases `0.0.67` + `0.0.68` (catalogues `0.0.204`/`0.0.205`, Central + Portal).
 * Reste : US-9f (SEO/search/langswitch + plantuml), US-9g (tâches de modèle).
 * Rapport `.agents/sessions/309-us9d2-us9e-audits-client.adoc`.
+
+== Session 310 — 2026-12-14 — SEO/search/langswitch (US-9f)
+
+* `bakery.seo` (hreflang block + tree), `bakery.search` (wiring, scope, tree),
+  `bakery.langswitch.LangSwitchReachability` ; site −300 l., `check` VERT.
+* Release `0.0.70` (catalogue `0.0.208`, Central + Portal), CI `49190860407`.
+* US-9g bloquée : prérequis US-9d-3 (repairs/reopen non extraits).
+* Rapport `.agents/sessions/310-seo-search-langswitch-us9f.adoc`.

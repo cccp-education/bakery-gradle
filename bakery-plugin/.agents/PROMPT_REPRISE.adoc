@@ -1,22 +1,36 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin
-:session: 310
-:date: 2026-12-13
-:etat: ✅ S-309 clôturée — audits bakés (US-9d-2) + `i18n.client` (US-9e) ; `0.0.67`→`0.0.69` publiées (Central + Portal), catalogues MEMPHIS `0.0.204`→`0.0.206` ; CI verte `49158558837`.
-:epic_actif: CHE-SITE-MODELS (US-9a→9e livrées, pilotage cheroliv.com).
-:epic_suivant: US-9f SEO/search/langswitch + plantuml ; US-9g tâches de modèle.
+:session: 311
+:date: 2026-12-14
+:etat: ✅ S-310 clôturée — SEO/search/langswitch (US-9f) ; `bakery-plugin 0.0.70` (catalogue MEMPHIS `0.0.208`), CI verte `49190860407`.
+:epic_actif: CHE-SITE-MODELS (US-9a→9f livrées, pilotage cheroliv.com).
+:epic_suivant: US-9d-3 (repairs/reopen T2b) puis US-9g (Mains → tâches + `DeploymentContract` mince).
 
-== Ordre du jour — prochaine session agentique (S-310)
+== Ordre du jour — prochaine session agentique (S-311)
 
-1. **CHE-SITE-MODELS US-9f** piloté par cheroliv.com : Hreflang
-   (`bakery.seo.HreflangTreeApplier`), search Pagefind (`bakery.search` :
-   wiring + scope), `LangSwitchOfferedLanguages` (reachability), et
-   `DiagramFrenchResidue` → `plantuml.boundary.SourceLanguageResidue`.
+1. **US-9d-3** (découverte S-310) : extraire le lot **repairs/reopen** du cadrage
+   (`VariantDefectRepairer`, `VariantFrontMatterRepairer`, `HeaderChromeRepair`,
+   `PlantumlLabelJoiner`, `PlantumlProseFragmentExtractor`,
+   `CorruptedTranslation{Detector,Scanner,Purger}`, `DiagramFrenchResidue`) vers
+   `bakery.i18n.repair`/`plantuml`, en conservant la politique de sélection côté
+   site (données).
 2. **US-9g** ensuite : CLI `*Main` → tâches bakery (ou wrappers 10 l.), scaffold
-   `generateSite`, `DeploymentContract` mince (~200 l.).
+   `generateSite`, `DeploymentContract` mince (~200-250 l.).
 3. **Maintenance** : dette `FixtureAlignmentAuditorTest` (chemin `cccp.education`
    erroné ; fixture `cheroliv-com` à resynchroniser, procédure S-222 + golden
    master).
 4. Ne pas relancer de traduction depuis bakery (pilotée par le site).
+
+== Session 310 (CLÔTURÉE)
+
+* **US-9f** : `bakery.seo.HreflangBlockInjector` + `HreflangTreeApplier` ;
+  `bakery.search.SearchWiring` + `PagefindScope` + `SearchTreeApplier` ;
+  `bakery.langswitch.LangSwitchReachability` ; tests (17 + 4).
+* Site cheroliv : SEO/search/reachability délégués, **7 606 → 7 306 l.**,
+  `check` VERT ; pin `0.0.70` (catalogue `0.0.208`).
+* **Écart assumé** : `DiagramFrenchResidue` reste la politique de sélection de
+  reopen (le port plantuml possède la règle de résidu) — à trancher en EPIC dédié.
+* **US-9g bloquée** : prérequis US-9d-3 (repairs/reopen non extraits).
+* Rapport `.agents/sessions/310-seo-search-langswitch-us9f.adoc`.
 
 == Session 309 (CLÔTURÉE)
 
