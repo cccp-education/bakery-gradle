@@ -308,3 +308,13 @@
 * Release `0.0.70` (catalogue `0.0.208`, Central + Portal), CI `49190860407`.
 * US-9g bloquée : prérequis US-9d-3 (repairs/reopen non extraits).
 * Rapport `.agents/sessions/310-seo-search-langswitch-us9f.adoc`.
+
+== Session 311 — 2026-12-14 — cadrage BKY-SITE-STRUCTURES
+
+* Modes de structure data-free : `personal-brand` (cheroliv.com), `pos`
+  (talaria.school), `software-lib` (cccp.education racine + magic-stick
+  sous-site `/magic-stick/`) + `basic`/`blog`.
+* `site.structure.yml` (mode) vs `site.model.yml` (instance placeholders) ;
+  tâches `captureSiteStructure`/`verifySiteStructure`/`generateSite -Pstructure` ;
+  garde `SiteStructurePrivacyGuard` ; 9 US ~45 pts.
+* Aucun code, aucun test, aucune release. Cadrage `.agents/CADRAGE_EPIC_BKY_SITE_STRUCTURES.adoc`.

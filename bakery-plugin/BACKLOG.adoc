@@ -20,6 +20,38 @@
   mince.
 * Rapport `.agents/sessions/310-seo-search-langswitch-us9f.adoc`.
 
+== 🟡 EPIC BKY-SITE-STRUCTURES — Modes de structure de site data-free (CADRÉ S-311)
+
+_Cadrage_ : `.agents/CADRAGE_EPIC_BKY_SITE_STRUCTURES.adoc` (S-311, gouvernance
+pure). Objectif : bakery porte un **portefeuille de modes de structure** JBake
+(`basic`, `blog`, `personal-brand`, `pos`, `software-lib`) ; chaque mode est une
+structure **data-free** (templates paramétrés + démo lorem + `site.model.yml` à
+placeholders), jamais les données privées d'un site. Une tâche garante
+(`verifySiteStructure`) valide l'instance ; `captureSiteStructure` dérive le
+modèle sans contenu ; `generateSite -Pstructure=…` régénère sans LLM.
+
+_Décisions pilote_ : cheroliv.com = `personal-brand` ; talaria.school = `pos` ;
+cccp.education = `software-lib` ; **magic-stick = sous-site `/magic-stick/` de
+`software-lib`** (instance, pas un mode).
+
+_Prérequis_ : CHE-SITE-MODELS US-9d-3 (repairs/reopen) puis US-9g (Mains →
+tâches + `DeploymentContract` mince).
+
+[cols="1,4,1,1", options="header"]
+|===
+| US | Livrable | Dépend de | Statut
+
+| SS-0 | Cadrage + noms des modes | — | ✅ S-311
+| SS-1 | Domaine `bakery.site.structure` (mode, modèle YAML, validator) | SS-0 | 🟡 À FAIRE
+| SS-2 | Ressource `site-personal-brand` + `SiteStructurePrivacyGuard` | SS-1 | 🟡 À FAIRE
+| SS-3 | Ressource `site-pos` (talaria) | SS-1 | 🟡 À FAIRE
+| SS-4 | `captureSiteStructure` (lecture seule, data-free) | SS-1/2 | 🟡 À FAIRE
+| SS-5 | `verifySiteStructure` (garde `check`) + fixture bake | SS-2 | 🟡 À FAIRE
+| SS-6 | `generateSite -Pstructure=…` déterministe + TestKit | SS-2/3 | 🟡 À FAIRE
+| SS-7 | Bascule cheroliv.com (US-9d-3→9g→adoption→retrait build) | SS-2/5 + US-9g | 🟡 À FAIRE
+| SS-8 | talaria `pos` + cccp `software-lib` + magic-stick sous-site `/magic-stick/` (2ᵉ/3ᵉ consommateurs) | SS-3/5 | 🟡 À FAIRE
+|===
+
 == ✅ S-309 — Audits bakés + client i18n (2026-12-13)
 
 * **CHE-SITE-MODELS US-9d-2** : `bakery.i18n.audit` (`ArtifactIntegrity*`,

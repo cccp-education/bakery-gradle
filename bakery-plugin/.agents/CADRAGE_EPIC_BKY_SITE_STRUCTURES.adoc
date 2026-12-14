@@ -1,0 +1,259 @@
+= Cadrage — EPIC `BKY-SITE-STRUCTURES` : modes de structure de site et modèle data-free
+:date: 2026-12-14
+:statut: CADRÉ (aucun code modifié) — S-311
+:propriétaire: bakery (N2)
+:consommateurs: cheroliv.com (`personal-brand`), talaria.school (`pos`), cccp.education (`software-lib`, racine), magic-stick (`software-lib`, **sous-site `/magic-stick/`**)
+:prérequis: `CHE-SITE-MODELS` US-9d-3 (repairs/reopen) + US-9g (Mains → tâches, `DeploymentContract` mince)
+
+== 1. Mission
+
+Extraire la **structure de projet JBake** de cheroliv.com (et de talaria.school)
+vers bakery, sous forme de **modes de structure réutilisables** (`personal-brand`,
+`pos`, `basic`, `blog`). Un mode préserve les **fonctionnalités** (templates,
+rôles, slots de chrome, forme i18n, gardes) mais **jamais les données** qui
+personnalisent un site privé (prose, identité, URLs, secrets).
+
+Le site instancié décrit son **modèle data-free** (`site.model.yml`, versionné,
+sans prose ni secret) ; ses valeurs d'instance (hôte, marque, credentials,
+providers) restent dans `site.yml` **gitignoré**. Une tâche bakery garantit le
+mode (`verifySiteStructure`) et peut régénérer la structure
+(`generateSite -Pstructure=…`).
+
+But final : cheroliv.com redevient un **site de données** (`site.yml` +
+`jbake/` + `maquette/` + `site.model.yml`) déployé par runner/bakery, **sans
+build script Gradle ni code Kotlin**, comme cccp.education.
+
+== 2. Constats mesurés (2026-12-14)
+
+[cols="2,1,3", options="header"]
+|===
+| Constat | Mesure | Conséquence
+
+| cheroliv.com porte encore du code | 107 fichiers Kotlin / **7 306 l.** (`i18n` 74 fichiers/5 021 l. ; `deploy` 33/2 285 l.), **19 `*Main`**, 22 tâches `JavaExec`, `build.gradle.kts` 28 Ko | le site n'est pas data-only ; ses tâches sont l'orchestration
+| Templates + structure | 20 `.thyme`, 23 répertoires `jbake/i18n/{lang}`, `content/`, `assets/`, `maquette/` | la structure est réelle et stable ; elle n'est pas encore un mode bakery
+| Extraction déjà faite | `CHE-SITE-MODELS` US-9a→9f (variantes, chrome, audits, client i18n, SEO/search/langswitch) ; 8 347 → 7 306 l. | le socle générique existe ; le reste est borné (US-9d-3, US-9g)
+| `bakery` a un modèle i18n | `bakery.i18n.model.SiteModel` (`I18nMode`, layout, langues, dictionnaires) | **ne pas dupliquer** ; l'étendre d'un modèle *structure*
+| `bakery` a un tree | `bakery.tree.SiteNode` (Site→Section→Article), `SiteTreeYaml`, `TemplateTreeAudit` | briques réutilisables pour le modèle de structure
+| `bakery` a un scaffold | `SiteType` (`blog`/`basic`), `generateSite`, `generateSiteFromIntention` (LLM) | il manque les modes locaux **déterministes** (`personal-brand`, `pos`)
+| cccp.education | `site.yml` (gitignoré) + `jbake/` + `.ci-mirror/`, **aucun build Gradle**, publié par runner/bakery | **preuve cible** d'un site data-only
+| talaria.school | `jbake/` + `maquette/` + `src/` Kotlin + build Gradle ; mode i18n `client` (22 langues) | 2ᵉ consommateur réel du mode `pos`
+| JBake | structure canonique `assets/`, `content/`, `templates/`, `jbake.properties` ; dossiers personnalisables (`asset.folder`, `content.folder`, `template.folder`) | la structure est un **contrat de fichiers**, pas un framework
+|===
+
+== 3. Décisions
+
+* **D1 — Catalogue de modes.** `basic`, `blog` (existants) ; **`personal-brand`**
+  (cheroliv.com) ; **`pos`** (talaria.school, vitrine commerciale / encaissement) ;
+  **`software-lib`** (cccp.education, vitrine de bibliothèque logicielle OSS ;
+  magic-stick en est un **sous-site** `/magic-stick/`). Le
+  nom de mode est un **slug stable** (kebab-case), jamais un chemin.
+* **D2 — Un mode est une structure data-free.** Un mode = ressources versionnées
+  dans bakery (`src/main/resources/site-<mode>/`) : `jbake.properties`,
+  `content/` de démonstration, `templates/` **paramétrés**, `assets/` squelette,
+  `i18n/<source>/` (une langue de référence, pas les traductions), `maquette/`
+  optionnelle, `site.model.yml` **à placeholders**. Aucune prose, aucune identité,
+  aucun secret, aucun lien personnel.
+* **D3 — Deux artefacts distincts.**
+  **`site.structure.yml`** (livré par bakery) = contrat du mode (dossiers,
+  templates requis, fragments, sections, slots, capabilities, gardes).
+  **`site.model.yml`** (versionné chez le site) = instanciation **data-free** :
+  mode + sections + langues + slots, **placeholders `{{…}}`** pour l'identité.
+  `site.yml` (gitignoré) = valeurs d'instance et secrets (hôte, marque, repo,
+  token, providers).
+* **D4 — Aucune donnée privée dans le modèle versionné.** Le modèle ne contient
+  ni prose, ni article, ni adresse, ni token, ni chemin absolu personnel. Les
+  textes vivent dans `content/` et les catalogues i18n ; l'identité vient de
+  `site.yml` à l'exécution.
+* **D5 — Tâches bakery (contrat).**
+  `captureSiteStructure` (lecture seule : dérive un `site.model.yml` d'un site
+  existant, sans contenu) ;
+  `verifySiteStructure` (garde : modèle ↔ arbre ↔ mode, échec actionnable) ;
+  `generateSite -Pstructure=<mode>` (scaffold **déterministe**, sans LLM) ;
+  `generateSiteFromIntention` reste l'option IA.
+* **D6 — Firewall anti-fuite.** `SiteStructurePrivacyGuard` (objet pur) refuse
+  dans un modèle/fixture : tokens (`gho_`, `ghp_`, `AIza`, `sk-`), e-mails,
+  domaines personnels, chemins `/home/...`, prose au-delà d'un seuil, marqueurs
+  de contenu réels. Exécuté sur les fixtures bakery en CI.
+* **D7 — Fixture de parité.** bakery teste `personal-brand` avec **les mêmes
+  contraintes** que cheroliv.com (20 templates/rôles, i18n `baked` multi-langues,
+  sections home/blog/about/contact, slots de chrome, gardes) mais des contenus
+  lorem et un hôte factice. Le bake de la fixture est la preuve.
+* **D8 — Migration ordonnée.** US-9d-3 → US-9g → `BKY-SITE-STRUCTURES` US-0→6.
+  Le build cheroliv n'est retiré qu'après parité d'apparence (golden HTML) et
+  `check` vert ; le code restant migre vers bakery (ou plantuml/document) avant
+  suppression.
+* **D9 — Canal de publication final.** cheroliv.com et talaria.school passent à
+  `site.yml` + `jbake/` + `.ci-mirror/` (pattern cccp), publiés par runner ;
+  `site.yml` reste gitignoré, `site.model.yml` est versionné.
+* **D10 — Un sous-site est une instance, pas un mode.** magic-stick est un
+  **sous-site** de `software-lib` : il hérite des templates/fragments/guards du
+  mode, monte son arbre sous `mount` (`/magic-stick/`), et possède son propre
+  `content/`, ses assets et sa locale éventuelle. Le modèle porte un bloc
+  `subsite: {id, mount, parent}` ; `verifySiteStructure` refuse une collision de
+  chemins, un mount hors du parent, ou une duplication de templates. Aucun
+  nouveau mode n'est créé pour un sous-site.
+
+== 4. Catalogue des modes (portefeuille bakery)
+
+[cols="1,2,3,3", options="header"]
+|===
+| Mode | Site de référence | Structure (fonctionnalités) | Spécificités
+
+| `basic` | site-basic (existant) | `index`, `about`, `contact`, `page` | monolingue ; 0 JS métier
+| `blog` | site (existant) | `blog`, `post`, `archive`, `tags`, `feed`, `sitemap` | blog + pages ; i18n `none` ou `client`
+| `personal-brand` | cheroliv.com | `index` + sections (`hero`, `about`, `services`, `expertise`, `portfolio`, `formations`, `blog`, `contact`), `header`/`menu`/`footer`, blog, feed, sitemap, `i18n/{lang}/` **baked**, `maquette/` | 22 langues, chrome par slots, hreflang, Pagefind, gardes d'artefact
+| `pos` | talaria.school | `catalog`, `offer`, `checkout`, `payment-return`, `legal`, `contact`, `page` ; i18n **client** (`maquette/js/i18n*.js`) | catalogue + panier/encaissement (Stripe/Orange Money), 22 langues, JS Firebase
+| `software-lib` | cccp.education (racine) + magic-stick (**sous-site** `/magic-stick/`) | `index`, `modules` (`plugins`), `module-detail`, `docs`, `releases`, `about`, `blog`, `page` ; sous-site = mêmes templates/guards, contenu et assets préfixés par le mount | vitrine de bibliothèque OSS : modules/plugins, démarrage, API, versions ; i18n `none`/`client` ; publiée par runner, zéro JS métier
+|===
+
+_Le mode `personal-brand` est une **généralisation** : un site personnel
+(branding + expertise + blog), pas « le site de cheroliv »._
+
+== 5. Structure d'un mode (arborescence)
+
+[source,text]
+----
+site-<mode>/
+├── jbake.properties              # defaults du mode (folders, templates, render.*)
+├── site.model.yml               # contrat data-free à placeholders
+├── content/                     # contenu de DÉMONSTRATION (lorem, 3-5 pages)
+├── templates/                   # templates paramétrés ({{site.name}}, clés i18n)
+│   ├── index.thyme
+│   ├── page.thyme
+│   ├── header.thyme
+│   ├── menu.thyme
+│   ├── footer.thyme
+│   └── … fragments du mode
+├── assets/                      # css/js/img/fonts squelettes (licences conservées)
+├── i18n/<source>/               # UNE langue de référence (squelette)
+└── maquette/                    # (personal-brand, pos) source JS de dev
+----
+
+Invariants : aucun fichier de `content/` ne contient de prose réelle ; aucun
+template ne contient de marque en dur ; les assets sont neutres ou sous licence.
+
+== 6. Modèle data-free — `site.model.yml`
+
+[source,yaml]
+----
+schemaVersion: 1
+mode: personal-brand
+subsite:                 # optionnel — magic-stick sur software-lib
+  id: "{{subsite.id}}"
+  mount: "{{subsite.mount}}"   # ex. magic-stick ; chemin public /magic-stick/
+  parent: "{{subsite.parent}}" # hôte software-lib
+identity:                # valeurs injectées depuis site.yml à l'exécution
+  name: "{{site.name}}"
+  host: "{{site.host}}"
+  defaultLocale: "{{site.language}}"
+i18n:
+  mode: baked            # baked | client | none
+  source: "{{i18n.source}}"
+  languages: "{{i18n.languages}}"   # liste fournie par site.yml
+structure:
+  bakeRoot: jbake
+  content: content
+  templates: templates
+  assets: assets
+  i18n: i18n
+  maquette: maquette
+sections:
+  - {id: home,    path: "",      type: page,  template: index,   content: index.adoc}
+  - {id: blog,    path: blog,    type: index, template: blog}
+  - {id: about,   path: about,   type: page,  template: page,    content: about.adoc}
+  - {id: contact, path: "",      type: page,  template: contact}
+templates:
+  required: [index, page, post, blog, header, menu, footer, contact]
+  fragments: [hero_section, about_section, services_section, expertise_section, portfolio_section, formations_section, blog_section]
+chrome:
+  slots:
+    header: {keys: [nav.blog, nav.contact]}
+    footer: {keys: [footer.legal, footer.contact]}
+guards:
+  artifactIntegrity: true
+  languageCoverage: true
+  referenceLanguage: true
+  draftExclusion: true
+  langSwitchReachability: true
+----
+
+`pos` remplace `sections`/`templates` par le catalogue commercial
+(`catalog`, `offer`, `checkout`, `payment-return`, `legal`) et `i18n.mode:
+client` ; `basic`/`blog` sont les sous-ensembles existants.
+
+== 7. Contrat des tâches
+
+[cols="2,3,3", options="header"]
+|===
+| Tâche | Entrées | Verdict / sortie
+
+| `captureSiteStructure` | racine du site, mode cible | `site.model.yml` **sans contenu** (sections, templates, langues, slots) ; jamais de prose ; échec si le site ne correspond à aucun mode
+| `verifySiteStructure` | `site.model.yml` + racine | `OK`/findings : mode inconnu, template requis manquant, section sans contenu, layout i18n incohérent, donnée interdite, slot non déclaré
+| `generateSite -Pstructure=personal-brand` | mode, nom, chemin | arborescence complète data-free (déterministe, sans LLM) + `site.model.yml`
+| `verifySiteStructureFixture` (test) | fixture bakery | bake de la fixture + comparaison structurelle (rôles, sections, slots), pas de prose
+|===
+
+`verifySiteStructure` est **le garant** du mode : il est câblé à
+`verifyConfigurationMapping` (et donc `check`).
+
+== 8. US et séquencement
+
+[cols="1,4,2,1", options="header"]
+|===
+| US | Livrable | Dépend de | Pts
+
+| SS-0 | Cadrage (ce document) + noms `personal-brand`/`pos`/`software-lib` | — | 1 ✅
+| SS-1 | Domaine pur `bakery.site.structure` : `SiteStructureMode`, `SiteStructureModel` (parse/serialize YAML), `SiteStructureValidator` | SS-0 | 5
+| SS-2 | Ressource `site-personal-brand` (templates paramétrés + démo lorem + `site.model.yml`) + `SiteStructurePrivacyGuard` | SS-1 | 8
+| SS-3 | Ressource `site-pos` (talaria) + `i18n.mode: client` | SS-1 | 5
+| SS-4 | `captureSiteStructure` (lecture seule, data-free) | SS-1/2 | 3
+| SS-5 | `verifySiteStructure` câblé `check`/`verifyConfigurationMapping` + fixture bake | SS-2 | 5
+| SS-6 | `generateSite -Pstructure=…` déterministe + TestKit | SS-2/3 | 5
+| SS-7 | Migration cheroliv.com : US-9d-3 → US-9g → adoption `personal-brand` → **retrait du build/code** | SS-2/5 + US-9g | 8
+| SS-8 | talaria.school adoption `pos` + cccp.education `software-lib` + **magic-stick sous-site `/magic-stick/`** (2ᵉ/3ᵉ consommateurs) | SS-3/5 | 5
+|===
+
+_Total ~45 pts, 4-6 sessions. `SS-7` est la session de bascule (site data-only,
+publication runner), pas une réécriture._
+
+== 9. Séquence de migration
+
+. **Prérequis bakery** : US-9d-3 (repairs/reopen) puis US-9g (Mains → tâches +
+   `DeploymentContract` mince). Le site reste fonctionnel à chaque étape.
+. **SS-1→SS-3** : modèle + modes, **sans toucher** cheroliv/talaria.
+. **SS-4/SS-5** : capture du modèle cheroliv (data-free), garde de parité.
+. **SS-6** : `generateSite` régénère la structure ; la fixture CI bake.
+. **SS-7** : cheroliv consomme `personal-brand`, retire les tâches migrées, puis
+   le build ; golden d'apparence (HTML) avant/après.
+. **SS-8** : talaria `pos`, cccp `software-lib`, magic-stick **sous-site**
+   `/magic-stick/` ; preuve multi-consommateurs et sous-site.
+
+== 10. Frontières et risques
+
+* **Ne pas dupliquer `SiteModel`** (i18n) : le modèle structure **référence**
+  `I18nMode`/`SiteLayout`, il ne les réimplémente pas.
+* **Ne pas copier la prose** : `captureSiteStructure` ne lit que des métadonnées
+  et des noms de fichiers ; tout test de fuite est bloquant.
+* **Templates paramétrés** : la dé-brandisation est le coût principal (chaque
+  littéral → `{{site.*}}` ou clé i18n). Un oubli est attrapé par la garde de
+  fuite + le golden lorem.
+* **Parité d'apparence** : `personal-brand` doit rendre les mêmes rôles/slots,
+  pas le même texte ; la comparaison est structurelle, pas pixel-perfect.
+* **talaria `pos`** : le mode ne porte **aucun** secret Stripe/Firebase ; les
+  clés restent dans `site.yml`/secrets CI.
+* **Pas de gradle chez le site final** : le mode et les tâches vivent dans
+  bakery ; le site n'a que `site.yml`, `site.model.yml`, `jbake/`, `maquette/`.
+
+== 11. Preuve d'acceptation
+
+* `bakery` : `verifySiteStructure` VERT sur la fixture `personal-brand` (20
+  templates, 4 sections, baked i18n), `SiteStructurePrivacyGuard` = 0 fuite ;
+  `generateSite -Pstructure=personal-brand` puis `bake` VERT (TestKit).
+* `cheroliv.com` : `captureSiteStructure` produit un `site.model.yml` sans
+  prose ; `verifySiteStructure` VERT ; golden HTML (rôles/slots) inchangé ;
+  `check` VERT ; build retiré.
+* `talaria.school` : `verifySiteStructure` VERT sur `pos` (mode client),
+  i18n/tests existants inchangés.
+* `magic-stick` : `verifySiteStructure` VERT comme **sous-site** de
+  `software-lib` (mount `/magic-stick/`, zéro collision, templates partagés),
+  pages préfixées et bake VERT ; cccp.education reste la racine.

@@ -1,0 +1,65 @@
+= Session 311 — Cadrage `BKY-SITE-STRUCTURES` : modes `personal-brand`, `pos`, `software-lib`
+:date: 2026-12-14
+:borough: bakery (N2) — cadrage transverse (cheroliv.com, talaria.school, cccp.education)
+:score: 9/10
+
+== Mission
+
+Répondre à la demande pilote : organiser la migration du code de
+`office/sites/cheroliv.com/src` vers bakery (ou les plugins adéquats) en
+« emprisonnant » la maquette et le templating JBake dans une **structure de
+projet** réutilisable, qui préserve les fonctionnalités mais **pas les données**
+personnalisant cheroliv.com. Le but : bakery teste une régénération aux mêmes
+contraintes sans fuite de données privées, via un YAML/JSON **data-free** et une
+tâche garante d'un **mode de structure**. À terme cheroliv.com redevient un site
+data-only, sans build Gradle, comme cccp.education.
+
+Décisions de nommage du pilote : mode cheroliv.com = **`personal-brand`**,
+mode talaria.school = **`pos`**, mode cccp.education = **`software-lib`**,
+magic-stick = **sous-site `/magic-stick/`** de `software-lib` (instance, pas un
+mode — D10).
+
+== Livré
+
+* `.agents/CADRAGE_EPIC_BKY_SITE_STRUCTURES.adoc` — cadrage complet :
+  * constats mesurés (cheroliv.com : 107 fichiers Kotlin / 7 306 l., 19 `*Main`,
+    20 templates, 23 arbres i18n ; extraction US-9a→9f ; US-9d-3/9g restants ;
+    cccp.education = preuve data-only ; talaria = 2ᵉ consommateur ; structure
+    JBake canonique) ;
+  * catalogue de modes : `basic`, `blog`, **`personal-brand`**, **`pos`**,
+    **`software-lib`** ;
+  * deux artefacts : `site.structure.yml` (contrat du mode, livré par bakery) et
+    `site.model.yml` (instance **data-free** versionnée, placeholders `{{…}}`) ;
+    les valeurs/secrets restent dans `site.yml` gitignoré ;
+  * contrats de tâches : `captureSiteStructure` (lecture seule), `verifySiteStructure`
+    (garde câblée `check`), `generateSite -Pstructure=…` (déterministe, sans LLM) ;
+  * `SiteStructurePrivacyGuard` (tokens, e-mails, domaines, chemins absolus,
+    prose) contre les fuites ;
+  * 9 US (SS-0→SS-8, ~45 pts, 4-6 sessions) et séquence de migration
+    US-9d-3 → US-9g → SS-1→SS-6 → bascule cheroliv (SS-7) → talaria/cccp/magic-stick (SS-8) ;
+  * preuve d'acceptation : fixture `personal-brand` (mêmes rôles/slots,
+    contenu lorem), `generateSite` + `bake` TestKit, golden structurel cheroliv.
+
+== Constats clés
+
+* `bakery.i18n.model.SiteModel` existe déjà (mode i18n, layout) — le modèle
+  structure l'étend, **sans le dupliquer**.
+* `bakery.tree.SiteNode`/`SiteTreeYaml`/`TemplateTreeAudit` sont les briques du
+  modèle (sections, templates, audit).
+* `SiteType` (`blog`/`basic`) + `generateSite` existent ; il manque les modes
+  locaux déterministes (`personal-brand`, `pos`, `software-lib`).
+* cccp.education (site.yml gitignoré + `jbake/` + `.ci-mirror/`, zéro Gradle)
+  est la **cible** ; talaria.school est le 2ᵉ consommateur (`client` i18n).
+
+== Non fait (assumé)
+
+* Aucun code, aucun test, aucune release (cadrage pur, pattern S-057/S-063).
+* Aucun fichier `site.yml` (gitignoré) lu ni modifié.
+* US-9d-3 (repairs/reopen) et US-9g restent les **prérequis** de la bascule
+  cheroliv.
+
+== Suite
+
+* S-312 : US-9d-3 (prérequis) puis `BKY-SITE-STRUCTURES` SS-1 (domaine pur
+  `SiteStructureMode`/`SiteStructureModel`/validator).
+* Cadrage : `.agents/CADRAGE_EPIC_BKY_SITE_STRUCTURES.adoc`.

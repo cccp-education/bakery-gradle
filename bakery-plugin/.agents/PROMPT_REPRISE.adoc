@@ -1,11 +1,26 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin
-:session: 311
+:session: 312
 :date: 2026-12-14
-:etat: ✅ S-310 clôturée — SEO/search/langswitch (US-9f) ; `bakery-plugin 0.0.70` (catalogue MEMPHIS `0.0.208`), CI verte `49190860407`.
-:epic_actif: CHE-SITE-MODELS (US-9a→9f livrées, pilotage cheroliv.com).
-:epic_suivant: US-9d-3 (repairs/reopen T2b) puis US-9g (Mains → tâches + `DeploymentContract` mince).
+:etat: ✅ S-311 clôturée — cadrage `BKY-SITE-STRUCTURES` (modes `personal-brand`, `pos`, `software-lib` ; magic-stick = sous-site `software-lib`).
+:epic_actif: CHE-SITE-MODELS (US-9a→9f livrées) + `BKY-SITE-STRUCTURES` (cadré S-311).
+:epic_suivant: US-9d-3 (repairs/reopen T2b) puis US-9g ; ensuite `BKY-SITE-STRUCTURES` SS-1.
 
-== Ordre du jour — prochaine session agentique (S-311)
+== Session 311 (CLÔTURÉE) — cadrage `BKY-SITE-STRUCTURES`
+
+* Demande pilote : emprisonner maquette + templating JBake dans une **structure
+  de projet** réutilisable, préserver les fonctionnalités sans les données
+  privées ; modèle YAML data-free + tâche garante d'un mode.
+* Noms actés : cheroliv.com = **`personal-brand`**, talaria.school = **`pos`**,
+  cccp.education = **`software-lib`** ; **magic-stick = sous-site `/magic-stick/`
+  de `software-lib`** (instance, pas un mode) (+ `basic`, `blog` existants).
+* Cadrage `.agents/CADRAGE_EPIC_BKY_SITE_STRUCTURES.adoc` : 2 artefacts
+  (`site.structure.yml` mode / `site.model.yml` instance data-free + placeholders),
+  tâches `captureSiteStructure`/`verifySiteStructure`/`generateSite -Pstructure`,
+  `SiteStructurePrivacyGuard`, 9 US ~45 pts, migration US-9d-3→US-9g→SS-1→SS-6→
+  bascule cheroliv→talaria/cccp.
+* Aucun code, aucun test, aucune release.
+
+== Ordre du jour — prochaine session agentique (S-312)
 
 1. **US-9d-3** (découverte S-310) : extraire le lot **repairs/reopen** du cadrage
    (`VariantDefectRepairer`, `VariantFrontMatterRepairer`, `HeaderChromeRepair`,
