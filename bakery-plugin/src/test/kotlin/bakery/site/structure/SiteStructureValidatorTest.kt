@@ -94,7 +94,7 @@ class SiteStructureValidatorTest {
 
     @Test
     fun `rejects unsafe and duplicated directories`() {
-        val structure = StructureDirectories(content = "/etc", templates = "content")
+        val structure = StructureDirectories(content = "/etc", assets = "/etc")
         val model = validModel(structure = structure, i18n = I18nSpec(I18nMode.AUTO, "en"))
 
         assertThat(findings(model))
