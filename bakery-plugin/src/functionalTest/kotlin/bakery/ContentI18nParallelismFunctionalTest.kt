@@ -106,6 +106,14 @@ class ContentI18nParallelismFunctionalTest {
     }
 
     private fun createSite() {
+        // FLAKY-6 — the full-pool build loads the bakery plugin under a reused
+        // TestKit daemon; the Gradle default (384 MiB metaspace) is exhausted
+        // intermittently. Give the test daemon explicit headroom.
+        projectDir.resolve("gradle.properties").writeText(
+            """
+            org.gradle.jvmargs=-Xmx1g -XX:MaxMetaspaceSize=1g
+            """.trimIndent(),
+        )
         projectDir.resolve("settings.gradle.kts").writeText(
             """
             pluginManagement { repositories { gradlePluginPortal(); mavenLocal() } }
