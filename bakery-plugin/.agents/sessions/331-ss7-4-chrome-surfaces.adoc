@@ -1,0 +1,35 @@
+= Session 331 — SS-7-4 : passe `chromeSurfaces` (chrome×6) + release `0.0.81`
+:session: 331
+:date: 2026-12-15
+:statut: TERMINÉ
+:epic: `CHE-SITE-DATA-ONLY` SS-7-4 (côté bakery)
+
+== Livré
+
+* **`AppearanceSpec.chromeSurfaces: List<ChromeSurfaceSpec>`** (additif, défaut
+  vide) + `ChromeSurfaceSpec(name, templates, slots, labels, includeReference=true,
+  skipWhenTemplateMissing=false)`.
+* **`AppearanceApplier`** : 7e passe `CHROME_SURFACES` — par surface, lit la table
+  de slots TSV (`ChromeSlotCatalog.parse`), le catalogue de labels
+  (`LabelCatalogReader.read(File)`), et applique `ChromeRewrite` via
+  `ChromeTreeApplier` (politiques `includeReference`/`skipWhenTemplateMissing`
+  reproduites). Les 6 surfaces chrome + les 3 sections home = une déclaration.
+* Tests : `ChromeSurfacesAppearanceTest` (localise la variante, référence
+  byte-identique, idempotent, variante absente sautée) ; `AppearanceApplierTest`
+  inchangé (spec sans chromeSurfaces = 6 passes).
+* Compiles 3 source sets + `ktlintCheck` VERTS ; **CI `Test` verte** `49533751490`
+  (commit `a37502ca`).
+
+== Release `0.0.81` (canal dual)
+
+* DAG : MEMPHIS catalogue/BOM `0.0.227` (bakery `0.0.81`, bundle `569120bf`,
+  propagation repo1 200) → bakery re-pin `v0.0.227` + toml `0.0.81` → **Central**
+  bundle `4188a345` + **Portal** `publishPlugins`, tag `v0.0.81`, propagation 200.
+* Adoption cheroliv S-131 : 8 surfaces, **parité byte-identique**
+  (`chromeSurfaces` = 0 changed/264, zéro diff `jbake`), `check` site VERT.
+* Note CI : le `Test` du commit de release a subi un flake `429` (résolution
+  `workspace-catalog:0.0.227`), artefact servi 200, rerun (S-415 pattern).
+
+== Reste
+
+* seo (sitemap/robots) ; retrait complet des appliers (SS-7-8) ; SS-7-5→8 ; SS-8c.

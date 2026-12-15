@@ -1,9 +1,19 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin
-:session: 331
+:session: 332
 :date: 2026-12-15
-:etat: ✅ S-330 — release `0.0.80` (SS-7-4) Central + Portal, tag `v0.0.80` ; adoption cheroliv prouvée (parité byte-identique).
+:etat: ✅ S-331 — release `0.0.81` (passe `chromeSurfaces`, chrome×6) Central + Portal, tag `v0.0.81` ; adoption cheroliv parité byte-identique.
 :epic_actif: `BKY-SITE-STRUCTURES` — SS-7 (cheroliv data-only) / SS-8c (talaria build).
-:epic_suivant: chrome×6 + seo (sitemap/robots) + retrait des 5 appliers cheroliv ; SS-7-5→SS-7-8 ; SS-8c talaria ; maintenance.
+:epic_suivant: seo (sitemap/robots) + retrait complet des appliers cheroliv (SS-7-8) ; SS-7-5→SS-7-8 ; SS-8c talaria ; maintenance.
+
+== Session 331 (CLÔTURÉE) — chromeSurfaces + release 0.0.81
+
+* `AppearanceSpec.chromeSurfaces: List<ChromeSurfaceSpec>` (templates + slots TSV +
+  labels TSV, `includeReference`/`skipWhenTemplateMissing`) + 7ᵉ passe
+  `AppearanceApplier.chromeSurfaces` (via `ChromeRewrite`+`ChromeTreeApplier`) ;
+  `ChromeSurfacesAppearanceTest` ; CI `Test` verte `49533751490`.
+* DAG MEMPHIS catalogue/BOM `0.0.227` (bakery `0.0.81`) → Central `4188a345` +
+  Portal, tag `v0.0.81`, propagation 200. Adoption cheroliv S-131 : 8 surfaces,
+  `chromeSurfaces` = 0 changed/264 (parité byte-identique).
 
 == État vérifié (ne pas refaire)
 
