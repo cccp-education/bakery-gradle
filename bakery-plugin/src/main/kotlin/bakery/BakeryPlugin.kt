@@ -45,6 +45,7 @@ import bakery.image.ImagesConfigResolver
 import bakery.netlify.NetlifyConfigResolver
 import bakery.netlify.NetlifyTaskRegistrar.registerNetlifyTasks
 import bakery.pivot.PivotTaskRegistrar.registerGeneratePivotYamlTask
+import bakery.site.golden.BakedStructureTaskRegistrar.registerBakedStructureTasks
 import bakery.site.structure.SiteStructureTaskRegistrar.registerSiteStructureTasks
 import com.fasterxml.jackson.module.kotlin.readValue
 import org.gradle.api.Plugin
@@ -75,6 +76,7 @@ class BakeryPlugin : Plugin<Project> {
         // disponible dans tous les modes (scaffold + full pipeline).
         project.registerGeneratePivotYamlTask()
         project.registerSiteStructureTasks()
+        project.registerBakedStructureTasks()
         project.registerVariantMaintenanceTasks()
         project.registerVariantReopenTasks()
         project.registerVariantConvergenceReportTask()
