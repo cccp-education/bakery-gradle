@@ -3,7 +3,7 @@
 :date: 2026-12-14
 :etat: ✅ S-324 — US-9g partie 2 : tâches de réouverture + release `0.0.74` (Central + Portal) ; READMEs rafraîchis.
 :epic_actif: CHE-SITE-MODELS US-9g (partie 2) ; `BKY-SITE-STRUCTURES` SS-7/SS-8c.
-:epic_suivant: US-9g partie 2 (reopen/chrome/audits en tâches) + `DeploymentContract` mince, puis SS-7 cheroliv data-only ; SS-8c extraction du build talaria.
+:epic_suivant: US-9g partie 3 (audits → tâches + chrome appliers) + `DeploymentContract` mince, puis SS-7 cheroliv data-only ; SS-8c extraction du build talaria. Réouverture `0.0.74` adoptée par cheroliv (S-120).
 
 == Session 324 (CLÔTURÉE) — US-9g partie 2 : réouverture + `0.0.74`
 
