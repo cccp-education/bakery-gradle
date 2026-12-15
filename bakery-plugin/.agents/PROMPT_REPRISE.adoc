@@ -1,78 +1,68 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin
-:session: 330
+:session: 331
 :date: 2026-12-15
-:etat: ✅ S-329 clôturée — SS-7-4 socle du pipeline d'apparence (data-driven, 6 passes), CI verte, **non releasé** (bakery `0.0.79`).
+:etat: ✅ S-330 — release `0.0.80` (SS-7-4) Central + Portal, tag `v0.0.80` ; adoption cheroliv prouvée (parité byte-identique).
 :epic_actif: `BKY-SITE-STRUCTURES` — SS-7 (cheroliv data-only) / SS-8c (talaria build).
-:epic_suivant: release `0.0.80` (SS-7-4) puis adoption cheroliv ; SS-7-5→SS-7-8 ; SS-8c talaria ; maintenance.
+:epic_suivant: chrome×6 + seo (sitemap/robots) + retrait des 5 appliers cheroliv ; SS-7-5→SS-7-8 ; SS-8c talaria ; maintenance.
 
 == État vérifié (ne pas refaire)
 
-* **Versions publiées** : bakery **`0.0.79`** (tag `v0.0.79`, Central `0753bf86` +
-  Portal), document **`0.0.46`** (tag `v0.0.46`), plantuml **`0.0.23`** (tag
-  `v0.0.23`), conventions `0.0.29` (repo `0.0.31`). Catalogue MEMPHIS **`0.0.223`**
-  (video-kernel 0.11.2) ; `0.0.222` déclarait bakery `0.0.79`.
-* **SS-7 cheroliv data-only** : SS-7-1 ✅ S-126 (`site.model.yml` + verify),
-  SS-7-2 ✅ S-127 (golden `.agents/golden/baked-structure.txt`, 10 208 pages,
-  `captureBakedStructure`/`compareBakedSite`), SS-7-3 ✅ S-128 (labels → TSV,
-  zéro littéral Kotlin ; site 4 765 l. ; `check` LOCAL 7m38s), SS-7-4 socle ✅
-  S-329 (pipeline d'apparence bakery).
-* **SS-8** : SS-8a ✅ S-318 (`software-lib`), SS-8b ✅ S-320 (cccp + magic-stick
-  sous-site, verify runner + deploys), SS-8c partiel S-322 (talaria `pos` +
+* **Versions publiées** : bakery **`0.0.80`** (tag `v0.0.80`, Central `df442895` +
+  Portal, propagation repo1 200), document **`0.0.46`**, plantuml **`0.0.23`**,
+  conventions `0.0.29`. Catalogue MEMPHIS **`0.0.224`** (bakery 0.0.80, bundle
+  `80d63185`, propagation 200).
+* **SS-7 cheroliv** : SS-7-1 ✅ S-126, SS-7-2 ✅ S-127 (golden 10 208), SS-7-3 ✅
+  S-128 (labels → TSV), **SS-7-4 socle ✅ S-329 + adoption cheroliv ✅ S-330**
+  (5 passes `AppearanceSpec`, `applySiteAppearance` = 0 changed / parité
+  byte-identique, `check` site VERT).
+* **SS-8** : SS-8a ✅ S-318, SS-8b ✅ S-320, SS-8c partiel S-322 (talaria `pos` +
   verify + bake + deploy ; extraction du build restante).
+
+== Session 330 (CLÔTURÉE) — release 0.0.80 + adoption cheroliv
+
+* DAG N0→N2 : MEMPHIS catalogue/BOM `0.0.224` (bakery `0.0.80`) → Central bundle
+  `80d63185`, propagation repo1 200 ; bakery re-pin `v0.0.224` + toml `0.0.80` →
+  Central `df442895` + Portal, tag `v0.0.80`, propagation 200 (POM + marker).
+* Adoption cheroliv : `site.model.yml` `appearance:` (5 passes, `labelsRoot` =
+  `src/main/resources/i18n`, ordre des langues curaté) ; `applySiteAppearance`
+  (runner N3) ; **0 changed** sur les 5 passes (22+110+66+22+84 fichiers), zéro
+  diff `jbake` ; `check` site VERT 5m10s.
+* Rapport cheroliv `.agents/sessions/129-ss7-4-appearance-pipeline-adoption.adoc`.
 
 == Session 329 (CLÔTURÉE) — SS-7-4 socle
 
-* Domaine `bakery.site.appearance` (`policy in data`) : `AppearanceSpec`
-  (nullable, additif), `AppearanceApplier` (6 passes : `contactLegend`,
-  `pagefindScope`, `searchWiring`, `hreflang`, `langSwitch`, `headerChrome`),
-  `ContactFormLegend` pur, `LabelCatalogReader` surcharge fichier ;
-  tâche `applySiteAppearance` (registrar inconditionnel).
-* Tests : `AppearanceApplierTest` (6 + idempotence + variante absente),
-  `ContactFormLegendTest` (5), `AppearanceSpecYamlTest` (3),
-  `AppearanceTasksFunctionalTest` (2 TestKit, shard B).
-* Compiles 3 source sets + `ktlintCheck` + `validatePlugins` VERTS ;
-  **CI `Test` verte `49512143506`** (fix `18af07a5`), `Publish website` verte.
-* Rapport `.agents/sessions/329-ss7-4-appearance-pipeline.adoc`.
-* **Restant (documenté)** : chrome×6 (article/blog/contact/home/footer/interface),
-  seo sitemap/robots, baked/serve, `verifyDeployedSite`.
+* Domaine `bakery.site.appearance` (`AppearanceSpec`, `AppearanceApplier` 6 passes,
+  `ContactFormLegend`, `LabelCatalogReader` fichier) + `applySiteAppearance` ;
+  6 passes exposées, chrome×6 / seo / baked restants. CI `49512143506`.
 
-== Ordre du jour — prochaine session agentique (S-330)
+== Ordre du jour — prochaine session agentique (S-331)
 
-1. **Release `0.0.80`** (SS-7-4) : DAG N0→N2 — bumper catalogue MEMPHIS
-   (`workspace-bom`/`workspace-catalog`, déclarer `bakery-plugin 0.0.80`) puis
-   re-pin `workspaceBomVersion`/`workspaceCatalogVersion` + toml `bakery = 0.0.80`
-   ; publication Central (`-Pchannel=central`) + Portal + tag `v0.0.80`.
-2. **Adoption cheroliv SS-7-4** (après release) : ajouter `appearance:` à
-   `site.model.yml` (labelsRoot TSV, `contactLegend`, `pagefindScope`,
-   `searchWiring`, `hreflang`, `langSwitch` markers `che-i18n`, `headerChrome`) ;
-   déplacer les TSV ; remplacer les 6 tâches couvertes par `applySiteAppearance`
-   via le runner ; supprimer les `*SiteApplier`/`*Main` couverts ; **parité
-   golden `compareBakedSite` obligatoire** (10 208 pages).
-3. **SS-7-5→SS-7-8** cheroliv : pipeline d'apparence chrome×6, baked/serve,
-   gate `verifyDeployedSite`, tests→fixtures, retrait du build + CI.
-4. **SS-8c talaria** : extraction du build (tests + `translateI18nClient`) puis
-   bascule data-only ; preuve CI (`office` facturation).
-5. **Maintenance** : dette `FixtureAlignmentAuditorTest` (chemin `cccp.education`
-   / fixture `cheroliv-com`), refus restants, alignement PlantUML éval/bake.
+1. **chrome ×6** : passe `chromeSurfaces` dans `AppearanceSpec` (article, blog,
+   contact, home, footer, interface) réutilisant `ChromeTreeApplier` +
+   `ChromeRewrite` — sans nouvelle mécanique.
+2. **seo** : `sitemap.thyme` + `robots.txt` comme données (host + filtres) pour
+   couvrir le `hreflang` complet et retirer `InjectHreflangMain`.
+3. **retrait** des 5 appliers couverts côté cheroliv une fois le batch opérateur
+   basculé sur `applySiteAppearance`.
+4. SS-7-5→SS-7-8 (baked/serve, `verifyDeployedSite`, tests→fixtures, retrait
+   build) ; SS-8c talaria (extraction du build).
+5. Maintenance : `FixtureAlignmentAuditorTest`, refus restants, PlantUML éval/bake.
 
 == Règles
 
-* **Local = Build, Tests = CI** : aucun `test`/`functionalTest`/`cucumberTest`/
-  `check` en local ; preuve = CI du commit poussé. Exception : cheroliv.com dont
-  la CI `office` est bloquée (facturation) → tests/check **locaux** permis.
+* **Local = Build, Tests = CI** : preuve = CI du commit poussé. Exception :
+  cheroliv.com (CI `office` bloquée) → tests/check **locaux** permis.
 * Publication canal **dual Central + Portal** (`-Pchannel=central`) ; un
   tag/commit = une version, jamais republier ; ordre DAG N0→N1→N2.
-* Pièges connus : `repositories {}` de build supplantent le DRM ; KDoc `image/*`
-  ouvre un commentaire imbriqué ; plugin Node épinglé (`download = true`).
-* Ne jamais lire un fichier gitignoré (`site.yml`). Zéro Python.
+* Sessions concurrentes : ne jamais committer un working tree partagé d'un autre
+  agent (ex. `runner-gradle` S-330). Ne lire aucun fichier gitignoré (`site.yml`).
 * English only code/tests/features ; gouvernance en français.
 
 == Alignement Kotlin 2.5.0 (cross-borough)
 
 * Toml + conventions `2.5.0` / `0.0.28→0.0.29` ; compiles + CI du push.
-* Cadrage kernel : `foundry/public/asciidoc-kernel-gradle/asciidoc-kernel-plugin/.agents/CADRAGE_EPIC_ASCIIDOC_KERNEL.adoc`.
 
 == Historique détaillé
 
-* Sessions 300→329 : `.agents/INDEX.adoc`, `.agents/SESSIONS_HISTORY.adoc`,
+* Sessions 300→330 : `.agents/INDEX.adoc`, `.agents/SESSIONS_HISTORY.adoc`,
   `.agents/archives/COMPLETED_TASKS_ARCHIVE_2026-12.adoc`.
