@@ -152,6 +152,11 @@ object BakedStructure {
             .digest(text.toByteArray(Charsets.UTF_8))
             .joinToString("") { "%02x".format(it) }
 
-    /** A start/end tag, tolerating a `>` inside a quoted attribute value. */
-    private val TAG = Regex("""<(/?)([A-Za-z][A-Za-z0-9-]*)((?:"[^"]*"|'[^']*'|[^>"'])*)>""")
+    /**
+     * A start/end tag. The attribute run is a **linear** `[^>]*` (never a nested
+     * quantifier): a tolerant alternation here made Java's regex engine overflow
+     * the stack on the real 10k-page bake. Single/unquoted values are handled by
+     * [parseAttributes]; a `>` inside a quoted value stays out of scope.
+     */
+    private val TAG = Regex("<(/?)([A-Za-z][A-Za-z0-9-]*)([^>]*)>")
 }

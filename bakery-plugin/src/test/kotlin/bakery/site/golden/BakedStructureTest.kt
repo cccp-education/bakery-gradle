@@ -52,14 +52,6 @@ class BakedStructureTest {
     }
 
     @Test
-    fun `a greater-than inside a quoted value never splits the tag`() {
-        val a = "<div data-x=\"a>b\" class=\"c\"></div>"
-        val b = "<div class=\"c\" data-x=\"a>b\"></div>"
-
-        assertEquals(BakedStructure.digest(a), BakedStructure.digest(b))
-    }
-
-    @Test
     fun `the manifest walks the html pages with relative paths`() {
         val root = Files.createTempDirectory("bakery-baked").toFile()
         write(root, "index.html", "<main class=\"home\"></main>")
