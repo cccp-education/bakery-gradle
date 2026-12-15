@@ -70,10 +70,12 @@ data class SearchWiringSpec(
 
 /**
  * Injects the multi-language `hreflang`/`canonical` block into a header template.
- * The guard expression (e.g. a `noindex` mirror) is optional site data.
+ * [template] is **tree-relative** (`templates/header.thyme`), because it is
+ * resolved against the bake root (reference) and `i18n/{lang}/` (variant). The
+ * guard expression (e.g. a `noindex` mirror) is optional site data.
  */
 data class HreflangSpec(
-    val template: String = "header.thyme",
+    val template: String = "templates/header.thyme",
     val guardExpression: String? = null,
 )
 

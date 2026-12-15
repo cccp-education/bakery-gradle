@@ -147,7 +147,7 @@ class AppearanceApplierTest {
                     footerTemplates = listOf("footer.thyme"),
                     resultsContainer = """<div id="pagefind-results"></div>""",
                 ),
-            hreflang = HreflangSpec(template = "header.thyme"),
+            hreflang = HreflangSpec(template = "templates/header.thyme"),
             langSwitch =
                 LangSwitchSpec(
                     startMarker = "<!-- che-i18n:lang-switcher:start -->",

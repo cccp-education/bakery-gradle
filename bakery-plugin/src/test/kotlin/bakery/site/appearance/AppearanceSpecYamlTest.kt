@@ -62,12 +62,13 @@ class AppearanceSpecYamlTest {
             )
 
         val appearance = model.appearance!!
+        val headerChrome = appearance.headerChrome!!
         assertThat(appearance.labelsRoot).isEqualTo("i18n")
         assertThat(appearance.contactLegend!!.slot).isEqualTo("title")
         assertThat(appearance.hreflang!!.guardExpression).isEqualTo("\${content.uri != null}")
         assertThat(appearance.langSwitch!!.startMarker).isEqualTo("<!-- s -->")
-        assertThat(appearance.headerChrome!!.markers.brand).isEqualTo("Cheroliv")
-        assertThat(appearance.headerChrome!!.markers.frenchHints).containsExactly("Ingenierie", "Pedagogique")
+        assertThat(headerChrome.markers.brand).isEqualTo("Cheroliv")
+        assertThat(headerChrome.markers.frenchHints).containsExactly("Ingenierie", "Pedagogique")
         // Undeclared passes stay null: they never run.
         assertThat(appearance.pagefindScope).isNull()
         assertThat(appearance.searchWiring).isNull()
