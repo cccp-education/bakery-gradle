@@ -1,9 +1,18 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin
-:session: 332
+:session: 333
 :date: 2026-12-15
-:etat: ✅ S-331 — release `0.0.81` (passe `chromeSurfaces`, chrome×6) Central + Portal, tag `v0.0.81` ; adoption cheroliv parité byte-identique.
-:epic_actif: `BKY-SITE-STRUCTURES` — SS-7 (cheroliv data-only) / SS-8c (talaria build).
-:epic_suivant: seo (sitemap/robots) + retrait complet des appliers cheroliv (SS-7-8) ; SS-7-5→SS-7-8 ; SS-8c talaria ; maintenance.
+:etat: ✅ S-332 — release `0.0.82` (pass `seo` sitemap+robots) Central + Portal, tag `v0.0.82` ; couverture d'apparence complète (8 surfaces), parité byte-identique.
+:epic_actif: `BKY-SITE-STRUCTURES` — SS-7 (cheroliv data-only, apparence ✅) / SS-8c (talaria build).
+:epic_suivant: retrait complet des appliers cheroliv + tests/steps/functional (SS-7-8) ; SS-7-5→SS-7-8 ; SS-8c talaria ; maintenance.
+
+== Session 332 (CLÔTURÉE) — seo (sitemap+robots) + release 0.0.82
+
+* `AppearanceSpec.seo`/`SeoSpec` + 8ᵉ passe `AppearanceApplier.seo`
+  (`HreflangTreeApplier` + `SitemapDocument`/`RobotsTxt`) ; `SeoAppearanceTest` ;
+  CI `Test` verte `49541704152`.
+* DAG MEMPHIS `0.0.228` (bakery `0.0.82`) → Central + Portal, tag `v0.0.82`,
+  propagation 200. Adoption cheroliv S-132 : `seo` = 0 changed/44, 7 passes à 0
+  (couverture d'apparence complète 8 surfaces).
 
 == Session 331 (CLÔTURÉE) — chromeSurfaces + release 0.0.81
 

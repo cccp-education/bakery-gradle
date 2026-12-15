@@ -1,0 +1,34 @@
+= Session 332 — SS-7-4 : pass `seo` (sitemap + robots) + release `0.0.82`
+:session: 332
+:date: 2026-12-15
+:statut: TERMINÉ
+:epic: `CHE-SITE-DATA-ONLY` SS-7-4 (côté bakery)
+
+== Livré
+
+* **`AppearanceSpec.seo: SeoSpec?`** (additif) + `SeoSpec(sitemapTemplate=
+  "templates/sitemap.thyme", robotsPath="content/robots.txt", host,
+  recordFilterExpression=null)`.
+* **`AppearanceApplier`** : 8ᵉ passe `SEO` — `HreflangTreeApplier` applique deux
+  `HreflangArtifact` (sitemap via `SitemapDocument.render` avec
+  `recordFilterExpression` ; robots via `RobotsTxt.render(host, …)`), pour la
+  référence + les variantes. Complète les 3 artefacts hreflang (head ← `hreflang`).
+* Test `SeoAppearanceTest` (sitemap+robots rendus réf+variante, robots liste,
+  idempotent) ; `AppearanceApplierTest` inchangé (spec sans seo).
+* Compiles 3 source sets + `ktlintCheck` VERTS ; **CI `Test` verte** `49541704152`
+  (commit `25e51121`).
+
+== Release `0.0.82` (canal dual)
+
+* DAG : MEMPHIS catalogue/BOM `0.0.228` (bakery `0.0.82`, bundle `c6557747`,
+  propagation repo1 200) → bakery re-pin `v0.0.228` + toml `0.0.82` → **Central** +
+  **Portal** `publishPlugins`, tag `v0.0.82`, propagation 200 (POM + marker).
+* Adoption cheroliv S-132 : `seo` = 0 changed/44, **7 passes à 0** (parité
+  byte-identique), `check` site VERT.
+
+== Notes
+
+* Double tentative `publishAggregationToCentralPortal` : la 1ʳᵉ a uploadé le
+  bundle (0.0.82 servi 200), la 2ᵉ (doublon) a échoué en `VALIDATING` sans effet.
+* Flake `429` sur le `Test` du commit de release (résolution `workspace-catalog:
+  0.0.228`) — artefact servi 200, rerun (pattern S-415).
