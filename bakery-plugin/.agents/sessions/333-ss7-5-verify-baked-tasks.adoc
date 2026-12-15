@@ -1,0 +1,38 @@
+= Session 333 — SS-7-5 : tâches `verifyBakedVariants` / `verifyBakedDiagrams` + release `0.0.83`
+:session: 333
+:date: 2026-12-15
+:statut: TERMINÉ (feature + release ; adoption cheroliv différée)
+:epic: `CHE-SITE-DATA-ONLY` SS-7-5 (côté bakery)
+
+== Livré (port depuis cheroliv.com)
+
+* Domaine `bakery.verify` : `BakedVariantOutput` (pages HTML attendues dérivées du
+  `.adoc` de référence, drafts/`.well-known` exclus, chemin percent-encodé matché),
+  `BakedDiagramOutput` (page bakée dégradée = `@startuml` brut alors que la
+  référence a un `[plantuml]` ; `[source,plantuml]` jamais flaggé),
+  `BakedDiagramBaseline` (baseline des dégradations connues).
+* Tâches `verifyBakedVariants` / `verifyBakedDiagrams` (groupe `validate`,
+  `@DisableCachingByDefault`, données `-PverifyBakeDir`/`verifyReferenceDir`/
+  `verifyLanguages`/`verifyBaselineFile`) + `VerifyBakedTaskRegistrar` (enregistrées
+  inconditionnellement ; pas de bake = no-op).
+* Tests unitaires : `BakedVariantOutputTest` (3), `BakedDiagramOutputTest` (3),
+  `BakedDiagramBaselineTest` (2) = **+8**.
+
+== Incident CI (corrigé)
+
+* 1er run : `VerifyBakedTaskRegistrar` utilisait `providers.gradleProperty(...).map{}.orElse(...)`
+  → NPE dans `ProjectBuilder` (tous les `BakeryPluginTest` rouges). Corrigé en
+  `findProperty` (compatible ProjectBuilder ; `getOrElse` échouait aussi). `BakeryPluginTest`
+  PASS local ; CI verte `49582216079` (commit `bc3114f9`).
+
+== Release `0.0.83` (canal dual)
+
+* DAG : MEMPHIS catalogue/BOM `0.0.230` (bakery `0.0.83`, bundle) → bakery re-pin
+  `v0.0.230` + toml `0.0.83` → **Central** + **Portal**, tag `v0.0.83`, propagation
+  200. CI release : flake `429` (résolution `0.0.230`) rerulé (artefact servi 200).
+
+== Adoption (différée)
+
+* cheroliv n'a **pas** encore basculé `validateBakedVariants`/`validateBakedDiagrams`
+  vers les tâches runner `verifyBaked*` (prochaine étape SS-7-5) — les tâches bakery
+  sont disponibles et testées. Aucune perte : le site garde ses validateurs.

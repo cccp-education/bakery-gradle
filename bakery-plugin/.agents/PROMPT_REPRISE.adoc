@@ -1,9 +1,16 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin
-:session: 333
+:session: 334
 :date: 2026-12-15
-:etat: ✅ S-332 — release `0.0.82` (pass `seo` sitemap+robots) Central + Portal, tag `v0.0.82` ; couverture d'apparence complète (8 surfaces), parité byte-identique.
-:epic_actif: `BKY-SITE-STRUCTURES` — SS-7 (cheroliv data-only, apparence ✅) / SS-8c (talaria build).
-:epic_suivant: retrait complet des appliers cheroliv + tests/steps/functional (SS-7-8) ; SS-7-5→SS-7-8 ; SS-8c talaria ; maintenance.
+:etat: ✅ S-333 — `verifyBakedVariants`/`verifyBakedDiagrams` + release `0.0.83` Central + Portal, tag `v0.0.83` ; adoption cheroliv différée.
+:epic_actif: `BKY-SITE-STRUCTURES` — SS-7 (cheroliv data-only, apparence ✅, `verifyBaked*` disponibles) / SS-8c (talaria build).
+:epic_suivant: adoption cheroliv `verifyBaked*` + `repairPlantumlDiagrams`→runner ; SS-7-6/7/8 ; SS-8c talaria ; maintenance.
+
+== Session 333 (CLÔTURÉE) — verifyBaked* + release 0.0.83
+
+* Domaine `bakery.verify` (BakedVariantOutput/BakedDiagramOutput/BakedDiagramBaseline)
+  + tâches `verifyBakedVariants`/`verifyBakedDiagrams` (data `-Pverify*`) ; tests +8 ;
+  correctif registrar `findProperty` (NPE ProjectBuilder) → CI verte `49582216079`.
+* DAG `0.0.230` → `0.0.83` Central + Portal, tag `v0.0.83` ; adoption cheroliv différée.
 
 == Session 332 (CLÔTURÉE) — seo (sitemap+robots) + release 0.0.82
 

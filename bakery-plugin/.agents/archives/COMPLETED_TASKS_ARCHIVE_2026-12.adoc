@@ -477,3 +477,9 @@
 
 * `AppearanceSpec.seo`/`SeoSpec` + 8ᵉ passe (`HreflangTreeApplier` + `SitemapDocument`/`RobotsTxt`) ; `SeoAppearanceTest` (2) ; CI `49541704152`.
 * DAG `0.0.228` (bundle `c6557747`) → `0.0.82` Central + Portal, tag `v0.0.82` ; adoption cheroliv S-132 (0 changed/44, 7 passes à 0).
+
+== Session 333 — 2026-12-15 — `verifyBakedVariants`/`verifyBakedDiagrams` + release `0.0.83`
+
+* Domaine `bakery.verify` (`BakedVariantOutput`, `BakedDiagramOutput`, `BakedDiagramBaseline`) + 2 tâches `validate` data-driven ; tests +8.
+* Correctif registrar `findProperty` (NPE ProjectBuilder) ; CI verte `49582216079`.
+* DAG `0.0.230` → `0.0.83` Central + Portal, tag `v0.0.83` ; adoption cheroliv différée.

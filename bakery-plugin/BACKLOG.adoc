@@ -92,7 +92,7 @@ puis US-9g (Mains → tâches + `DeploymentContract` mince, ✅ S-319→S-326).
 | SS-4 | `captureSiteStructure` (lecture seule, data-free) | SS-1/2 | ✅ S-315 (domaine) + S-316 (tâche Gradle)
 | SS-5 | `verifySiteStructure` (garde `check`) + fixture bake | SS-2 | ✅ S-316
 | SS-6 | `generateSite -Pstructure=…` déterministe + TestKit | SS-2/3 | ✅ S-317
-| SS-7 | Bascule cheroliv.com (US-9d-3→9g→adoption→retrait build) | SS-2/5 + US-9g | 🟡 SS-7-1 ✅ S-126 · SS-7-2 ✅ S-127 · SS-7-3 ✅ S-128 · **SS-7-4 ✅ S-329→S-332** (8 surfaces data-driven ; releases `0.0.80`/`0.0.81`/`0.0.82` ; adoption cheroliv) ; reste SS-7-5→SS-7-8
+| SS-7 | Bascule cheroliv.com (US-9d-3→9g→adoption→retrait build) | SS-2/5 + US-9g | 🟡 SS-7-1 ✅ S-126 · SS-7-2 ✅ S-127 · SS-7-3 ✅ S-128 · **SS-7-4 ✅ S-329→S-332** (8 surfaces data-driven ; releases `0.0.80`/`0.0.81`/`0.0.82` ; adoption cheroliv) ; reste SS-7-5→SS-7-8 (tâches `verifyBaked*` bakery ✅ `0.0.83`, adoption site à faire)
 | SS-8 | talaria `pos` + cccp `software-lib` + magic-stick sous-site `/magic-stick/` (2ᵉ/3ᵉ consommateurs) | SS-3/5 | 🟡 S-318 ressource `software-lib` ; **SS-8b ✅ S-320** (cccp + magic-stick : modèles + vérif runner + deploys) ; **SS-8c partiel S-322** (talaria `pos` : modèle + vérif runner + deploy ; extraction du build restante)
 |===
 

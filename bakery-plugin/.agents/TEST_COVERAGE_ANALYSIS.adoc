@@ -1,6 +1,8 @@
 = TEST_COVERAGE_ANALYSIS — Bakery Gradle Plugin
 :description: Suivi de la couverture de tests (Kover, JUnit5, Cucumber, fonctionnels)
 
+_Dernière mise à jour : 2026-12-15 — Session 333 — **`verifyBakedVariants`/`verifyBakedDiagrams`**. Tests **créés** : `BakedVariantOutputTest` (3 : pages attendues, missing, percent-encoding), `BakedDiagramOutputTest` (3 : dégradation, source plantuml ignoré, marker), `BakedDiagramBaselineTest` (2 : entries, newFindings). Total **+8**. CI verte `49582216079` (correctif registrar `findProperty`). Release `0.0.83`.
+
 _Dernière mise à jour : 2026-12-15 — Session 332 — **pass `seo` (sitemap+robots)**. Test **créé** : `SeoAppearanceTest` (2 : sitemap+robots rendus réf+variante + robots liste, idempotent). Total **+2**. Compiles 3 source sets + `ktlintCheck` VERTS ; **CI `Test` verte `49541704152`** (commit `25e51121`). Release `0.0.82` (catalogue `0.0.228`).
 
 _Dernière mise à jour : 2026-12-15 — Session 331 — **`chromeSurfaces` (chrome×6)**. Test **créé** : `ChromeSurfacesAppearanceTest` (3 : localise la variante + référence byte-identique, idempotent, variante absente sautée). Total **+3**. **CI `Test` verte `49533751490`** (commit `a37502ca`). Release `0.0.81` (catalogue `0.0.227`).
