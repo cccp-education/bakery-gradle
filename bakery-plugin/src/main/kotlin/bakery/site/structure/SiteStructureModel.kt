@@ -1,6 +1,7 @@
 package bakery.site.structure
 
 import bakery.i18n.model.I18nMode
+import bakery.site.appearance.AppearanceSpec
 import com.fasterxml.jackson.annotation.JsonInclude
 
 /**
@@ -23,6 +24,13 @@ data class SiteStructureModel(
     val templates: TemplateSpec,
     val chrome: ChromeSpec = ChromeSpec(),
     val guards: GuardSpec = GuardSpec(),
+    /**
+     * CHE-SITE-DATA-ONLY SS-7-4 — the declared appearance passes (chrome ×6,
+     * hreflang, search, langswitch, contact legend, pagefind scope, header
+     * chrome). Absent means no appearance pass runs, so existing models are
+     * unchanged.
+     */
+    val appearance: AppearanceSpec? = null,
 ) {
     companion object {
         const val SCHEMA_VERSION: Int = 1

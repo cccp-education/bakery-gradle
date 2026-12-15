@@ -1,0 +1,125 @@
+= Session 329 — SS-7-4 : socle du pipeline d'apparence bakery
+:session: 329
+:date: 2026-12-15
+:statut: TERMINÉ (socle borné)
+:epic: `CHE-SITE-DATA-ONLY` SS-7-4 (côté bakery)
+
+== Mission
+
+SS-7-4 du cadrage `CHE-SITE-DATA-ONLY` (site cheroliv.com → data-only) : livrer
+dans bakery le **socle du pipeline d'apparence** qui remplacera les 14
+`*SiteApplier` du site, **sans changer l'apparence** (la porte de parité golden
+SS-7-2 est déjà en place). Périmètre volontairement borné : un lot sûr et bien
+testé, pas les 7 surfaces d'un coup.
+
+== Design retenu
+
+Domaine `bakery.site.appearance`, **`policy in data`** : aucune HTML de site dans
+le moteur, tout vient de `site.model.yml`.
+
+* `SiteStructureModel.appearance: AppearanceSpec?` (additif, `null` par défaut →
+  les modèles existants sont inchangés ; sans section = aucun pass).
+* `AppearanceSpec` déclare le root des labels + les passes activées (chacune
+  nullable = désactivée) : `contactLegend`, `pagefindScope`, `searchWiring`,
+  `hreflang`, `langSwitch`, `headerChrome`.
+* Tâche Gradle **`applySiteAppearance`** (`group transform`, enregistrée
+  inconditionnellement comme `verifySiteStructure`) : lit le modèle, dérive
+  `VariantLayout(structure.bakeRoot)`, langues = `i18n.languages` (défaut :
+  `discoverLanguages`), référence = `i18n.source`, `labelsRoot` = `spec.labelsRoot`
+  (défaut `i18n`).
+* `AppearanceApplier` (couche application) orchestre les mécaniques **déjà**
+  bakery :
+  `ChromeTreeApplier` (contact légende, header chrome), `SearchTreeApplier`
+  (pagefind scope, search wiring), `HreflangTreeApplier` + `HreflangBlockInjector`,
+  `LangSwitchTreeApplier` + `LangSwitchReachability` + `LangSwitchBlockInjector`,
+  `PagefindScope`, `SearchWiring`, `HeaderChromeRepair`.
+* `LabelCatalogReader` gagne une surcharge **fichier** (même parseur quoted-TSV
+  que la ressource classpath) pour un site data-only sans classpath.
+
+=== Couvert (6 passes)
+
+[cols="2,4", options="header"]
+|===
+| Pass | Mécanique bakery réutilisée
+| `contactLegend` | `ContactFormLegend` (porté, pur) + `ChromeTreeApplier`
+| `pagefindScope` | `PagefindScope` (règles = données) + `SearchTreeApplier`
+| `searchWiring` | `SearchWiring` (templates/footer/container = données)
+| `hreflang` | `HreflangBlockInjector` + `HreflangTreeApplier`
+| `langSwitch` | `LangSwitchTreeApplier` (options TSV + reachability + markers)
+| `headerChrome` | `HeaderChromeRepair` (markers + 3 slots TSV) + `ChromeTreeApplier` (`includeReference=false`)
+|===
+
+=== Restant (documenté, hors périmètre borné)
+
+* **chrome ×6** (article, blog, contact, home, footer, interface) : les
+  `ChromeApplier` par surface + `ArticleChromeLabelCatalog` & co. Ce sont des
+  `ChromeRewrite` sur slots + 6 catalogues de labels. L'ajout d'une passe
+  `chromeSurfaces` dans `AppearanceSpec` (liste de surfaces : template(s),
+  catalogue, slot→ancre) réutilisera `ChromeTreeApplier` + `ChromeRewrite`, sans
+  nouvelle mécanique. Risque plus élevé (sémantique `skipped`, plusieurs
+  templates par surface) → US suivante.
+* **seo sitemap/robots** : `HreflangTreeApplier` accepte déjà une liste
+  d'`HreflangArtifact` ; il suffira de déclarer `sitemap.thyme`/`robots.txt` en
+  data (host + filtres) dans une `seoArtifacts` spec.
+* **déploiement / baked / gate** : SS-7-5 (validators, serve) et SS-7-6
+  (`verifyDeployedSite`) restent des US distinctes du cadrage.
+
+== Fichiers
+
+Créés (`bakery-plugin/src/main/kotlin/bakery/site/appearance/`) :
+`AppearanceSpec.kt`, `AppearanceApplier.kt`, `ContactFormLegend.kt`,
+`ApplySiteAppearanceTask.kt`, `AppearanceTaskRegistrar.kt`.
+
+Modifiés :
+`bakery/site/structure/SiteStructureModel.kt` (champ `appearance`),
+`bakery/i18n/shared/LabelCatalogReader.kt` (surcharge fichier + parseur partagé),
+`bakery/BakeryPlugin.kt` (enregistrement), `build.gradle.kts` (shard B).
+
+Tests :
+* `src/test/.../site/appearance/AppearanceApplierTest.kt` (6 passes + idempotence
+  byte-identique + variante absente jamais créée),
+  `ContactFormLegendTest.kt` (5), `AppearanceSpecYamlTest.kt` (3 : absent, parsé,
+  propriété inconnue rejetée).
+* `src/functionalTest/.../site/appearance/AppearanceTasksFunctionalTest.kt` (2 :
+  no-op sans section, légende appliquée), enregistré dans **shard B** (partition
+  fonctionnelle exhaustive gardée par `BakeryCucumberShardCoverageTest`).
+
+== Gates (Local = Build, Tests = CI)
+
+* `compileKotlin` / `compileTestKotlin` / `compileFunctionalTestKotlin` : VERTS.
+* `ktlintCheck` : VERT (baseline vide).
+* `validatePlugins` : VERT.
+* Tests : délégués à la CI `bakery` (push + `gh run watch`).
+
+== Plan de release (pilote)
+
+1. Bump `bakery` (prochain delta) dans `bakery-plugin/gradle/libs.versions.toml`.
+2. Catalogue MEMPHIS : bumper `workspace-bom`/`workspace-catalog` (bakery-plugin
+   = nouvelle version) — **hors périmètre de cette session** (autre agent sur
+   workspace-bom).
+3. Publication canal dual (Central + Portal) depuis le même tag.
+4. Consommateurs : repin `ws` catalogue + `bakery-plugin` dans le build runner.
+
+== Plan d'adoption cheroliv (après release)
+
+1. `site.model.yml` cheroliv : ajouter `appearance:` (labelsRoot = dossier des
+   TSV, `contactLegend`, `pagefindScope` avec les 4 ancres, `searchWiring` avec
+   `RESULTS_CONTAINER`, `hreflang` avec `PILOT_BATCH_GUARD`, `langSwitch` avec les
+   markers `che-i18n`, `headerChrome` avec `CherolivHeaderChromeMarkers` + 3 slots).
+2. Déplacer les TSV (`src/main/resources/i18n/*.tsv`) vers le dossier
+   `appearance.labelsRoot` du site.
+3. Remplacer les 14 `JavaExec`/`*Main` par **une** invocation
+   `applySiteAppearance` via le runner (tâche wrapper `Exec`), puis supprimer les
+   14 `*SiteApplier` + `*Main` correspondants.
+4. `check` **local** (CI `office` bloquée) : `translateContent`, `bakeLocalSite`,
+   `applySiteAppearance`, puis **`compareBakedSite`** contre le golden
+   `.agents/golden/baked-structure.txt` (10 208 pages) → parité structurelle
+   obligatoire (D5). Tant que la parité n'est pas verte, le build n'est pas
+   retiré (porte R5).
+5. Reste SS-7-5→SS-7-8 (baked/serve, gate `verifyDeployedSite`, tests→fixtures,
+   retrait du build + CI).
+
+== Blocages
+
+Aucun. Le lot borné est livré, compilé, linté, plugin-validé ; la preuve de
+validité est le run CI du commit poussé (Local = Build, Tests = CI).
