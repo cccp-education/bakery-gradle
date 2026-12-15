@@ -140,8 +140,16 @@ class VariantDeploymentAuditTest {
     @Test
     fun `an untranslated visible text is reported`() {
         val root = site()
-        write(root, "jbake/templates/contact.thyme", "<p>Envoyer le message maintenant</p>\n")
-        write(root, "jbake/i18n/de/templates/contact.thyme", "<p>Envoyer le message maintenant und mehr</p>\n")
+        write(
+            root,
+            "jbake/templates/contact.thyme",
+            "<p>Envoyer le message maintenant</p>\n<p>Premier paragraphe</p>\n",
+        )
+        write(
+            root,
+            "jbake/i18n/de/templates/contact.thyme",
+            "<p>Envoyer le message maintenant</p>\n<p>Erster Absatz</p>\n",
+        )
         assertTrue(DeploymentDefect.UNTRANSLATED_TEXT in defects(root))
     }
 
