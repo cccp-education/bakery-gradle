@@ -94,7 +94,9 @@ object SiteStructureVerifier {
 
         when (model.i18n.mode) {
             I18nMode.BAKED -> {
-                model.i18n.languages.forEach { language ->
+                // The source language is the reference tree (`bakeRoot/content`), never
+                // a `i18n/<source>/` variant: only the target languages own a variant dir.
+                model.i18n.languages.filter { it != model.i18n.source }.forEach { language ->
                     if (!i18nDir.resolve(language).isDirectory) {
                         findings += "i18n: missing variant directory '${model.structure.i18n}/$language'"
                     }

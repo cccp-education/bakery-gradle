@@ -4,6 +4,7 @@ import bakery.i18n.model.I18nMode
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.Test
 import java.io.File
+import java.nio.file.Files
 
 class SiteStructureVerifierTest {
     private fun resource(name: String): File = File(javaClass.getResource("/$name")!!.toURI())
@@ -67,6 +68,17 @@ class SiteStructureVerifierTest {
 
         assertThat(findings(model, root))
             .anyMatch { it.contains("missing variant directory") && it.contains("zz") }
+    }
+
+    @Test
+    fun `a baked source at the root does not need a variant directory`() {
+        val root = Files.createTempDirectory("site-baked-source").toFile().resolve("site")
+        resource("site-personal-brand").copyRecursively(root, overwrite = true)
+        // The source (`en`) is the reference tree: it has no `i18n/en/` variant.
+        root.resolve("i18n/en").deleteRecursively()
+
+        assertThat(SiteStructureVerifier.verify(modelOf(root), root, emptyList()))
+            .isEqualTo(SiteStructureVerification.Valid)
     }
 
     @Test
