@@ -30,6 +30,21 @@ data class AppearanceSpec(
     val langSwitch: LangSwitchSpec? = null,
     val headerChrome: HeaderChromeSpec? = null,
     val chromeSurfaces: List<ChromeSurfaceSpec> = emptyList(),
+    val seo: SeoSpec? = null,
+)
+
+/**
+ * The two **canonical SEO artifacts** of a site: the `sitemap.thyme` document and
+ * the `robots.txt` submission list. The `hreflang` pass owns the `<head>` block;
+ * this pass owns the per-page sitemap and the robots file, so a site retires its
+ * own SEO applier entirely. [host] is site data (`https://host/`); the optional
+ * [recordFilterExpression] excludes non-indexable mirrors from the sitemap.
+ */
+data class SeoSpec(
+    val sitemapTemplate: String = "templates/sitemap.thyme",
+    val robotsPath: String = "content/robots.txt",
+    val host: String,
+    val recordFilterExpression: String? = null,
 )
 
 /**

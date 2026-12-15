@@ -17,6 +17,8 @@ import bakery.search.SearchWiring
 import bakery.seo.HreflangArtifact
 import bakery.seo.HreflangBlockInjector
 import bakery.seo.HreflangTreeApplier
+import bakery.seo.RobotsTxt
+import bakery.seo.SitemapDocument
 import java.io.File
 
 /**
@@ -29,6 +31,7 @@ enum class AppearanceStep(
     PAGEFIND_SCOPE("pagefindScope"),
     SEARCH_WIRING("searchWiring"),
     HREFLANG("hreflang"),
+    SEO("seo"),
     LANG_SWITCH("langSwitch"),
     HEADER_CHROME("headerChrome"),
     CHROME_SURFACES("chromeSurfaces"),
@@ -107,6 +110,7 @@ class AppearanceApplier(
                 spec.pagefindScope?.let { add(pagefindScope(it)) }
                 spec.searchWiring?.let { add(searchWiring(it)) }
                 spec.hreflang?.let { add(hreflang(it)) }
+                spec.seo?.let { add(seo(it)) }
                 spec.langSwitch?.let { add(langSwitch(it)) }
                 spec.headerChrome?.let { add(headerChrome(it)) }
                 if (spec.chromeSurfaces.isNotEmpty()) add(chromeSurfaces(spec.chromeSurfaces))
@@ -184,6 +188,36 @@ class AppearanceApplier(
             )
 
         return AppearanceStepReport(AppearanceStep.HREFLANG, report.changed, report.unchanged, report.skipped)
+    }
+
+    private fun seo(spec: SeoSpec): AppearanceStepReport {
+        val report =
+            HreflangTreeApplier(
+                layout = layout,
+                languages = languages,
+                defaultLanguage = defaultLanguage,
+                reportRoot = siteRoot,
+            ).apply(
+                listOf(
+                    HreflangArtifact(spec.sitemapTemplate) { _, language ->
+                        SitemapDocument.render(
+                            language = language,
+                            languages = languages,
+                            defaultLanguage = defaultLanguage,
+                            recordFilterExpression = spec.recordFilterExpression,
+                        )
+                    },
+                    HreflangArtifact(spec.robotsPath) { _, _ ->
+                        RobotsTxt.render(
+                            siteHost = spec.host,
+                            languages = languages,
+                            defaultLanguage = defaultLanguage,
+                        )
+                    },
+                ),
+            )
+
+        return AppearanceStepReport(AppearanceStep.SEO, report.changed, report.unchanged, report.skipped)
     }
 
     private fun langSwitch(spec: LangSwitchSpec): AppearanceStepReport {
