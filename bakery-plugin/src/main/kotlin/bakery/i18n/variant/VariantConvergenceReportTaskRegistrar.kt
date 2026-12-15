@@ -7,7 +7,8 @@ import org.gradle.api.Project
  * diagnostic task unconditionally (no `site.yml` required).
  *
  * Configuration (`-P`) : `variantBakeRoot` (défaut `jbake`), `referenceLanguage`
- * (défaut `fr`), `convergenceSiteName` (défaut `siteName`, puis le nom du projet).
+ * (défaut `fr`), `convergenceSiteName` (défaut `siteName`, puis `site`). Never reads
+ * `project.name` (null on a mocked `Project` in the plugin-application tests).
  */
 object VariantConvergenceReportTaskRegistrar {
     fun Project.registerVariantConvergenceReportTask() {
@@ -16,7 +17,7 @@ object VariantConvergenceReportTaskRegistrar {
         val siteName =
             providers.gradleProperty("convergenceSiteName").orNull
                 ?: providers.gradleProperty("siteName").orNull
-                ?: name
+                ?: "site"
         tasks.register("reportConvergence", VariantConvergenceReportTask::class.java) { task ->
             task.group = "verification"
             task.description =

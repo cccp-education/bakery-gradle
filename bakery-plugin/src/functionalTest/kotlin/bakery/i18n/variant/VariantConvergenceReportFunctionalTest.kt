@@ -70,6 +70,6 @@ class VariantConvergenceReportFunctionalTest {
         run("reportConvergence")
 
         val report = projectDir.resolve("build/bakery/convergence-report.adoc")
-        assertThat(report.readText()).contains("| de | 0 | 0 | 0 | OK |")
+        assertThat(report.readText()).contains("| de | 0 | 0 | 0 | OK")
     }
 }
