@@ -462,3 +462,18 @@
   `applySiteAppearance` ; tests (+16) ; CI `Test` verte `49512143506`
   (fix `18af07a5`).
 * Socle borné ; **non releasé** (release `0.0.80` + adoption cheroliv à suivre).
+
+== Session 330 — 2026-12-15 — release `0.0.80` + adoption cheroliv
+
+* DAG MEMPHIS catalogue/BOM `0.0.224` (bakery `0.0.80`, bundle `80d63185`) → Central `df442895` + Portal, tag `v0.0.80`, propagation 200.
+* Adoption cheroliv S-129 : `appearance:` 5 passes + `applySiteAppearance`, 0 changed (parité), `check` VERT.
+
+== Session 331 — 2026-12-15 — `chromeSurfaces` (chrome×6) + release `0.0.81`
+
+* `AppearanceSpec.chromeSurfaces`+`ChromeSurfaceSpec` + 7ᵉ passe via `ChromeRewrite`/`ChromeTreeApplier` ; `ChromeSurfacesAppearanceTest` (3) ; CI `49533751490`.
+* DAG `0.0.227` (bundle `569120bf`) → `0.0.81` Central `4188a345` + Portal, tag `v0.0.81` ; adoption cheroliv S-131 (0 changed/264).
+
+== Session 332 — 2026-12-15 — pass `seo` (sitemap+robots) + release `0.0.82`
+
+* `AppearanceSpec.seo`/`SeoSpec` + 8ᵉ passe (`HreflangTreeApplier` + `SitemapDocument`/`RobotsTxt`) ; `SeoAppearanceTest` (2) ; CI `49541704152`.
+* DAG `0.0.228` (bundle `c6557747`) → `0.0.82` Central + Portal, tag `v0.0.82` ; adoption cheroliv S-132 (0 changed/44, 7 passes à 0).
