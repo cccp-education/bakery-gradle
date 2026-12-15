@@ -119,7 +119,16 @@ Tests :
 5. Reste SS-7-5→SS-7-8 (baked/serve, gate `verifyDeployedSite`, tests→fixtures,
    retrait du build + CI).
 
+== Preuve CI
+
+* Socle `f57597ae` : `Test` rouge `49510849733` (hreflang template non
+  tree-relative) → correctif `18af07a5`.
+* **CI `Test` verte `49512143506`** (5m55s) + `Publish website` `49512143220`
+  (52s) sur `18af07a5` (Local = Build, Tests = CI).
+
 == Blocages
 
 Aucun. Le lot borné est livré, compilé, linté, plugin-validé ; la preuve de
 validité est le run CI du commit poussé (Local = Build, Tests = CI).
+**Non relevé/non releasé** : la release `0.0.80` et l'adoption cheroliv sont la
+suite (cette session est clôturée sans bump de version).

@@ -387,3 +387,78 @@
   capture/verify/generate, état final zéro Gradle, feuille SS-0→SS-8c,
   garde-fous, checklist d'adoption (cheroliv/cccp/magic-stick/talaria).
 * Cadrage + BACKLOG liés ; aucun test/code, zéro publication.
+
+== Session 320 — 2026-12-14 — release 0.0.71 + adoption SS-8b (cccp + magic-stick)
+
+* DAG MEMPHIS catalogue `0.0.212` (bundle `81feb678`) → bakery re-pin `v0.0.212`,
+  toml `0.0.71` → Central `3f9d7240` + Portal, tag `v0.0.71`, CI `49243719591`.
+* `site.model.yml` data-free (`software-lib` cccp ; sous-site `magic-stick`) ;
+  runner `0.0.212` ; `verifySiteStructure` OK ×2 + bake réel ; vérification dans
+  les deux deploys ; dette `JBakeTask` CC.
+
+== Session 321 — 2026-12-14 — US-9d-3 repairs/reopen + release 0.0.72
+
+* `bakery.i18n.repair` (`PlantumlLabelJoiner`, `PlantumlProseFragmentExtractor`,
+  `CorruptedTranslation{Detector,Scanner,Purger}`, `VariantFrontMatterRepairer`,
+  `VariantDefectRepairer`, `HeaderChromeRepair` + markers) + `PlantumlFrenchResidue` ;
+  85 tests, CI `49247477560`.
+* Catalogue `0.0.214` → `0.0.72` Central `b2ca182a` + Portal, tag `v0.0.72`.
+
+== Session 322 — 2026-12-14 — SS-8c talaria `pos`
+
+* `site.model.yml` (`pos`, `bakeRoot: jbake`, i18n client 3 dictionnaires, 11
+  sections) ; `verifySiteStructure` OK — mode=pos + bake réel via runner.
+* `deploy-talaria.yml` : vérification avant `publishSite` (sans CC/IP). Reste :
+  extraction du build talaria + preuve CI (`office`).
+
+== Session 323 — 2026-12-14 — US-9g partie 1 (maintenance variantes) + 0.0.73
+
+* `scanVariantDefects`/`repairVariantDefects`/`scanCorruptedTranslations`/
+  `purgeCorruptedTranslations` ; labels `toc-title` en data ; 4 TestKit,
+  CI `49267878724`.
+* Catalogue `0.0.216` → `0.0.73` Central `f143ec5e` + Portal, tag `v0.0.73`.
+
+== Session 324 — 2026-12-14 — US-9g partie 2 (réouverture) + 0.0.74
+
+* `bakery.i18n.variant.reopen` (4 politiques + `BrokenPlantumlBlock`) + 8 tâches
+  `scan*`/`reopen*`, 3 TestKit, CI `49283648752`.
+* Catalogue `0.0.217` → `0.0.74` Central `0127ed05` + Portal, tag `v0.0.74`.
+
+== Session 325 — 2026-12-15 — reportConvergence (US-9g) + 0.0.75
+
+* `bakery.i18n.variant.ConvergenceReport` + tâche `reportConvergence`
+  (`-PvariantBakeRoot`/`-PreferenceLanguage`/`-PconvergenceSiteName`) ;
+  `ConvergenceReportTest` (4) + FT (2, shard B), CI `49446480589`/`49451041948`.
+* Catalogue `0.0.218` → `0.0.75` Central `23167102` + Portal, tag `v0.0.75`.
+
+== Session 326 — 2026-12-15 — CHE-DEPLOY-MINCE US-1→4 + 0.0.76
+
+* `bakery.i18n.deploy` (`DeploymentPolicy`, `DeploymentDefect`/`Finding`,
+  `VariantDeploymentAudit` + 4 sous-audits), `VariantDeploymentAuditTest` (16),
+  CI `49474149107`.
+* Catalogue `0.0.219` → `0.0.76` Central `0a0a15a9` + Portal, tag `v0.0.76` ;
+  adoption cheroliv S-124 (contrat 499→~170 l., mesure 492/0).
+
+== Session 327 — 2026-12-15 — verifySiteStructure source fix + 0.0.77
+
+* La source (arbre de référence racine) n'a pas de variante en mode BAKED ;
+  correctif + test dédié, CI `49481171958`.
+* Catalogue `0.0.220` → `0.0.77` Central `f150740c` + Portal, tag `v0.0.77` ;
+  adoption cheroliv S-126 (`verifySiteStructure OK — mode=personal-brand`).
+
+== Session 328 — 2026-12-15 — golden BakedStructure + 0.0.78/0.0.79
+
+* `BakedStructure` (`digest` tags/id/class/data-*, `manifest`/`render`/`parse`/
+  `compare`) + `captureBakedStructure`/`compareBakedSite` ; `BakedStructureTest`
+  (7). `0.0.78` overflowait sur le bake réel → `TAG` linéaire en `0.0.79`
+  (10 208 pages).
+* Catalogue `0.0.221`/`0.0.222` → `0.0.79` Central `0753bf86` + Portal, tag
+  `v0.0.79` ; runner `0.0.222` ; adoption cheroliv S-127.
+
+== Session 329 — 2026-12-15 — SS-7-4 socle pipeline d'apparence
+
+* Domaine `bakery.site.appearance` (`AppearanceSpec` nullable, `AppearanceApplier`
+  6 passes, `ContactFormLegend`, `LabelCatalogReader` fichier) + tâche
+  `applySiteAppearance` ; tests (+16) ; CI `Test` verte `49512143506`
+  (fix `18af07a5`).
+* Socle borné ; **non releasé** (release `0.0.80` + adoption cheroliv à suivre).

@@ -25,9 +25,9 @@
   lexique `ENGLISH_SINGLE_CORE`, fixture purge `mkdirs`).
 * **DAG** : MEMPHIS catalogue `0.0.214` (bundle `1d99398f`) → bakery `0.0.72`
   Central `b2ca182a` (POM 200) + Portal (marker 200), tag `v0.0.72`.
-* **US-9d-3** 🟡 : extraction bakery **faite** ; adoption site (délégations +
-  suppression des 9 copies) **bloquée** par la facturation CI `office`
-  (aucun `check` site prouvable) — à reprendre avant US-9g.
+* **US-9d-3** ✅ : extraction bakery (S-321) puis **adoption cheroliv** livrée
+  (délégations `repairs`/`reopen` S-118/S-119, `DeploymentContract` mince S-124 ;
+  `check` local faute de CI `office`).
 * Rapport `.agents/sessions/321-us9d3-repairs-reopen-extraction.adoc`.
 
 == ✅ S-320 — release `0.0.71` + adoption SS-8b (cccp + magic-stick) — 2026-12-14
@@ -55,12 +55,11 @@
   `bakery.langswitch.LangSwitchReachability` ; 17 tests.
 * Site cheroliv : délégations, **7 606 → 7 306 l.**, `check` VERT ; release
   `0.0.70` (catalogue `0.0.208`), CI verte `49190860407`.
-* **US-9d-3** 🟡 (découverte S-310) : extraction **livrée S-321** dans
-  `bakery.i18n.repair`/`audit` (release `0.0.72`) ; reste l'adoption côté
-  cheroliv.com (délégations + suppression des copies), bloquée par la CI
-  `office` (facturation) — prérequis de US-9g.
-* **US-9g** 🟡 BLOQUÉE : Mains → tâches (dépend de 9d-3) + `DeploymentContract`
-  mince.
+* **US-9d-3** ✅ (découverte S-310) : extraction **livrée S-321**
+  (`bakery.i18n.repair`/`audit`, release `0.0.72`) + adoption cheroliv
+  (délégations S-118/S-119, contrat mince S-124).
+* **US-9g** ✅ : Mains → tâches (`reportConvergence` S-325,
+  `VariantDeploymentAudit` S-326) + `DeploymentContract` mince (S-124).
 * Rapport `.agents/sessions/310-seo-search-langswitch-us9f.adoc`.
 
 == 🟡 EPIC BKY-SITE-STRUCTURES — Modes de structure de site data-free (CADRÉ S-311)
@@ -79,8 +78,8 @@ _Décisions pilote_ : cheroliv.com = `personal-brand` ; talaria.school = `pos` ;
 cccp.education = `software-lib` ; **magic-stick = sous-site `/magic-stick/` de
 `software-lib`** (instance, pas un mode).
 
-_Prérequis_ : CHE-SITE-MODELS US-9d-3 (repairs/reopen) puis US-9g (Mains →
-tâches + `DeploymentContract` mince).
+_Prérequis (satisfaits)_ : CHE-SITE-MODELS US-9d-3 (repairs/reopen, ✅ S-321)
+puis US-9g (Mains → tâches + `DeploymentContract` mince, ✅ S-319→S-326).
 
 [cols="1,4,1,1", options="header"]
 |===
@@ -93,7 +92,7 @@ tâches + `DeploymentContract` mince).
 | SS-4 | `captureSiteStructure` (lecture seule, data-free) | SS-1/2 | ✅ S-315 (domaine) + S-316 (tâche Gradle)
 | SS-5 | `verifySiteStructure` (garde `check`) + fixture bake | SS-2 | ✅ S-316
 | SS-6 | `generateSite -Pstructure=…` déterministe + TestKit | SS-2/3 | ✅ S-317
-| SS-7 | Bascule cheroliv.com (US-9d-3→9g→adoption→retrait build) | SS-2/5 + US-9g | 🟡 À FAIRE
+| SS-7 | Bascule cheroliv.com (US-9d-3→9g→adoption→retrait build) | SS-2/5 + US-9g | 🟡 **SS-7-1 ✅ S-126** · **SS-7-2 ✅ S-127** (golden 10 208) · **SS-7-3 ✅ S-128** (labels → TSV) · **SS-7-4 socle ✅ S-329** (pipeline d'apparence bakery, non releasé) ; release `0.0.80` + adoption cheroliv puis SS-7-5→SS-7-8 restants
 | SS-8 | talaria `pos` + cccp `software-lib` + magic-stick sous-site `/magic-stick/` (2ᵉ/3ᵉ consommateurs) | SS-3/5 | 🟡 S-318 ressource `software-lib` ; **SS-8b ✅ S-320** (cccp + magic-stick : modèles + vérif runner + deploys) ; **SS-8c partiel S-322** (talaria `pos` : modèle + vérif runner + deploy ; extraction du build restante)
 |===
 

@@ -1,401 +1,78 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin
-:session: 329
+:session: 330
 :date: 2026-12-15
-:etat: ✅ S-328 — harnais de parité BakedStructure (golden HTML) + release 0.0.79 (après correctif StackOverflow de 0.0.78) sur catalogue 0.0.222
-:epic_actif: `BKY-SITE-STRUCTURES` SS-7 (cheroliv data-only) / SS-8c (talaria).
-:epic_suivant: SS-7-2→SS-7-8 cheroliv (golden HTML, pipeline d'apparence, gate, retrait build) ; SS-8c extraction du build talaria ; maintenance.
-
-== Session 328 (CLÔTURÉE) — BakedStructure golden + 0.0.79
-
-* Domaine `bakery.site.golden.BakedStructure` + tâches `captureBakedStructure`/`compareBakedSite` ; `BakedStructureTest` (7) ; analyse d attributs tolérante (code review Copilot).
-* `0.0.78` overflowait sur le bake réel (10k pages) → `TAG` linéaire en `0.0.79` (validé 10 208 pages).
-* DAG MEMPHIS `0.0.221`/`0.0.222` → bakery `0.0.79` Central `0753bf86` + Portal, tag `v0.0.79` ; runner `0.0.222`.
-* Rapport `.agents/sessions/328-baked-structure-golden-0.0.78-0.0.79.adoc`.
-
-== Session 327 (CLÔTURÉE) — verifier source + `0.0.77`
-
-* `SiteStructureVerifier.verifyI18n` (BAKED) saute la langue **source** (arbre de
-  référence racine, pas `i18n/<source>/`) ; test `a baked source at the root does
-  not need a variant directory` ; `ktlintCheck` + `validatePlugins` VERT ; CI
-  `49481171958` verte.
-* DAG MEMPHIS `0.0.220` (bundle `95c14801`) → bakery `0.0.77` Central `f150740c`
-  + Portal, tag `v0.0.77` ; runner `0.0.220`. Adoption cheroliv S-126
-  (`verifySiteStructure OK — mode=personal-brand`).
-* Rapport `.agents/sessions/327-structure-verifier-source-fix-0.0.77.adoc`.
-
-== Session 326 (CLÔTURÉE) — domaine `bakery.i18n.deploy` + `0.0.76`
-
-* Nouveau domaine N2 porté verbatim de cheroliv.com : `DeploymentPolicy`,
-  `DeploymentDefect`/`DeploymentFinding`, `VariantDeploymentAudit` (orchestrateur)
-  + `TemplatePresenceAudit`/`PageStructureAudit`/`TemplateCopyAudit`/`ArticleCopyAudit`.
-* Tests `VariantDeploymentAuditTest` (16) ; `ktlintCheck` + `validatePlugins` VERT ;
-  CI `49474149107` verte. Fix `reportConvergence` siteName (`site` par défaut).
-* DAG MEMPHIS `0.0.219` (bundle `527af9ac`) → bakery `0.0.76` Central `0a0a15a9`
-  + Portal, tag `v0.0.76`. Adoption cheroliv S-124 (contrat 499→~170 l., mesure
-  492/0 inchangée).
-* Rapport `.agents/sessions/326-deploy-guard-release-0.0.76.adoc`.
-
-== Session 325 (CLÔTURÉE) — `reportConvergence` + `0.0.75`
-
-* Domaine `bakery.i18n.variant.ConvergenceReport` + tâche `reportConvergence`
-  (registrar inconditionnel) ; `-PvariantBakeRoot`/`-PreferenceLanguage`/
-  `-PconvergenceSiteName` ; sortie `build/bakery/convergence-report.adoc`.
-* Tests : `ConvergenceReportTest` (4) + `VariantConvergenceReportFunctionalTest`
-  (2 TestKit, shard B) ; `ktlintCheck` + `validatePlugins` VERT.
-* CI `49446480589` / `49451041948` vertes ; DAG MEMPHIS `0.0.218` (bundle
-  `c29709d4`) → bakery `0.0.75` Central `23167102` + Portal, tag `v0.0.75`.
-* Smoke site : 21 langues, 605 PENDING, 11/21 convergées.
-* Rapport `.agents/sessions/325-report-convergence-task-release-0.0.75.adoc`.
-
-== Session 324 (CLÔTURÉE) — US-9g partie 2 : réouverture + `0.0.74`
-
-* `bakery.i18n.variant.reopen` (4 politiques + `BrokenPlantumlBlock`) ; 8 tâches
-  `scan*`/`reopen*` (frozen prose, broken/incomplete diagrams, refusals) ;
-  3 TestKit, CI verte `49283648752`.
-* MEMPHIS `0.0.217` (bundle `e55848cf`) → bakery `0.0.74` Central `0127ed05` +
-  Portal, tag `v0.0.74` ; runner `0.0.217` (`scanFrozenProse` OK).
-* READMEs consommateur + plugin rafraîchis (0.0.74, structures, maintenance).
-* Rapport `.agents/sessions/324-us9g-reopen-tasks-release-0.0.74.adoc`.
-
-== Session 323 (CLÔTURÉE) — US-9g partie 1 : tâches de maintenance (release `0.0.73`)
-
-* `scanVariantDefects` / `repairVariantDefects` / `scanCorruptedTranslations` /
-  `purgeCorruptedTranslations` enregistrées inconditionnellement ; labels
-  `toc-title` en data (`-PvariantTocTitleLabels`, échec actionnable).
-* `VariantMaintenanceTasksFunctionalTest` (4 TestKit) ; CI verte `49267878724`.
-* DAG MEMPHIS `0.0.216` (bundle `df2cdc63`) → bakery `0.0.73` Central `f143ec5e`
-  + Portal, tag `v0.0.73`.
-* Preuves réelles : `scanVariantDefects` = 0 défaut (convergé) ;
-  `scanCorruptedTranslations` = 8 articles `hi`.
-* Rapport `.agents/sessions/323-us9g-variant-maintenance-tasks.adoc`.
-
-== Session 322 (CLÔTURÉE) — SS-8c talaria `pos` (adoption)
-
-* `office/sites/talaria.school/site.model.yml` (`pos`, `bakeRoot: jbake`,
-  i18n **client** 3 dictionnaires, 11 sections) ; `verifySiteStructure`
-  **OK — mode=pos** via runner (0.0.212 / bakery 0.0.71) ; **bake réel** OK.
-* `deploy-talaria.yml` : `site.model.yml` dans les `paths`, vérification avant
-  `publishSite`, publication sans CC/IP (`JBakeTask`).
-* **Reste** : extraction du build talaria, puis preuve CI (facturation `office`).
-* Rapport `.agents/sessions/322-ss8c-talaria-pos-adoption.adoc`.
-
-== Session 321 (CLÔTURÉE) — US-9d-3 extraction repairs/reopen + `0.0.72`
-
-* Domaine `bakery.i18n.repair` : `PlantumlLabelJoiner`,
-  `PlantumlProseFragmentExtractor`, `CorruptedTranslationDetector`/`Scanner`/
-  `Purger` (sur `VariantLayout`), `VariantFrontMatterRepairer` (labels injectés),
-  `VariantDefectRepairer`, `HeaderChromeRepair` (+ `HeaderChromeMarkers`) ;
-  `bakery.i18n.audit.PlantumlFrenchResidue` (lexiques + `referenceLanguage`).
-* **7 classes de tests** (85 tests) ; CI verte `49247477560` (2 itérations).
-* **DAG** : MEMPHIS catalogue `0.0.214` (bundle `1d99398f`) → bakery `0.0.72`
-  Central `b2ca182a` (POM 200) + Portal (marker 200) + tag `v0.0.72`.
-* **Reste** : adoption cheroliv (délégations + suppression des copies) —
-  bloquée par la facturation CI `office` ; puis US-9g (`DeploymentContract`,
-  Mains → tâches) et SS-7.
-* Rapport `.agents/sessions/321-us9d3-repairs-reopen-extraction.adoc`.
-
-== Session 320 (CLÔTURÉE) — release `0.0.71` + SS-8b
-
-* **DAG** : MEMPHIS catalogue `0.0.212` (`bakery-plugin 0.0.71`, bundle
-  `81feb678`) → bakery re-pin `v0.0.212` + toml `0.0.71` → **Central** bundle
-  `3f9d7240` (repo1 POM + marker 200) + **Portal** `publishPlugins`, tag
-  `v0.0.71`. CI `Test` verte `49243719591`.
-* **SS-8b** : `site.model.yml` data-free pour `office/sites/cccp.education`
-  (`software-lib`, `bakeRoot: jbake`, `i18n: auto`) et `office/sites/magic-stick`
-  (`subsite {mount: magic-stick}`) ; runner catalogue `0.0.212`
-  (`bakery 0.0.71`) ; `verifySiteStructure` **OK** sur les deux sites ; bake
-  réel cccp OK ; étape de vérification ajoutée aux deux workflows de deploy.
-* **Blocage externe** : les déploiements CI `office` échouent en 2 s
-  (facturation GitHub Actions) — preuve locale uniquement.
-* **Dette** : `JBakeTask` incompatible Configuration Cache → `publishSite` des
-  deploys lancé avec `-Dorg.gradle.configuration-cache=false` (+ IP off) ;
-  reste `deploy-talaria.yml` (SS-8c).
-* Rapport `.agents/sessions/320-release-0.0.71-ss8b-adoption.adoc`.
-
-== Session 319 (CLÔTURÉE) — vision bakery et consommateurs
-
-* `VISION_BAKERY_SITE_STRUCTURES.adoc` : modes (`personal-brand`, `pos`,
-  `software-lib` + sous-site, `basic/blog`), `site.model.yml` data-free + `site.yml`
-  gitignoré, capture/verify/generate, privacy, état final zéro Gradle,
-  feuille SS-0→SS-8c, garde-fous, checklist d'adoption.
-* Rapport `.agents/sessions/319-vision-bakery-consumers.adoc`.
-
-== Session 318 (CLÔTURÉE) — SS-8a `software-lib`
-
-* Ressource `site-software-lib` : `jbake.properties`, `site.model.yml`
-  (software-lib, i18n none, modules/module-detail/about/blog/post), 13
-  templates paramétrés, contenu lorem, assets ; zéro marque.
-* `SoftwareLibStructureResourceTest` (4) + `SiteStructureGenerateFunctionalTest`
-  **+1** : generate `software-lib` → verify → **bake** (`Software Library`).
-* CI **verte `49237863795`** (commit `ca80185f`) ; zéro bump/publication.
-* **Adoption cccp** : faite en S-320 (release `0.0.71` + `site.model.yml` +
-  vérification runner).
-* Rapport `.agents/sessions/318-site-structures-ss8a-software-lib.adoc`.
-
-== Session 317 (CLÔTURÉE) — SS-6 generateSite structure
-
-* `-Pstructure=basic|blog|personal-brand|pos|software-lib` → ressource
-  `site-<mode>`, copiée sous le target ; `site.yml` pointe dessus ; slug inconnu
-  échoue ; maquette optionnelle (personal-brand/basic).
-* `verifySiteStructure` : `-PsiteStructureRoot` (défaut projectDir) + modèle
-  dérivé de la racine ; nécessaire après generate.
-* TestKit : generate `personal-brand` → verify → **bake** (index contient la
-  marque) ; slug inconnu. Shard B.
-* CI **verte `49236384407`** (commit `5ba1f4e7`) ; zéro bump/publication.
-* Rapport `.agents/sessions/317-site-structures-ss6-generate.adoc`.
-
-== Session 316 (CLÔTURÉE) — SS-5 garant + tâches
-
-* `SiteStructureVerifier` : contrat, dirs, templates, contents, home, i18n
-  (variantes/dictionnaires), collision sous-site, privacy.
-* `captureSiteStructure` / `verifySiteStructure` enregistrées inconditionnellement
-  (aucun `site.yml` requis) ; options CLI ; échec actionnable.
-* Tests : 11 verifier + 2 TestKit tâches + 1 TestKit fixture (verify + **bake**
-  de `site-personal-brand`).
-* Compiles 3 source sets + `ktlintCheck` VERTS ; zéro bump/publication.
-* Rapport `.agents/sessions/316-site-structures-ss5-verify-tasks-bake.adoc`.
-
-== Session 315 (CLÔTURÉE) — SS-4 capture
-
-* `SiteStructureCaptureRequest`/`SiteStructureCaptureResult` +
-  `SiteStructureCapturer` : structure depuis les chemins et `jbake.properties`,
-  **sans** corps de contenu ni `site.yml` ; sections (home synthétique), types
-  inférés/overrides, i18n variants/dictionnaires, templates requis/fragments.
-* Validation + `SiteStructurePrivacyGuard` sur le YAML sérialisé ; rejet si
-  chemin/template interdit. 7 tests (dont sentinel de prose absent du modèle).
-* Compiles + `ktlintCheck` VERTS ; aucun test local, zéro bump/publication.
-* Tâche Gradle différée à SS-5.
-* Rapport `.agents/sessions/315-site-structures-ss4-capture.adoc`.
-
-== Session 314 (CLÔTURÉE) — SS-3 ressource `pos`
-
-* `I18nSpec.dictionaries` + validator : client exige ≥1 `.js`, chemins relatifs,
-  unicité ; dictionnaires interdits hors client.
-* `src/main/resources/site-pos/` : `jbake.properties` (catalog/offer/checkout/
-  payment-return/legal/contact), `site.model.yml` (client `en`/`fr`), 15
-  templates paramétrés, contenu lorem, `maquette/js/i18n.js` neutre, assets.
-* 4 tests validator + `PosStructureResourceTest` (5) + helper
-  `SiteStructureResourceAssertions` (refactor SS-2/SS-3).
-* Compiles + `ktlintCheck` VERTS ; aucun test local, zéro bump/publication.
-* Rapport `.agents/sessions/314-site-structures-ss3-pos.adoc`.
-
-== Session 313 (CLÔTURÉE) — SS-2 ressource `personal-brand`
-
-* `src/main/resources/site-personal-brand/` : `jbake.properties`,
-  `site.model.yml` (baked en/fr, sections home/blog/about), 19 templates
-  paramétrés (`config.site_name`), contenu lorem, squelette i18n, assets.
-* `SiteStructurePrivacyGuard` : tokens, e-mails, chemins absolus, termes
-  interdits, texte surdimensionné ; détails rédigés ; `scanDirectory` ignore
-  le binaire.
-* 12 tests (7 guard + 5 ressource) ; compiles + `ktlintCheck` VERTS ; aucun
-  test local, zéro bump/publication.
-* Rapport `.agents/sessions/313-site-structures-ss2-personal-brand.adoc`.
-
-== Session 312 (CLÔTURÉE) — SS-1 modèle de structure
-
-* Domaine `bakery.site.structure` : `SiteStructureMode` (`basic|blog|personal-brand|pos|software-lib`),
-  `SiteStructureModel` (+ `subsite`, sections, templates, chrome, guards),
-  `SiteStructureYaml` strict (champ/mode inconnus = échec), `SiteStructureValidator`
-  (findings accumulés, sous-site `software-lib`/mount slug/répertoires réservés).
-* `I18nMode` réutilisé ; `source`/`languages` en données explicites, identité en
-  `{{placeholders}}`.
-* 3 classes de tests (mode, YAML, validator) ; compiles + `ktlintCheck` VERTS ;
-  aucun test local, zéro bump/publication.
-* Rapport `.agents/sessions/312-site-structures-ss1-model.adoc`.
-
-== Session 311 (CLÔTURÉE) — cadrage `BKY-SITE-STRUCTURES`
-
-* Demande pilote : emprisonner maquette + templating JBake dans une **structure
-  de projet** réutilisable, préserver les fonctionnalités sans les données
-  privées ; modèle YAML data-free + tâche garante d'un mode.
-* Noms actés : cheroliv.com = **`personal-brand`**, talaria.school = **`pos`**,
-  cccp.education = **`software-lib`** ; **magic-stick = sous-site `/magic-stick/`
-  de `software-lib`** (instance, pas un mode) (+ `basic`, `blog` existants).
-* Cadrage `.agents/CADRAGE_EPIC_BKY_SITE_STRUCTURES.adoc` : 2 artefacts
-  (`site.structure.yml` mode / `site.model.yml` instance data-free + placeholders),
-  tâches `captureSiteStructure`/`verifySiteStructure`/`generateSite -Pstructure`,
-  `SiteStructurePrivacyGuard`, 9 US ~45 pts, migration US-9d-3→US-9g→SS-1→SS-6→
-  bascule cheroliv→talaria/cccp.
-* Aucun code, aucun test, aucune release.
-
-== Ordre du jour — prochaine session agentique (S-312)
-
-1. **US-9d-3** (découverte S-310) : extraire le lot **repairs/reopen** du cadrage
-   (`VariantDefectRepairer`, `VariantFrontMatterRepairer`, `HeaderChromeRepair`,
-   `PlantumlLabelJoiner`, `PlantumlProseFragmentExtractor`,
-   `CorruptedTranslation{Detector,Scanner,Purger}`, `DiagramFrenchResidue`) vers
-   `bakery.i18n.repair`/`plantuml`, en conservant la politique de sélection côté
-   site (données).
-2. **US-9g** ensuite : CLI `*Main` → tâches bakery (ou wrappers 10 l.), scaffold
-   `generateSite`, `DeploymentContract` mince (~200-250 l.).
-3. **Maintenance** : dette `FixtureAlignmentAuditorTest` (chemin `cccp.education`
-   erroné ; fixture `cheroliv-com` à resynchroniser, procédure S-222 + golden
-   master).
-4. Ne pas relancer de traduction depuis bakery (pilotée par le site).
-
-== Session 310 (CLÔTURÉE)
-
-* **US-9f** : `bakery.seo.HreflangBlockInjector` + `HreflangTreeApplier` ;
-  `bakery.search.SearchWiring` + `PagefindScope` + `SearchTreeApplier` ;
-  `bakery.langswitch.LangSwitchReachability` ; tests (17 + 4).
-* Site cheroliv : SEO/search/reachability délégués, **7 606 → 7 306 l.**,
-  `check` VERT ; pin `0.0.70` (catalogue `0.0.208`).
-* **Écart assumé** : `DiagramFrenchResidue` reste la politique de sélection de
-  reopen (le port plantuml possède la règle de résidu) — à trancher en EPIC dédié.
-* **US-9g bloquée** : prérequis US-9d-3 (repairs/reopen non extraits).
-* Rapport `.agents/sessions/310-seo-search-langswitch-us9f.adoc`.
-
-== Session 309 (CLÔTURÉE)
-
-* **US-9d-2** : `ArtifactIntegrity*` (+ baseline/scanner), `ChromeContract`,
-  `LanguageCoverageAuditor`, `DraftExclusionAudit`, `ReferenceLanguageAudit`
-  (domaine `bakery.i18n.audit`) ; `ChromeSlotCatalog` (slots en data) ;
-  `ChromeTreeApplier` + `skipWhenTemplateMissing`/`includeReference`.
-  Site cheroliv : contrats/surfaces consomment, slots en TSV, `check` VERT.
-* **US-9e** : `bakery.i18n.client` (`ClientDictionary`, `I18nKeyAudit`,
-  `I18nCoverageAudit`, `TemplateI18nAudit`, `CatalogShapeAudit`) ; talaria.school
-  délègue 4 gardes, `check` VERT.
-* **Releases** : `0.0.67` (catalogue `0.0.204`), `0.0.68` (catalogue `0.0.205`),
-  Central + Portal. Rapport `.agents/sessions/309-us9d2-us9e-audits-client.adoc`.
-
-== Session 308 (CLÔTURÉE)
-
-* **`ChromeTreeApplier`** : traversée générique du chrome (référence + variantes,
-  `write`, `reportRoot`), `ChromeTreeReport` ; 5 tests.
-* Site : Article/Blog/Contact/Home consomment (−64 l.) ; surfaces mono-template
-  et Header conservés (sémantique `skipped`).
-* **Release `0.0.66`** : catalogue `0.0.203` ; Central + Portal.
-  Rapport `.agents/sessions/308-chrome-tree-us9d.adoc`.
-
-== Session 307 (CLÔTURÉE)
-
-* **`bakery.i18n.shared`** : `LabelCatalogReader` (chemin de ressource en data) ;
-  **`i18n.repair`** : `PageTitleTemplate` ; **`i18n.audit`** :
-  `ArticleProseExtractor`.
-* **Tests** : 22 migrés/créés VERT ; `ktlintCheck`/`validatePlugins` VERT.
-* **Release `0.0.65`** : catalogue MEMPHIS `0.0.202` (bundle `abb8f4cf`) ;
-  Central + Portal. Incident Central : catalogue ~40 min en `PUBLISHING`.
-  Rapport `.agents/sessions/307-shared-mechanics-us9c.adoc`.
-
-== Session 306 (CLÔTURÉE)
-
-* **`i18n.mode` + `SiteModel`** : `I18nMode` (`auto|baked|client|none`),
-  `I18nSettings` (bloc `i18n:` de `site.yml`), `SiteLayout`/`SiteModel`,
-  `SiteModelResolver` (`auto` par layout, mode explicite vérifié), validation
-  dans `verifyConfigurationMapping`.
-* **Tests** : `SiteModelResolverTest` 10 + `VerifyConfigurationMappingTaskTest`
-  +3 ; `ktlintCheck`/`validatePlugins` VERT.
-* **Release `0.0.64`** (bundle `2a71149a`) : catalogue MEMPHIS `0.0.200` (première paire `0.0.63`/`0.0.199` servie) ;
-  Central `df6296fc` + Portal ; puis `0.0.64` (latence Central, addendum).
-  Rapport `.agents/sessions/306-i18n-mode-us9b.adoc`.
-
-== Session 305 (CLÔTURÉE)
-
-* **`VariantLayout`** complété : `referenceContent`, `blog`, `blockChecksums`
-  (+ constantes), `VariantLayoutTest` 3 ; tests `bakery.i18n.variant.*` VERT.
-* **Release `0.0.62`** : catalogue MEMPHIS `0.0.197` (bundle `d2477da5`) ;
-  Central `68b5dd7f` + Portal.
-* Piège sessions concurrentes : `0.0.196` pris par une session MEMPHIS parallèle
-  → `0.0.197`.
-  Rapport `.agents/sessions/305-layout-members-us9a.adoc`.
-
-== Session 304 (CLÔTURÉE)
-
-* **Clôture EPIC CHE-BAKERY-EXTRACT** (gouvernance pure) : US-8 livrée côté site
-  (S-112, aucune release) ; dernière version bakery `0.0.61`.
-* Aucun code, aucun test, aucune publication.
-  Rapport `.agents/sessions/304-che-bakery-epic-closure.adoc`.
-
-== Session 303 (CLÔTURÉE)
-
-* **`bakery.i18n.variant`** : `VariantWorkState` (stores fichier/bloc, éviction,
-  pin diagrammes/blocs, neutralisation, exclusions) + `BlockStateSynthesizer`,
-  `PivotBlockText`, `PlantumlBlockLocator`.
-* **Tests** : `VariantWorkStateTest` 9 + 7 migrés du site ;
-  `bakery.i18n.variant.*` VERT, `ktlintCheck`/`validatePlugins` VERT.
-* **Release `0.0.61`** : catalogue MEMPHIS `0.0.194` (bundle `70f085ac`) ;
-  Central `4dafefd0` + Portal.
-  Rapport `.agents/sessions/303-variant-work-state-us7b.adoc`.
-
-== Session 302 (CLÔTURÉE)
-
-* **`bakery.i18n.repair`** : `TocMacroCleaner`, `TocMacroRestorer`,
-  `TableOptionsRestorer`, `LlmSentinelStripper`, `DiagramQuoteCloser` ;
-  **`bakery.i18n.audit.RefusalCatalog`**.
-* **Tests** : 5 classes `repair` + `RefusalCatalogTest` (67 tests) VERTES ;
-  `ktlintCheck`/`validatePlugins` VERT.
-* **Release `0.0.60`** : catalogue MEMPHIS `0.0.193` (bundle `cd298671`) ;
-  Central `8d3d4780` + Portal.
-* **Dette locale** : `FixtureAlignmentAuditorTest` compare la fixture
-  `cheroliv-com` à `cccp.education` (chemin erroné) ; resync S-222 à faire.
-  Rapport `.agents/sessions/302-repairers-us7a.adoc`.
-
-== Session 301 (CLÔTURÉE)
-
-* **`bakery.serve`** : `StaticFileHandler` (règles pures : décodage, `..`,
-  `index.html`, containment canonique, MIME), `StaticSiteServer` (frontière HTTP
-  unique, bind `127.0.0.1`), `ServeMain` (`--root`/`--port`) ; `ServeTask`
-  délègue (extensions privées dupliquées supprimées).
-* **Tests** : `StaticFileHandlerTest` 8 + `StaticSiteServerTest` 2 ;
-  `bakery.serve.*` VERT, `ktlintCheck`/`validatePlugins` VERT.
-* **Release `0.0.59`** : catalogue MEMPHIS `0.0.192` (bundle `ffd8bca2`) ;
-  Central `2765c2c7` + Portal. Site : `StaticSiteServerMain` supprimé,
-  `serve` → `bakery.serve.ServeMainKt`, preuve réelle 200/200/404.
-  Rapport `.agents/sessions/301-serve-dedupe-us6.adoc`.
-
-== Session 300 (CLÔTURÉE)
-
-* **`bakery.langswitch`** : `LangSwitchOption`, `LangSwitchBlockInjector`
-  (marqueurs paramétrés, migration du conteneur hérité), `LangSwitchDropdownRenderer`
-  (délègue à la règle unique `LangSwitchPath`), `LangSwitchTreeApplier` +
-  `LangSwitchTreeReport` (résolution `i18n/{lang}/` et `{lang}/`, reachability).
-* **Tests** : 4 classes portées du site, package `bakery.langswitch` VERT,
-  `ktlintCheck`/`validatePlugins` VERT.
-* **Release `0.0.58`** : catalogue MEMPHIS `0.0.191` (bundle `20e6718c`) ;
-  bakery Central `ce8ba4fe` + Portal. Site épinglé `0.0.58`,
-  `injectLangSwitch` réel `changed: 0`.
-  Rapport `.agents/sessions/300-dedupe-langswitch-us5.adoc`.
-
-== Session 299 (CLÔTURÉE)
-
-* **Release `bakery-plugin 0.0.54`** : catalogue `0.0.174` → Central bundle
-  `e8fc9b17` (repo1 200) + Portal. Contient l'adapter `gemma4` parse-repair
-  opt-in (`IaConfig.parseRepairEnabled`, S-297).
-* **Plomberie** : runner `-PiaParseRepairEnabled=true` → DSL ; site forwarde.
-* **Dogfooding** : `it` 19 fichiers / 2 refus, `th` 20 fichiers / 6 refus ;
-  commentaires de code traduits (US-6), code conservé, artefact 528/0.
-* CI main `48783652177` VERTE. Tag `v0.0.54` rouge test-only (garde locale
-  corrigée sur main, `edf781e`) — pas de republication.
-  Rapport `.agents/sessions/299-translation-campaign-us6-7-8.adoc`.
-
-== Session 298 (CLÔTURÉE)
-
-* Fakes i18n alignés sur la garde non-latine (document 0.0.43).
-  Rapport `.agents/sessions/298-i18n-fakes-nonlatin-guard.adoc`.
-
-== Session 297 (CLÔTURÉE)
-
-* Adapter `gemma4` parse-repair (`GemmaParseRepairAdapter`) + `IaConfig.parseRepairEnabled`.
-  Rapport `.agents/sessions/297-gemma4-parse-repair-adapter.adoc`.
-
-== Session 296 (CLÔTURÉE)
-
-* Dette S-292 soldée (CI HEAD verte). Rapport `.agents/sessions/296-close-s292-debt.adoc`.
-
-== Session 295 (CLÔTURÉE)
-
-* `BKY-CONFIG-ROUNDTRIP` (0.0.52) + `BKY-REFUSAL-GUARD` (0.0.53).
-  Rapport `.agents/sessions/295-*.adoc`.
+:etat: ✅ S-329 clôturée — SS-7-4 socle du pipeline d'apparence (data-driven, 6 passes), CI verte, **non releasé** (bakery `0.0.79`).
+:epic_actif: `BKY-SITE-STRUCTURES` — SS-7 (cheroliv data-only) / SS-8c (talaria build).
+:epic_suivant: release `0.0.80` (SS-7-4) puis adoption cheroliv ; SS-7-5→SS-7-8 ; SS-8c talaria ; maintenance.
+
+== État vérifié (ne pas refaire)
+
+* **Versions publiées** : bakery **`0.0.79`** (tag `v0.0.79`, Central `0753bf86` +
+  Portal), document **`0.0.46`** (tag `v0.0.46`), plantuml **`0.0.23`** (tag
+  `v0.0.23`), conventions `0.0.29` (repo `0.0.31`). Catalogue MEMPHIS **`0.0.223`**
+  (video-kernel 0.11.2) ; `0.0.222` déclarait bakery `0.0.79`.
+* **SS-7 cheroliv data-only** : SS-7-1 ✅ S-126 (`site.model.yml` + verify),
+  SS-7-2 ✅ S-127 (golden `.agents/golden/baked-structure.txt`, 10 208 pages,
+  `captureBakedStructure`/`compareBakedSite`), SS-7-3 ✅ S-128 (labels → TSV,
+  zéro littéral Kotlin ; site 4 765 l. ; `check` LOCAL 7m38s), SS-7-4 socle ✅
+  S-329 (pipeline d'apparence bakery).
+* **SS-8** : SS-8a ✅ S-318 (`software-lib`), SS-8b ✅ S-320 (cccp + magic-stick
+  sous-site, verify runner + deploys), SS-8c partiel S-322 (talaria `pos` +
+  verify + bake + deploy ; extraction du build restante).
+
+== Session 329 (CLÔTURÉE) — SS-7-4 socle
+
+* Domaine `bakery.site.appearance` (`policy in data`) : `AppearanceSpec`
+  (nullable, additif), `AppearanceApplier` (6 passes : `contactLegend`,
+  `pagefindScope`, `searchWiring`, `hreflang`, `langSwitch`, `headerChrome`),
+  `ContactFormLegend` pur, `LabelCatalogReader` surcharge fichier ;
+  tâche `applySiteAppearance` (registrar inconditionnel).
+* Tests : `AppearanceApplierTest` (6 + idempotence + variante absente),
+  `ContactFormLegendTest` (5), `AppearanceSpecYamlTest` (3),
+  `AppearanceTasksFunctionalTest` (2 TestKit, shard B).
+* Compiles 3 source sets + `ktlintCheck` + `validatePlugins` VERTS ;
+  **CI `Test` verte `49512143506`** (fix `18af07a5`), `Publish website` verte.
+* Rapport `.agents/sessions/329-ss7-4-appearance-pipeline.adoc`.
+* **Restant (documenté)** : chrome×6 (article/blog/contact/home/footer/interface),
+  seo sitemap/robots, baked/serve, `verifyDeployedSite`.
+
+== Ordre du jour — prochaine session agentique (S-330)
+
+1. **Release `0.0.80`** (SS-7-4) : DAG N0→N2 — bumper catalogue MEMPHIS
+   (`workspace-bom`/`workspace-catalog`, déclarer `bakery-plugin 0.0.80`) puis
+   re-pin `workspaceBomVersion`/`workspaceCatalogVersion` + toml `bakery = 0.0.80`
+   ; publication Central (`-Pchannel=central`) + Portal + tag `v0.0.80`.
+2. **Adoption cheroliv SS-7-4** (après release) : ajouter `appearance:` à
+   `site.model.yml` (labelsRoot TSV, `contactLegend`, `pagefindScope`,
+   `searchWiring`, `hreflang`, `langSwitch` markers `che-i18n`, `headerChrome`) ;
+   déplacer les TSV ; remplacer les 6 tâches couvertes par `applySiteAppearance`
+   via le runner ; supprimer les `*SiteApplier`/`*Main` couverts ; **parité
+   golden `compareBakedSite` obligatoire** (10 208 pages).
+3. **SS-7-5→SS-7-8** cheroliv : pipeline d'apparence chrome×6, baked/serve,
+   gate `verifyDeployedSite`, tests→fixtures, retrait du build + CI.
+4. **SS-8c talaria** : extraction du build (tests + `translateI18nClient`) puis
+   bascule data-only ; preuve CI (`office` facturation).
+5. **Maintenance** : dette `FixtureAlignmentAuditorTest` (chemin `cccp.education`
+   / fixture `cheroliv-com`), refus restants, alignement PlantUML éval/bake.
 
 == Règles
 
-* `foundry/public` : tests + publication via GitHub Actions ; pas de tests/check
-  locaux (compiles + `ktlintFormat` seulement).
-* Zéro Python ; English only code/tests/features.
-* Ne pas lire les fichiers gitignorés (`site.yml`).
-* Publication : Central + Portal ; un tag/commit = une version, jamais republier.
+* **Local = Build, Tests = CI** : aucun `test`/`functionalTest`/`cucumberTest`/
+  `check` en local ; preuve = CI du commit poussé. Exception : cheroliv.com dont
+  la CI `office` est bloquée (facturation) → tests/check **locaux** permis.
+* Publication canal **dual Central + Portal** (`-Pchannel=central`) ; un
+  tag/commit = une version, jamais republier ; ordre DAG N0→N1→N2.
+* Pièges connus : `repositories {}` de build supplantent le DRM ; KDoc `image/*`
+  ouvre un commentaire imbriqué ; plugin Node épinglé (`download = true`).
+* Ne jamais lire un fichier gitignoré (`site.yml`). Zéro Python.
+* English only code/tests/features ; gouvernance en français.
 
-== Kotlin 2.5.0 alignment (cross-borough)
+== Alignement Kotlin 2.5.0 (cross-borough)
 
-* Toml + conventions alignés `2.5.0` / `0.0.28` ; compiles + CI du push.
+* Toml + conventions `2.5.0` / `0.0.28→0.0.29` ; compiles + CI du push.
 * Cadrage kernel : `foundry/public/asciidoc-kernel-gradle/asciidoc-kernel-plugin/.agents/CADRAGE_EPIC_ASCIIDOC_KERNEL.adoc`.
+
+== Historique détaillé
+
+* Sessions 300→329 : `.agents/INDEX.adoc`, `.agents/SESSIONS_HISTORY.adoc`,
+  `.agents/archives/COMPLETED_TASKS_ARCHIVE_2026-12.adoc`.
