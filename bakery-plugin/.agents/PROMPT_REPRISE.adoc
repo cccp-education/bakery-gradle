@@ -1,9 +1,16 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin
-:session: 328
+:session: 329
 :date: 2026-12-15
-:etat: ✅ S-327 — `verifySiteStructure` : la source (arbre de référence) n'a pas de variante + release `0.0.77` (Central + Portal) sur catalogue `0.0.220`.
+:etat: ✅ S-328 — harnais de parité BakedStructure (golden HTML) + release 0.0.79 (après correctif StackOverflow de 0.0.78) sur catalogue 0.0.222
 :epic_actif: `BKY-SITE-STRUCTURES` SS-7 (cheroliv data-only) / SS-8c (talaria).
 :epic_suivant: SS-7-2→SS-7-8 cheroliv (golden HTML, pipeline d'apparence, gate, retrait build) ; SS-8c extraction du build talaria ; maintenance.
+
+== Session 328 (CLÔTURÉE) — BakedStructure golden + 0.0.79
+
+* Domaine `bakery.site.golden.BakedStructure` + tâches `captureBakedStructure`/`compareBakedSite` ; `BakedStructureTest` (7) ; analyse d attributs tolérante (code review Copilot).
+* `0.0.78` overflowait sur le bake réel (10k pages) → `TAG` linéaire en `0.0.79` (validé 10 208 pages).
+* DAG MEMPHIS `0.0.221`/`0.0.222` → bakery `0.0.79` Central `0753bf86` + Portal, tag `v0.0.79` ; runner `0.0.222`.
+* Rapport `.agents/sessions/328-baked-structure-golden-0.0.78-0.0.79.adoc`.
 
 == Session 327 (CLÔTURÉE) — verifier source + `0.0.77`
 

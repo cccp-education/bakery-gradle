@@ -1,0 +1,33 @@
+= Rapport de session 328 — Harnais de parité `BakedStructure` (0.0.78 → correctif 0.0.79)
+:session: 328
+:date: 2026-12-15
+:statut: CLOSE
+:epic: `BKY-SITE-STRUCTURES` SS-7-2 (cheroliv data-only)
+
+== Livré
+
+* Domaine pur `bakery.site.golden.BakedStructure` : `digest` (tags + `id` +
+  `class` + `data-*`, prose/scripts/styles/commentaires retirés ; SHA-256),
+  `manifest`/`render`/`parse`, `compare` (`MISSING_PAGE`/`ADDED_PAGE`/`STRUCTURE_DRIFT`).
+* Tâches `captureBakedStructure`/`compareBakedSite` (`BakedStructureTaskRegistrar`,
+  `-PbakeDir`, `-PbakedStructureGolden`). `BakedStructureTest` (7).
+* **Code review Copilot intégrée** : analyse d'attributs **tolérante** (guillemets
+  doubles/simples/non quotés + booléens) via `parseAttributes`. Copilot n'avait pas
+  accès à cheroliv → finding générique, faible sévérité (le bake est double-quoté),
+  mais correctif gratuit et aligné (pas de jsoup : pureté du domaine).
+* **Incident** : le `TAG` à alternative imbriquée (`0.0.78`) provoquait un
+  `StackOverflowError` sur le bake réel (10k pages) ; la CI unit (petits HTML) ne
+  l'a pas vu. Corrigé en **`0.0.79`** (`TAG` linéaire `[^>]*`), validé sur le bake
+  réel (10 208 pages, 13,8 s) avant republication.
+
+== Release DAG
+
+MEMPHIS `0.0.221` (0.0.78) + `0.0.222` (0.0.79) ; bakery `0.0.79` Central `0753bf86`
++ Portal, tag `v0.0.79` ; runner `0.0.222`. Adoption cheroliv S-127 :
+`captureBakedStructure` (10 208) + `compareBakedSite` **identique**.
+
+== Leçon
+
+Publier **après** avoir exercé l'artefact sur la **donnée réelle** (le bake 10k
+pages), pas seulement les tests unitaires synthétiques — même famille que S-324
+(couverture) / le dogfooding. Consigné pour les prochains harnais.
