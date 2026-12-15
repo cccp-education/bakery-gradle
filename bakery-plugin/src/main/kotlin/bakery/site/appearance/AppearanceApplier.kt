@@ -1,5 +1,7 @@
 package bakery.site.appearance
 
+import bakery.i18n.chrome.ChromeRewrite
+import bakery.i18n.chrome.ChromeSlotCatalog
 import bakery.i18n.chrome.ChromeTreeApplier
 import bakery.i18n.repair.HeaderChromeRepair
 import bakery.i18n.shared.LabelCatalogReader
@@ -29,6 +31,7 @@ enum class AppearanceStep(
     HREFLANG("hreflang"),
     LANG_SWITCH("langSwitch"),
     HEADER_CHROME("headerChrome"),
+    CHROME_SURFACES("chromeSurfaces"),
 }
 
 /**
@@ -106,6 +109,7 @@ class AppearanceApplier(
                 spec.hreflang?.let { add(hreflang(it)) }
                 spec.langSwitch?.let { add(langSwitch(it)) }
                 spec.headerChrome?.let { add(headerChrome(it)) }
+                if (spec.chromeSurfaces.isNotEmpty()) add(chromeSurfaces(spec.chromeSurfaces))
             }
         return AppearanceReport(steps)
     }
@@ -230,6 +234,49 @@ class AppearanceApplier(
             }
 
         return AppearanceStepReport(AppearanceStep.HEADER_CHROME, report.changed, report.unchanged, report.skipped)
+    }
+
+    private fun chromeSurfaces(specs: List<ChromeSurfaceSpec>): AppearanceStepReport {
+        val changed = mutableListOf<String>()
+        val unchanged = mutableListOf<String>()
+        val skipped = mutableListOf<String>()
+
+        specs.forEach { surface ->
+            val slotsText = labelsRoot.resolve(surface.slots).readText(Charsets.UTF_8)
+            val slots = ChromeSlotCatalog.parse(slotsText, surface.slots)
+            val labels = LabelCatalogReader.read(labelsRoot.resolve(surface.labels))
+
+            val report =
+                ChromeTreeApplier(
+                    layout = layout,
+                    defaultLanguage = defaultLanguage,
+                    reportRoot = siteRoot,
+                    includeReference = surface.includeReference,
+                    skipWhenTemplateMissing = surface.skipWhenTemplateMissing,
+                ).apply(languages = languages, templates = surface.templates) { template, language ->
+                    val values =
+                        labels[language]
+                            ?: error(
+                                "Missing chrome label row for language '$language' " +
+                                    "in ${surface.labels} (surface '${surface.name}')",
+                            )
+                    val rewritten =
+                        ChromeRewrite.apply(template, slots) { name ->
+                            values[name]
+                                ?: error(
+                                    "Missing chrome label '$name' for language '$language' " +
+                                        "in ${surface.labels} (surface '${surface.name}')",
+                                )
+                        }
+                    rewritten.output
+                }
+
+            changed += report.changed
+            unchanged += report.unchanged
+            skipped += report.skipped
+        }
+
+        return AppearanceStepReport(AppearanceStep.CHROME_SURFACES, changed, unchanged, skipped)
     }
 }
 

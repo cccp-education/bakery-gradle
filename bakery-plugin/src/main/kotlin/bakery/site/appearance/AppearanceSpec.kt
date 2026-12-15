@@ -29,6 +29,25 @@ data class AppearanceSpec(
     val hreflang: HreflangSpec? = null,
     val langSwitch: LangSwitchSpec? = null,
     val headerChrome: HeaderChromeSpec? = null,
+    val chromeSurfaces: List<ChromeSurfaceSpec> = emptyList(),
+)
+
+/**
+ * One native **chrome surface** (article, blog, contact, a home section, footer,
+ * interface): a set of templates, a quoted-TSV slot table (`name<TAB>anchor`) and
+ * a quoted-TSV label catalog (`code<TAB>slot…`). The anchors and labels are site
+ * data; the rewrite itself is bakery's `ChromeRewrite` (structure-anchored,
+ * idempotent). `includeReference`/`skipWhenTemplateMissing` reproduce the two
+ * historical traversal policies (header-like = variants only; mono-template =
+ * missing template is a skipped language).
+ */
+data class ChromeSurfaceSpec(
+    val name: String,
+    val templates: List<String>,
+    val slots: String,
+    val labels: String,
+    val includeReference: Boolean = true,
+    val skipWhenTemplateMissing: Boolean = false,
 )
 
 /**
