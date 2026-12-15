@@ -1,0 +1,32 @@
+= Rapport de session 326 — Domaine `bakery.i18n.deploy` + release `0.0.76`
+:session: 326
+:date: 2026-12-15
+:statut: CLOSE
+:epic: CHE-DEPLOY-MINCE (US-1→US-5)
+
+== Livré
+
+* Nouveau domaine N2 `bakery.i18n.deploy` (porté verbatim du `DeploymentContract`
+  de cheroliv.com) :
+  ** `DeploymentPolicy` (données site : langues, référence, exclusions, neutres,
+     templates machine, index blog, marqueur footer) ;
+  ** `DeploymentDefect` (enum générique) + `DeploymentFinding` ;
+  ** `VariantDeploymentAudit.verify` (orchestrateur, ordre historique préservé) ;
+  ** `TemplatePresenceAudit`, `PageStructureAudit`, `TemplateCopyAudit`,
+     `ArticleCopyAudit` (bytes/paragraphe/complétude via `LanguageCoverageAuditor`).
+* Tests : `VariantDeploymentAuditTest` (16 scénarios) ; `ktlintCheck` + `validatePlugins` VERT.
+* Fix : `reportConvergence` `siteName` défaut `site` (plus de lecture de
+  `project.name`, null sur mock) + assertion FT corrigée (S-325).
+
+== Preuves
+
+* CI `Test` verte `49474149107` (16/16 utiles ; les shards BDD/functional verts).
+* DAG : MEMPHIS `0.0.218 → 0.0.219` (bundle `527af9ac`) → bakery re-pin
+  `v0.0.219` + toml `0.0.76` → **Central** bundle `0a0a15a9` + **Portal**, tag
+  `v0.0.76`.
+* Adoption cheroliv (S-124) : `DeploymentContract` mince, `check` local VERT,
+  mesure **492/0** inchangée.
+
+== Reste
+
+`DeploymentContract` mince adopté ; US-6 (release) livré ; reste SS-7 côté site.

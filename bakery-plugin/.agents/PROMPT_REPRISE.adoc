@@ -1,9 +1,21 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin
-:session: 326
+:session: 327
 :date: 2026-12-15
-:etat: ✅ S-325 — US-9g partie 3 (slice 1) : `reportConvergence` en tâche + release `0.0.75` (Central + Portal) sur catalogue `0.0.218`.
-:epic_actif: CHE-SITE-MODELS US-9g (partie 3) ; `BKY-SITE-STRUCTURES` SS-7/SS-8c.
-:epic_suivant: Audits `reportTranslationTree`/`reportArtifactIntegrity` → tâches, chrome appliers, `DeploymentContract` mince ; puis SS-7 cheroliv data-only ; SS-8c extraction du build talaria.
+:etat: ✅ S-326 — CHE-DEPLOY-MINCE US-1→US-4 : domaine `bakery.i18n.deploy` + release `0.0.76` (Central + Portal) sur catalogue `0.0.219`.
+:epic_actif: `BKY-SITE-STRUCTURES` SS-7/SS-8c (adoption cheroliv `DeploymentContract` mince livrée S-124).
+:epic_suivant: SS-7 cheroliv data-only (chrome appliers) ; SS-8c extraction du build talaria ; maintenance.
+
+== Session 326 (CLÔTURÉE) — domaine `bakery.i18n.deploy` + `0.0.76`
+
+* Nouveau domaine N2 porté verbatim de cheroliv.com : `DeploymentPolicy`,
+  `DeploymentDefect`/`DeploymentFinding`, `VariantDeploymentAudit` (orchestrateur)
+  + `TemplatePresenceAudit`/`PageStructureAudit`/`TemplateCopyAudit`/`ArticleCopyAudit`.
+* Tests `VariantDeploymentAuditTest` (16) ; `ktlintCheck` + `validatePlugins` VERT ;
+  CI `49474149107` verte. Fix `reportConvergence` siteName (`site` par défaut).
+* DAG MEMPHIS `0.0.219` (bundle `527af9ac`) → bakery `0.0.76` Central `0a0a15a9`
+  + Portal, tag `v0.0.76`. Adoption cheroliv S-124 (contrat 499→~170 l., mesure
+  492/0 inchangée).
+* Rapport `.agents/sessions/326-deploy-guard-release-0.0.76.adoc`.
 
 == Session 325 (CLÔTURÉE) — `reportConvergence` + `0.0.75`
 
