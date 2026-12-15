@@ -36,29 +36,75 @@ object BakedStructure {
                 skeleton.append("/").append(name).append(";")
                 return@forEach
             }
-            val attrs = match.groupValues[3]
+            val attrs = parseAttributes(match.groupValues[3])
             skeleton.append(name)
-            ID
-                .find(attrs)
-                ?.groupValues
-                ?.get(1)
-                ?.let { skeleton.append("#").append(it) }
-            CLASS
-                .find(attrs)
-                ?.groupValues
-                ?.get(1)
+            attrs["id"]?.takeIf { it.isNotEmpty() }?.let { skeleton.append("#").append(it) }
+            attrs["class"]
                 ?.split(Regex("\\s+"))
                 ?.filter { it.isNotBlank() }
                 ?.sorted()
                 ?.forEach { skeleton.append(".").append(it) }
-            DATA
-                .findAll(attrs)
-                .map { "${it.groupValues[1]}=${it.groupValues[2]}" }
+            attrs.entries
+                .filter { it.key.startsWith("data-") }
+                .map { "${it.key}=${it.value}" }
                 .sorted()
                 .forEach { skeleton.append("[").append(it).append("]") }
             skeleton.append(";")
         }
         return sha256(skeleton.toString())
+    }
+
+    /**
+     * Tolerant HTML attribute scanner: **double-quoted, single-quoted and unquoted**
+     * values, plus boolean attributes (SS-7-2b, code-review). Quotes are honoured
+     * inside a value; the golden corpus is double-quoted but a hand-written partial
+     * may legitimately differ, and a silent blind spot in a parity gate is worse
+     * than a few extra lines.
+     */
+    private fun parseAttributes(attrs: String): Map<String, String> {
+        val out = LinkedHashMap<String, String>()
+        var index = 0
+        val length = attrs.length
+        while (index < length) {
+            while (index < length && attrs[index].isWhitespace()) index++
+            val nameStart = index
+            while (index < length && !attrs[index].isWhitespace() && attrs[index] != '=') index++
+            if (index == nameStart) {
+                index++
+                continue
+            }
+            val name = attrs.substring(nameStart, index).lowercase()
+            while (index < length && attrs[index].isWhitespace()) index++
+            if (index < length && attrs[index] == '=') {
+                index++
+                while (index < length && attrs[index].isWhitespace()) index++
+                val (value, next) = readValue(attrs, index)
+                out[name] = value
+                index = next
+            } else {
+                out[name] = ""
+            }
+        }
+        return out
+    }
+
+    /** Reads one attribute value starting at [start]; returns the value and the next index. */
+    private fun readValue(
+        attrs: String,
+        start: Int,
+    ): Pair<String, Int> {
+        val length = attrs.length
+        if (start < length && (attrs[start] == '"' || attrs[start] == '\'')) {
+            val quote = attrs[start]
+            val valueStart = start + 1
+            var index = valueStart
+            while (index < length && attrs[index] != quote) index++
+            val value = attrs.substring(valueStart, index)
+            return value to (if (index < length) index + 1 else index)
+        }
+        var index = start
+        while (index < length && !attrs[index].isWhitespace()) index++
+        return attrs.substring(start, index) to index
     }
 
     /** Relative path (with `/`) → structural digest, for every `.html` under [bakeDir]. */
@@ -106,8 +152,6 @@ object BakedStructure {
             .digest(text.toByteArray(Charsets.UTF_8))
             .joinToString("") { "%02x".format(it) }
 
-    private val TAG = Regex("<(/?)([A-Za-z][A-Za-z0-9-]*)([^>]*)>")
-    private val ID = Regex("""\bid\s*=\s*"([^"]*)"""")
-    private val CLASS = Regex("""\bclass\s*=\s*"([^"]*)"""")
-    private val DATA = Regex("""\b(data-[a-z0-9-]+)\s*=\s*"([^"]*)"""")
+    /** A start/end tag, tolerating a `>` inside a quoted attribute value. */
+    private val TAG = Regex("""<(/?)([A-Za-z][A-Za-z0-9-]*)((?:"[^"]*"|'[^']*'|[^>"'])*)>""")
 }
