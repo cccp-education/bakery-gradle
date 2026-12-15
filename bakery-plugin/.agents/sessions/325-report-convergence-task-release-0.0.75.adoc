@@ -1,0 +1,36 @@
+= Rapport de session 325 — `reportConvergence` (tâche) + release `0.0.75`
+:session: 325
+:date: 2026-12-15
+:statut: CLOSE
+:epic: BKY-SITE-STRUCTURES US-9g (partie 3) — audit convergence → tâche bakery
+
+== Livré
+
+* Domaine pur `bakery.i18n.variant.ConvergenceReport` (`LanguageConvergence`,
+  `of`, `ofLanguage`, `render(siteName)`) — extrait du site pilote cheroliv.com
+  (S-120), lit le work-state par `VariantLayout` et le détecteur de diagrammes
+  cassés (`BrokenDiagramReopener`).
+* Tâche `reportConvergence` (`VariantConvergenceReportTask` +
+  `VariantConvergenceReportTaskRegistrar`) enregistrée **inconditionnellement**
+  (aucun `site.yml` requis) ; configuration `-PvariantBakeRoot`,
+  `-PreferenceLanguage`, `-PconvergenceSiteName` (défaut `-PsiteName`) ; sortie
+  `build/bakery/convergence-report.adoc`.
+* Tests : `ConvergenceReportTest` (4 unit) + `VariantConvergenceReportFunctionalTest`
+  (2 TestKit, shard B) ; `ktlintCheck` + `validatePlugins` VERT.
+
+== Preuves
+
+* CI `Test` verte `49446480589` (code) puis `49451041948` (version bump) ;
+  coverage fusionnée OK.
+* DAG : MEMPHIS catalogue/BOM `0.0.217 → 0.0.218` (`bakery-plugin 0.0.75`) publié
+  Central bundle `c29709d4` (S-412) → bakery re-pin `v0.0.218` + toml `0.0.75` →
+  **Central** bundle `23167102` + **Portal**, tag `v0.0.75`. Propagation repo1 200.
+* Smoke site (chaîne site → runner → bakery) : `./gradlew reportConvergence` →
+  **21 langues, 605 PENDING, 11/21 convergées**, rapport
+  `runner/build/bakery/convergence-report.adoc` (identique à la mesure site).
+
+== Reste US-9g
+
+* Audits `reportTranslationTree` / `reportArtifactIntegrity` → tâches (ou
+  wrappers 10 l.) ; chrome appliers ; `DeploymentContract` mince (~200 l.).
+* Puis SS-7 : parité golden HTML, retrait du build du site (data-only).

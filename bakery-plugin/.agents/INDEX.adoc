@@ -2,6 +2,8 @@
 
 _Regles absolues_ : voir `AGENT.adoc` section "Regles Absolues"
 
+_Derniere mise a jour : 2026-12-15 — Session **325** — **US-9g partie 3 (slice 1)** : domaine `bakery.i18n.variant.ConvergenceReport` + tâche `reportConvergence` (registrar inconditionnel, `-PvariantBakeRoot`/`-PreferenceLanguage`/`-PconvergenceSiteName`, sortie `build/bakery/convergence-report.adoc`) ; `ConvergenceReportTest` (4) + `VariantConvergenceReportFunctionalTest` (2 TestKit, shard B) ; CI `49446480589`/`49451041948` vertes ; DAG MEMPHIS `0.0.218` (bundle `c29709d4`) → release **`0.0.75`** (Central `23167102` + Portal, tag `v0.0.75`) ; smoke site 21 langues / 605 PENDING / 11/21. Rapport `.agents/sessions/325-report-convergence-task-release-0.0.75.adoc`._
+
 _Derniere mise a jour : 2026-12-14 — Session **324** — **US-9g partie 2** : package `bakery.i18n.variant.reopen` + 8 tâches `scan*`/`reopen*` (frozen prose, broken/incomplete diagrams, refusals), 3 TestKit, CI verte `49283648752` ; release `0.0.74` (MEMPHIS `0.0.217`, Central `0127ed05` + Portal, tag `v0.0.74`) ; READMEs rafraîchis. Rapport `.agents/sessions/324-us9g-reopen-tasks-release-0.0.74.adoc`._
 
 _Derniere mise a jour : 2026-12-14 — Session **323** — **US-9g partie 1** : `scanVariantDefects`/`repairVariantDefects`/`scanCorruptedTranslations`/`purgeCorruptedTranslations` (labels `toc-title` en data), `VariantMaintenanceTasksFunctionalTest` (4 TestKit), CI verte `49267878724` ; DAG `0.0.216` → bakery `0.0.73` (Central `f143ec5e` + Portal, tag `v0.0.73`) ; preuves : 0 défaut variante, 8 articles `hi` corrompus. Rapport `.agents/sessions/323-us9g-variant-maintenance-tasks.adoc`._

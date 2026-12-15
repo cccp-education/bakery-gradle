@@ -1,9 +1,21 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin
-:session: 325
-:date: 2026-12-14
-:etat: ✅ S-324 — US-9g partie 2 : tâches de réouverture + release `0.0.74` (Central + Portal) ; READMEs rafraîchis.
-:epic_actif: CHE-SITE-MODELS US-9g (partie 2) ; `BKY-SITE-STRUCTURES` SS-7/SS-8c.
-:epic_suivant: US-9g partie 3 (audits → tâches + chrome appliers) + `DeploymentContract` mince, puis SS-7 cheroliv data-only ; SS-8c extraction du build talaria. Réouverture `0.0.74` adoptée par cheroliv (S-120).
+:session: 326
+:date: 2026-12-15
+:etat: ✅ S-325 — US-9g partie 3 (slice 1) : `reportConvergence` en tâche + release `0.0.75` (Central + Portal) sur catalogue `0.0.218`.
+:epic_actif: CHE-SITE-MODELS US-9g (partie 3) ; `BKY-SITE-STRUCTURES` SS-7/SS-8c.
+:epic_suivant: Audits `reportTranslationTree`/`reportArtifactIntegrity` → tâches, chrome appliers, `DeploymentContract` mince ; puis SS-7 cheroliv data-only ; SS-8c extraction du build talaria.
+
+== Session 325 (CLÔTURÉE) — `reportConvergence` + `0.0.75`
+
+* Domaine `bakery.i18n.variant.ConvergenceReport` + tâche `reportConvergence`
+  (registrar inconditionnel) ; `-PvariantBakeRoot`/`-PreferenceLanguage`/
+  `-PconvergenceSiteName` ; sortie `build/bakery/convergence-report.adoc`.
+* Tests : `ConvergenceReportTest` (4) + `VariantConvergenceReportFunctionalTest`
+  (2 TestKit, shard B) ; `ktlintCheck` + `validatePlugins` VERT.
+* CI `49446480589` / `49451041948` vertes ; DAG MEMPHIS `0.0.218` (bundle
+  `c29709d4`) → bakery `0.0.75` Central `23167102` + Portal, tag `v0.0.75`.
+* Smoke site : 21 langues, 605 PENDING, 11/21 convergées.
+* Rapport `.agents/sessions/325-report-convergence-task-release-0.0.75.adoc`.
 
 == Session 324 (CLÔTURÉE) — US-9g partie 2 : réouverture + `0.0.74`
 
