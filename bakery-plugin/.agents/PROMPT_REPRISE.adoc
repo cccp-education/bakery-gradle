@@ -1,9 +1,20 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin
-:session: 327
+:session: 328
 :date: 2026-12-15
-:etat: ✅ S-326 — CHE-DEPLOY-MINCE US-1→US-4 : domaine `bakery.i18n.deploy` + release `0.0.76` (Central + Portal) sur catalogue `0.0.219`.
-:epic_actif: `BKY-SITE-STRUCTURES` SS-7/SS-8c (adoption cheroliv `DeploymentContract` mince livrée S-124).
-:epic_suivant: SS-7 cheroliv data-only (chrome appliers) ; SS-8c extraction du build talaria ; maintenance.
+:etat: ✅ S-327 — `verifySiteStructure` : la source (arbre de référence) n'a pas de variante + release `0.0.77` (Central + Portal) sur catalogue `0.0.220`.
+:epic_actif: `BKY-SITE-STRUCTURES` SS-7 (cheroliv data-only) / SS-8c (talaria).
+:epic_suivant: SS-7-2→SS-7-8 cheroliv (golden HTML, pipeline d'apparence, gate, retrait build) ; SS-8c extraction du build talaria ; maintenance.
+
+== Session 327 (CLÔTURÉE) — verifier source + `0.0.77`
+
+* `SiteStructureVerifier.verifyI18n` (BAKED) saute la langue **source** (arbre de
+  référence racine, pas `i18n/<source>/`) ; test `a baked source at the root does
+  not need a variant directory` ; `ktlintCheck` + `validatePlugins` VERT ; CI
+  `49481171958` verte.
+* DAG MEMPHIS `0.0.220` (bundle `95c14801`) → bakery `0.0.77` Central `f150740c`
+  + Portal, tag `v0.0.77` ; runner `0.0.220`. Adoption cheroliv S-126
+  (`verifySiteStructure OK — mode=personal-brand`).
+* Rapport `.agents/sessions/327-structure-verifier-source-fix-0.0.77.adoc`.
 
 == Session 326 (CLÔTURÉE) — domaine `bakery.i18n.deploy` + `0.0.76`
 

@@ -1,0 +1,24 @@
+= Rapport de session 327 — `verifySiteStructure` : la source n'a pas de variante + release `0.0.77`
+:session: 327
+:date: 2026-12-15
+:statut: CLOSE
+:epic: `BKY-SITE-STRUCTURES` SS-7-1 (prérequis)
+
+== Livré
+
+* `SiteStructureVerifier.verifyI18n` (mode `BAKED`) : la **langue source est l'arbre
+  de référence** (`bakeRoot/content`), jamais un dossier `i18n/<source>/` → le
+  verifier saute la source et ne vérifie que `languages - source`. Découvert en
+  SS-7-1 (cheroliv : source `fr` sans `i18n/fr`).
+* Test `a baked source at the root does not need a variant directory` (copie de la
+  ressource `site-personal-brand`, suppression de `i18n/en`, expect `Valid`).
+* `ktlintCheck` + `validatePlugins` VERT ; CI `49481171958` verte.
+
+== Release DAG
+
+MEMPHIS `0.0.220` (bundle `95c14801`) → bakery re-pin `v0.0.220` + toml `0.0.77` →
+**Central** bundle `f150740c` + **Portal**, tag `v0.0.77` ; runner `0.0.220`.
+
+== Adoption
+
+cheroliv S-126 : `site.model.yml` + `verifySiteStructure` **OK — mode=personal-brand**.
