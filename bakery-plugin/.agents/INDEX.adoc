@@ -2,6 +2,7 @@
 
 _Regles absolues_ : voir `AGENT.adoc` section "Regles Absolues"
 
+_Derniere mise a jour : 2026-12-16 — Session **335** — hygiène AsciiDoc (0 ERROR/0 WARNING sur `INDEX.adoc`)._
 _Derniere mise a jour : 2026-12-15 — Session **333** — **SS-7-5 : `verifyBakedVariants`/`verifyBakedDiagrams` + release `0.0.83`** : domaine `bakery.verify` (`BakedVariantOutput`, `BakedDiagramOutput`, `BakedDiagramBaseline`) + 2 tâches `validate` (`-PverifyBakeDir`/`verifyReferenceDir`/`verifyLanguages`/`verifyBaselineFile`) ; tests +8 ; correctif registrar `findProperty` (NPE ProjectBuilder) → CI verte `49582216079`. DAG MEMPHIS `0.0.230` → **`0.0.83`** Central + Portal, tag `v0.0.83`. Adoption cheroliv `verifyBaked*` différée. Rapport `.agents/sessions/333-ss7-5-verify-baked-tasks.adoc`._
 
 _Derniere mise a jour : 2026-12-15 — Session **332** — **SS-7-4 : pass `seo` (sitemap + robots) + release `0.0.82`** : `AppearanceSpec.seo`/`SeoSpec` + 8ᵉ passe `SEO` (`HreflangTreeApplier` + `SitemapDocument`/`RobotsTxt`) ; `SeoAppearanceTest` ; CI `Test` verte `49541704152` (commit `25e51121`). DAG MEMPHIS catalogue/BOM `0.0.228` (bakery `0.0.82`, bundle `c6557747`, propagation 200) → **`0.0.82`** Central + Portal, tag `v0.0.82`, propagation 200. Adoption cheroliv S-132 : `seo` = 0 changed/44, **7 passes à 0** (parité). Rapport `.agents/sessions/332-ss7-4-seo-pass.adoc`._
