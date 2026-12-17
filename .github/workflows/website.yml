@@ -3,6 +3,16 @@ name: Publish website
 on:
   push:
     branches: [main]
+    # S-430 — a deployment is not a validation run: documentation, gouvernance
+    # and workflow changes never redeploy the site.
+    paths-ignore:
+      - '**/*.adoc'
+      - '**/*.md'
+      - '.agents/**'
+      - '.github/**'
+      - 'docs/**'
+      - 'LICENSE'
+      - '.gitignore'
   workflow_dispatch:
 
 env:
