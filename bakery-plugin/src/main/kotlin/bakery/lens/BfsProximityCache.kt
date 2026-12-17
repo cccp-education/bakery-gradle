@@ -105,7 +105,8 @@ class BfsProximityCache(
             adjacency.getOrPut(edge.target) { mutableListOf() }.add(edge.source)
         }
         for (node in subgraph.nodes) {
-            adjacency.getOrPut(node.id) { mutableListOf() }
+            // Isolated nodes still need an entry (the BFS iterates the map).
+            if (node.id !in adjacency) adjacency[node.id] = mutableListOf()
         }
         return adjacency
     }

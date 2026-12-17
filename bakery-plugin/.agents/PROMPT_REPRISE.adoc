@@ -1,7 +1,7 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin
-:session: 335
+:session: 336
 :date: 2026-12-16
-:etat: ✅ S-335 — hygiène AsciiDoc : 0 ERROR/0 WARNING (INDEX.adoc). ✅ S-333 — `verifyBakedVariants`/`verifyBakedDiagrams` + release `0.0.83` Central + Portal, tag `v0.0.83` ; adoption cheroliv différée.
+:etat: ✅ S-336 — zéro warning Kotlin (2 coercions corrigées). ✅ S-335 — hygiène AsciiDoc : 0 ERROR/0 WARNING (INDEX.adoc). ✅ S-333 — `verifyBakedVariants`/`verifyBakedDiagrams` + release `0.0.83` Central + Portal, tag `v0.0.83` ; adoption cheroliv différée.
 :epic_actif: `BKY-SITE-STRUCTURES` — SS-7 (cheroliv data-only, apparence ✅, `verifyBaked*` disponibles) / SS-8c (talaria build).
 :epic_suivant: adoption cheroliv `verifyBaked*` + `repairPlantumlDiagrams`→runner ; SS-7-6/7/8 ; SS-8c talaria ; maintenance.
 

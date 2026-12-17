@@ -2,6 +2,7 @@
 
 _Regles absolues_ : voir `AGENT.adoc` section "Regles Absolues"
 
+_Derniere mise a jour_ : 2026-12-17 — Session **336** — **zéro warning Kotlin** : `BfsProximityCache` (`getOrPut` au retour ignoré → test d'existence explicite) et `ServeTask` (`runCatching` ignoré → `try/catch (IllegalStateException)` nommé) ; `compileKotlin` VERT **0 warning**, comportement inchangé. Rapport `.agents/sessions/336-zero-warning-kotlin.adoc`.
 _Derniere mise a jour : 2026-12-16 — Session **335** — hygiène AsciiDoc (0 ERROR/0 WARNING sur `INDEX.adoc`)._
 _Derniere mise a jour : 2026-12-15 — Session **333** — **SS-7-5 : `verifyBakedVariants`/`verifyBakedDiagrams` + release `0.0.83`** : domaine `bakery.verify` (`BakedVariantOutput`, `BakedDiagramOutput`, `BakedDiagramBaseline`) + 2 tâches `validate` (`-PverifyBakeDir`/`verifyReferenceDir`/`verifyLanguages`/`verifyBaselineFile`) ; tests +8 ; correctif registrar `findProperty` (NPE ProjectBuilder) → CI verte `49582216079`. DAG MEMPHIS `0.0.230` → **`0.0.83`** Central + Portal, tag `v0.0.83`. Adoption cheroliv `verifyBaked*` différée. Rapport `.agents/sessions/333-ss7-5-verify-baked-tasks.adoc`._
 

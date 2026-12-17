@@ -1,0 +1,33 @@
+= Session 336 — zéro warning Kotlin (2 warnings de code coercés)
+:session: 336
+:date: 2026-12-17
+:statut: ✅ livré (2 warnings corrigés, aucun changement de comportement)
+
+== Contexte
+
+La CI (`Full Tests`, shard fonctionnel) remontait deux warnings de compilation
+`-Werror`-sensibles dans `src/main` :
+
+* `bakery/lens/BfsProximityCache.kt:108` — `Unused return value of 'getOrPut'`
+  (retour coercé en `Unit` par le paramètre fonctionnel) ;
+* `bakery/serve/ServeTask.kt:71` — `Unused return value of 'runCatching'`.
+
+== Fait
+
+* `BfsProximityCache.buildAdjacency` : `adjacency.getOrPut(node.id) { mutableListOf() }`
+  (résultat ignoré) remplacé par `if (node.id !in adjacency) adjacency[node.id] =
+  mutableListOf()` — l'intention (garantir une entrée pour les nœuds isolés) est
+  explicite.
+* `ServeTask` : `runCatching { removeShutdownHook(hook) }` remplacé par
+  `try { … } catch (_: IllegalStateException) { /* JVM déjà en arrêt */ }` — la
+  seule exception attendue est nommée.
+
+== Preuves
+
+* `./gradlew :compileKotlin` VERT, **0 warning** (compile forcé, log filtré).
+* Comportement inchangé : même sémantique (entrée d'adjacence créée, hook retiré
+  au mieux).
+
+== Hors périmètre
+
+Aucun test modifié, aucun bump de version, aucune publication.

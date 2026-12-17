@@ -68,7 +68,11 @@ abstract class ServeTask : DefaultTask() {
             Thread.currentThread().interrupt()
         } finally {
             server.stop(0)
-            runCatching { Runtime.getRuntime().removeShutdownHook(hook) }
+            try {
+                Runtime.getRuntime().removeShutdownHook(hook)
+            } catch (_: IllegalStateException) {
+                // The JVM is already shutting down: there is no hook left to remove.
+            }
         }
     }
 }
