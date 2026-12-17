@@ -1,0 +1,23 @@
+= Session 337 — CI de validation en manuel et déploiement filtré (vague S-430)
+:session: 337
+:date: 2026-12-17
+:statut: ✅ config-only, aucun code métier modifié
+
+== Fait
+
+* `.github/workflows/test.yml` : `workflow_dispatch` seul (plus de `push`/`pull_request`).
+* `.github/workflows/website.yml` : le `push` est conservé (déploiement) mais ignore
+  `**/*.adoc`, `**/*.md`, `.agents/**`, `.github/**`, `docs/**`, `LICENSE`,
+  `.gitignore` — un commit de doc/workflow ne redéploie plus le site.
+
+== Motif
+
+Revue racine `CODE_REVIEW_CI_GOVERNANCE.adoc` (S-430) : 60 runs en 3 jours dont
+33 % déclenchés par de la doc ; un commit de conversion avait redéployé le site.
+Décisions CI-GOV-1/2.
+
+== Commande
+
+----
+gh workflow run test.yml --repo cccp-education/bakery-gradle
+----
