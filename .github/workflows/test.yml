@@ -1,13 +1,19 @@
 name: Test
 
 on:
-  push:
-    branches: [main, master]
-  pull_request:
-    branches: [main, master]
+  # CI governance (S-430): validation is MANUAL, never a side effect of a commit.
+  # Documentation (.adoc, .md, .agents/**, .github/**, docs/**) never triggers it.
+  #   gh workflow run test.yml --repo cccp-education/bakery
+  workflow_dispatch:
+    inputs:
+      note:
+        description: "Why this validation run (visible in the run)"
+        required: false
+        default: "manual validation"
 
 # GitHub Actions already exports CI=true; pin it explicitly because the shard
 # tasks are `onlyIf { System.getenv("CI") != null }` (Local = Build, Tests = CI).
+
 env:
   CI: "true"
 
