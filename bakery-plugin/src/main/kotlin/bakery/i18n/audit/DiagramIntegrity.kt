@@ -12,7 +12,6 @@ package bakery.i18n.audit
  * Pure: strings in, verdict out. No I/O, no Gradle, no LLM.
  */
 object DiagramIntegrity {
-
     fun isBlankSvg(svg: String): Boolean {
         if (svg.isBlank()) return true
         if (EMPTIED_NAMESPACE.containsMatchIn(svg)) return true

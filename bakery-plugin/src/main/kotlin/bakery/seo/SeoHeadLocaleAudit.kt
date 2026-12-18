@@ -10,7 +10,6 @@ package bakery.seo
  * definition.
  */
 object SeoHeadLocaleAudit {
-
     enum class Defect(
         val kind: String,
     ) {
@@ -48,8 +47,7 @@ object SeoHeadLocaleAudit {
         return if (language == defaultLanguage) "" else "$language/"
     }
 
-    fun languageOf(locale: String): String? =
-        locale.substringBefore('_').substringBefore('-').takeIf { it.isNotBlank() }
+    fun languageOf(locale: String): String? = locale.substringBefore('_').substringBefore('-').takeIf { it.isNotBlank() }
 
     private fun declaresOwnLanguage(
         value: String,

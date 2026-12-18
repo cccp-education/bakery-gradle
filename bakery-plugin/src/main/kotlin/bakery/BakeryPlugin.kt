@@ -46,9 +46,9 @@ import bakery.netlify.NetlifyConfigResolver
 import bakery.netlify.NetlifyTaskRegistrar.registerNetlifyTasks
 import bakery.pivot.PivotTaskRegistrar.registerGeneratePivotYamlTask
 import bakery.site.appearance.AppearanceTaskRegistrar.registerAppearanceTasks
+import bakery.site.deploy.VerifyDeployedSiteTaskRegistrar.registerVerifyDeployedSiteTask
 import bakery.site.golden.BakedStructureTaskRegistrar.registerBakedStructureTasks
 import bakery.site.structure.SiteStructureTaskRegistrar.registerSiteStructureTasks
-import bakery.site.deploy.VerifyDeployedSiteTaskRegistrar.registerVerifyDeployedSiteTask
 import bakery.verify.VerifyBakedTaskRegistrar.registerVerifyBakedTasks
 import com.fasterxml.jackson.module.kotlin.readValue
 import org.gradle.api.Plugin

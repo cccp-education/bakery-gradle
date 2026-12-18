@@ -1,6 +1,7 @@
 package bakery.site.structure
 
 import bakery.i18n.model.I18nMode
+import bakery.site.appearance.AppearanceDataAudit
 import java.io.File
 
 /**
@@ -74,6 +75,8 @@ object SiteStructureVerifier {
 
         findings += verifyI18n(model, siteRoot, bakeRoot)
         verifySubsite(model, findings)
+        findings += AppearanceDataAudit.audit(model, siteRoot)
+        findings += AppearanceDataAudit.tocTitleLabelFindings(model, siteRoot)
         findings += privacyFindings(model, forbiddenTerms)
 
         return verdict(findings)

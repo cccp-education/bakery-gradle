@@ -9,7 +9,6 @@ import kotlin.test.assertTrue
 
 /** SS-7-6 — the read-only chrome-surface audit. */
 class ChromeSurfaceAuditTest {
-
     private fun write(
         file: File,
         text: String,

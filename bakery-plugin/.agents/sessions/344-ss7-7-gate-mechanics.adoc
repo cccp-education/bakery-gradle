@@ -1,0 +1,56 @@
+= Session 344 — SS-7-7 : gardes data-only + arbre/rapports
+:session: 344
+:borough: bakery (N2)
+:date: 2026-12-18
+:commit: (non committé)
+
+== Mission
+
+Recevoir les dernières contraintes d'acceptation de cheroliv.com (consommateur
+data-only) dans le gate N2, sans build site : couverture d'articles, exclusion
+des brouillons/arbres legacy, résidu de langue de la référence, arbre de
+traduction et rapports.
+
+== Livré
+
+* `DeploymentDefect.kind` : kind stable lower-case (vocabulaire rapport/arbre).
+* `LanguageCoverageBaseline` (`bakery.i18n.audit`) : backlog `lang|path,…`
+  en donnée ; fichier absent = corpus complet ; parse/render déterministes.
+* `DeployedSiteAudit` : `coverage`/`coverageGaps`, `drafts` (draft + legacy trees),
+  `reference` (labels étrangers) ; `SiteViolation` + `Report.violations()` ;
+  verdict étendu.
+* `DeployedSiteGate` : mapping unique `site.model.yml` → audit, partagé par le
+  gate et le rapport.
+* `VerifyDeployedSiteTask` : consomme `guards:` +
+  `deployment.languageCoverageBaseline` / `legacyTrees` / `referenceLabelResidue`.
+* `TranslationTree`/`TranslationTreeAudit`/`TranslationTreeReport` :
+  branche → owner → statut, déterministe.
+* `ArtifactIntegrityReport` : rapport AsciiDoc déterministe.
+* `DiagramTranslationAudit` : résidu FR / divergence structurelle (mesure).
+* `reportDeployedSite` (tâche + registrar) : `artifact-integrity.adoc` +
+  `translation-tree.adoc` + baseline opt-in, data-driven.
+* `AppearanceDataAudit` + `structure.tocTitleLabels` : invariants de données
+  d'apparence (catalogues complets par langue, slots non vides, tables parsables,
+  ancres pagefind présentes, host/markers non vides, titres toc natifs),
+  câblés dans `verifySiteStructure` (no-op sans `appearance`/`tocTitleLabels`).
+
+== Preuves
+
+* `compileKotlin`/`compileTestKotlin` VERTS ; `ktlintMainSourceSetCheck` +
+  `ktlintTestSourceSetCheck` VERTS (dette lint préexistante S-341/342/343
+  résorbée au passage : 6 `object {` blank, imports, signatures).
+* Tests ciblés (`bakery.site.deploy.*`, `bakery.site.appearance.AppearanceDataAuditTest`,
+  `bakery.site.structure.SiteStructure*`, `LanguageCoverageBaselineTest`) :
+  **40 PASSED, 0 FAIL**.
+* End-to-end consommateur (cheroliv, runner `0.0.84` mavenLocal) :
+  `verifyDeployedSite` **0/492/0 + 0 chrome/SEO/langswitch/blank + 21 coverage
+  0 gap + 0 draft + 0 ref** ; `reportDeployedSite` 492 artefacts, arbre 4 nœuds.
+* `applySiteAppearance` **8 passes 0 changed** ; `verifyBakedVariants`/
+  `verifyBakedDiagrams` OK.
+
+== État / suite
+
+* **Source locale `0.0.84`** (mavenLocal) ; pas de bump ni publication.
+* Un train publiera `0.0.85+` quand la surface consommateur sera figée
+  (`reportDeployedSite` + gardes SS-7-7). Le catalogue MEMPHIS et le runner
+  suivront au même train.

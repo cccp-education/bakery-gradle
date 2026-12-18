@@ -1,5 +1,7 @@
 = Index des Sessions — Bakery Gradle Plugin
 
+_Derniere mise a jour_ : 2026-12-18 — Session 344 — **SS-7-7 : gardes data-only + arbre/rapports** (source-only, bakery local 0.0.84) : `LanguageCoverageBaseline`, `DeployedSiteAudit` étendu (coverage/draft/reference), `SiteViolation`/`DeployedSiteGate`, `TranslationTree*`, `ArtifactIntegrityReport`, `DiagramTranslationAudit`, `reportDeployedSite`, `AppearanceDataAudit` + `structure.tocTitleLabels` ; **40 tests ciblés PASSED**, ktlint vert ; cheroliv gate 0/492/0 + 0 surfaces + 0 gap/draft/ref, apparence 8×0 changed, bake 10 208 pages. Aucun bump/Central. Rapport `.agents/sessions/344-ss7-7-gate-mechanics.adoc`._
+
 _Derniere mise a jour_ : 2026-12-18 — Session 343 — **blank-diagram audit** dans `verifyDeployedSite` (source-only), 7 tests ; local mavenLocal 0.0.84. Preuve cheroliv 0 blank diagram. Rapport `.agents/sessions/343-blank-diagram-audit.adoc`._
 
 _Derniere mise a jour_ : 2026-12-18 — Session 342 — **SEO head + langswitch audits** dans `verifyDeployedSite` (source-only), 7 tests ; local mavenLocal 0.0.84. Preuve cheroliv 0/492/0/0/0/0. Rapport `.agents/sessions/342-seo-head-langswitch-audits.adoc`._

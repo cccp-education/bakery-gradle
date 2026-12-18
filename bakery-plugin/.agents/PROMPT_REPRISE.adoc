@@ -1,9 +1,9 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin
-:session: 343
+:session: 344
 :date: 2026-12-18
-:etat: ✅ S-336 — zéro warning Kotlin (2 coercions corrigées). ✅ S-335 — hygiène AsciiDoc : 0 ERROR/0 WARNING (INDEX.adoc). ✅ S-333 — `verifyBakedVariants`/`verifyBakedDiagrams` + release `0.0.83` Central + Portal, tag `v0.0.83` ; adoption cheroliv différée.
-:epic_actif: `BKY-SITE-STRUCTURES` — SS-7 (cheroliv data-only, apparence ✅, `verifyBaked*` disponibles) / SS-8c (talaria build).
-:epic_suivant: adoption cheroliv `verifyBaked*` + `repairPlantumlDiagrams`→runner ; SS-7-6/7/8 ; SS-8c talaria ; maintenance.
+:etat: ✅ S-344 — SS-7-7 : gardes data-only (`coverage`/`draft`/`reference`) + `TranslationTree*` + `ArtifactIntegrityReport` + `reportDeployedSite` (source locale `0.0.84`, 30 tests ciblés, ktlint vert). ✅ S-333 — `verifyBaked*` (release `0.0.83`).
+:epic_actif: `BKY-SITE-STRUCTURES` — SS-7 (cheroliv data-only ✅) / SS-8c (talaria build).
+:epic_suivant: train de release `0.0.85+` (surface consommateur figée) ; SS-8c talaria ; maintenance.
 
 == Session 335 — Hygiène AsciiDoc (2026-12-16)
 * Réparation documentaire : 0 ERROR / 0 WARNING (`INDEX.adoc`).
@@ -121,3 +121,14 @@ Rapport : `.agents/sessions/339-release-0.0.84-train-0.0.250.adoc`.
 == Clôture S-343 — blank-diagram audit (source-only)
 
 `DiagramIntegrity` + `DiagramIntegrityAudit` intégrés à `verifyDeployedSite` ; 7 tests ; cheroliv 0 blank diagram. Rapport `.agents/sessions/343-blank-diagram-audit.adoc`.
+
+== Clôture S-344 — SS-7-7 : gardes data-only + arbre/rapports (source-only)
+
+`LanguageCoverageBaseline` + `DeployedSiteAudit` étendu (coverage/draft/reference) +
+`TranslationTree*` + `ArtifactIntegrityReport` + `DiagramTranslationAudit` +
+`reportDeployedSite` ; `SiteViolation`/`DeployedSiteGate` ; 30 tests ciblés ;
+ktlint vert ; consommateur cheroliv (runner `0.0.84` mavenLocal) : gate
+**0/492/0 + 0 surfaces + 0 gap/draft/ref**, arbre 4 nœuds, apparence 8×0 changed,
+bake 10 208 pages. **Aucun bump ni publication** — source locale `0.0.84` ; la
+prochaine release (train) publiera `0.0.85+` quand la surface consommateur sera
+figée. Rapport `.agents/sessions/344-ss7-7-gate-mechanics.adoc`.

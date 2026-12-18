@@ -62,6 +62,15 @@ data class DeploymentSpec(
     val artifactBaseline: String = "",
     /** Optional baseline of known blank diagram paths (one per line). */
     val diagramBaseline: String = "",
+    /**
+     * SS-7-7 — the documented article-coverage backlog (`lang|path,…` per line).
+     * Absent or blank means a complete corpus: any missing article fails.
+     */
+    val languageCoverageBaseline: String = "",
+    /** Roots of the pre-unification sidecar trees that must not reappear. */
+    val legacyTrees: List<String> = emptyList(),
+    /** Interface labels that are foreign residue in the reference language. */
+    val referenceLabelResidue: Set<String> = emptySet(),
     /** Header template carrying the localised SEO head (`canonical`, `og:*`). */
     val headerTemplate: String = "header.thyme",
     /** Menu template carrying the language switcher (`data-lang`). */
@@ -127,6 +136,8 @@ data class StructureDirectories(
     val assets: String = "assets",
     val i18n: String = "i18n",
     val maquette: String = "maquette",
+    /** Optional native "Table of contents" labels (one property per language). */
+    val tocTitleLabels: String = "",
 )
 
 /**

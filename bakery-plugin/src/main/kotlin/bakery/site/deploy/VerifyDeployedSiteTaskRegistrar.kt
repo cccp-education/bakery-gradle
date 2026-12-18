@@ -19,5 +19,21 @@ object VerifyDeployedSiteTaskRegistrar {
             task.siteRoot.convention(layout.projectDirectory.dir(structureRoot))
             task.modelFile.convention(layout.projectDirectory.file(modelPath))
         }
+        registerReportDeployedSiteTask()
+    }
+
+    fun Project.registerReportDeployedSiteTask() {
+        tasks.register("reportDeployedSite", ReportDeployedSiteTask::class.java) { task ->
+            val structureRoot = providers.gradleProperty("siteStructureRoot").getOrElse(".")
+            val modelProperty = providers.gradleProperty("siteStructureModel")
+            val modelPath = modelProperty.getOrElse("$structureRoot/site.model.yml")
+            val output = providers.gradleProperty("deployedSiteReportDir").getOrElse("build/deployed-site")
+            task.siteRoot.convention(layout.projectDirectory.dir(structureRoot))
+            task.modelFile.convention(layout.projectDirectory.file(modelPath))
+            task.outputDir.convention(layout.projectDirectory.dir(output))
+            task.writeBaseline.convention(
+                providers.gradleProperty("deployedSiteWriteBaseline").map { it.toBoolean() }.getOrElse(false),
+            )
+        }
     }
 }

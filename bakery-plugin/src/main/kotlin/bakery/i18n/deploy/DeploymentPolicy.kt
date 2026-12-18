@@ -43,20 +43,23 @@ data class DeploymentPolicy(
 }
 
 /** A generic deployment defect, projected to a stable site kind by the consumer. */
-enum class DeploymentDefect {
-    MISSING_DIRECTORY,
-    MISSING_VARIANT,
-    MISSING_TEMPLATE,
-    STRUCTURAL_DRIFT,
-    UNTRANSLATED_ARTICLE,
-    MISSING_ARTICLE,
-    UNTRANSLATED_TEMPLATE,
-    UNTRANSLATED_ATTRIBUTE,
-    UNTRANSLATED_TEXT,
-    UNTRANSLATED_ARTICLE_TEXT,
-    WRONG_HTML_LANG,
-    VARIANT_EMPTY_TITLE,
-    VARIANT_MISSING_PAGE_TYPE,
+enum class DeploymentDefect(
+    /** The stable, lower-case kind the site reports and routes in its tree. */
+    val kind: String,
+) {
+    MISSING_DIRECTORY("missing-directory"),
+    MISSING_VARIANT("missing-variant"),
+    MISSING_TEMPLATE("missing-template"),
+    STRUCTURAL_DRIFT("structural-drift"),
+    UNTRANSLATED_ARTICLE("untranslated-article"),
+    MISSING_ARTICLE("missing-article"),
+    UNTRANSLATED_TEMPLATE("untranslated-template"),
+    UNTRANSLATED_ATTRIBUTE("untranslated-attribute"),
+    UNTRANSLATED_TEXT("untranslated-text"),
+    UNTRANSLATED_ARTICLE_TEXT("untranslated-article-text"),
+    WRONG_HTML_LANG("wrong-html-lang"),
+    VARIANT_EMPTY_TITLE("variant-empty-title"),
+    VARIANT_MISSING_PAGE_TYPE("variant-missing-page-type"),
 }
 
 /**

@@ -11,7 +11,6 @@ import java.io.File
  * blank fails.
  */
 object DiagramIntegrityAudit {
-
     data class Violation(
         val path: String,
     )
@@ -53,10 +52,18 @@ object DiagramIntegrityAudit {
             .filter { it.isNotEmpty() }
             .toSet()
 
-    fun baselineFile(site: File, path: String): Set<String> =
+    fun baselineFile(
+        site: File,
+        path: String,
+    ): Set<String> =
         if (path.isBlank()) {
             emptySet()
         } else {
-            site.resolve(path).takeIf { it.isFile }?.readText(Charsets.UTF_8)?.let(::baselineEntries).orEmpty()
+            site
+                .resolve(path)
+                .takeIf { it.isFile }
+                ?.readText(Charsets.UTF_8)
+                ?.let(::baselineEntries)
+                .orEmpty()
         }
 }

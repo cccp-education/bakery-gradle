@@ -483,3 +483,11 @@
 * Domaine `bakery.verify` (`BakedVariantOutput`, `BakedDiagramOutput`, `BakedDiagramBaseline`) + 2 tâches `validate` data-driven ; tests +8.
 * Correctif registrar `findProperty` (NPE ProjectBuilder) ; CI verte `49582216079`.
 * DAG `0.0.230` → `0.0.83` Central + Portal, tag `v0.0.83` ; adoption cheroliv différée.
+
+== S-344 — SS-7-7 : gardes data-only + arbre/rapports
+
+`LanguageCoverageBaseline`, `DeployedSiteAudit` étendu, `TranslationTree*`,
+`ArtifactIntegrityReport`, `DiagramTranslationAudit`, `reportDeployedSite`,
+`AppearanceDataAudit` + `tocTitleLabels` ; 40 tests ciblés ; cheroliv
+0/492/0 + 0 surfaces + 0 gap/draft/ref. Source locale 0.0.84, aucun bump.
+Rapport `.agents/sessions/344-ss7-7-gate-mechanics.adoc`.

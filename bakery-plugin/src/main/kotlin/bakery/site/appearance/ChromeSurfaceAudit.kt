@@ -17,7 +17,6 @@ import java.io.File
  * become one data declaration.
  */
 object ChromeSurfaceAudit {
-
     data class Violation(
         val language: String,
         val path: String,

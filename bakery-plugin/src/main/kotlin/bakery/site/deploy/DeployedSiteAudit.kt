@@ -3,6 +3,13 @@ package bakery.site.deploy
 import bakery.i18n.audit.ArtifactIntegrityBaseline
 import bakery.i18n.audit.ArtifactIntegrityEntry
 import bakery.i18n.audit.ArtifactIntegrityScanner
+import bakery.i18n.audit.AuditViolation
+import bakery.i18n.audit.DraftExclusionAudit
+import bakery.i18n.audit.LanguageCoverage
+import bakery.i18n.audit.LanguageCoverageAuditor
+import bakery.i18n.audit.LanguageCoverageBaseline
+import bakery.i18n.audit.ReferenceLanguageAudit
+import bakery.i18n.deploy.DeploymentDefect
 import bakery.i18n.deploy.DeploymentFinding
 import bakery.i18n.deploy.DeploymentPolicy
 import bakery.i18n.deploy.VariantDeploymentAudit
@@ -22,7 +29,6 @@ import bakery.site.appearance.ChromeSurfaceSpec
  * The consumer supplies the data; bakery owns the mechanics and its tests.
  */
 object DeployedSiteAudit {
-
     data class SeoHeadViolation(
         val language: String,
         val path: String,
@@ -37,7 +43,31 @@ object DeployedSiteAudit {
         val seoHead: List<SeoHeadViolation> = emptyList(),
         val langSwitch: List<LangSwitchReachabilityAudit.Violation> = emptyList(),
         val diagrams: List<DiagramIntegrityAudit.Violation> = emptyList(),
+        val coverage: List<LanguageCoverage> = emptyList(),
+        val coverageGaps: List<LanguageCoverage> = emptyList(),
+        val drafts: List<AuditViolation> = emptyList(),
+        val reference: List<AuditViolation> = emptyList(),
     ) {
+        /**
+         * SS-7-7 — every finding of the gate as a stable `(kind, detail)` pair, so
+         * the translation tree and the artifact report share one vocabulary
+         * without re-deriving it from the typed sub-reports.
+         */
+        fun violations(): List<SiteViolation> =
+            buildList {
+                findings.forEach { add(SiteViolation(it.defect.kind, it.detail)) }
+                undocumented.forEach { add(SiteViolation(it.kind, "${it.language}/${it.path}")) }
+                chrome.forEach { add(SiteViolation("untranslated-chrome", "${it.language}/${it.path} → ${it.slot}")) }
+                seoHead.forEach { add(SiteViolation(it.defect.kind, "${it.language}/${it.path}")) }
+                langSwitch.forEach { add(SiteViolation(it.defect.kind, it.detail)) }
+                diagrams.forEach { add(SiteViolation("broken-diagram", it.path)) }
+                coverageGaps.forEach { entry ->
+                    entry.missing.forEach { add(SiteViolation(DeploymentDefect.MISSING_ARTICLE.kind, "${entry.language}/$it")) }
+                }
+                drafts.forEach { add(SiteViolation(it.kind, it.detail)) }
+                reference.forEach { add(SiteViolation(it.kind, it.detail)) }
+            }
+
         val verdict: Boolean
             get() =
                 findings.isEmpty() &&
@@ -45,7 +75,10 @@ object DeployedSiteAudit {
                     chrome.isEmpty() &&
                     seoHead.isEmpty() &&
                     langSwitch.isEmpty() &&
-                    diagrams.isEmpty()
+                    diagrams.isEmpty() &&
+                    coverageGaps.isEmpty() &&
+                    drafts.isEmpty() &&
+                    reference.isEmpty()
     }
 
     fun audit(
@@ -57,6 +90,11 @@ object DeployedSiteAudit {
         headerTemplate: String = "header.thyme",
         menuTemplate: String = "menu.thyme",
         diagramBaseline: Set<String> = emptySet(),
+        auditCoverage: Boolean = false,
+        coverageBaseline: LanguageCoverageBaseline = LanguageCoverageBaseline(),
+        auditDraftExclusion: Boolean = false,
+        legacyTrees: List<java.io.File> = emptyList(),
+        referenceLabelResidue: Set<String> = emptySet(),
     ): Report {
         val findings = VariantDeploymentAudit.verify(layout, policy)
         val artifacts =
@@ -115,6 +153,58 @@ object DeployedSiteAudit {
                 referenceLanguage = policy.referenceLanguage,
                 baseline = diagramBaseline,
             )
-        return Report(findings, artifacts, undocumented, chrome, seoHead, langSwitch, diagrams)
+        val coverage =
+            if (auditCoverage) {
+                LanguageCoverageAuditor.audit(
+                    layout = layout,
+                    supportedLanguages = policy.supportedLanguages,
+                    referenceLanguage = policy.referenceLanguage,
+                )
+            } else {
+                emptyList()
+            }
+        val coverageGaps =
+            coverage
+                .mapNotNull { entry ->
+                    val known = coverageBaseline.knownMissing(entry.language)
+                    val gaps = entry.missing.filterNot { it in known }
+                    if (gaps.isEmpty()) null else entry.copy(missing = gaps)
+                }
+        val drafts =
+            if (auditDraftExclusion) {
+                DraftExclusionAudit.audit(
+                    layout = layout,
+                    languages = policy.supportedLanguages,
+                    referenceLanguage = policy.referenceLanguage,
+                    legacyTrees = legacyTrees,
+                )
+            } else {
+                emptyList()
+            }
+        val reference =
+            if (referenceLabelResidue.isEmpty()) {
+                emptyList()
+            } else {
+                ReferenceLanguageAudit.audit(layout, referenceLabelResidue)
+            }
+        return Report(
+            findings,
+            artifacts,
+            undocumented,
+            chrome,
+            seoHead,
+            langSwitch,
+            diagrams,
+            coverage,
+            coverageGaps,
+            drafts,
+            reference,
+        )
     }
 }
+
+/** SS-7-7 — one stable deployment violation (kind + reviewable detail). */
+data class SiteViolation(
+    val kind: String,
+    val detail: String,
+)

@@ -6,9 +6,11 @@ import kotlin.test.assertTrue
 
 /** CHE-ADOPT-1 — the localised SEO head audit. */
 class SeoHeadLocaleAuditTest {
-
-    private fun header(canonical: String, ogUrl: String, ogLocale: String) =
-        """
+    private fun header(
+        canonical: String,
+        ogUrl: String,
+        ogLocale: String,
+    ) = """
         <link rel="canonical" th:href="$canonical">
         <meta property="og:url" th:content="$ogUrl">
         <meta property="og:locale" content="$ogLocale">

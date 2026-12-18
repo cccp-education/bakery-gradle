@@ -1,8 +1,6 @@
 package bakery.site.deploy
 
 import bakery.BakeryConstants
-import bakery.i18n.audit.ArtifactIntegrityBaseline
-import bakery.i18n.variant.VariantLayout
 import bakery.site.structure.SiteStructureYaml
 import org.gradle.api.DefaultTask
 import org.gradle.api.GradleException
@@ -22,7 +20,11 @@ import org.gradle.work.DisableCachingByDefault
  * No `deployment` section is a strict no-op (existing models are unchanged).
  * The task fails on any generic deployment finding or any **undocumented**
  * artifact defect; the baseline keeps the known debt visible and progress-
- * monotonic.
+ * monotonic. The `guards:` flags (SS-7-7) extend the same verdict to the
+ * language-coverage, draft/legacy-tree and reference-language constraints, each
+ * driven by site data (`deployment.languageCoverageBaseline`, `legacyTrees`,
+ * `referenceLabelResidue`), so a data-only consumer keeps its full acceptance
+ * without owning the mechanics.
  */
 @DisableCachingByDefault(because = "Verification gate over an external site tree")
 abstract class VerifyDeployedSiteTask : DefaultTask() {
@@ -49,52 +51,25 @@ abstract class VerifyDeployedSiteTask : DefaultTask() {
             } catch (e: Exception) {
                 throw GradleException("Invalid site model '${modelPath.path}': ${e.message}", e)
             }
-        val spec =
-            model.deployment ?: run {
-                logger.lifecycle("[verifyDeployedSite] no 'deployment' section in $modelPath — no-op")
-                return
-            }
-
         val site = siteRoot.get().asFile
-        val layout = VariantLayout(site.resolve(model.structure.bakeRoot))
-        val referenceLanguage = model.i18n.source
-        val languages =
-            model.i18n.languages
-                .ifEmpty { listOf(referenceLanguage) + layout.discoverLanguages(referenceLanguage) }
-                .distinct()
-        val policy = spec.toPolicy(languages, referenceLanguage)
-
-        val baseline =
-            if (spec.artifactBaseline.isBlank()) {
-                ArtifactIntegrityBaseline()
-            } else {
-                val baselineFile = site.resolve(spec.artifactBaseline)
-                if (!baselineFile.isFile) {
-                    throw GradleException(
-                        "Artifact baseline not found: ${baselineFile.path} (declared by deployment.artifactBaseline)",
-                    )
-                }
-                ArtifactIntegrityBaseline.parse(baselineFile.readText())
+        val result =
+            try {
+                DeployedSiteGate.audit(site, model)
+            } catch (e: IllegalStateException) {
+                throw GradleException(e.message ?: "Invalid deployment data", e)
             }
-
-        val appearance = model.appearance
-        val report =
-            DeployedSiteAudit.audit(
-                layout = layout,
-                policy = policy,
-                baseline = baseline,
-                labelsRoot = appearance?.let { site.resolve(it.labelsRoot) },
-                chromeSurfaces = appearance?.chromeSurfaces.orEmpty(),
-                headerTemplate = spec.headerTemplate,
-                menuTemplate = spec.menuTemplate,
-                diagramBaseline = DiagramIntegrityAudit.baselineFile(site, spec.diagramBaseline),
-            )
+        if (result == null) {
+            logger.lifecycle("[verifyDeployedSite] no 'deployment' section in $modelPath — no-op")
+            return
+        }
+        val report = result.report
         if (report.verdict) {
             logger.lifecycle(
                 "[verifyDeployedSite] OK — 0 deployment finding(s), " +
                     "${report.artifacts.size} artifact defect(s), 0 undocumented, " +
                     "0 chrome slot(s) pending, 0 SEO-head defect(s), 0 langswitch violation(s), " +
-                    "0 blank diagram(s)",
+                    "0 blank diagram(s), ${report.coverage.size} coverage row(s) with 0 new gap, " +
+                    "0 draft/legacy-tree violation(s), 0 reference-language residue",
             )
             return
         }
@@ -115,13 +90,27 @@ abstract class VerifyDeployedSiteTask : DefaultTask() {
         report.diagrams.forEach {
             logger.error("[verifyDeployedSite] BLANK-DIAGRAM {}", it.path)
         }
+        report.coverageGaps.forEach { entry ->
+            entry.missing.forEach {
+                logger.error("[verifyDeployedSite] COVERAGE {} missing {}", entry.language, it)
+            }
+        }
+        report.drafts.forEach {
+            logger.error("[verifyDeployedSite] DRAFT {} {}", it.kind, it.detail)
+        }
+        report.reference.forEach {
+            logger.error("[verifyDeployedSite] REFERENCE {} {}", it.kind, it.detail)
+        }
         throw GradleException(
             "[verifyDeployedSite] ${report.findings.size} deployment finding(s), " +
                 "${report.undocumented.size} undocumented artifact defect(s), " +
                 "${report.chrome.size} pending chrome slot(s), " +
                 "${report.seoHead.size} SEO-head defect(s), " +
                 "${report.langSwitch.size} langswitch violation(s), " +
-                "${report.diagrams.size} blank diagram(s)",
+                "${report.diagrams.size} blank diagram(s), " +
+                "${report.coverageGaps.sumOf { it.missing.size }} new coverage gap(s), " +
+                "${report.drafts.size} draft/legacy-tree violation(s), " +
+                "${report.reference.size} reference-language residue(s)",
         )
     }
 }

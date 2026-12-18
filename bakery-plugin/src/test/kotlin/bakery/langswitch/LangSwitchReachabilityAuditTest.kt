@@ -9,7 +9,6 @@ import kotlin.test.assertTrue
 
 /** CHE-I18N-COVERAGE US-3 — the switcher reachability audit. */
 class LangSwitchReachabilityAuditTest {
-
     private fun write(
         root: File,
         path: String,
@@ -21,7 +20,10 @@ class LangSwitchReachabilityAuditTest {
         }
     }
 
-    private fun site(referenceMenu: String, deMenu: String = referenceMenu): File {
+    private fun site(
+        referenceMenu: String,
+        deMenu: String = referenceMenu,
+    ): File {
         val root = Files.createTempDirectory("bakery-langswitch-audit").toFile()
         write(root, "jbake/templates/menu.thyme", referenceMenu)
         write(root, "jbake/i18n/de/templates/menu.thyme", deMenu)

@@ -13,7 +13,6 @@ import java.io.File
  * variant carries no menu obligation.
  */
 object LangSwitchReachabilityAudit {
-
     enum class Defect(
         val kind: String,
     ) {

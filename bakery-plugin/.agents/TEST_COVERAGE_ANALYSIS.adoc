@@ -269,3 +269,13 @@ Gates : `compileKotlin`/`compileTestKotlin`/`compileFunctionalTestKotlin`,
 `46538680267` (`Publish website`).
 Dogfooding : Pollinations 503/402, Gemini 429 → fallback (0 image) ; aucun test
 de production supprimé.
+
+_Session 344 — SS-7-7_ : nouvelles couvertures bakery (tests ciblés 40/0) :
+`i18n.audit.LanguageCoverageBaselineTest` (parse/permits/render, absent=complet),
+`site.deploy.DeployedSiteAuditTest` étendu (coverage/gap/baseline, draft, legacy
+tree, label étranger de référence), `site.deploy.TranslationTreeAuditTest`
+(routage kind→branche/owner/statut + rapport déterministe),
+`site.deploy.ArtifactIntegrityReportTest`, `site.deploy.DiagramTranslationAuditTest`
+(résidu FR / divergence), `site.appearance.AppearanceDataAuditTest` (catalogues
+complets/non vides, slots parsables, ancre pagefind, host/markers, toc natif).
+Aucun test antérieur supprimé.

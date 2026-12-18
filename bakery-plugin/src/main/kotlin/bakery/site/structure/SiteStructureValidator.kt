@@ -127,6 +127,10 @@ object SiteStructureValidator {
         if (distinct.toSet().size != distinct.size) {
             findings += "structure.*: directories must be distinct"
         }
+        val toc = structure.tocTitleLabels
+        if (toc.isNotBlank() && !isSafeRelativePath(toc)) {
+            findings += "structure.tocTitleLabels: '$toc' must be a relative path without '..'"
+        }
     }
 
     private fun validateSections(

@@ -9,7 +9,6 @@ import kotlin.test.assertTrue
 
 /** SS-7-6 — blank diagram detection over the source corpus. */
 class DiagramIntegrityAuditTest {
-
     private fun write(
         root: File,
         path: String,
