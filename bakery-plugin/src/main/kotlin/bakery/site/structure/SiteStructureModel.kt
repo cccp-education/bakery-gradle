@@ -60,6 +60,10 @@ data class DeploymentSpec(
     val footerTemplatePath: String = "templates/footer.thyme",
     val footerMarker: String = "",
     val artifactBaseline: String = "",
+    /** Header template carrying the localised SEO head (`canonical`, `og:*`). */
+    val headerTemplate: String = "header.thyme",
+    /** Menu template carrying the language switcher (`data-lang`). */
+    val menuTemplate: String = "menu.thyme",
 ) {
     fun toPolicy(
         languages: List<String>,

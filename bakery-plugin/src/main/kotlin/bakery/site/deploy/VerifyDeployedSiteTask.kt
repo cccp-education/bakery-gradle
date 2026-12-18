@@ -85,12 +85,14 @@ abstract class VerifyDeployedSiteTask : DefaultTask() {
                 baseline = baseline,
                 labelsRoot = appearance?.let { site.resolve(it.labelsRoot) },
                 chromeSurfaces = appearance?.chromeSurfaces.orEmpty(),
+                headerTemplate = spec.headerTemplate,
+                menuTemplate = spec.menuTemplate,
             )
         if (report.verdict) {
             logger.lifecycle(
                 "[verifyDeployedSite] OK — 0 deployment finding(s), " +
                     "${report.artifacts.size} artifact defect(s), 0 undocumented, " +
-                    "0 chrome slot(s) pending",
+                    "0 chrome slot(s) pending, 0 SEO-head defect(s), 0 langswitch violation(s)",
             )
             return
         }
@@ -102,10 +104,18 @@ abstract class VerifyDeployedSiteTask : DefaultTask() {
         report.chrome.forEach {
             logger.error("[verifyDeployedSite] CHROME {} {} → {}", it.language, it.path, it.slot)
         }
+        report.seoHead.forEach {
+            logger.error("[verifyDeployedSite] SEO {} {} → {}", it.language, it.path, it.defect.kind)
+        }
+        report.langSwitch.forEach {
+            logger.error("[verifyDeployedSite] LANGSWITCH {} {}", it.defect.kind, it.detail)
+        }
         throw GradleException(
             "[verifyDeployedSite] ${report.findings.size} deployment finding(s), " +
                 "${report.undocumented.size} undocumented artifact defect(s), " +
-                "${report.chrome.size} pending chrome slot(s)",
+                "${report.chrome.size} pending chrome slot(s), " +
+                "${report.seoHead.size} SEO-head defect(s), " +
+                "${report.langSwitch.size} langswitch violation(s)",
         )
     }
 }

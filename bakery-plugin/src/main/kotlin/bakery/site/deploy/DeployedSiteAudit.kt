@@ -7,6 +7,8 @@ import bakery.i18n.deploy.DeploymentFinding
 import bakery.i18n.deploy.DeploymentPolicy
 import bakery.i18n.deploy.VariantDeploymentAudit
 import bakery.i18n.variant.VariantLayout
+import bakery.langswitch.LangSwitchReachabilityAudit
+import bakery.seo.SeoHeadLocaleAudit
 import bakery.site.appearance.ChromeSurfaceAudit
 import bakery.site.appearance.ChromeSurfaceSpec
 
@@ -21,13 +23,27 @@ import bakery.site.appearance.ChromeSurfaceSpec
  */
 object DeployedSiteAudit {
 
+    data class SeoHeadViolation(
+        val language: String,
+        val path: String,
+        val defect: SeoHeadLocaleAudit.Defect,
+    )
+
     data class Report(
         val findings: List<DeploymentFinding>,
         val artifacts: List<ArtifactIntegrityEntry>,
         val undocumented: List<ArtifactIntegrityEntry>,
         val chrome: List<ChromeSurfaceAudit.Violation> = emptyList(),
+        val seoHead: List<SeoHeadViolation> = emptyList(),
+        val langSwitch: List<LangSwitchReachabilityAudit.Violation> = emptyList(),
     ) {
-        val verdict: Boolean get() = findings.isEmpty() && undocumented.isEmpty() && chrome.isEmpty()
+        val verdict: Boolean
+            get() =
+                findings.isEmpty() &&
+                    undocumented.isEmpty() &&
+                    chrome.isEmpty() &&
+                    seoHead.isEmpty() &&
+                    langSwitch.isEmpty()
     }
 
     fun audit(
@@ -36,6 +52,8 @@ object DeployedSiteAudit {
         baseline: ArtifactIntegrityBaseline = ArtifactIntegrityBaseline(),
         labelsRoot: java.io.File? = null,
         chromeSurfaces: List<ChromeSurfaceSpec> = emptyList(),
+        headerTemplate: String = "header.thyme",
+        menuTemplate: String = "menu.thyme",
     ): Report {
         val findings = VariantDeploymentAudit.verify(layout, policy)
         val artifacts =
@@ -58,6 +76,35 @@ object DeployedSiteAudit {
             } else {
                 emptyList()
             }
-        return Report(findings, artifacts, undocumented, chrome)
+        val seoHead =
+            buildList {
+                fun inspect(
+                    file: java.io.File,
+                    language: String,
+                ) {
+                    if (!file.isFile) return
+                    SeoHeadLocaleAudit.audit(file.readText(Charsets.UTF_8), language, policy.referenceLanguage).forEach {
+                        add(SeoHeadViolation(language, file.toRelativeString(layout.bakeRoot), it))
+                    }
+                }
+                inspect(layout.referenceTemplates.resolve(headerTemplate), policy.referenceLanguage)
+                policy.targetLanguages.forEach { language ->
+                    inspect(layout.templates(language).resolve(headerTemplate), language)
+                }
+            }
+        // A site without a menu has no switcher: the audit is a no-op, never a
+        // false "missing menu" (the site's own contract owns that diagnostic).
+        val langSwitch =
+            if (layout.referenceTemplates.resolve(menuTemplate).isFile) {
+                LangSwitchReachabilityAudit.audit(
+                    layout = layout,
+                    supported = policy.supportedLanguages,
+                    referenceLanguage = policy.referenceLanguage,
+                    menuTemplate = menuTemplate,
+                )
+            } else {
+                emptyList()
+            }
+        return Report(findings, artifacts, undocumented, chrome, seoHead, langSwitch)
     }
 }
