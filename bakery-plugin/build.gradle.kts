@@ -870,7 +870,7 @@ plugins.withId("org.jetbrains.kotlinx.kover") {
         reports {
             filters {
                 excludes {
-                    packages("bakery.talaria")
+                    packages("bakery.talaria.*")
                 }
             }
         }
