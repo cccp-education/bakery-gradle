@@ -1,0 +1,23 @@
+= Session 342 — SEO head + langswitch audits (source-only)
+:session: 342
+:borough: Bushwick — bakery-gradle
+:date: 2026-12-18
+
+== Mission
+SS-7-6 — couvrir la tête SEO localisée et la reachability du sélecteur de langue
+dans `verifyDeployedSite`, pour retirer les adaptateurs cheroliv.
+
+== Livré
+* `bakery.seo.SeoHeadLocaleAudit` (canonical/og:url/og:locale, préfixe `{lang}/`).
+* `bakery.langswitch.LangSwitchReachabilityAudit` (dead link / langue cachée /
+  menu manquant ; no-op si le site n'a pas de menu).
+* `DeploymentSpec` : `headerTemplate`/`menuTemplate` (noms) ;
+  `DeployedSiteAudit` + `VerifyDeployedSiteTask` intègrent les deux audits.
+* Tests : 3 `SeoHeadLocaleAuditTest`, 4 `LangSwitchReachabilityAuditTest`,
+  4 `DeployedSiteAuditTest`.
+
+== Preuves
+* Compiles + tests ciblés VERTS.
+* `publishToMavenLocal 0.0.84` (local, aucun Central/bump).
+* cheroliv `verifyDeployedSite` : **0 finding / 492 défauts / 0 non documenté /
+  0 chrome / 0 SEO-head / 0 langswitch**.

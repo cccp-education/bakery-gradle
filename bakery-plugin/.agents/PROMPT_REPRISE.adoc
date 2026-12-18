@@ -1,5 +1,5 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin
-:session: 341
+:session: 342
 :date: 2026-12-18
 :etat: ✅ S-336 — zéro warning Kotlin (2 coercions corrigées). ✅ S-335 — hygiène AsciiDoc : 0 ERROR/0 WARNING (INDEX.adoc). ✅ S-333 — `verifyBakedVariants`/`verifyBakedDiagrams` + release `0.0.83` Central + Portal, tag `v0.0.83` ; adoption cheroliv différée.
 :epic_actif: `BKY-SITE-STRUCTURES` — SS-7 (cheroliv data-only, apparence ✅, `verifyBaked*` disponibles) / SS-8c (talaria build).
@@ -113,3 +113,7 @@ Rapport : `.agents/sessions/339-release-0.0.84-train-0.0.250.adoc`.
 == Clôture S-341 — chrome-surface audit (source-only)
 
 `ChromeSurfaceAudit` (read-only) intégré à `DeployedSiteAudit`/`verifyDeployedSite` ; 2 tests ; cheroliv 0/492/0/0 chrome. Rapport `.agents/sessions/341-chrome-surface-audit.adoc`.
+
+== Clôture S-342 — SEO head + langswitch audits (source-only)
+
+`SeoHeadLocaleAudit` + `LangSwitchReachabilityAudit` intégrés à `verifyDeployedSite` ; 7 tests ; cheroliv 0/492/0/0/0/0. Rapport `.agents/sessions/342-seo-head-langswitch-audits.adoc`.

@@ -1,5 +1,7 @@
 = Index des Sessions — Bakery Gradle Plugin
 
+_Derniere mise a jour_ : 2026-12-18 — Session 342 — **SEO head + langswitch audits** dans `verifyDeployedSite` (source-only), 7 tests ; local mavenLocal 0.0.84. Preuve cheroliv 0/492/0/0/0/0. Rapport `.agents/sessions/342-seo-head-langswitch-audits.adoc`._
+
 _Derniere mise a jour_ : 2026-12-18 — Session 341 — **chrome-surface audit** (read-only) dans `verifyDeployedSite`, 2 tests ; consommé en local mavenLocal 0.0.84, aucun bump/Central. Preuve cheroliv 0/492/0/0 chrome. Rapport `.agents/sessions/341-chrome-surface-audit.adoc`._
 
 _Derniere mise a jour_ : 2026-12-18 — Session 340 — **`verifyDeployedSite`** (source-only) : `DeploymentSpec` + `DeployedSiteAudit` + tâche, 4 tests ; consommé en local mavenLocal 0.0.84, aucun bump/Central. Preuve cheroliv 0 finding / 492 défauts / 0 non documenté. Rapport `.agents/sessions/340-verify-deployed-site-source.adoc`._
