@@ -77,11 +77,20 @@ abstract class VerifyDeployedSiteTask : DefaultTask() {
                 ArtifactIntegrityBaseline.parse(baselineFile.readText())
             }
 
-        val report = DeployedSiteAudit.audit(layout, policy, baseline)
+        val appearance = model.appearance
+        val report =
+            DeployedSiteAudit.audit(
+                layout = layout,
+                policy = policy,
+                baseline = baseline,
+                labelsRoot = appearance?.let { site.resolve(it.labelsRoot) },
+                chromeSurfaces = appearance?.chromeSurfaces.orEmpty(),
+            )
         if (report.verdict) {
             logger.lifecycle(
                 "[verifyDeployedSite] OK — 0 deployment finding(s), " +
-                    "${report.artifacts.size} artifact defect(s), 0 undocumented",
+                    "${report.artifacts.size} artifact defect(s), 0 undocumented, " +
+                    "0 chrome slot(s) pending",
             )
             return
         }
@@ -90,9 +99,13 @@ abstract class VerifyDeployedSiteTask : DefaultTask() {
         report.undocumented.forEach {
             logger.error("[verifyDeployedSite] UNDOCUMENTED {} {}/{}", it.kind, it.language, it.path)
         }
+        report.chrome.forEach {
+            logger.error("[verifyDeployedSite] CHROME {} {} → {}", it.language, it.path, it.slot)
+        }
         throw GradleException(
             "[verifyDeployedSite] ${report.findings.size} deployment finding(s), " +
-                "${report.undocumented.size} undocumented artifact defect(s)",
+                "${report.undocumented.size} undocumented artifact defect(s), " +
+                "${report.chrome.size} pending chrome slot(s)",
         )
     }
 }

@@ -7,6 +7,8 @@ import bakery.i18n.deploy.DeploymentFinding
 import bakery.i18n.deploy.DeploymentPolicy
 import bakery.i18n.deploy.VariantDeploymentAudit
 import bakery.i18n.variant.VariantLayout
+import bakery.site.appearance.ChromeSurfaceAudit
+import bakery.site.appearance.ChromeSurfaceSpec
 
 /**
  * SS-7-6 — the **deployed-site audit**: the generic deployment guard (presence,
@@ -23,14 +25,17 @@ object DeployedSiteAudit {
         val findings: List<DeploymentFinding>,
         val artifacts: List<ArtifactIntegrityEntry>,
         val undocumented: List<ArtifactIntegrityEntry>,
+        val chrome: List<ChromeSurfaceAudit.Violation> = emptyList(),
     ) {
-        val verdict: Boolean get() = findings.isEmpty() && undocumented.isEmpty()
+        val verdict: Boolean get() = findings.isEmpty() && undocumented.isEmpty() && chrome.isEmpty()
     }
 
     fun audit(
         layout: VariantLayout,
         policy: DeploymentPolicy,
         baseline: ArtifactIntegrityBaseline = ArtifactIntegrityBaseline(),
+        labelsRoot: java.io.File? = null,
+        chromeSurfaces: List<ChromeSurfaceSpec> = emptyList(),
     ): Report {
         val findings = VariantDeploymentAudit.verify(layout, policy)
         val artifacts =
@@ -40,6 +45,19 @@ object DeployedSiteAudit {
                 referenceLanguage = policy.referenceLanguage,
             )
         val undocumented = artifacts.filterNot { baseline.permits(it.language, it.kind, it.path) }
-        return Report(findings, artifacts, undocumented)
+        val chrome =
+            if (labelsRoot != null && chromeSurfaces.isNotEmpty()) {
+                ChromeSurfaceAudit.audit(
+                    layout = layout,
+                    languages = policy.supportedLanguages,
+                    defaultLanguage = policy.referenceLanguage,
+                    reportRoot = layout.bakeRoot,
+                    labelsRoot = labelsRoot,
+                    surfaces = chromeSurfaces,
+                )
+            } else {
+                emptyList()
+            }
+        return Report(findings, artifacts, undocumented, chrome)
     }
 }
