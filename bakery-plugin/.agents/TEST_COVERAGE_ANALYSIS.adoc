@@ -287,6 +287,6 @@ _Session 344 (addendum talaria T-DO-2)_ : `a11y.AccessibilityRules` + 5 cas
 `AccessibilityHtmlScannerTest` (single-h1/skip-link/form-control-label, exclusions).
 
 _Session 344 (addendum talaria total)_ : le code et les tests talaria vivent dans
-`bakery.talaria.*` + source set `talariaTest` (527 tests : unit, Oven, Cucumber
+`bakery.pos.*` + source set `posTest` (527 tests : unit, Oven, Cucumber
 71 scénarios) ; 189 tests Node restent dans `sites/talaria.school/tools/tests/node`.
-`kover` exclut `bakery.talaria` du seuil bakery.
+`kover` exclut `bakery.pos` du seuil bakery.

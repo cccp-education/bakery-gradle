@@ -136,8 +136,8 @@ figée. Rapport `.agents/sessions/344-ss7-7-gate-mechanics.adoc`.
 == Clôture S-344 (suite) — T-DATA-ONLY talaria : migration totale
 
 Tout le Kotlin talaria (49 prod + 47 tests + 4 features) est dans
-`bakery.talaria.*` (source set `talariaTest`, hors `check`,
-`-PtalariaProjectDir=<site>`). `talariaTest` **527/0**, node **189/0**.
-`kover` exclut `bakery.talaria`. Le site est data-only (build/src/wrapper
-supprimés) ; `validate-talaria.yml` lance `talariaTest` + node.
+`bakery.pos.*` (source set `posTest`, hors `check`,
+`-PsiteProjectDir=<site>`). `posTest` **527/0**, node **189/0**.
+`kover` exclut `bakery.pos`. Le site est data-only (build/src/wrapper
+supprimés) ; `validate-talaria.yml` lance `posTest` + node.
 Rapport `.agents/sessions/344-ss7-7-gate-mechanics.adoc`.

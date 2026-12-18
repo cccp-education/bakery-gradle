@@ -504,48 +504,48 @@ configurations {
     }
 }
 
-// SS-8c / T-DATA-ONLY — talaria.school's site guards, business domain and BDD
-// moved from the site build into bakery (`bakery.talaria.*`). Their acceptance
-// needs the talaria tree, so they live in a dedicated source set outside `check`;
-// the talaria workflow runs `-PtalariaProjectDir=<site> talariaTest`.
-val talariaTest: SourceSet by sourceSets.creating
-tasks.named<ProcessResources>(talariaTest.processResourcesTaskName) {
+// SS-8c / T-DATA-ONLY — the POS-mode site guards, business domain and BDD
+// moved from the site build into bakery (`bakery.pos.*`). Their acceptance
+// needs the site tree, so they live in a dedicated source set outside `check`;
+// the site workflow runs `-PsiteProjectDir=<site> posTest`.
+val posTest: SourceSet by sourceSets.creating
+tasks.named<ProcessResources>(posTest.processResourcesTaskName) {
     duplicatesStrategy = org.gradle.api.file.DuplicatesStrategy.EXCLUDE
 }
 
-configurations.named(talariaTest.implementationConfigurationName) {
+configurations.named(posTest.implementationConfigurationName) {
     extendsFrom(configurations.implementation.get(), configurations.testImplementation.get())
 }
 
-// The talaria BDD/FT bake with jbake-core 2.7.0, compiled against AsciidoctorJ
+// The POS-mode BDD/FT bake with jbake-core 2.7.0, compiled against AsciidoctorJ
 // 2.5.7. The main classpath drags AsciidoctorJ 3.x (document-plugin), whose
 // `AttributesBuilder.attributes(String[])` was removed; force the vintage API.
-configurations.named(talariaTest.runtimeClasspathConfigurationName) {
+configurations.named(posTest.runtimeClasspathConfigurationName) {
     resolutionStrategy.force("org.asciidoctor:asciidoctorj:2.5.7")
 }
 
 dependencies {
-    add(talariaTest.implementationConfigurationName, sourceSets.main.get().output)
+    add(posTest.implementationConfigurationName, sourceSets.main.get().output)
     add(
-        talariaTest.implementationConfigurationName,
+        posTest.implementationConfigurationName,
         "io.cucumber:cucumber-java8:${libs.versions.cucumber.get()}",
     )
-    // The talaria BDD/FT bake the real tree with JBake's Oven (bakery itself uses
+    // The POS-mode BDD/FT bake the real tree with JBake's Oven (bakery itself uses
     // the Gradle JBakeTask, so jbake-core is not on the main classpath).
     add(
-        talariaTest.implementationConfigurationName,
+        posTest.implementationConfigurationName,
         "org.jbake:jbake-core:2.7.0",
     )
 }
 
-val talariaTestTask =
-    tasks.register<Test>("talariaTest") {
+val posTestTask =
+    tasks.register<Test>("posTest") {
         group = "verification"
-        description = "Runs the talaria.school guards, business tests and BDD (needs -PtalariaProjectDir)."
-        testClassesDirs = talariaTest.output.classesDirs
-        classpath = talariaTest.runtimeClasspath
+        description = "Runs the POS-mode site guards, business tests and BDD (needs -PsiteProjectDir)."
+        testClassesDirs = posTest.output.classesDirs
+        classpath = posTest.runtimeClasspath
         useJUnitPlatform()
-        systemProperty("talaria.projectDir", providers.gradleProperty("talariaProjectDir").getOrElse(""))
+        systemProperty("site.projectDir", providers.gradleProperty("siteProjectDir").getOrElse(""))
         testLogging {
             events("passed", "skipped", "failed")
             exceptionFormat = FULL
@@ -861,16 +861,16 @@ koverConventions {
     threshold = 85.0
 }
 
-// SS-8c — the talaria site-specific code (`bakery.talaria.*`) is exercised by the
-// dedicated `talariaTest` source set (run by the talaria workflow with the site
+// SS-8c — the talaria site-specific code (`bakery.pos.*`) is exercised by the
+// dedicated `posTest` source set (run by the site workflow with the site
 // tree, not by bakery `check`). Exclude it from bakery's coverage threshold so the
-// generic plugin still proves its own 85 % and the talaria proof stays explicit.
+// generic plugin still proves its own 85 % and the POS-mode proof stays explicit.
 plugins.withId("org.jetbrains.kotlinx.kover") {
     kover {
         reports {
             filters {
                 excludes {
-                    packages("bakery.talaria.*")
+                    packages("bakery.pos.*")
                 }
             }
         }

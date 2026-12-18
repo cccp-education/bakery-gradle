@@ -79,13 +79,13 @@ Décision pilote : le paiement talaria est Firebase (pas le SaaS waiter-gradle),
 donc publiable Apache 2.0. Tout le Kotlin du site est déplacé dans bakery :
 
 * `src/main/kotlin/bakery/talaria/{deploy,forms,orders}` (49 fichiers) ;
-* tests `src/talariaTest/kotlin/bakery/talaria/**` (47 fichiers) + 4 features ;
-* source set `talariaTest` + tâche `talariaTest` (hors `check` ; requiert
-  `-PtalariaProjectDir`), `cucumber-java8` + `jbake-core` sur ce classpath,
+* tests `src/posTest/kotlin/bakery/talaria/**` (47 fichiers) + 4 features ;
+* source set `posTest` + tâche `posTest` (hors `check` ; requiert
+  `-PsiteProjectDir`), `cucumber-java8` + `jbake-core` sur ce classpath,
   AsciidoctorJ forcé 2.5.7 (jbake-core 2.7.0 vs document 3.x) ;
-* `kover` exclut `bakery.talaria` du seuil 85 % (couverture portée par
-  `talariaTest`) ;
+* `kover` exclut `bakery.pos` du seuil 85 % (couverture portée par
+  `posTest`) ;
 * `BrandBookGuard` ne vérifie plus l'existence des fichiers de gardes
-  (compilation `talariaTest` = preuve) ; `CiContractGuard` accepte `talariaTest`.
-* Preuve : `talariaTest` **527/0** (unit + Oven + Cucumber 71 scénarios) ;
+  (compilation `posTest` = preuve) ; `CiContractGuard` accepte `posTest`.
+* Preuve : `posTest` **527/0** (unit + Oven + Cucumber 71 scénarios) ;
   node **189/0**. Le site devient data-only (build/src/wrapper supprimés).
