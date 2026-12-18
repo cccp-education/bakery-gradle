@@ -60,6 +60,8 @@ data class DeploymentSpec(
     val footerTemplatePath: String = "templates/footer.thyme",
     val footerMarker: String = "",
     val artifactBaseline: String = "",
+    /** Optional baseline of known blank diagram paths (one per line). */
+    val diagramBaseline: String = "",
     /** Header template carrying the localised SEO head (`canonical`, `og:*`). */
     val headerTemplate: String = "header.thyme",
     /** Menu template carrying the language switcher (`data-lang`). */

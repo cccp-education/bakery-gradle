@@ -36,6 +36,7 @@ object DeployedSiteAudit {
         val chrome: List<ChromeSurfaceAudit.Violation> = emptyList(),
         val seoHead: List<SeoHeadViolation> = emptyList(),
         val langSwitch: List<LangSwitchReachabilityAudit.Violation> = emptyList(),
+        val diagrams: List<DiagramIntegrityAudit.Violation> = emptyList(),
     ) {
         val verdict: Boolean
             get() =
@@ -43,7 +44,8 @@ object DeployedSiteAudit {
                     undocumented.isEmpty() &&
                     chrome.isEmpty() &&
                     seoHead.isEmpty() &&
-                    langSwitch.isEmpty()
+                    langSwitch.isEmpty() &&
+                    diagrams.isEmpty()
     }
 
     fun audit(
@@ -54,6 +56,7 @@ object DeployedSiteAudit {
         chromeSurfaces: List<ChromeSurfaceSpec> = emptyList(),
         headerTemplate: String = "header.thyme",
         menuTemplate: String = "menu.thyme",
+        diagramBaseline: Set<String> = emptySet(),
     ): Report {
         val findings = VariantDeploymentAudit.verify(layout, policy)
         val artifacts =
@@ -105,6 +108,13 @@ object DeployedSiteAudit {
             } else {
                 emptyList()
             }
-        return Report(findings, artifacts, undocumented, chrome, seoHead, langSwitch)
+        val diagrams =
+            DiagramIntegrityAudit.audit(
+                layout = layout,
+                languages = policy.supportedLanguages,
+                referenceLanguage = policy.referenceLanguage,
+                baseline = diagramBaseline,
+            )
+        return Report(findings, artifacts, undocumented, chrome, seoHead, langSwitch, diagrams)
     }
 }

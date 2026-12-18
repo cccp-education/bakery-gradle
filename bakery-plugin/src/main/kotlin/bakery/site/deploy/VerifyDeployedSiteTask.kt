@@ -87,12 +87,14 @@ abstract class VerifyDeployedSiteTask : DefaultTask() {
                 chromeSurfaces = appearance?.chromeSurfaces.orEmpty(),
                 headerTemplate = spec.headerTemplate,
                 menuTemplate = spec.menuTemplate,
+                diagramBaseline = DiagramIntegrityAudit.baselineFile(site, spec.diagramBaseline),
             )
         if (report.verdict) {
             logger.lifecycle(
                 "[verifyDeployedSite] OK — 0 deployment finding(s), " +
                     "${report.artifacts.size} artifact defect(s), 0 undocumented, " +
-                    "0 chrome slot(s) pending, 0 SEO-head defect(s), 0 langswitch violation(s)",
+                    "0 chrome slot(s) pending, 0 SEO-head defect(s), 0 langswitch violation(s), " +
+                    "0 blank diagram(s)",
             )
             return
         }
@@ -110,12 +112,16 @@ abstract class VerifyDeployedSiteTask : DefaultTask() {
         report.langSwitch.forEach {
             logger.error("[verifyDeployedSite] LANGSWITCH {} {}", it.defect.kind, it.detail)
         }
+        report.diagrams.forEach {
+            logger.error("[verifyDeployedSite] BLANK-DIAGRAM {}", it.path)
+        }
         throw GradleException(
             "[verifyDeployedSite] ${report.findings.size} deployment finding(s), " +
                 "${report.undocumented.size} undocumented artifact defect(s), " +
                 "${report.chrome.size} pending chrome slot(s), " +
                 "${report.seoHead.size} SEO-head defect(s), " +
-                "${report.langSwitch.size} langswitch violation(s)",
+                "${report.langSwitch.size} langswitch violation(s), " +
+                "${report.diagrams.size} blank diagram(s)",
         )
     }
 }
