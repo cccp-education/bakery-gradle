@@ -31,10 +31,52 @@ data class SiteStructureModel(
      * unchanged.
      */
     val appearance: AppearanceSpec? = null,
+    /**
+     * SS-7-6 — the deployment policy (generic guards) and the artifact baseline
+     * are site data. Absent means `verifyDeployedSite` is a strict no-op.
+     */
+    val deployment: DeploymentSpec? = null,
 ) {
     companion object {
         const val SCHEMA_VERSION: Int = 1
     }
+}
+
+/**
+ * SS-7-6 — the deployment gate data: the generic [bakery.i18n.deploy.DeploymentPolicy]
+ * fields and the site-owned artifact-integrity baseline.
+ *
+ * The values are data (never site logic): the bakery task composes
+ * `VariantDeploymentAudit` + `ArtifactIntegrityScanner` and fails on any new
+ * defect. `artifactBaseline` is a path relative to the site root.
+ */
+data class DeploymentSpec(
+    val excludePrefixes: List<String> = listOf("draft", ".well-known"),
+    val neutralAttributes: Set<String> = emptySet(),
+    val neutralSegments: Set<String> = emptySet(),
+    val machineTemplates: Set<String> = emptySet(),
+    val blogIndexPath: String = "blog.adoc",
+    val pageTypeAttribute: String = ":jbake-type:",
+    val footerTemplatePath: String = "templates/footer.thyme",
+    val footerMarker: String = "",
+    val artifactBaseline: String = "",
+) {
+    fun toPolicy(
+        languages: List<String>,
+        referenceLanguage: String,
+    ): bakery.i18n.deploy.DeploymentPolicy =
+        bakery.i18n.deploy.DeploymentPolicy(
+            supportedLanguages = languages,
+            referenceLanguage = referenceLanguage,
+            excludePrefixes = excludePrefixes,
+            neutralAttributes = neutralAttributes,
+            neutralSegments = neutralSegments,
+            machineTemplates = machineTemplates,
+            blogIndexPath = blogIndexPath,
+            pageTypeAttribute = pageTypeAttribute,
+            footerTemplatePath = footerTemplatePath,
+            footerMarker = footerMarker,
+        )
 }
 
 /**
