@@ -504,6 +504,54 @@ configurations {
     }
 }
 
+// SS-8c / T-DATA-ONLY — talaria.school's site guards, business domain and BDD
+// moved from the site build into bakery (`bakery.talaria.*`). Their acceptance
+// needs the talaria tree, so they live in a dedicated source set outside `check`;
+// the talaria workflow runs `-PtalariaProjectDir=<site> talariaTest`.
+val talariaTest: SourceSet by sourceSets.creating
+tasks.named<ProcessResources>(talariaTest.processResourcesTaskName) {
+    duplicatesStrategy = org.gradle.api.file.DuplicatesStrategy.EXCLUDE
+}
+
+configurations.named(talariaTest.implementationConfigurationName) {
+    extendsFrom(configurations.implementation.get(), configurations.testImplementation.get())
+}
+
+// The talaria BDD/FT bake with jbake-core 2.7.0, compiled against AsciidoctorJ
+// 2.5.7. The main classpath drags AsciidoctorJ 3.x (document-plugin), whose
+// `AttributesBuilder.attributes(String[])` was removed; force the vintage API.
+configurations.named(talariaTest.runtimeClasspathConfigurationName) {
+    resolutionStrategy.force("org.asciidoctor:asciidoctorj:2.5.7")
+}
+
+dependencies {
+    add(talariaTest.implementationConfigurationName, sourceSets.main.get().output)
+    add(
+        talariaTest.implementationConfigurationName,
+        "io.cucumber:cucumber-java8:${libs.versions.cucumber.get()}",
+    )
+    // The talaria BDD/FT bake the real tree with JBake's Oven (bakery itself uses
+    // the Gradle JBakeTask, so jbake-core is not on the main classpath).
+    add(
+        talariaTest.implementationConfigurationName,
+        "org.jbake:jbake-core:2.7.0",
+    )
+}
+
+val talariaTestTask =
+    tasks.register<Test>("talariaTest") {
+        group = "verification"
+        description = "Runs the talaria.school guards, business tests and BDD (needs -PtalariaProjectDir)."
+        testClassesDirs = talariaTest.output.classesDirs
+        classpath = talariaTest.runtimeClasspath
+        useJUnitPlatform()
+        systemProperty("talaria.projectDir", providers.gradleProperty("talariaProjectDir").getOrElse(""))
+        testLogging {
+            events("passed", "skipped", "failed")
+            exceptionFormat = FULL
+        }
+    }
+
 // 7. Tâche dédiée aux tests Cucumber
 val cucumberTest =
     tasks.register<Test>("cucumberTest") {
@@ -811,6 +859,22 @@ tasks.check {
 koverConventions {
     enabled = true
     threshold = 85.0
+}
+
+// SS-8c — the talaria site-specific code (`bakery.talaria.*`) is exercised by the
+// dedicated `talariaTest` source set (run by the talaria workflow with the site
+// tree, not by bakery `check`). Exclude it from bakery's coverage threshold so the
+// generic plugin still proves its own 85 % and the talaria proof stays explicit.
+plugins.withId("org.jetbrains.kotlinx.kover") {
+    kover {
+        reports {
+            filters {
+                excludes {
+                    packages("bakery.talaria")
+                }
+            }
+        }
+    }
 }
 
 gradlePlugin {

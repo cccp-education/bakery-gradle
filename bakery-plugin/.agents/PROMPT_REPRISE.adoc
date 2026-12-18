@@ -132,3 +132,12 @@ ktlint vert ; consommateur cheroliv (runner `0.0.84` mavenLocal) : gate
 bake 10 208 pages. **Aucun bump ni publication** — source locale `0.0.84` ; la
 prochaine release (train) publiera `0.0.85+` quand la surface consommateur sera
 figée. Rapport `.agents/sessions/344-ss7-7-gate-mechanics.adoc`.
+
+== Clôture S-344 (suite) — T-DATA-ONLY talaria : migration totale
+
+Tout le Kotlin talaria (49 prod + 47 tests + 4 features) est dans
+`bakery.talaria.*` (source set `talariaTest`, hors `check`,
+`-PtalariaProjectDir=<site>`). `talariaTest` **527/0**, node **189/0**.
+`kover` exclut `bakery.talaria`. Le site est data-only (build/src/wrapper
+supprimés) ; `validate-talaria.yml` lance `talariaTest` + node.
+Rapport `.agents/sessions/344-ss7-7-gate-mechanics.adoc`.
