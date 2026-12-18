@@ -54,3 +54,13 @@ traduction et rapports.
 * Un train publiera `0.0.85+` quand la surface consommateur sera figée
   (`reportDeployedSite` + gardes SS-7-7). Le catalogue MEMPHIS et le runner
   suivront au même train.
+
+== Addendum — talaria.school T-DO-1 (wave 1)
+
+Trois mécaniques génériques supplémentaires, portées de `talaria.deploy` :
+`BakedArtifactManifest` (pages/assets attendus, missing total si bake absent),
+`LinkIntegrityAudit` (liens `.html` locaux morts, externe/ancres/assets ignorés),
+`TemplateExtensionAudit` (convention `.thyme`, dotfiles ignorés). Tests
+`BakedArtifactManifestTest`, `LinkIntegrityAuditTest`, `TemplateExtensionAuditTest`
+— **9 PASSED**, ktlint vert. Aucun fichier talaria supprimé (le retrait suit le
+cadrage `.agents/CADRAGE_EPIC_T_DATA_ONLY.adoc` côté site).

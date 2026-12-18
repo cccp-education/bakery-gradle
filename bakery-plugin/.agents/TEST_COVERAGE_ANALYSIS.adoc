@@ -279,3 +279,6 @@ tree, label étranger de référence), `site.deploy.TranslationTreeAuditTest`
 (résidu FR / divergence), `site.appearance.AppearanceDataAuditTest` (catalogues
 complets/non vides, slots parsables, ancre pagefind, host/markers, toc natif).
 Aucun test antérieur supprimé.
+
+_Session 344 (addendum talaria T-DO-1)_ : `verify.BakedArtifactManifestTest`,
+`verify.LinkIntegrityAuditTest`, `verify.TemplateExtensionAuditTest` (9 tests).
