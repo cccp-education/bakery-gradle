@@ -1,5 +1,10 @@
 = Historique des Sessions — Bakery Gradle Plugin
 
+== Session 343 — 2026-12-18
+
+Titre:: blank-diagram audit (source-only)
+`DiagramIntegrity` + `DiagramIntegrityAudit` intégrés au gate ; 7 tests ; cheroliv 0 blank diagram.
+
 == Session 342 — 2026-12-18
 
 Titre:: SEO head + langswitch audits (source-only)

@@ -1,0 +1,20 @@
+= Session 343 — blank-diagram audit (source-only)
+:session: 343
+:borough: Bushwick — bakery-gradle
+:date: 2026-12-18
+
+== Mission
+SS-7-6 — couvrir la production des diagrammes (SVG blanc) dans
+`verifyDeployedSite`, pour retirer le `DiagramContract` de cheroliv.
+
+== Livré
+* `bakery.i18n.audit.DiagramIntegrity` (signaux purs : namespace vidé, aucune
+  primitive, `@startuml` non converti) + tests.
+* `bakery.site.deploy.DiagramIntegrityAudit` : scan des `images/*.svg` du corpus
+  source (référence + variantes), baseline optionnelle (`diagramBaseline`).
+* `DeploymentSpec.diagramBaseline` ; `DeployedSiteAudit`/`VerifyDeployedSiteTask`
+  intègrent le verdict et le journal.
+
+== Preuves
+* Compiles + tests ciblés VERTS ; `publishToMavenLocal 0.0.84` (local).
+* cheroliv `verifyDeployedSite` : **0 blank diagram** (0/492/0/0/0/0/0).
