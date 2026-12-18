@@ -1,0 +1,28 @@
+= Session 338 — Issue #5 : frontière kotlin-stdlib
+:session: 338
+:borough: Bushwick — bakery-gradle
+:date: 2026-12-18
+:commit: 6478c8f
+
+== Mission
+Rollout issue #5. `bakery-plugin` publiait la plateforme BOM (contrainte
+`kotlin-stdlib 2.5.0`) et les stdlib transitifs de
+`graphify`/`codebase`/`api-key-pool`/`document`/`plantuml`. Développement **sans
+publication**.
+
+== Correctif
+* BOM → `compileOnly(platform(...))` + `testImplementation(platform(...))`
+  (les plateformes des source sets de test sont conservées).
+* Défaut `kotlin-stdlib` supprimé (`compileOnly(kotlin("stdlib"))`).
+* Exclusions stdlib sur les 5 plugins publiés consommés.
+* Garde `bakery.PublishedKotlinStdBoundaryTest`.
+
+== Vérifications
+* POM : exclusions seulement (aucune dépendance `kotlin-stdlib`, aucun
+  `dependencyManagement`). Compiles VERTS.
+* CI `test.yml` `50244324785` : **success** après rerun (deux jobs avaient
+  échoué sur `429 Too Many Requests` de Maven Central — transitoire).
+* Zéro test local, zéro publication.
+
+== Suites
+Release au train `0.0.249`.
