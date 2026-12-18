@@ -1,5 +1,5 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin (résumé)
-:session: 322
+:session: 339
 :date: 2026-12-14
 :etat: ✅ S-321 clôturée — US-9d-3 (extraction repairs/reopen) + release `0.0.72` (Central + Portal).
 
@@ -18,3 +18,8 @@ suppression des 9 copies, `VariantDefectRepairer(layout.variantLayout,
 TocTitleLabelCatalog::labelFor)`, `HeaderChromeMarkers`) — dès que la CI `office`
 repart (facturation GitHub Actions) ; sinon **SS-8c talaria `pos`** ; puis
 **US-9g** (Mains → tâches + `DeploymentContract` mince) et **SS-7**.
+
+== Clôture S-339 — Release 0.0.84 (train 0.0.250)
+
+Correctif issue #5 publié Central + Portal (bundle cd48c53d), tag v0.0.84 ; CI 50277490094 verte.
+Rapport : `.agents/sessions/339-release-0.0.84-train-0.0.250.adoc`.

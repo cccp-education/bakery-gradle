@@ -1,5 +1,8 @@
 = Index des Sessions — Bakery Gradle Plugin
 
+
+
+_Derniere mise a jour_ : 2026-12-18 — Session 339 — Release 0.0.84 (train 0.0.250). Correctif issue #5 publié Central + Portal (bundle cd48c53d), tag v0.0.84 ; CI 50277490094 verte.
 _Regles absolues_ : voir `AGENT.adoc` section "Regles Absolues"
 
 _Derniere mise a jour_ : 2026-12-17 — Session **336** — **zéro warning Kotlin** : `BfsProximityCache` (`getOrPut` au retour ignoré → test d'existence explicite) et `ServeTask` (`runCatching` ignoré → `try/catch (IllegalStateException)` nommé) ; `compileKotlin` VERT **0 warning**, comportement inchangé. Rapport `.agents/sessions/336-zero-warning-kotlin.adoc`.

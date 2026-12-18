@@ -1,0 +1,19 @@
+= Session 339 — Release 0.0.84 (train 0.0.250)
+:session: 339
+:borough: Bushwick — bakery-gradle
+:date: 2026-12-18
+
+== Mission
+Publier le correctif issue #5 (frontière `kotlin-stdlib`) au train `0.0.250`,
+après `document 0.0.47` et `plantuml 0.0.24` (DAG).
+
+== Livré
+* `gradle.properties` : `workspaceCatalogVersion=v0.0.250`,
+  `workspaceBomVersion=0.0.250` ; toml local `bakery 0.0.83 → 0.0.84`.
+* `bakery-plugin 0.0.84` publié **Central** (bundle `cd48c53d`) + **Portal**,
+  tag `v0.0.84`.
+* POM : exclusions seulement, aucune dépendance `kotlin-stdlib`.
+
+== Preuves
+* `compileKotlin`/`compileTestKotlin` VERTS.
+* CI `test.yml` `50277490094` ✅ (rerun après 429 catalogue).
