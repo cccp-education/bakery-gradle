@@ -1,25 +1,32 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin (résumé)
-:session: 339
-:date: 2026-12-14
-:etat: ✅ S-321 clôturée — US-9d-3 (extraction repairs/reopen) + release `0.0.72` (Central + Portal).
+:session: 343
+:date: 2026-12-18
+:etat: ✅ S-340→S-343 — `verifyDeployedSite` (source-only) : politique de déploiement + artefact + chrome + SEO head + langswitch + diagramme blanc ; consommé **localement** (mavenLocal `0.0.84`), **aucun bump ni Central**.
 
-La source canonique est **`.agents/PROMPT_REPRISE.adoc`** (session 322).
+La source canonique est **`.agents/PROMPT_REPRISE.adoc`** (session 343).
 
-Résumé : `bakery.i18n.repair` porte désormais les réparations déterministes
-extirpées de cheroliv.com (`PlantumlLabelJoiner`, `PlantumlProseFragmentExtractor`,
-`CorruptedTranslation{Detector,Scanner,Purger}`, `VariantFrontMatterRepairer`,
-`VariantDefectRepairer`, `HeaderChromeRepair` avec `HeaderChromeMarkers` en
-données) et `bakery.i18n.audit.PlantumlFrenchResidue` ; 85 tests, CI verte
-`49247477560`. DAG MEMPHIS `0.0.214` → bakery `0.0.72` (Central `b2ca182a` +
-Portal, tag `v0.0.72`).
+Résumé : bakery fournit désormais le **gate de déploiement data-driven** que
+cheroliv consomme via le runner (`verifyDeployedSite`) :
+`SiteStructureModel.deployment` + `DeployedSiteAudit` (`VariantDeploymentAudit`,
+`ArtifactIntegrityScanner`, `ChromeSurfaceAudit`, `SeoHeadLocaleAudit`,
+`LangSwitchReachabilityAudit`, `DiagramIntegrityAudit`).
 
-Prochaine session : **adoption cheroliv.com** (délégations aux classes bakery,
-suppression des 9 copies, `VariantDefectRepairer(layout.variantLayout,
-TocTitleLabelCatalog::labelFor)`, `HeaderChromeMarkers`) — dès que la CI `office`
-repart (facturation GitHub Actions) ; sinon **SS-8c talaria `pos`** ; puis
-**US-9g** (Mains → tâches + `DeploymentContract` mince) et **SS-7**.
+Preuve cheroliv : **0 finding / 492 défauts / 0 non documenté / 0 chrome /
+0 SEO-head / 0 langswitch / 0 blank diagram** ; `check` LOCAL VERT 2m36s
+(154/0 + 22/0) ; site 32 fichiers / 1 732 l.
 
-== Clôture S-339 — Release 0.0.84 (train 0.0.250)
+== Clôtures S-340→S-343 (source-only)
 
-Correctif issue #5 publié Central + Portal (bundle cd48c53d), tag v0.0.84 ; CI 50277490094 verte.
-Rapport : `.agents/sessions/339-release-0.0.84-train-0.0.250.adoc`.
+* S-340 `verifyDeployedSite` (politique + artefact) — `.agents/sessions/340-…`
+* S-341 `ChromeSurfaceAudit` (8 surfaces) — `.agents/sessions/341-…`
+* S-342 `SeoHeadLocaleAudit` + `LangSwitchReachabilityAudit` — `.agents/sessions/342-…`
+* S-343 `DiagramIntegrityAudit` (SVG blanc) — `.agents/sessions/343-…`
+
+== Suite
+
+SS-7-7 : artifact contract/report, `TranslationTreeAudit/Report`,
+`LanguageCoverage*`, catalogues de labels → data TSV ; tests → fixtures
+**anonymisées**. Puis SS-7-8 : retrait `build.gradle.kts` + `src/` + wrapper,
+deploy cheroliv sur runner (`cccp.education`). Le code source bakery est **en
+avance** sur le Central `0.0.84` : la release partira avec un train motivé, pas
+dans la boucle de dev.

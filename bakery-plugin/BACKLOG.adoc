@@ -5,6 +5,19 @@
 :icons: font
 :sectnums:
 
+== ✅ S-340→S-343 — `verifyDeployedSite` (source-only, 2026-12-18)
+
+* `SiteStructureModel.deployment` (`DeploymentSpec`) + `DeployedSiteAudit` :
+  `VariantDeploymentAudit` + `ArtifactIntegrityScanner` + `ChromeSurfaceAudit`
+  + `SeoHeadLocaleAudit` + `LangSwitchReachabilityAudit` + `DiagramIntegrityAudit`.
+* Tâche `verifyDeployedSite` (runner N3), baseline d'artefact + baseline
+  diagramme en données ; no-op sans section `deployment`.
+* Tests bakery : deployed-site (4), chrome (2), SEO head (3), langswitch (4),
+  diagramme (3+3).
+* Adoption cheroliv : gate **0/492/0 + 0 chrome + 0 SEO + 0 langswitch +
+  0 blank diagram** ; `check` VERT 2m36s ; site 32 fichiers / 1 732 l.
+* **Aucun bump/Central** : consommé en local (mavenLocal `0.0.84`).
+
 == ✅ S-324 — US-9g partie 2 : réouverture + `0.0.74` (2026-12-14)
 
 * `bakery.i18n.variant.reopen` (4 politiques + `BrokenPlantumlBlock`) ; tâches `scanFrozenProse`/`reopenFrozenProse`, `scanBrokenDiagrams`/`reopenBrokenDiagrams`, `scanRefusals`/`reopenRefusals`, `scanIncompleteDiagrams`/`reopenIncompleteDiagrams` ; 3 TestKit, CI verte `49283648752`. Release `0.0.74` (MEMPHIS `0.0.217`, Central `0127ed05` + Portal, tag `v0.0.74`). READMEs rafraîchis. Rapport `.agents/sessions/324-us9g-reopen-tasks-release-0.0.74.adoc`.
@@ -92,7 +105,7 @@ puis US-9g (Mains → tâches + `DeploymentContract` mince, ✅ S-319→S-326).
 | SS-4 | `captureSiteStructure` (lecture seule, data-free) | SS-1/2 | ✅ S-315 (domaine) + S-316 (tâche Gradle)
 | SS-5 | `verifySiteStructure` (garde `check`) + fixture bake | SS-2 | ✅ S-316
 | SS-6 | `generateSite -Pstructure=…` déterministe + TestKit | SS-2/3 | ✅ S-317
-| SS-7 | Bascule cheroliv.com (US-9d-3→9g→adoption→retrait build) | SS-2/5 + US-9g | 🟡 SS-7-1 ✅ S-126 · SS-7-2 ✅ S-127 · SS-7-3 ✅ S-128 · **SS-7-4 ✅ S-329→S-332** (8 surfaces data-driven ; releases `0.0.80`/`0.0.81`/`0.0.82` ; adoption cheroliv) ; reste SS-7-5→SS-7-8 (tâches `verifyBaked*` bakery ✅ `0.0.83`, adoption site à faire)
+| SS-7 | Bascule cheroliv.com (US-9d-3→9g→adoption→retrait build) | SS-2/5 + US-9g | 🟡 SS-7-1 ✅ S-126 · SS-7-2 ✅ S-127 · SS-7-3 ✅ S-128 · **SS-7-4 ✅ S-329→S-332** (8 surfaces data-driven ; releases `0.0.80`/`0.0.81`/`0.0.82` ; adoption cheroliv) ; SS-7-5 ✅ S-140 (`verifyBaked*` adoptés) · SS-7-6 ✅ S-141→S-144 (`verifyDeployedSite` + chrome/SEO/langswitch/diagram, source-only) ; reste SS-7-7 (artifact/tree/report, labels, tests→fixtures anonymisées) et SS-7-8 (retrait build)
 | SS-8 | talaria `pos` + cccp `software-lib` + magic-stick sous-site `/magic-stick/` (2ᵉ/3ᵉ consommateurs) | SS-3/5 | 🟡 S-318 ressource `software-lib` ; **SS-8b ✅ S-320** (cccp + magic-stick : modèles + vérif runner + deploys) ; **SS-8c partiel S-322** (talaria `pos` : modèle + vérif runner + deploy ; extraction du build restante)
 |===
 
@@ -3988,6 +4001,4 @@ double compte)._
   `plantuml v0.0.16`) qui ne pointaient pas sur les commits Central du même
   numéro. JitPack étant **abandonné** (décision pilote 2026-11-30), ce bloqueur
   n'existe plus : le canal de publication est Central + Portal, et bakery est
-  publié `0.0.43` depuis `8c1856b4`. Le patch `ee496ac3` ne doit pas être
-  réappliqué.
-  Rapport historique `.agents/sessions/279-gbl-014-5b-relabelled-catalogue-audit.adoc`.
+  publié `0.0.43` depuis `8c
