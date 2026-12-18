@@ -58,9 +58,14 @@ dependencies {
     // GBL-014 — the Central BOM is a real platform; on JitPack the alignment
     // comes from the channel-projected catalogue (the JitPack BOM POM is not a
     // valid platform: no `dependencyManagement`, no module metadata).
+    // Issue #5 — build-time only: publishing the platform pushed its
+    // kotlin-stdlib 2.5.0 constraint onto the consumer's buildscript classpath.
     if (centralChannel) {
-        implementation(platform("education.cccp:workspace-bom:$workspaceBomVersion"))
+        compileOnly(platform("education.cccp:workspace-bom:$workspaceBomVersion"))
+        testImplementation(platform("education.cccp:workspace-bom:$workspaceBomVersion"))
     }
+    // Issue #5 — suppress the Kotlin plugin's default `kotlin-stdlib` publishing.
+    compileOnly(kotlin("stdlib"))
 
     // kotlin-stdlib is pulled transitively (and pinned by the BOM). The
     // kotlin-stdlib-jdk8 shim is an empty artifact since Kotlin 1.8 and
@@ -71,13 +76,27 @@ dependencies {
     api(libs.commons.io)
     implementation(libs.node.gradle)
 
-    implementation(ws.graphify.plugin)
+    // Issue #5 — the published plugins still carry `kotlin-stdlib 2.5.0`; exclude
+    // it so bakery consumers keep the Gradle-embedded Kotlin.
+    implementation(ws.graphify.plugin) {
+        exclude(group = "org.jetbrains.kotlin", module = "kotlin-stdlib")
+        exclude(group = "org.jetbrains.kotlin", module = "kotlin-stdlib-jdk7")
+        exclude(group = "org.jetbrains.kotlin", module = "kotlin-stdlib-jdk8")
+    }
     implementation(ws.codebase.contracts)
-    implementation(ws.codebase.plugin)
+    implementation(ws.codebase.plugin) {
+        exclude(group = "org.jetbrains.kotlin", module = "kotlin-stdlib")
+        exclude(group = "org.jetbrains.kotlin", module = "kotlin-stdlib-jdk7")
+        exclude(group = "org.jetbrains.kotlin", module = "kotlin-stdlib-jdk8")
+    }
     // GBL-014 — cross-borough N2/N0 artefacts are read from the channel-projected
     // `ws` catalogue: JitPack relabels them as `com.github.cccp-education...`,
     // Central keeps `education.cccp...`. Never a literal coordinate here.
-    implementation(ws.api.key.pool.plugin)
+    implementation(ws.api.key.pool.plugin) {
+        exclude(group = "org.jetbrains.kotlin", module = "kotlin-stdlib")
+        exclude(group = "org.jetbrains.kotlin", module = "kotlin-stdlib-jdk7")
+        exclude(group = "org.jetbrains.kotlin", module = "kotlin-stdlib-jdk8")
+    }
     implementation(ws.i18n.contracts)
     // MEM-CAT-3 (D5) — document-plugin version comes from the `ws` catalogue.
     // PLT-DIAGRAM-OWNERSHIP US-5 (S-221) — CHE-DIAGRAM D1 (white diagrams):
@@ -89,13 +108,20 @@ dependencies {
     // is excluded here: the bake falls back to a correct serializer.
     implementation(ws.document.plugin) {
         exclude(group = "org.w3c", module = "epubcheck")
+        exclude(group = "org.jetbrains.kotlin", module = "kotlin-stdlib")
+        exclude(group = "org.jetbrains.kotlin", module = "kotlin-stdlib-jdk7")
+        exclude(group = "org.jetbrains.kotlin", module = "kotlin-stdlib-jdk8")
     }
 
     // PLT-DIAGRAM-OWNERSHIP US-4 (option A) — bakery builds the N0 PlantUML
     // translation port (`PlantumlTranslationPortAdapter` + `PlantumlSyntaxValidatorAdapter`)
     // and injects it into document. The plantuml borough owns the port
     // implementation; document only delegates (D1/D3).
-    implementation(ws.plantuml.plugin)
+    implementation(ws.plantuml.plugin) {
+        exclude(group = "org.jetbrains.kotlin", module = "kotlin-stdlib")
+        exclude(group = "org.jetbrains.kotlin", module = "kotlin-stdlib-jdk7")
+        exclude(group = "org.jetbrains.kotlin", module = "kotlin-stdlib-jdk8")
+    }
     implementation(ws.plantuml.contracts)
 
     // LLM — LangChain4j + Ollama (BKY-IA-0)
