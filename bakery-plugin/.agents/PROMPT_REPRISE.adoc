@@ -96,3 +96,7 @@
 
 * Sessions 300→330 : `.agents/INDEX.adoc`, `.agents/SESSIONS_HISTORY.adoc`,
   `.agents/archives/COMPLETED_TASKS_ARCHIVE_2026-12.adoc`.
+
+== Cloture session — catalogue 0.0.249 (2026-12-18)
+* Re-pin catalogue/BOM `0.0.248 -> 0.0.249` (commit `1412ec85`), CI verte. Surface consommateur modifiee ? oui (build pin).
+* Prochaine session : vague de release des plugins stdlib (codex/document/plantuml/hyperframes/youtube-auth/container-provision/bakery).
