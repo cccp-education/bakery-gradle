@@ -282,3 +282,6 @@ Aucun test antérieur supprimé.
 
 _Session 344 (addendum talaria T-DO-1)_ : `verify.BakedArtifactManifestTest`,
 `verify.LinkIntegrityAuditTest`, `verify.TemplateExtensionAuditTest` (9 tests).
+
+_Session 344 (addendum talaria T-DO-2)_ : `a11y.AccessibilityRules` + 5 cas
+`AccessibilityHtmlScannerTest` (single-h1/skip-link/form-control-label, exclusions).

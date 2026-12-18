@@ -31,13 +31,83 @@ private fun extractColor(
     return regex.find(style)?.groupValues?.get(1)
 }
 
-fun scanStructural(html: String): List<AccessibilityFinding> {
+/**
+ * SS-8c / T-DO-2 — the optional structural rules. [DEFAULT] preserves the
+ * historical per-element audit; [EXTENDED] adds the page-level baseline
+ * (`single-h1`, `skip-link`) and the form-control label rule. A site opts in with
+ * its own data, so an existing consumer never sees a new finding silently.
+ */
+object AccessibilityRules {
+    val DEFAULT = setOf("img-alt", "link-aria-label", "heading-order")
+    val EXTENDED = DEFAULT + setOf("single-h1", "skip-link", "form-control-label")
+}
+
+fun scanStructural(
+    html: String,
+    rules: Set<String> = AccessibilityRules.DEFAULT,
+): List<AccessibilityFinding> {
     val findings = mutableListOf<AccessibilityFinding>()
-    findings.addAll(scanImgAlt(html))
-    findings.addAll(scanLinkAriaLabel(html))
-    findings.addAll(scanHeadingOrder(html))
+    if ("img-alt" in rules) findings.addAll(scanImgAlt(html))
+    if ("link-aria-label" in rules) findings.addAll(scanLinkAriaLabel(html))
+    if ("heading-order" in rules) findings.addAll(scanHeadingOrder(html))
+    if ("single-h1" in rules) findings.addAll(scanSingleH1(html))
+    if ("skip-link" in rules) findings.addAll(scanSkipLink(html))
+    if ("form-control-label" in rules) findings.addAll(scanFormControlLabel(html))
     return findings
 }
+
+private fun scanSingleH1(html: String): List<AccessibilityFinding> {
+    val count = Regex("""<h1[\s>]""", RegexOption.IGNORE_CASE).findAll(html).count()
+    return listOf(
+        AccessibilityFinding(
+            selector = "h1",
+            rule = "single-h1",
+            pass = count == 1,
+            message = "$count heading level 1 (expected exactly 1)",
+        ),
+    )
+}
+
+private fun scanSkipLink(html: String): List<AccessibilityFinding> {
+    val pass = Regex("""href="#main-content"""").containsMatchIn(html)
+    return listOf(
+        AccessibilityFinding(
+            selector = "a[href=#main-content]",
+            rule = "skip-link",
+            pass = pass,
+            message = if (pass) "Page offers a skip link" else "No anchor to #main-content",
+        ),
+    )
+}
+
+private fun scanFormControlLabel(html: String): List<AccessibilityFinding> {
+    val labelled =
+        Regex("""<label\b[^>]*\bfor="([^"]+)"""", RegexOption.IGNORE_CASE)
+            .findAll(html)
+            .map { it.groupValues[1] }
+            .toSet()
+    return Regex("""<(?:input|textarea|select)\b[^>]*>""", RegexOption.IGNORE_CASE)
+        .findAll(html)
+        .filterNot { isExcludedControl(it.value) }
+        .map { match ->
+            val control = match.value
+            val id = Regex("""\bid="([^"]+)"""").find(control)?.groupValues?.get(1)
+            val named =
+                Regex("""\baria-label(?:ledby)?\s*=""", RegexOption.IGNORE_CASE).containsMatchIn(control) ||
+                    (id != null && id in labelled)
+            AccessibilityFinding(
+                selector = "control",
+                rule = "form-control-label",
+                pass = named,
+                message = if (named) "Control has an accessible name" else "Control without accessible name",
+            )
+        }.toList()
+}
+
+private fun isExcludedControl(control: String): Boolean =
+    control.contains("type=\"hidden\"", ignoreCase = true) ||
+        control.contains("tabindex=\"-1\"", ignoreCase = true) ||
+        control.contains("aria-hidden=\"true\"", ignoreCase = true)
 
 private fun scanImgAlt(html: String): List<AccessibilityFinding> {
     val imgRegex = Regex("""<img\b[^>]*>""")

@@ -99,8 +99,53 @@ class AccessibilityHtmlScannerTest {
 
     @Test
     fun `scanStructural returns empty for plain text`() {
-        val html = "<p>Bonjour</p>"
-        val findings = scanStructural(html)
+        val findings = scanStructural("<p>Bonjour</p>")
         assertThat(findings).isEmpty()
+    }
+
+    @Test
+    fun `extended rules flag the missing h1 and skip link`() {
+        val findings = scanStructural("<p>Bonjour</p>", AccessibilityRules.EXTENDED)
+
+        assertThat(findings.filter { it.rule == "single-h1" }.single().pass).isFalse()
+        assertThat(findings.filter { it.rule == "skip-link" }.single().pass).isFalse()
+    }
+
+    @Test
+    fun `extended rules pass a single h1 and a skip link`() {
+        val findings =
+            scanStructural(
+                """<a href="#main-content">Skip</a><h1>Title</h1>""",
+                AccessibilityRules.EXTENDED,
+            )
+
+        assertThat(findings.filter { it.rule == "single-h1" }.single().pass).isTrue()
+        assertThat(findings.filter { it.rule == "skip-link" }.single().pass).isTrue()
+    }
+
+    @Test
+    fun `two h1 headings fail the single-h1 rule`() {
+        val findings = scanStructural("<h1>A</h1><h1>B</h1>", AccessibilityRules.EXTENDED)
+
+        assertThat(findings.filter { it.rule == "single-h1" }.single().pass).isFalse()
+    }
+
+    @Test
+    fun `a labelled control passes and an unlabelled one fails`() {
+        val labelled = """<label for="email">Email</label><input id="email">"""
+        val unlabelled = """<input id="phone">"""
+
+        val labelledFindings = scanStructural(labelled, AccessibilityRules.EXTENDED)
+        val unlabelledFindings = scanStructural(unlabelled, AccessibilityRules.EXTENDED)
+
+        assertThat(labelledFindings.filter { it.rule == "form-control-label" }.single().pass).isTrue()
+        assertThat(unlabelledFindings.filter { it.rule == "form-control-label" }.single().pass).isFalse()
+    }
+
+    @Test
+    fun `hidden and aria-hidden controls are excluded from the label rule`() {
+        val html = """<input type="hidden" name="hp"><input aria-hidden="true"><input tabindex="-1">"""
+
+        assertThat(scanStructural(html, AccessibilityRules.EXTENDED).filter { it.rule == "form-control-label" }).isEmpty()
     }
 }

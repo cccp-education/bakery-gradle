@@ -64,3 +64,11 @@ Trois mécaniques génériques supplémentaires, portées de `talaria.deploy` :
 `BakedArtifactManifestTest`, `LinkIntegrityAuditTest`, `TemplateExtensionAuditTest`
 — **9 PASSED**, ktlint vert. Aucun fichier talaria supprimé (le retrait suit le
 cadrage `.agents/CADRAGE_EPIC_T_DATA_ONLY.adoc` côté site).
+
+== Addendum — talaria T-DO-2 (a11y)
+
+`bakery.a11y.AccessibilityRules` (`DEFAULT` = historique, `EXTENDED` = +
+`single-h1`/`skip-link`/`form-control-label`) ; `scanStructural(html, rules = DEFAULT)`
+reste rétro-compatible, un site opte avec son rule set. Tests
+`AccessibilityHtmlScannerTest` étendus (EXTENDED) — les consumateurs existants
+(`AccessibilityAuditTask`) restent sur `DEFAULT`.
