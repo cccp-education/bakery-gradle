@@ -4001,4 +4001,6 @@ double compte)._
   `plantuml v0.0.16`) qui ne pointaient pas sur les commits Central du même
   numéro. JitPack étant **abandonné** (décision pilote 2026-11-30), ce bloqueur
   n'existe plus : le canal de publication est Central + Portal, et bakery est
-  publié `0.0.43` depuis `8c
+  publié `0.0.43` depuis `8c1856b4`. Le patch `ee496ac3` ne doit pas être
+  réappliqué.
+  Rapport historique `.agents/sessions/279-gbl-014-5b-relabelled-catalogue-audit.adoc`.
