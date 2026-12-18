@@ -1,5 +1,10 @@
 = Historique des Sessions — Bakery Gradle Plugin
 
+== Session 341 — 2026-12-18
+
+Titre:: chrome-surface audit in verifyDeployedSite (source-only)
+`ChromeSurfaceAudit` read-only + intégration gate ; 2 tests ; cheroliv 0/492/0/0 chrome.
+
 == Session 340 — 2026-12-18
 
 Titre:: verifyDeployedSite (source-only, no release)

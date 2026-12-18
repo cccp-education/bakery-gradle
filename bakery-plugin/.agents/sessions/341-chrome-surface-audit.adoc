@@ -1,0 +1,23 @@
+= Session 341 — chrome-surface audit in `verifyDeployedSite` (source-only)
+:session: 341
+:borough: Bushwick — bakery-gradle
+:date: 2026-12-18
+
+== Mission
+SS-7-6 — couvrir les **8 surfaces chrome** dans le gate de déploiement, pour
+retirer les 6 contrats/appliers dupliqués de cheroliv.com.
+
+== Livré
+* `bakery.site.appearance.ChromeSurfaceAudit` : audit **read-only** des
+  `appearance.chromeSurfaces` (mêmes TSV slots/labels, `ChromeRewrite` en
+  mémoire, aucune écriture).
+* `DeployedSiteAudit` : `Report.chrome` + `verdict` inclut les slots pendants ;
+  `VerifyDeployedSiteTask` passe `appearance.chromeSurfaces` + `labelsRoot`.
+* 2 tests `ChromeSurfaceAuditTest` (convergé / label FR résiduel) ; 4
+  `DeployedSiteAuditTest` conservés.
+
+== Preuves
+* Compiles + tests ciblés VERTS.
+* `publishToMavenLocal 0.0.84` (local, aucun Central/bump).
+* cheroliv `verifyDeployedSite` : **0 finding / 492 défauts / 0 non documenté /
+  0 chrome slot pendant**.
