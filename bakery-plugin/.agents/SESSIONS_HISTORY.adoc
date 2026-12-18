@@ -1,5 +1,10 @@
 = Historique des Sessions — Bakery Gradle Plugin
 
+== Session 340 — 2026-12-18
+
+Titre:: verifyDeployedSite (source-only, no release)
+`DeploymentSpec` + `DeployedSiteAudit` + `verifyDeployedSite` ; 4 tests ; mavenLocal 0.0.84 ; cheroliv 0 finding / 492 défauts / 0 non documenté.
+
 == Session 339 — 2026-12-18
 
 Titre:: Release 0.0.84 (train 0.0.250)

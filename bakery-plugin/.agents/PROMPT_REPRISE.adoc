@@ -1,6 +1,6 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin
-:session: 339
-:date: 2026-12-16
+:session: 340
+:date: 2026-12-18
 :etat: ✅ S-336 — zéro warning Kotlin (2 coercions corrigées). ✅ S-335 — hygiène AsciiDoc : 0 ERROR/0 WARNING (INDEX.adoc). ✅ S-333 — `verifyBakedVariants`/`verifyBakedDiagrams` + release `0.0.83` Central + Portal, tag `v0.0.83` ; adoption cheroliv différée.
 :epic_actif: `BKY-SITE-STRUCTURES` — SS-7 (cheroliv data-only, apparence ✅, `verifyBaked*` disponibles) / SS-8c (talaria build).
 :epic_suivant: adoption cheroliv `verifyBaked*` + `repairPlantumlDiagrams`→runner ; SS-7-6/7/8 ; SS-8c talaria ; maintenance.
@@ -105,3 +105,7 @@
 
 Correctif issue #5 publié Central + Portal (bundle cd48c53d), tag v0.0.84 ; CI 50277490094 verte.
 Rapport : `.agents/sessions/339-release-0.0.84-train-0.0.250.adoc`.
+
+== Clôture S-340 — verifyDeployedSite (source-only)
+
+`SiteStructureModel.deployment` + `DeployedSiteAudit` + `verifyDeployedSite` (4 tests) ; consommé en local (mavenLocal 0.0.84), **aucun bump ni Central**. Preuve cheroliv : 0 finding, 492 défauts, 0 non documenté. Rapport `.agents/sessions/340-verify-deployed-site-source.adoc`.

@@ -1,0 +1,32 @@
+= Session 340 — `verifyDeployedSite` (source-only, no release)
+:session: 340
+:borough: Bushwick — bakery-gradle
+:date: 2026-12-18
+:commit: 0510e298
+
+== Mission
+SS-7-6 — fournir à cheroliv.com une porte de déploiement **data-driven** dans
+bakery (politique générique + baseline d'artefact), sans bump ni publication
+Central : le code bakery est **local** (mavenLocal `0.0.84`).
+
+== Livré
+* `SiteStructureModel.deployment: DeploymentSpec?` (données : exclusions,
+  neutres, templates machine, index blog, footer, baseline).
+* `bakery.site.deploy.DeployedSiteAudit` : compose `VariantDeploymentAudit`
+  (garde générique) + `ArtifactIntegrityScanner` (artefact) − baseline.
+* `verifyDeployedSite` (`VerifyDeployedSiteTask` + registrar) : no-op sans
+  section `deployment` ; échoue sur tout finding générique ou défaut d'artefact
+  **non documenté**.
+* 4 tests `DeployedSiteAuditTest` (clean, undocumented, baseliné, finding
+  générique).
+
+== Preuves
+* `compileKotlin`/`compileTestKotlin` + `DeployedSiteAuditTest` VERTS.
+* `publishToMavenLocal` **0.0.84** (local, aucun Central) ;
+  cheroliv `verifyDeployedSite` sur le vrai corpus : **0 finding, 492 défauts,
+  0 non documenté**.
+
+== Décision
+**Aucun bump, aucune publication Sonatype** : bakery est consommé depuis
+mavenLocal pour la boucle cheroliv. La release partira avec le prochain train
+motivé (le code est prêt, `0.0.84` locale est ahead du Central).

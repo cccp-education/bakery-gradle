@@ -1,5 +1,7 @@
 = Index des Sessions — Bakery Gradle Plugin
 
+_Derniere mise a jour_ : 2026-12-18 — Session 340 — **`verifyDeployedSite`** (source-only) : `DeploymentSpec` + `DeployedSiteAudit` + tâche, 4 tests ; consommé en local mavenLocal 0.0.84, aucun bump/Central. Preuve cheroliv 0 finding / 492 défauts / 0 non documenté. Rapport `.agents/sessions/340-verify-deployed-site-source.adoc`._
+
 
 
 _Derniere mise a jour_ : 2026-12-18 — Session 339 — Release 0.0.84 (train 0.0.250). Correctif issue #5 publié Central + Portal (bundle cd48c53d), tag v0.0.84 ; CI 50277490094 verte.
