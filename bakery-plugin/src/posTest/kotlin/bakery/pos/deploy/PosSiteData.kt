@@ -1,5 +1,9 @@
 package bakery.pos.deploy
 
+import bakery.pos.loadPosSpec
+import bakery.pos.orders.PriceCatalog
+import java.io.File
+
 /**
  * T-DATA-ONLY — the talaria site data the bakery client-i18n audits consume.
  *
@@ -8,6 +12,12 @@ package bakery.pos.deploy
  * (test source) so the BDD acceptance still exercises the real corpus.
  */
 object PosSiteData {
+    /** The POS site root supplied by `-PsiteProjectDir` (posTest only). */
+    fun siteDir(): File = File(System.getProperty("site.projectDir", ".")).absoluteFile
+
+    /** The shop catalogue of the real site data (`site.model.yml` `pos.commerce`). */
+    fun catalog(): PriceCatalog = PriceCatalog(loadPosSpec(siteDir()).commerce)
+
     val PAGES =
         listOf(
             "index.html",

@@ -1,20 +1,22 @@
 package bakery.pos.orders
 
+import bakery.pos.CommerceSpec
+
 /**
- * The canonical, server-side shop catalogue (EPIC T-PAYMENT, US-3, decision D6).
+ * The server-side shop catalogue of a POS site (EPIC T-PAYMENT, US-3, decision
+ * D6), loaded from the site data (`site.model.yml` `pos.commerce`).
  *
  * The client never computes the amount that gets charged: it sends *what* is
  * bought (`CheckoutItem`) and *who* buys it (`CheckoutContact`), and the Cloud
- * Function prices the order from this immutable catalogue. A tampered client
- * price is therefore irrelevant — the server total primes (D6).
- *
- * Prices are the business rule of `AGENT.adoc`: 60 € per module, a complete
- * training is 7 modules, and an optional bloc discount (0 % today).
+ * Function prices the order from this immutable catalogue. The values (prices,
+ * trainings, modules) are site data; the rule is generic.
  */
-object PriceCatalog {
-    const val PRICE_PER_MODULE = 60
-    const val MODULES_PER_FORMATION = 7
-    const val BLOC_DISCOUNT_PCT = 0
+class PriceCatalog(
+    spec: CommerceSpec,
+) {
+    val pricePerModule: Int = spec.pricePerModule
+    val modulesPerFormation: Int = spec.modulesPerFormation
+    val blocDiscountPct: Int = spec.blocDiscountPct
 
     data class TrainingInfo(
         val id: String,
@@ -22,20 +24,16 @@ object PriceCatalog {
         val modules: List<String>,
     )
 
-    /** The two sellable trainings, each with its canonical module list. */
+    /** The sellable trainings, each with its canonical module list. */
     val trainings: Map<String, TrainingInfo> =
-        listOf(
-            TrainingInfo(
-                id = "fpa",
-                name = "Formateur Professionnel d'Adultes",
-                modules = (1..MODULES_PER_FORMATION).map { "fpa-m$it" },
-            ),
-            TrainingInfo(
-                id = "cda",
-                name = "Concepteur Développeur d'Applications",
-                modules = (1..MODULES_PER_FORMATION).map { "cda-m$it" },
-            ),
-        ).associateBy { it.id }
+        spec.trainings.associate { training ->
+            training.id to
+                TrainingInfo(
+                    id = training.id,
+                    name = training.name,
+                    modules = training.modules(spec.modulesPerFormation),
+                )
+        }
 
     /** The canonical training, or a rejection for an id the shop does not sell. */
     fun trainingOf(trainingId: String): TrainingInfo =
@@ -45,15 +43,15 @@ object PriceCatalog {
     /** The price of a complete training, bloc discount applied. */
     fun blocPrice(trainingId: String): Int {
         trainingOf(trainingId)
-        val base = MODULES_PER_FORMATION * PRICE_PER_MODULE
-        if (BLOC_DISCOUNT_PCT <= 0) return base
-        return Math.round(base * (100 - BLOC_DISCOUNT_PCT) / 100.0).toInt()
+        val base = modulesPerFormation * pricePerModule
+        if (blocDiscountPct <= 0) return base
+        return Math.round(base * (100 - blocDiscountPct) / 100.0).toInt()
     }
 
     /** The server price of one item: per module, or the fixed bloc price. */
     fun priceOf(item: CheckoutItem): Int =
         when (item.type) {
-            "module" -> item.moduleIds.size * PRICE_PER_MODULE
+            "module" -> item.moduleIds.size * pricePerModule
             "bloc" -> blocPrice(item.trainingId)
             else -> throw IllegalArgumentException("unknown type: ${item.type}")
         }

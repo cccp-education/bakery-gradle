@@ -31,6 +31,7 @@ sealed interface CheckoutResult {
  * in Cercle 1 — the Cloud Function supplies the real ones.
  */
 class CheckoutService(
+    private val catalog: PriceCatalog,
     private val orderIdFactory: (Instant) -> String = ::defaultOrderId,
     private val clock: () -> Instant = Instant::now,
 ) {
@@ -49,12 +50,12 @@ class CheckoutService(
         val items = mutableListOf<CheckoutOrderItem>()
         for (item in request.items) {
             val training =
-                PriceCatalog.trainings[item.trainingId]
+                catalog.trainings[item.trainingId]
                     ?: return CheckoutResult.Rejected(UNKNOWN_TRAINING)
             if (item.type != "module" && item.type != "bloc") {
                 return CheckoutResult.Rejected(UNKNOWN_TYPE)
             }
-            if (!PriceCatalog.isValidSelection(item)) {
+            if (!catalog.isValidSelection(item)) {
                 return CheckoutResult.Rejected(INVALID_SELECTION)
             }
             items +=
@@ -65,7 +66,7 @@ class CheckoutService(
                     moduleIds = item.moduleIds,
                     moduleLabel = moduleLabel(training, item),
                     quantity = item.quantity.coerceAtLeast(1),
-                    unitPrice = PriceCatalog.priceOf(item),
+                    unitPrice = catalog.priceOf(item),
                 )
         }
 

@@ -1,5 +1,6 @@
 package bakery.pos.orders
 
+import bakery.pos.deploy.PosSiteData
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.Test
 import java.time.Instant
@@ -8,7 +9,12 @@ class CheckoutServiceTest {
     private val generatedId = "TC-20260928-0001"
     private val fixedClock = Instant.parse("2026-09-28T10:00:00Z")
 
-    private fun service() = CheckoutService(orderIdFactory = { generatedId }, clock = { fixedClock })
+    private fun service() =
+        CheckoutService(
+            catalog = PosSiteData.catalog(),
+            orderIdFactory = { generatedId },
+            clock = { fixedClock },
+        )
 
     private fun request(
         items: List<CheckoutItem>,

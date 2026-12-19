@@ -36,6 +36,11 @@ data class SiteStructureModel(
      * are site data. Absent means `verifyDeployedSite` is a strict no-op.
      */
     val deployment: DeploymentSpec? = null,
+    /**
+     * T-DATA-ONLY — the POS generation-model data (`mode: pos`). Absent means the
+     * site does not run the POS acceptance (`posTest`).
+     */
+    val pos: bakery.pos.PosSpec? = null,
 ) {
     companion object {
         const val SCHEMA_VERSION: Int = 1

@@ -89,3 +89,10 @@ donc publiable Apache 2.0. Tout le Kotlin du site est déplacé dans bakery :
   (compilation `posTest` = preuve) ; `CiContractGuard` accepte `posTest`.
 * Preuve : `posTest` **527/0** (unit + Oven + Cucumber 71 scénarios) ;
   node **189/0**. Le site devient data-only (build/src/wrapper supprimés).
+
+== Addendum — dataification commerce (pos)
+
+`PosSpec`/`CommerceSpec`/`TrainingSpec` + `loadPosSpec(siteRoot)` ;
+`SiteStructureModel.pos` ; `PriceCatalog` (instance) et `CheckoutService` lisent
+la donnée du site (`site.model.yml` `pos.commerce`). `posTest` **527/0**.
+Le catalogue de prix n'est plus une constante bakery.
