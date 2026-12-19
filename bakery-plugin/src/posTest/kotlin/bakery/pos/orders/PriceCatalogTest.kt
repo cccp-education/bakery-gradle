@@ -1,12 +1,11 @@
 package bakery.pos.orders
 
-import bakery.pos.deploy.PosSiteData
 import org.assertj.core.api.Assertions.assertThat
 import org.assertj.core.api.Assertions.assertThatThrownBy
 import org.junit.jupiter.api.Test
 
 class PriceCatalogTest {
-    private fun catalog() = PosSiteData.catalog()
+    private fun catalog() = TestCatalog.catalog()
 
     @Test
     fun `the canonical shop prices are the site data`() {

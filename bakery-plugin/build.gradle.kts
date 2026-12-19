@@ -552,6 +552,29 @@ val posTestTask =
         }
     }
 
+// GBL-025 — CI proof that does not depend on the private `office` tree: the
+// published `site-pos` resource is the fixture. Proves the fail-closed POS
+// contract, the pure business domain and the non-deployment BDD. The
+// site-dependent deploy guards stay in `posTest` (talaria workflow).
+val sitePosFixture = layout.projectDirectory.dir("src/main/resources/site-pos").asFile
+tasks.register<Test>("posFixtureTest") {
+    group = "verification"
+    description = "POS contract + business against the data-free site-pos fixture."
+    testClassesDirs = posTest.output.classesDirs
+    classpath = posTest.runtimeClasspath
+    useJUnitPlatform()
+    systemProperty("site.projectDir", sitePosFixture.absolutePath)
+    filter {
+        includeTestsMatching("bakery.pos.PosModelValidationTest")
+        includeTestsMatching("bakery.pos.forms.*")
+        includeTestsMatching("bakery.pos.orders.*")
+    }
+    testLogging {
+        events("passed", "skipped", "failed")
+        exceptionFormat = FULL
+    }
+}
+
 // 7. Tâche dédiée aux tests Cucumber
 val cucumberTest =
     tasks.register<Test>("cucumberTest") {

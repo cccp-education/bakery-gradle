@@ -1,6 +1,5 @@
 package bakery.pos.orders
 
-import bakery.pos.deploy.PosSiteData
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.Test
 import java.time.Instant
@@ -11,7 +10,7 @@ class CheckoutServiceTest {
 
     private fun service() =
         CheckoutService(
-            catalog = PosSiteData.catalog(),
+            catalog = TestCatalog.catalog(),
             orderIdFactory = { generatedId },
             clock = { fixedClock },
         )
