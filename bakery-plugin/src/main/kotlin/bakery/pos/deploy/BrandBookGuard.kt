@@ -1,5 +1,7 @@
 package bakery.pos.deploy
 
+import bakery.pos.PosSpec
+import bakery.pos.loadPosSpec
 import java.io.File
 
 data class BrandBookViolation(
@@ -40,7 +42,11 @@ data class BrandBookReport(
  * [MaquetteParityGuard] and [JbakeDesignSystemGuard]; this guard reads the
  * documented claims, never the published bytes.
  */
-class BrandBookGuard {
+class BrandBookGuard(
+    private val spec: PosSpec = loadPosSpec(File(System.getProperty("site.projectDir", "."))),
+) {
+    private val brand = spec.brand
+
     fun verify(projectDir: File): BrandBookReport {
         if (!projectDir.exists() || !projectDir.isDirectory) {
             return BrandBookReport(listOf(violation(MISSING_DIRECTORY, MISSING_DIRECTORY)))
@@ -96,7 +102,7 @@ class BrandBookGuard {
         }
         val css = stylesheet.readText()
         val doc = book.readText()
-        return PALETTE.flatMap { (token, value) ->
+        return brand.palette.entries.flatMap { (token, value) ->
             val styleLine = css.lines().firstOrNull { it.contains(token) }
             buildList {
                 if (styleLine == null || !styleLine.contains(value, ignoreCase = true)) {
@@ -209,17 +215,6 @@ class BrandBookGuard {
                 "== Régénération",
                 "== Gardes",
                 "== Invariants",
-            )
-
-        /**
-         * The palette the cadrage locked (D6), token → value as the stylesheet ships
-         * it. Values are compared case-insensitively.
-         */
-        private val PALETTE =
-            listOf(
-                "--navy-dark" to "#0f1b33",
-                "--navy" to "#16213e",
-                "--amber" to "#d97706",
             )
 
         /** Palette values the derivation tool must embed (marine + cream + menu). */

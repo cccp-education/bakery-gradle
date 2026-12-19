@@ -13,6 +13,12 @@ import java.io.File
 data class PosSpec(
     val commerce: CommerceSpec = CommerceSpec(),
     val workflows: WorkflowSpec = WorkflowSpec(),
+    val brand: BrandSpec = BrandSpec(),
+)
+
+/** The brand palette the site ships (token → value), locked against the brand book. */
+data class BrandSpec(
+    val palette: Map<String, String> = emptyMap(),
 )
 
 /** The CI workflows that gate a POS site (site data, never bakery code). */

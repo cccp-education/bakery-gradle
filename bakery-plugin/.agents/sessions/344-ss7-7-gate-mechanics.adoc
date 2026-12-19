@@ -102,3 +102,8 @@ Le catalogue de prix n'est plus une constante bakery.
 `PosSpec.WorkflowSpec` + `site.model.yml` `pos.workflows` ;
 `CiContractGuard`/`PostDeploySmokeGuard` lisent `spec.workflows` (plus de chemin
 en dur). `PublicationTargetGuard` déjà générique. `posTest` **527/0**.
+
+== Addendum — dataification brand palette (pos, partiel)
+
+`PosSpec.BrandSpec` + `pos.brand.palette` ; `BrandBookGuard` lit la palette du
+site. `posTest` **527/0**. Reste : chemins/assets/ancres/géométrie du brand.
