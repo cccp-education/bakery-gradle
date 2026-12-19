@@ -92,6 +92,7 @@ class DeployTasksCoverageTest {
             appendLine("identity:")
             appendLine("  name: Example")
             appendLine("  host: https://example.test")
+            appendLine("  defaultLocale: en")
             appendLine("i18n:")
             appendLine("  mode: baked")
             appendLine("  source: en")
@@ -103,6 +104,9 @@ class DeployTasksCoverageTest {
             appendLine("  assets: assets")
             appendLine("  i18n: i18n")
             appendLine("  maquette: maquette")
+            appendLine("templates:")
+            appendLine("  required: [index, page, header]")
+            appendLine("  fragments: []")
             if (withDeployment) {
                 appendLine("deployment:")
                 appendLine("  footerMarker: site-footer")
