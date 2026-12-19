@@ -14,6 +14,20 @@ data class PosSpec(
     val commerce: CommerceSpec = CommerceSpec(),
     val workflows: WorkflowSpec = WorkflowSpec(),
     val brand: BrandSpec = BrandSpec(),
+    val favicon: FaviconSpec = FaviconSpec(),
+    val content: ContentSpec = ContentSpec(),
+    val editorial: EditorialSpec = EditorialSpec(),
+)
+
+/** Words a POS site must never claim (legal positioning). */
+data class ContentSpec(
+    val forbiddenPhrases: List<String> = emptyList(),
+)
+
+/** The editorial sections of the storefront pages. */
+data class EditorialSpec(
+    val referenceLanguages: List<String> = emptyList(),
+    val sections: Map<String, List<String>> = emptyMap(),
 )
 
 /** The brand data the site ships, locked against the brand book. */
@@ -62,3 +76,19 @@ fun loadPosSpec(siteRoot: File): PosSpec {
     val model = SiteStructureYaml.parse(modelFile.readText())
     return model.pos ?: error("site.model.yml at ${modelFile.path} has no 'pos:' section")
 }
+
+/** The served icon set and its derivation data. */
+data class FaviconSpec(
+    val headFragments: List<String> = emptyList(),
+    val bakedHeadFragments: List<String> = emptyList(),
+    val sourceAssets: List<String> = emptyList(),
+    val publishedAssets: List<String> = emptyList(),
+    val bakedAssets: List<String> = emptyList(),
+    val svgIconLink: String = "",
+    val marineSource: String = "",
+    val rawSourceDir: String = "",
+    val bakedRawSourceDir: String = "",
+    val obsoleteTool: String = "",
+    val imageExtensions: Set<String> = emptySet(),
+    val prototypePages: List<String> = emptyList(),
+)

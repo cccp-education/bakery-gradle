@@ -1,5 +1,7 @@
 package bakery.pos.deploy
 
+import bakery.pos.PosSpec
+import bakery.pos.loadPosSpec
 import java.io.File
 
 data class FaviconViolation(
@@ -30,7 +32,11 @@ data class FaviconReport(
  *     the SVG + PNG + apple-touch icons — the facts a stale template drop would
  *     silently break.
  */
-class FaviconGuard {
+class FaviconGuard(
+    private val spec: PosSpec = loadPosSpec(File(System.getProperty("site.projectDir", "."))),
+) {
+    private val favicon = spec.favicon
+
     fun verify(projectDir: File): FaviconReport {
         val maquette = projectDir.resolve("maquette")
         val jbake = projectDir.resolve("jbake")
@@ -55,7 +61,7 @@ class FaviconGuard {
 
         val violations =
             buildList {
-                BAKED_ASSETS.forEach { asset ->
+                favicon.bakedAssets.forEach { asset ->
                     if (!outputDir.resolve(asset).exists()) {
                         add(violation(BAKED_FAVICON_ASSET_MISSING, asset))
                     }
@@ -65,14 +71,14 @@ class FaviconGuard {
                     add(violation(BAKED_HEAD_ICON_MISSING, "index.html"))
                 } else {
                     val html = index.readText()
-                    BAKED_HEAD_FRAGMENTS.forEach { fragment ->
+                    favicon.bakedHeadFragments.forEach { fragment ->
                         if (!html.contains(fragment)) {
                             add(violation(BAKED_HEAD_ICON_MISSING, "baked index.html → $fragment"))
                         }
                     }
                 }
-                if (outputDir.resolve(BAKED_RAW_SOURCE_DIR).exists()) {
-                    add(violation(BAKED_RAW_SOURCE_PRESENT, BAKED_RAW_SOURCE_DIR))
+                if (outputDir.resolve(favicon.bakedRawSourceDir).exists()) {
+                    add(violation(BAKED_RAW_SOURCE_PRESENT, favicon.bakedRawSourceDir))
                 }
             }
         return FaviconReport(violations)
@@ -83,12 +89,12 @@ class FaviconGuard {
         jbake: File,
     ): List<FaviconViolation> =
         buildList {
-            SOURCE_ASSETS.forEach { asset ->
+            favicon.sourceAssets.forEach { asset ->
                 if (!maquette.resolve(asset).exists()) {
                     add(violation(FAVICON_ASSET_MISSING, "maquette/$asset"))
                 }
             }
-            PUBLISHED_ASSETS.forEach { asset ->
+            favicon.publishedAssets.forEach { asset ->
                 // The site serves these from `jbake/assets/` (JBake copies `assets/` to the
                 // site root at bake) — the dev-copy path is `maquette/`. Resolving them at
                 // the bare `jbake/<asset>` looked for `jbake/img/…`, which never exists, and
@@ -116,17 +122,17 @@ class FaviconGuard {
                 add(violation(FAVICON_HEAD_ICON_MISSING, "jbake/templates/header.thyme"))
             } else {
                 val head = template.readText()
-                HEAD_FRAGMENTS.forEach { fragment ->
+                favicon.headFragments.forEach { fragment ->
                     if (!head.contains(fragment)) {
                         add(violation(FAVICON_HEAD_ICON_MISSING, "header.thyme → $fragment"))
                     }
                 }
             }
-            PROTOTYPE_PAGES.forEach { page ->
+            favicon.prototypePages.forEach { page ->
                 val prototype = projectDir.resolve("maquette").resolve(page)
                 if (!prototype.exists()) {
                     add(violation(FAVICON_HEAD_ICON_MISSING, "maquette/$page (missing page)"))
-                } else if (!prototype.readText().contains(SVG_ICON_LINK)) {
+                } else if (!prototype.readText().contains(favicon.svgIconLink)) {
                     add(violation(FAVICON_HEAD_ICON_MISSING, "maquette/$page → svg icon link"))
                 }
             }
@@ -146,9 +152,9 @@ class FaviconGuard {
             if (!generated.exists()) {
                 add(violation(FAVICON_ASSET_MISSING, "jbake/assets/img/favicon-32.png"))
             }
-            val marineMarker = jbake.resolve(MARINE_SOURCE)
+            val marineMarker = jbake.resolve(favicon.marineSource)
             if (!marineMarker.exists()) {
-                add(violation(MARINE_SOURCE_MISSING, MARINE_SOURCE))
+                add(violation(MARINE_SOURCE_MISSING, favicon.marineSource))
             }
         }
 
@@ -183,15 +189,15 @@ class FaviconGuard {
         jbake: File,
     ): List<FaviconViolation> =
         buildList {
-            val rawDir = jbake.resolve(RAW_SOURCE_DIR)
+            val rawDir = jbake.resolve(favicon.rawSourceDir)
             if (rawDir.exists() && !rawDir.resolve(".jbakeignore").exists()) {
-                add(violation(RAW_SOURCE_EXPOSED, RAW_SOURCE_DIR))
+                add(violation(RAW_SOURCE_EXPOSED, favicon.rawSourceDir))
             }
-            if (projectDir.resolve(OBSOLETE_TOOL).exists()) {
-                add(violation(OBSOLETE_BRAND_TOOL, OBSOLETE_TOOL))
+            if (projectDir.resolve(favicon.obsoleteTool).exists()) {
+                add(violation(OBSOLETE_BRAND_TOOL, favicon.obsoleteTool))
             }
             duplicateSources(rawDir).forEach { name ->
-                add(violation(DUPLICATE_BRAND_SOURCE, "$RAW_SOURCE_DIR/$name"))
+                add(violation(DUPLICATE_BRAND_SOURCE, "$favicon.rawSourceDir/$name"))
             }
         }
 
@@ -203,7 +209,7 @@ class FaviconGuard {
         dir
             .listFiles()
             .orEmpty()
-            .filter { it.isFile && it.extension.lowercase() in IMAGE_EXTENSIONS }
+            .filter { it.isFile && it.extension.lowercase() in favicon.imageExtensions }
             .sortedBy { it.name }
             .forEach { file ->
                 val bytes = file.readBytes()
@@ -231,88 +237,7 @@ class FaviconGuard {
         const val DUPLICATE_BRAND_SOURCE = "duplicate-brand-source"
         const val BAKED_RAW_SOURCE_PRESENT = "baked-raw-source-present"
 
-        /** Head wiring the shared template must carry (EPIC T-BRAND-FAVICON2). */
-        private val HEAD_FRAGMENTS =
-            listOf(
-                """<link rel="icon" type="image/svg+xml"""",
-                "img/favicon.svg",
-                "img/favicon-32.png",
-                "apple-touch-icon",
-            )
-
-        /** Baked head fragments (same contract, rootpath-resolved). */
-        private val BAKED_HEAD_FRAGMENTS = listOf("favicon.svg", "img/favicon-32.png", "apple-touch-icon")
-
-        /** Assets derived by tools/generate-favicon-sandal2.sh, in the dev source. */
-        private val SOURCE_ASSETS =
-            listOf(
-                "img/favicon.svg",
-                "img/favicon-32.png",
-                "img/favicon.png",
-                "img/apple-touch-icon.png",
-                "img/og-image.png",
-                "img/favicon.ico",
-            )
-
-        /** The same assets, at the paths the site serves (ico at the assets root). */
-        private val PUBLISHED_ASSETS =
-            listOf(
-                "img/favicon.svg",
-                "img/favicon-32.png",
-                "img/favicon.png",
-                "img/apple-touch-icon.png",
-                "img/og-image.png",
-            )
-
-        /**
-         * What the baked site must download. The ICO is published at the **assets
-         * root** (`jbake/assets/favicon.ico` → `favicon.ico`), never under `img/`
-         * (the S-078 piège); only the derived PNG/SVG variants live in `img/`.
-         */
-        private val BAKED_ASSETS =
-            listOf(
-                "favicon.svg",
-                "favicon-32.png",
-                "favicon.png",
-                "apple-touch-icon.png",
-                "og-image.png",
-            ).map { "img/$it" } + listOf("favicon.ico", "css/style.css")
-
-        /** The prototype head must carry the same svg icon link (relative path). */
-        const val SVG_ICON_LINK = """<link rel="icon" type="image/svg+xml" href="img/favicon.svg">"""
-
-        /** The vector source the assets are derived from (untracked? — tracked). */
-        const val MARINE_SOURCE = "assets/img/logo2/talaria_sandale_marine.svg"
-
-        /**
-         * T-BRAND US-1' — the derivation workshop folder, excluded from the bake by
-         * its own `.jbakeignore` (JBake's `directoryOnlyIfNotIgnored` is folder-scoped;
-         * a bare file can never be filtered). All raw sources live here.
-         */
-        const val RAW_SOURCE_DIR = "assets/img/logo2"
-
-        /** The published path the baked tree must never carry (anti-false-green). */
-        const val BAKED_RAW_SOURCE_DIR = "img/logo2"
-
-        /** The obsolete brand derivation pipeline superseded by the SVG-derived tool. */
-        const val OBSOLETE_TOOL = "tools/generate-brand-assets.sh"
-
-        /** Image formats the raw-source duplicate check considers. */
-        private val IMAGE_EXTENSIONS = setOf("png", "svg")
-
         /** The C2PA manifest marker banned from shipped assets. */
         const val C2PA_MARKER = "c2pa"
-
-        /** The 7 prototype pages whose head carries the icon set. */
-        private val PROTOTYPE_PAGES =
-            listOf(
-                "catalogue.html",
-                "confirmation.html",
-                "details.html",
-                "index.html",
-                "panier.html",
-                "suivi.html",
-                "support.html",
-            )
     }
 }

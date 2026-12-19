@@ -113,3 +113,8 @@ site. `posTest` **527/0**. Reste : chemins/assets/ancres/géométrie du brand.
 `PosSpec.BrandSpec` complet (`pos.brand.*`) ; `BrandBookGuard` lit le brand du site
 (plus de constante talaria). `posTest` **527/0**. Reste : Favicon, content,
 design, firebase/firestore/phone/contact, maquette parity.
+
+== Addendum — dataification favicon/content/editorial (pos)
+
+`PosSpec.ContentSpec`/`EditorialSpec`/`FaviconSpec` ; guards Content/Editorial/
+Favicon lisent le site. `posTest` **527/0**.

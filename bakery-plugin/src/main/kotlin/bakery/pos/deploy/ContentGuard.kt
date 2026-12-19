@@ -1,5 +1,6 @@
 package bakery.pos.deploy
 
+import bakery.pos.loadPosSpec
 import java.io.File
 
 data class ForbiddenWording(
@@ -26,7 +27,7 @@ data class ContentReport(
  * output are ignored; unreadable binary artefacts are skipped.
  */
 class ContentGuard(
-    private val phrases: List<String> = DEFAULT_FORBIDDEN_PHRASES,
+    private val phrases: List<String> = loadPosSpec(File(System.getProperty("site.projectDir", "."))).content.forbiddenPhrases,
 ) {
     fun forbiddenPhrases(): List<String> = phrases
 
@@ -80,11 +81,5 @@ class ContentGuard(
         const val MISSING_DIRECTORY = "<source-directory-missing>"
 
         private const val BUILD_DIRECTORY = "build"
-
-        private val DEFAULT_FORBIDDEN_PHRASES =
-            listOf(
-                "Qualiopi",
-                "organisme de formation",
-            )
     }
 }

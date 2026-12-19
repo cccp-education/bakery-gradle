@@ -1,5 +1,6 @@
 package bakery.pos.deploy
 
+import bakery.pos.loadPosSpec
 import java.io.File
 
 data class MissingEditorialSection(
@@ -27,7 +28,10 @@ data class EditorialReport(
  * dictionary — so the copy cannot silently disappear from either side.
  */
 class EditorialGuard(
-    private val sections: Map<String, List<String>> = DEFAULT_SECTIONS,
+    private val sections: Map<String, List<String>> =
+        loadPosSpec(File(System.getProperty("site.projectDir", "."))).editorial.sections,
+    private val referenceLanguages: List<String> =
+        loadPosSpec(File(System.getProperty("site.projectDir", "."))).editorial.referenceLanguages,
 ) {
     fun vitrinePages(): List<String> = sections.keys.sorted()
 
@@ -56,7 +60,7 @@ class EditorialGuard(
     private fun referenceKeys(dictionary: File): Set<String> {
         if (!dictionary.isFile) return emptySet()
         val source = dictionary.readText()
-        return REFERENCE_LANGUAGES
+        return referenceLanguages
             .flatMap { language -> languageKeys(source, language) }
             .toSet()
     }
@@ -93,41 +97,6 @@ class EditorialGuard(
     companion object {
         const val MISSING_DIRECTORY = "<templates-directory-missing>"
 
-        private val REFERENCE_LANGUAGES = listOf("fr", "en")
-
         private val KEY_PATTERN = Regex("""^\s*"([a-zA-Z][a-zA-Z0-9._-]*)":""", RegexOption.MULTILINE)
-
-        /**
-         * Vitrine pages → editorial sections required on each. The section name is
-         * derived from the second segment of the key (`index.promise.title` → `promise`).
-         */
-        private val DEFAULT_SECTIONS: Map<String, List<String>> =
-            linkedMapOf(
-                "index.thyme" to
-                    listOf(
-                        "index.promise.title",
-                        "index.promise.lead",
-                        "index.audience.title",
-                        "index.audience.lead",
-                        "index.outcomes.title",
-                        "index.outcomes.lead",
-                    ),
-                "about.thyme" to
-                    listOf(
-                        "about.mission.title",
-                        "about.mission.lead",
-                        "about.positioning.title",
-                        "about.positioning.lead",
-                        "about.legal.title",
-                        "about.legal.lead",
-                    ),
-                "catalogue.thyme" to
-                    listOf(
-                        "formations.financing.title",
-                        "formations.financing.lead",
-                        "formations.path.title",
-                        "formations.path.lead",
-                    ),
-            )
     }
 }
