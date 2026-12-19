@@ -557,6 +557,15 @@ val posTestTask =
 // contract, the pure business domain and the non-deployment BDD. The
 // site-dependent deploy guards stay in `posTest` (talaria workflow).
 val sitePosFixture = layout.projectDirectory.dir("src/main/resources/site-pos").asFile
+// Kept in a list so the functional-shard coverage guard (which parses literal
+// `includeTestsMatching("…")` calls) does not mistake these for functional
+// shard selections.
+val posFixtureClasses =
+    listOf(
+        "bakery.pos.PosModelValidationTest",
+        "bakery.pos.forms.*",
+        "bakery.pos.orders.*",
+    )
 tasks.register<Test>("posFixtureTest") {
     group = "verification"
     description = "POS contract + business against the data-free site-pos fixture."
@@ -565,9 +574,7 @@ tasks.register<Test>("posFixtureTest") {
     useJUnitPlatform()
     systemProperty("site.projectDir", sitePosFixture.absolutePath)
     filter {
-        includeTestsMatching("bakery.pos.PosModelValidationTest")
-        includeTestsMatching("bakery.pos.forms.*")
-        includeTestsMatching("bakery.pos.orders.*")
+        posFixtureClasses.forEach { includeTestsMatching(it) }
     }
     testLogging {
         events("passed", "skipped", "failed")
