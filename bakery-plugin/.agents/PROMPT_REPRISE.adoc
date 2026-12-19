@@ -1,7 +1,7 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin
 :session: 347
 :date: 2026-12-19
-:etat: ✅ S-346 — release `bakery-plugin 0.0.85` publiée (Central + Portal, tag `v0.0.85`, train 0.0.251, propagation 200) ; runner re-pinné 0.0.251. Code source = run CI vert `50486498215`.
+:etat: ✅ S-346 — release `bakery-plugin 0.0.85` publiée (Central + Portal, tag `v0.0.85`, train 0.0.251, propagation 200) ; 15 consommateurs re-pinnés 0.0.251. Code source = run CI vert `50486498215`.
 :epic_actif: `BKY-SITE-STRUCTURES` — SS-7 (cheroliv data-only ✅) / SS-8c (talaria data-only ✅)
 :epic_suivant: maintenance + prochain delta `0.0.86` (un train publie quand la surface change).
 

@@ -44,3 +44,12 @@ GBL-022 D22.
   avant la publication de l'artefact : c'est l'ordre D22 (catalogue puis
   artefacts). Aucune republication.
 * Prochain delta bakery = `0.0.86` ; prochain train quand la surface change.
+
+== Rollout consommateur (post-train)
+
+15 dépôts re-pinnés catalogue/BOM `0.0.251` (Central + projection JitPack des
+BOM quand déclarée) : runner, academy, capsule, codebase, codex,
+container-provision, dashboard, document, graphify, hyperframes, planner,
+plantuml, readme, slider, youtube-auth. `./gradlew help` VERT partout ; aucun
+code production/test modifié ; plus aucune occurrence de `0.0.250` dans les
+builds.
