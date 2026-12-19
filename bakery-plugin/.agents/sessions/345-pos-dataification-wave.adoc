@@ -105,3 +105,14 @@ Les 18 shards (unit/functional/BDD/node/E2E) sont VERTS. Le job
 Correctif : exclusion `-x posTest` dans le step de seuil mergé
 (`.github/workflows/test.yml`) — cohérent avec la décision « `posTest` hors
 `check`/coverage ». La preuve POS reste le run dédié `posTest` du site.
+
+== CI — suite (run 50485165348)
+
+Après `-x posTest`, le seuil mergé échoue (`83.36 % < 85 %`) : le filtre Kover
+`packages("bakery.pos.*")` ne matchait pas ; la vraie couverture inclut donc
+`bakery.pos` (0 % en CI) **et** le nouveau paquet `bakery.site.deploy`
+(S-340→S-344, jamais CI-é).
+Correctifs : `classes("bakery.pos.*")` dans `build.gradle.kts` (exclusion
+réellement voulue) + `DeployTasksCoverageTest` (5 tests : no-op strict,
+gate en échec sur politique de déploiement, modèle absent, rapport + baseline
+opt-in, no-op du rapport) qui exerce les deux tâches et la mapping data → gate.

@@ -870,7 +870,9 @@ plugins.withId("org.jetbrains.kotlinx.kover") {
         reports {
             filters {
                 excludes {
-                    packages("bakery.pos.*")
+                    // The POS mode is proven by the dedicated `posTest` run against
+                    // a real site tree; it is not part of bakery's own coverage.
+                    classes("bakery.pos.*")
                 }
             }
         }
