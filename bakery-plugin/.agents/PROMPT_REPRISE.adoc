@@ -1,9 +1,27 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin
-:session: 344
+:session: 345
 :date: 2026-12-18
-:etat: ✅ S-344 — SS-7-7 : gardes data-only (`coverage`/`draft`/`reference`) + `TranslationTree*` + `ArtifactIntegrityReport` + `reportDeployedSite` (source locale `0.0.84`, 30 tests ciblés, ktlint vert). ✅ S-333 — `verifyBaked*` (release `0.0.83`).
-:epic_actif: `BKY-SITE-STRUCTURES` — SS-7 (cheroliv data-only ✅) / SS-8c (talaria build).
-:epic_suivant: train de release `0.0.85+` (surface consommateur figée) ; SS-8c talaria ; maintenance.
+:etat: ✅ S-344 — SS-7-7 (gate/report) + **T-DATA-ONLY talaria** : `bakery.pos.*` (mode POS, 49 prod + 47 tests + 4 features, source set `posTest`, `-PsiteProjectDir`) ; **dataification en cours** (`PosSpec` : commerce, workflows, brand, favicon, content, editorial, design.fixedHeader). `posTest` **527/0**, node **189/0**.
+:epic_actif: `BKY-SITE-STRUCTURES` — SS-7 (cheroliv data-only ✅) / SS-8c (talaria data-only + dataification `pos`).
+:epic_suivant: finir la dataification `pos` (design restant, firebase/firestore/phone/contact, maquette) ; train `0.0.85+` ; maintenance.
+
+== Session 345 — Mission (dataification `pos`)
+
+Aucun package au nom d'un site : `bakery.pos` est le **mode POS**, les valeurs du
+site sont dans `site.model.yml` `pos.*` (chargées par `loadPosSpec`).
+
+. `BrandScrollGuard` → `pos.design.brandScroll`.
+. `ResponsiveGuard` → `pos.design.responsive`.
+. `JbakeDesignSystemGuard` / `MaquetteDesignSystemGuard` → `pos.design`.
+. `FirebaseConfigGuard`, `FirestoreContractGuard`, `PhoneInputGuard`,
+  `ContactFormGuard` → `pos.firebase`/`pos.firestore`/`pos.phone`/`pos.contact`.
+. `MaquetteParityGuard` → `pos.maquette`.
+. Hygiène KDoc ; puis **train release** (Central+Portal) + catalogue MEMPHIS +
+  pin runner.
+
+Preuve : `./gradlew posTest -PsiteProjectDir=<site>` (527/0) + node 189/0 ;
+bakery `check` (CI) inchangé (le source set `posTest` est hors `check`, `kover`
+exclut `bakery.pos.*`).
 
 == Session 335 — Hygiène AsciiDoc (2026-12-16)
 * Réparation documentaire : 0 ERROR / 0 WARNING (`INDEX.adoc`).

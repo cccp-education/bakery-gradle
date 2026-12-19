@@ -290,3 +290,7 @@ _Session 344 (addendum talaria total)_ : le code et les tests talaria vivent dan
 `bakery.pos.*` + source set `posTest` (527 tests : unit, Oven, Cucumber
 71 scénarios) ; 189 tests Node restent dans `sites/talaria.school/tools/tests/node`.
 `kover` exclut `bakery.pos` du seuil bakery.
+
+_Session 344 (suite) — dataification `pos`_ : `PosSpec` (commerce, workflows,
+brand, favicon, content, editorial, design.fixedHeader) ; gardes génériques.
+`posTest` **527/0**.

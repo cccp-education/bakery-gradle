@@ -491,3 +491,9 @@
 `AppearanceDataAudit` + `tocTitleLabels` ; 40 tests ciblés ; cheroliv
 0/492/0 + 0 surfaces + 0 gap/draft/ref. Source locale 0.0.84, aucun bump.
 Rapport `.agents/sessions/344-ss7-7-gate-mechanics.adoc`.
+
+== S-344 (suite) — Dataification `pos`
+
+`bakery.pos` lit `site.model.yml` `pos.*` (commerce, workflows, brand, favicon,
+content, editorial, design.fixedHeader). `posTest` 527/0. Reste : design,
+firebase/firestore/phone/contact, maquette.
