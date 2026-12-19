@@ -16,7 +16,8 @@
   diagramme (3+3).
 * Adoption cheroliv : gate **0/492/0 + 0 chrome + 0 SEO + 0 langswitch +
   0 blank diagram** ; `check` VERT 2m36s ; site 32 fichiers / 1 732 l.
-* **Aucun bump/Central** : consommé en local (mavenLocal `0.0.84`).
+* **Publié S-346** : `bakery-plugin 0.0.85` (Central + Portal, tag `v0.0.85`,
+  train `0.0.251`, propagation 200) ; runner re-pinné `0.0.251`.
 
 == ✅ S-324 — US-9g partie 2 : réouverture + `0.0.74` (2026-12-14)
 

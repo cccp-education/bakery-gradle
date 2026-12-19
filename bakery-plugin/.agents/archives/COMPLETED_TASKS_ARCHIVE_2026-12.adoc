@@ -1,5 +1,14 @@
 = Archive des tâches complétées — Décembre 2026
 
+== Session 346 — 2026-12-19 — Release `0.0.85` (train 0.0.251)
+
+=== Fait
+* Central + Portal, tag `v0.0.85`, propagation 200 ; catalogue MEMPHIS 0.0.251 ;
+  train 28/28, lock 0.0.251 ; runner re-pinné.
+
+=== Prochaine session
+* Maintenance ; prochain delta 0.0.86.
+
 == Session 345 — 2026-12-18 — Dataification `bakery.pos` (wave 5)
 
 === Fait

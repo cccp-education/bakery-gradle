@@ -460,3 +460,5 @@ Workspace Gradle 9.9.4 (wrapper + conventions 0.0.29), dépendances sûres align
 [2026-12-18] Session 345 (suite) — **CI** : le run `50484457796` a révélé que `koverXmlReport` instrumentait `posTest` (site model absent en CI) ; correctif `.github/workflows/test.yml` `-x posTest` (les 18 shards étaient verts).
 
 [2026-12-18] Session 345 (suite 2) — **Coverage CI** : `classes("bakery.pos.*")` (le filtre `packages(...)` ne matchait pas) + `DeployTasksCoverageTest` (5 tests sur `verifyDeployedSite`/`reportDeployedSite`) ; la couverture dormante depuis S-340 est ramenée au seuil.
+
+[2026-12-19] Session 346 — **Release `bakery-plugin 0.0.85` (train 0.0.251)** : catalogue MEMPHIS 0.0.251 (déjà servi, déclare bakery 0.0.85) + tag `v0.0.251` ; `publishAggregationToCentralPortal` (Central AUTOMATIC) + `publishPlugins` (Portal) ; propagation POM/JAR/marker 200 ; tag `v0.0.85` sur `28216d4e` ; `workspaceTrainPlan` 28 artefacts, `ci/train-tags.sh` 28/28, `verifyTrainLockMatchesTags` VERT, `awaitPropagation` 28/28 à 200 ; runner re-pinné 0.0.251. Aucune republication. Rapport `.agents/sessions/346-release-0.0.85-train-0.0.251.adoc`.

@@ -1,5 +1,7 @@
 = Index des Sessions — Bakery Gradle Plugin
 
+_Derniere mise a jour_ : 2026-12-19 — Session 346 — **release `0.0.85` (train `0.0.251`)** : Central + Portal, tag `v0.0.85`, propagation 200, train 28/28, runner re-pinné. Rapport `.agents/sessions/346-release-0.0.85-train-0.0.251.adoc`._
+
 _Derniere mise a jour_ : 2026-12-18 — Session 345 — **dataification `bakery.pos` (wave 5)** : les gardes ne portent plus aucune valeur du site ; `pos.design.{brandScroll,responsive,jbake,maquette}`, `pos.{firebase,firestore,phone,contact,maquette}` alimentent `PosSpec` ; `posTest` **526/0**, compiles + ktlint + validatePlugins VERTS ; source-only (aucun bump/Central). Rapport `.agents/sessions/345-pos-dataification-wave.adoc`._
 
 _Derniere mise a jour_ : 2026-12-18 — Session 344 (suite) — **T-DATA-ONLY talaria : migration totale** : `bakery.pos.{deploy,forms,orders}` (49 prod) + source set `posTest` (47 tests + 4 features), `posTest` **527/0**, node **189/0** ; site data-only. Décision pilote : paiement Firebase publiable Apache 2.0.

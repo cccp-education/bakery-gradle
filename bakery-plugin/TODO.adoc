@@ -335,3 +335,5 @@ Tous les tests (68 UT + 10 Cucumber) utilisent des templates synthétiques dans 
 * [x] **POS-DATA-4** : Firebase/Firestore/Phone/Contact → `pos.{firebase,firestore,phone,contact}`.
 * [x] **POS-DATA-5** : `MaquetteParityGuard` → `pos.maquette`.
 * [ ] **POS-RELEASE** : train `0.0.85+` (Central + Portal) + catalogue MEMPHIS + pin runner.
+
+* [x] **POS-RELEASE** : `bakery-plugin 0.0.85` publié (Central + Portal, tag `v0.0.85`) + catalogue MEMPHIS `0.0.251` + runner re-pinné (S-346).

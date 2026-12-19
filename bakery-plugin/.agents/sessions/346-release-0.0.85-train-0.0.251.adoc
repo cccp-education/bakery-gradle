@@ -1,0 +1,46 @@
+= Session 346 — Release `bakery-plugin 0.0.85` (train 0.0.251)
+
+:date: 2026-12-19
+:epic: BKY-SITE-STRUCTURES / release train
+:statut: ✅ TERMINÉ (Central + Portal, tag `v0.0.85`, propagation 200)
+
+== Mission
+
+Publier la surface S-345 (gardes POS data-free + `verifyDeployedSite` /
+`reportDeployedSite`) dans un train unique, conformément à GBL-017 D12 et
+GBL-022 D22.
+
+== Séquence exécutée
+
+. **Catalogue 0.0.251** : `workspaceBump` (MEMPHIS) déclare
+   `bakery-plugin 0.0.84 → 0.0.85` ; catalogue/BOM `0.0.251` déjà servi
+   (repo1 200, POM déclarant `bakery-plugin 0.0.85`) ; commit `63ab072`,
+   tag `v0.0.251`.
+. **Publication bakery** : `publishAggregationToCentralPortal` →
+   **Central** (bundle AUTOMATIC, en propagation) puis `publishPlugins` →
+   **Gradle Plugin Portal** ; `publishToMavenLocal` VERT au préalable.
+. **Propagation** : POM + JAR + marker `education.cccp.bakery.gradle.plugin`
+   HTTP **200** (9 min).
+. **Tag** : `v0.0.85` sur `28216d4e` (bump `gradle.properties` 0.0.251 +
+   toml `0.0.85`), poussé.
+. **Train 0.0.251** : `workspaceTrainPlan` (28 artefacts) → lock commité
+   (`5cbfbcb`), `ci/train-tags.sh` **28/28** tags poussés,
+   `verifyTrainLockMatchesTags` **VERT**, `awaitPropagation` **28/28 à 200**
+   (dont bakery 0.0.85).
+. **Consommateur** : runner re-pinné catalogue/BOM `0.0.250 → 0.0.251`
+   (commit `756be9a`), configuration VERTE.
+
+== Preuves
+
+* Central : `education.cccp:bakery-plugin:0.0.85` POM/JAR 200.
+* Marker Portal : `education.cccp.bakery.gradle.plugin:0.0.85` 200.
+* `publishToMavenLocal` VERT ; `compileKotlin` + `validatePlugins` VERTS.
+* Code source identique au run CI vert `50486498215` (le commit de release ne
+  change que `gradle.properties`/toml) — aucune re-exécution de suite requise.
+
+== Notes
+
+* Le catalogue 0.0.251 existait déjà sur repo1 (déclaration `bakery 0.0.85`)
+  avant la publication de l'artefact : c'est l'ordre D22 (catalogue puis
+  artefacts). Aucune republication.
+* Prochain delta bakery = `0.0.86` ; prochain train quand la surface change.

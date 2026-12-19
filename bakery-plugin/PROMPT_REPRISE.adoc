@@ -1,16 +1,15 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin (résumé)
-:session: 346
-:date: 2026-12-18
-:etat: ✅ S-345 — dataification `bakery.pos` terminée : gardes sans valeur de site, tout en `site.model.yml` (`pos.*`). `posTest` 526/0, compiles/ktlint/validatePlugins VERTS. Source-only, aucun bump.
+:session: 347
+:date: 2026-12-19
+:etat: ✅ S-346 — `bakery-plugin 0.0.85` publiée (Central + Portal, tag `v0.0.85`, train 0.0.251, propagation 200) ; runner re-pinné. Code source = CI verte `50486498215`.
 
-La source canonique est **`.agents/PROMPT_REPRISE.adoc`** (session 346).
+La source canonique est **`.agents/PROMPT_REPRISE.adoc`** (session 347).
 
 Résumé : bakery fournit le gate de déploiement data-driven (`verifyDeployedSite`,
 `reportDeployedSite`) et les gardes POS (`bakery.pos.*`) entièrement pilotées par
-`site.model.yml`. Prochaine étape : train de release `0.0.85+` (Central + Portal)
-+ catalogue MEMPHIS + pin runner, puis preuves CI quand `office` est débloqué.
+`site.model.yml`. Prochain delta `0.0.86` ; un train publie quand la surface change.
 
 == Clôtures récentes
 
-* S-340→S-344 `verifyDeployedSite` + arbre/rapports (source-only)
 * S-345 dataification `bakery.pos` (wave 5) — `.agents/sessions/345-pos-dataification-wave.adoc`
+* S-346 release `0.0.85` / train `0.0.251` — `.agents/sessions/346-release-0.0.85-train-0.0.251.adoc`

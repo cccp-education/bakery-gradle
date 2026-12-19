@@ -1,31 +1,28 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin
-:session: 346
-:date: 2026-12-18
-:etat: ✅ S-345 — **dataification `bakery.pos` terminée (vague 5)** — CI verte `50486498215` : les gardes ne portent plus aucune valeur du site ; tout est `pos.*` dans `site.model.yml` (brand scroll, responsive, design systems jbake/maquette, firebase, firestore, phone, contact, parité maquette). `posTest` **526/0**, ktlint + compiles + validatePlugins VERTS. Source-only, aucun bump ni publication.
+:session: 347
+:date: 2026-12-19
+:etat: ✅ S-346 — release `bakery-plugin 0.0.85` publiée (Central + Portal, tag `v0.0.85`, train 0.0.251, propagation 200) ; runner re-pinné 0.0.251. Code source = run CI vert `50486498215`.
 :epic_actif: `BKY-SITE-STRUCTURES` — SS-7 (cheroliv data-only ✅) / SS-8c (talaria data-only ✅)
-:epic_suivant: train `0.0.85+` (Central + Portal) + catalogue MEMPHIS + pin runner ; maintenance.
+:epic_suivant: maintenance + prochain delta `0.0.86` (un train publie quand la surface change).
 
-== Mission S-346
+== Mission S-347
 
-. **Train de release** : figer la surface consommateur (`verifyDeployedSite`,
-   `reportDeployedSite`, `bakery.pos` déjà publiés ? non — source locale `0.0.84`),
-   puis un train unique publie `0.0.85+` (Central + Portal, tag `vX.Y.Z`).
-. **Catalogue MEMPHIS** : déclarer la version bakery publiée + re-pin runner.
-. **Consommateurs data-only** : cheroliv (SS-7-8 : retrait build/src déjà fait,
-   CI `office` bloquée), talaria (`posTest` + node), cccp/magic-stick (SS-8b).
+. **Maintenance** : prochain delta bakery `0.0.86` ; aucun bump sans changement
+   de surface consommateur (GBL-017 D10/D12).
+. **Consommateurs data-only** : cheroliv (SS-7-8 ✅, CI `office` bloquée),
+   talaria (`posTest` + node), cccp/magic-stick (SS-8b ✅).
 . **Preuve CI** quand la facturation `office` revient ; sinon preuves locales
    (`posTest`, `check` cheroliv, bake réel).
+. **Backlog produit** : T-PAYMENT / T-FULFILLMENT / T-LEGAL côté talaria.
 
 == État vérifié (ne pas refaire)
 
-* **Versions publiées** : bakery **`0.0.84`** (tag `v0.0.84`, Central + Portal) ;
-  document `0.0.46`, plantuml `0.0.23`, conventions `0.0.29` ;
-  catalogue MEMPHIS `0.0.250`.
+* **Versions publiées** : bakery **`0.0.85`** (tag `v0.0.85`, Central + Portal),
+  catalogue MEMPHIS **`0.0.251`** (train lock 28 artefacts, propagation 28/28) ;
+  document `0.0.47`, plantuml `0.0.24`, conventions `0.0.49`, runner `0.0.251`.
 * **SS-7** : SS-7-1→SS-7-4 ✅ ; SS-7-5 (`verifyBaked*`) ✅ S-333 ;
-  SS-7-6/7 (`verifyDeployedSite`, chrome/SEO/langswitch/blank, arbre/rapports)
-  ✅ S-340→S-344 **source-only** (mavenLocal `0.0.84`).
-* **SS-8** : SS-8a ✅ S-318, SS-8b ✅ S-320, SS-8c ✅ S-322/S-344 (talaria `pos`
-  + dataification S-345).
+  SS-7-6/7 ✅ S-340→S-344 ; SS-7-8 (cheroliv data-only) ✅.
+* **SS-8** : SS-8a ✅ S-318, SS-8b ✅ S-320, SS-8c ✅ S-322/S-344/S-345.
 * **`bakery.pos`** : `PosSpec` (commerce, workflows, brand, favicon, content,
   editorial, design.*, firebase, firestore, phone, contact, maquette) ;
   source set `posTest` (hors `check`, `kover` exclut `bakery.pos.*`) ;
@@ -49,4 +46,5 @@
 
 * `.agents/CADRAGE_EPIC_BKY_SITE_STRUCTURES.adoc` ; `.agents/INDEX.adoc`.
 * Rapports : S-344 `344-ss7-7-gate-mechanics.adoc`, S-345
-  `345-pos-dataification-wave.adoc`.
+  `345-pos-dataification-wave.adoc`, S-346
+  `346-release-0.0.85-train-0.0.251.adoc`.
