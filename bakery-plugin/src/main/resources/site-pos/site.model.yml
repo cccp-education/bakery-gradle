@@ -66,3 +66,247 @@ guards:
   referenceLanguage: false
   draftExclusion: true
   langSwitchReachability: true
+pos:
+  schemaVersion: 1
+  commerce:
+    pricePerModule: 10
+    modulesPerFormation: 3
+    blocDiscountPct: 0
+    trainings:
+      - id: example
+        name: "Example Training"
+        modulePrefix: example
+  workflows:
+    validate: .github/workflows/validate-example.yml
+    deploy: .github/workflows/deploy-example.yml
+  brand:
+    brandBook: BRAND.adoc
+    agentFile: AGENT.adoc
+    derivationTool: tools/generate-favicon.sh
+    sourceAsset: assets/img/logo.svg
+    stylesheet: assets/css/style.css
+    servedAssets:
+      - assets/img/favicon.svg
+    docAnchors:
+      - "== Palette"
+      - "== Variants"
+      - "== Source of truth"
+    palette:
+      "--accent": "#000000"
+    toolPaletteValues:
+      - "#000000"
+      - "#ffffff"
+    geometryInvariants:
+      - "1 / 1"
+    geometryTokens:
+      - "100 %"
+    identityGuards:
+      - FaviconGuard
+      - BrandScrollGuard
+  content:
+    forbiddenPhrases:
+      - guaranteed certification
+      - official accreditation
+  editorial:
+    referenceLanguages: [en]
+    sections:
+      index.thyme:
+        - hero.title
+        - hero.lead
+      catalog.thyme:
+        - catalog.title
+  favicon:
+    headFragments:
+      - '<link rel="icon" type="image/svg+xml"'
+      - assets/img/favicon.svg
+    bakedHeadFragments:
+      - assets/img/favicon.svg
+    sourceAssets:
+      - assets/img/favicon.svg
+    publishedAssets:
+      - assets/img/favicon.svg
+    bakedAssets:
+      - assets/img/favicon.svg
+    svgIconLink: '<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">'
+    marineSource: assets/img/logo.svg
+    rawSourceDir: assets/img
+    bakedRawSourceDir: assets/img
+    imageExtensions: [png, svg]
+    prototypePages:
+      - index.html
+  design:
+    fixedHeader:
+      stickyPattern: '\.site-header\s*\{[^}]*position\s*:\s*sticky'
+      fixedPattern: '\.site-header\s*\{[^}]*position\s*:\s*fixed'
+      bodyOffsetPattern: 'body\s*\{[^}]*padding-top\s*:\s*var\(\s*--navbar-height\s*\)'
+      headerMount: 'id="site-header"'
+    brandScroll:
+      navTitleSwapper: NavTitleSwapper
+      brandVisibilityManager: BrandVisibilityManager
+      brandTextSelector: .brand-text
+      brandMarkImage: '<img class="brand-mark" src="assets/img/logo.svg"'
+      brandTextPastillePattern: 'brand-mark[^>]*>\s*EX\s*<'
+      brandMarkStyleToken: 'object-fit: contain'
+      brandLogoFile: assets/img/logo.svg
+      appleTouchLink: apple-touch-icon
+      ogImageMeta: 'og:image'
+      brandHeroMarker: brand-hero
+      rtlBrandRule: 'html[dir="rtl"] .brand'
+      heroHomeFiles:
+        - templates/index.thyme
+      hideScope: 'body:has(.brand-hero)'
+      scopedHiddenPattern: 'body:has\(\.brand-hero\)\s+\.brand-text\s*\{[^}]*opacity\s*:\s*0'
+      globalHiddenPattern: '(?:^|[},])\s*\.brand-text\s*\{[^}]*opacity\s*:\s*0'
+    responsive:
+      requiredSelectors:
+        - .nav-toggle
+        - .main-nav.open
+        - .sr-only
+      disclosureSelectors:
+        - .nav-toggle
+        - .main-nav.open
+      breakpointTokens:
+        - --bp-sm
+        - --bp-md
+        - --bp-lg
+      allowedBreakpoints: [600, 760, 900]
+      gridTrackBudgetPx: 272
+      maxWidthBreakpointPattern: '@media\s*\(max-width:\s*(\d+)px'
+      fixedGridTrackPattern: 'minmax\(\s*(\d+)px\s*,\s*1fr\s*\)'
+      orphanStatsCellPattern: '\.stats-inner\s*\{[^}]*grid-template-columns\s*:\s*1fr\s+1fr'
+      contentPanels:
+        - .hero-panel
+      audiencePillZigzagPattern: '\.audience-pill:nth-child\(even\)\s*\{[^}]*align-self\s*:\s*flex-end'
+      rowStepPattern: '\.step\s*\{[^}]*flex-direction\s*:\s*row'
+      bareOneFrStepsPattern: '\.steps\s*\{[^}]*grid-template-columns\s*:\s*1fr(?![^}]*minmax)'
+      clippedHeaderPattern: '\.header-inner\s*\{[^}]*overflow\s*:\s*hidden'
+      langMenuLeftPattern: '([^{}]*\.lang-menu\s*\{[^}]*left\s*:\s*0[^}]*\})'
+      mobileReductions:
+        - detail: '.brand-text { display: none; }'
+          pattern: '\.brand-text\s*\{[^}]*display\s*:\s*none'
+        - detail: '.lang-btn { font-size: 0.75rem; }'
+          pattern: '\.lang-btn\s*\{[^}]*font-size\s*:\s*0\.75rem'
+      requiredHeaderMarkers:
+        - nav-toggle
+        - aria-expanded
+        - 'aria-controls="main-nav"'
+      hiddenMainNavPattern: '\.main-nav\s*\{[^}]*display\s*:\s*none'
+    jbake:
+      designTokens:
+        - --accent
+        - --surface
+      compatSelectors:
+        - .brand-text
+      pageSelectors:
+        index.thyme:
+          - .site-header
+        catalog.thyme:
+          - .catalog-grid
+      pageMarkers:
+        index.thyme:
+          - hero
+        catalog.thyme:
+          - catalog-grid
+      orphanBootstrapClasses:
+        - alert
+        - text-muted
+      viewportMeta: 'name="viewport"'
+      disclosureMounts:
+        - menu.thyme::menu
+        - footer.thyme::footer
+      allowedBreakpoints: [600, 760, 900]
+      sharedFragments:
+        - header.thyme
+        - menu.thyme
+        - footer.thyme
+      nonHtmlTemplates:
+        - sitemap.thyme
+    maquette:
+      designTokens:
+        - --accent
+        - --surface
+      pageSelectors:
+        index.html:
+          - .site-header
+      pageMarkers:
+        index.html:
+          - hero
+      viewportMeta: 'name="viewport"'
+      headerModule: js/header.js
+      iconButtonSelector: '#scrollToTopBtn'
+      iconButtonResetToken: 'padding: 0'
+      iconButtonIconSelector: '#scrollToTopBtn svg'
+  firebase:
+    localConfigFile: assets/js/firebase-config.local.js
+    configModule: assets/js/firebase-config.js
+    bootstrapModule: assets/js/firebase-app.js
+    footerTemplate: templates/footer.thyme
+    footerLocalFragment: firebase-config.local.js
+    footerConfigFragment: firebase-config.js
+    footerBootstrapFragment: firebase-app.js
+    exampleFile: site.yml.example
+    exampleSurface: 'firebase:'
+    secretPatterns:
+      - EXAMPLE_API_KEY
+  firestore:
+    firebaseJson: firebase.json
+    rulesFile: firestore.rules
+    indexesFile: firestore.indexes.json
+    orders: orders
+    contactMessages: contact_messages
+    knownCollections: [orders, contact_messages]
+    clientModules:
+      - assets/js/firestore-client.js
+    compositeFields: [status, createdAt]
+    contactSearchFields: [contact.email, contact.phone]
+    secretPatterns:
+      - EXAMPLE_PRIVATE_KEY
+    rootMatch: databases
+  phone:
+    version: '1.0.0'
+    headerStylesheet: 'phone-input@{version}/build/css/phone-input.css'
+    footerLibrary: 'phone-input@{version}/build/js/phone-input.js'
+    footerModule: phone-input.js
+    footerFormatModule: phone-format.js
+    moduleInit: initialCountry
+    formatMarker: E164
+  contact:
+    pages:
+      - templates/contact.thyme
+    contactFormId: 'id="contact-form"'
+    turnstileMount: 'id="cf-turnstile-mount"'
+    tokenField: 'name="cf_turnstile_token"'
+    footerTemplate: templates/footer.thyme
+    turnstileWiring: [turnstile-config.local.js, turnstile.js]
+    turnstileModules:
+      - assets/js/turnstile.js
+      - assets/js/turnstile-config.local.js
+    leakGuardedFiles:
+      - assets/js/turnstile-config.local.js
+    successMessageId: contact-success-message
+    successMessageName: contact-success-message
+    turnstileMountName: cf-turnstile-mount
+    tokenFieldName: cf_turnstile_token
+    toastShowPattern: 'class="[^"]*\btoast\b[^"]*\bshow\b[^"]*"'
+    siteKeyPattern: '0x[A-Za-z0-9]{10,}'
+  maquette:
+    mainContent: 'id="main-content"'
+    skipLink: skip-link
+    contactForm: 'id="contact-form"'
+    phoneField: 'id="phone"'
+    skipLinkSelector: .skip-link
+    firebaseWiring: [js/firebase-config.local.js, js/firebase-config.js, js/firebase-app.js]
+    turnstileWiring: [js/turnstile-config.local.js, js/turnstile.js]
+    secretPatterns:
+      - EXAMPLE_API_KEY
+    i18nAttributePattern: 'data-i18n(?:-ph)?="([^"]*)"'
+    pageLinkPattern: '(?:href|src)="([^"#][^"]*\.html)"'
+    navigationModules: [header.js, nav.js]
+    sharedModules: [data.js, header.js, nav.js]
+    requiredModules: [contact.js, phone-input.js, phone-format.js]
+    imageExtensions: [png, svg]
+    rawImageSources:
+      - logo.png
+    rawSourceDir: assets/img
+    mirroredPages:
+      index.html: templates/index.thyme

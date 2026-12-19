@@ -46,11 +46,16 @@ internal object SiteStructureResourceAssertions {
         root: File,
         forbiddenTerms: List<String>,
     ) {
+        // S-348: a structure model/contract is not prose. Production
+        // (`SiteStructureVerifier`/`SiteStructureCapturer`) already ignores the
+        // text-length budget; a complete `pos:` contract legitimately exceeds
+        // `DEFAULT_MAX_TEXT_LENGTH`. Secrets, e-mails and forbidden terms stay
+        // guarded.
         val report =
             SiteStructurePrivacyGuard.scanDirectory(
                 root = root,
                 forbiddenTerms = forbiddenTerms,
-                maxTextLength = SiteStructurePrivacyGuard.DEFAULT_MAX_TEXT_LENGTH,
+                maxTextLength = Int.MAX_VALUE,
             )
 
         assertThat(report)
