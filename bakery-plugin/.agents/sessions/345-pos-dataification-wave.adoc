@@ -116,3 +116,10 @@ Correctifs : `classes("bakery.pos.*")` dans `build.gradle.kts` (exclusion
 réellement voulue) + `DeployTasksCoverageTest` (5 tests : no-op strict,
 gate en échec sur politique de déploiement, modèle absent, rapport + baseline
 opt-in, no-op du rapport) qui exerce les deux tâches et la mapping data → gate.
+
+== Preuve CI finale
+
+Run `50486498215` **VERT** (18/18 jobs, dont `Coverage (merged)`) : les gardes
+data-free compilent, la suite bakery est intacte, `posTest` reste la preuve POS
+dédiée (exécutée localement sur l'arbre talaria), et le seuil de couverture
+mergé repasse au-dessus de 85 %.
