@@ -1,5 +1,7 @@
 package bakery.pos.deploy
 
+import bakery.pos.PosSpec
+import bakery.pos.loadPosSpec
 import java.io.File
 
 data class MaquetteDesignSystemViolation(
@@ -32,7 +34,19 @@ data class MaquetteDesignSystemReport(
  * Page *existence* is owned by [MaquetteParityGuard]; this guard only audits the
  * pages present, so the two guards never overlap.
  */
-class MaquetteDesignSystemGuard {
+class MaquetteDesignSystemGuard(
+    private val spec: PosSpec = loadPosSpec(File(System.getProperty("site.projectDir", "."))),
+) {
+    private val maquetteSpec = spec.design.maquette
+    private val designTokens = maquetteSpec.designTokens
+    private val pageSelectors = maquetteSpec.pageSelectors
+    private val pageMarkers = maquetteSpec.pageMarkers
+    private val viewportMeta = maquetteSpec.viewportMeta
+    private val headerModule = maquetteSpec.headerModule
+    private val iconButtonSelector = maquetteSpec.iconButtonSelector
+    private val iconButtonResetToken = maquetteSpec.iconButtonResetToken
+    private val iconButtonIconSelector = maquetteSpec.iconButtonIconSelector
+
     fun verify(projectDir: File): MaquetteDesignSystemReport {
         val maquette = projectDir.resolve("maquette")
         if (!maquette.exists() || !maquette.isDirectory) {
@@ -63,14 +77,14 @@ class MaquetteDesignSystemGuard {
         prototypePages(maquette).flatMap { page ->
             val html = maquette.resolve(page).readText()
             buildList {
-                if (!html.contains(VIEWPORT_META)) {
+                if (!html.contains(viewportMeta)) {
                     add(MaquetteDesignSystemViolation(MISSING_RESPONSIVE_VIEWPORT, page))
                 }
-                if (!html.contains(HEADER_MODULE)) {
+                if (!html.contains(headerModule)) {
                     add(
                         MaquetteDesignSystemViolation(
                             MISSING_MOBILE_DISCLOSURE,
-                            "$page → $HEADER_MODULE",
+                            "$page → $headerModule",
                         ),
                     )
                 }
@@ -94,7 +108,7 @@ class MaquetteDesignSystemGuard {
         val stylesheet = maquette.resolve("css/style.css")
         if (!stylesheet.exists()) return emptyList()
         val css = stylesheet.readText()
-        return PAGE_SELECTORS.flatMap { (page, selectors) ->
+        return pageSelectors.flatMap { (page, selectors) ->
             if (!maquette.resolve(page).exists()) {
                 emptyList()
             } else {
@@ -111,7 +125,7 @@ class MaquetteDesignSystemGuard {
             return listOf(MaquetteDesignSystemViolation(MISSING_STYLESHEET, "css/style.css"))
         }
         val css = stylesheet.readText()
-        return DESIGN_TOKENS
+        return designTokens
             .filterNot { css.contains(it) }
             .map { MaquetteDesignSystemViolation(MISSING_DESIGN_TOKEN, "css/style.css → $it") } +
             iconButtonViolations(css)
@@ -125,29 +139,31 @@ class MaquetteDesignSystemGuard {
      * owes an explicit padding reset and the icon a `display: block`.
      */
     private fun iconButtonViolations(css: String): List<MaquetteDesignSystemViolation> {
-        val reset = css.indexOf("#scrollToTopBtn")
+        val reset = css.indexOf(iconButtonSelector)
         if (reset < 0) return emptyList()
         val block = css.substring(reset, css.indexOf('}', reset).takeIf { it >= 0 } ?: css.length)
         val violations = mutableListOf<MaquetteDesignSystemViolation>()
-        if (!block.contains("padding: 0") && !block.contains("padding:0")) {
+        if (!block.contains(iconButtonResetToken) &&
+            !block.contains(iconButtonResetToken.replace(" ", ""))
+        ) {
             violations +=
                 MaquetteDesignSystemViolation(
                     MISSING_ICON_BUTTON_RESET,
-                    "css/style.css → #scrollToTopBtn padding reset",
+                    "css/style.css → $iconButtonSelector padding reset",
                 )
         }
-        if (!css.contains("#scrollToTopBtn svg")) {
+        if (!css.contains(iconButtonIconSelector)) {
             violations +=
                 MaquetteDesignSystemViolation(
                     MISSING_ICON_BUTTON_RESET,
-                    "css/style.css → #scrollToTopBtn svg block",
+                    "css/style.css → $iconButtonIconSelector block",
                 )
         }
         return violations
     }
 
     private fun markerViolations(maquette: File): List<MaquetteDesignSystemViolation> =
-        PAGE_MARKERS.flatMap { (page, markers) ->
+        pageMarkers.flatMap { (page, markers) ->
             val html = maquette.resolve(page)
             if (!html.exists()) {
                 emptyList()
@@ -168,78 +184,5 @@ class MaquetteDesignSystemGuard {
         const val MISSING_ICON_BUTTON_RESET = "missing-icon-button-reset"
         const val MISSING_RESPONSIVE_VIEWPORT = "missing-responsive-viewport"
         const val MISSING_MOBILE_DISCLOSURE = "missing-mobile-disclosure"
-
-        /**
-         * The responsive contract of a prototype page (US-4): the viewport meta
-         * activates the breakpoint scale on phones, and `js/header.js` injects the
-         * hamburger disclosure that makes the navigation reachable under 760px.
-         */
-        private const val VIEWPORT_META = """name="viewport""""
-        private const val HEADER_MODULE = "js/header.js"
-
-        /** Palette tokens and display font the promoted design system defines. */
-        private val DESIGN_TOKENS =
-            listOf(
-                "--indigo",
-                "--sky",
-                "--sage",
-                "--amber-pale",
-                "--teal-light",
-                "Sora",
-            )
-
-        /** Structural markers the redesigned pages must keep. */
-        private val PAGE_MARKERS =
-            mapOf(
-                "index.html" to listOf("hero-panel", "stats-band", "promise-grid", "audience-split"),
-                "catalogue.html" to listOf("catalogue-header", "catalogue-tabs", "financing-grid"),
-                "support.html" to listOf("support-layout", "contact-form-card", "notes-card"),
-                "panier.html" to listOf("tunnel-header", "card-body"),
-                "details.html" to listOf("tunnel-header"),
-                "suivi.html" to listOf("tunnel-header", "card-body"),
-                "confirmation.html" to listOf("tunnel-header", "card-body"),
-            )
-
-        /**
-         * Primitives the transaction tunnel relies on: the shared page header
-         * (US-4) and the card body wrapper the v2 `.card` requires (v2 `.card` is
-         * `padding: 0`, so content without `.card-body` collapses to the border).
-         */
-        private val TUNNEL_SELECTORS = listOf(".tunnel-header", ".card-body")
-        private val TUNNEL_HEADER_SELECTORS = listOf(".tunnel-header")
-
-        /**
-         * Selectors promoted from a page-local `<style>` block into the shared
-         * stylesheet; the single source of truth must keep defining them.
-         */
-        private val PAGE_SELECTORS =
-            mapOf(
-                "catalogue.html" to
-                    listOf(
-                        ".catalogue-header",
-                        ".catalogue-tabs",
-                        ".tab-btn",
-                        ".catalogue-card",
-                        ".level-badge",
-                        ".financing-grid",
-                        ".financing-card",
-                    ),
-                "support.html" to
-                    listOf(
-                        ".support-header",
-                        ".support-layout",
-                        ".contact-form-card",
-                        ".contact-form-header",
-                        ".contact-form-body",
-                        ".support-sidebar",
-                        ".notes-card",
-                        ".notes-card-header",
-                        ".notes-card-body",
-                    ),
-                "panier.html" to TUNNEL_SELECTORS,
-                "details.html" to TUNNEL_HEADER_SELECTORS,
-                "suivi.html" to TUNNEL_SELECTORS + ".mt-4",
-                "confirmation.html" to TUNNEL_SELECTORS,
-            )
     }
 }

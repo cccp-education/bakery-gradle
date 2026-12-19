@@ -16,9 +16,9 @@ data class EditorialReport(
 }
 
 /**
- * Guards the editorial substance of the talaria vitrine pages.
+ * Guards the editorial substance of the site vitrine pages.
  *
- * talaria.school is a *training seller* whose storefront must say what it sells,
+ * The storefront is a *training seller* whose pages must say what it sells,
  * to whom, and on what terms. A page reduced to a bare hero (the S-031 state)
  * reads like a placeholder and undermines the credibility of the paid offer.
  *

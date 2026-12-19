@@ -21,7 +21,7 @@ data class ContactFunctionReport(
  * learner is silently ignored — so this guard locks the committed declaration:
  *   - `functions/lib/contact.js` builds the notification (`buildNotification`,
  *     the `ANONYMOUS` fallback) — a pure, testable twin of
- *     `talaria.forms.ContactNotifier`;
+ *     `bakery.pos.forms.ContactNotifier`;
  *   - `functions/index.js` registers the `onContactMessage` trigger on the
  *     `contact_messages/{docId}` document and ships a mail transport
  *     (nodemailer);

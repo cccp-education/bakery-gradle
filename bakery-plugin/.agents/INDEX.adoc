@@ -1,5 +1,7 @@
 = Index des Sessions — Bakery Gradle Plugin
 
+_Derniere mise a jour_ : 2026-12-18 — Session 345 — **dataification `bakery.pos` (wave 5)** : les gardes ne portent plus aucune valeur du site ; `pos.design.{brandScroll,responsive,jbake,maquette}`, `pos.{firebase,firestore,phone,contact,maquette}` alimentent `PosSpec` ; `posTest` **526/0**, compiles + ktlint + validatePlugins VERTS ; source-only (aucun bump/Central). Rapport `.agents/sessions/345-pos-dataification-wave.adoc`._
+
 _Derniere mise a jour_ : 2026-12-18 — Session 344 (suite) — **T-DATA-ONLY talaria : migration totale** : `bakery.pos.{deploy,forms,orders}` (49 prod) + source set `posTest` (47 tests + 4 features), `posTest` **527/0**, node **189/0** ; site data-only. Décision pilote : paiement Firebase publiable Apache 2.0.
 
 _Derniere mise a jour_ : 2026-12-18 — Session 344 — **SS-7-7 : gardes data-only + arbre/rapports** (source-only, bakery local 0.0.84) : `LanguageCoverageBaseline`, `DeployedSiteAudit` étendu (coverage/draft/reference), `SiteViolation`/`DeployedSiteGate`, `TranslationTree*`, `ArtifactIntegrityReport`, `DiagramTranslationAudit`, `reportDeployedSite`, `AppearanceDataAudit` + `structure.tocTitleLabels` ; **40 tests ciblés PASSED**, ktlint vert ; cheroliv gate 0/492/0 + 0 surfaces + 0 gap/draft/ref, apparence 8×0 changed, bake 10 208 pages. Aucun bump/Central. Rapport `.agents/sessions/344-ss7-7-gate-mechanics.adoc`._

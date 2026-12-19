@@ -1,5 +1,7 @@
 package bakery.pos.deploy
 
+import bakery.pos.PosSpec
+import bakery.pos.loadPosSpec
 import java.io.File
 
 data class MissingFirebaseAsset(
@@ -40,9 +42,11 @@ data class FirebaseConfigReport(
  * shipping a degraded (or leaked) site.
  */
 class FirebaseConfigGuard(
-    private val localConfig: String = LOCAL_CONFIG_FILE,
+    private val spec: PosSpec = loadPosSpec(File(System.getProperty("site.projectDir", "."))),
 ) {
-    fun localConfigFile(): String = localConfig
+    private val firebase = spec.firebase
+
+    fun localConfigFile(): String = firebase.localConfigFile
 
     fun verify(projectDir: File): FirebaseConfigReport {
         if (!projectDir.exists() || !projectDir.isDirectory) {
@@ -53,11 +57,11 @@ class FirebaseConfigGuard(
         }
 
         val jbake = projectDir.resolve("jbake")
-        val footer = jbake.resolve("templates/footer.thyme")
-        val configModule = jbake.resolve("assets/js/firebase-config.js")
-        val bootstrapModule = jbake.resolve("assets/js/firebase-app.js")
-        val localConfigFile = jbake.resolve(localConfig)
-        val example = projectDir.resolve("site.yml.example")
+        val footer = jbake.resolve(firebase.footerTemplate)
+        val configModule = jbake.resolve(firebase.configModule)
+        val bootstrapModule = jbake.resolve(firebase.bootstrapModule)
+        val localConfigFile = jbake.resolve(firebase.localConfigFile)
+        val example = projectDir.resolve(firebase.exampleFile)
 
         val missing =
             buildList {
@@ -70,17 +74,17 @@ class FirebaseConfigGuard(
                 if (!localConfigFile.exists()) {
                     add(MissingFirebaseAsset(LOCAL_CONFIG_MODULE))
                 }
-                if (!footer.contains("firebase-config.local.js")) {
-                    add(MissingFirebaseAsset(FOOTER_LOCAL_MODULE))
+                if (!footer.contains(firebase.footerLocalFragment)) {
+                    add(MissingFirebaseAsset("${firebase.footerTemplate} → ${firebase.footerLocalFragment}"))
                 }
-                if (!footer.contains("firebase-config.js")) {
-                    add(MissingFirebaseAsset(FOOTER_CONFIG_MODULE))
+                if (!footer.contains(firebase.footerConfigFragment)) {
+                    add(MissingFirebaseAsset("${firebase.footerTemplate} → ${firebase.footerConfigFragment}"))
                 }
-                if (!footer.contains("firebase-app.js")) {
-                    add(MissingFirebaseAsset(FOOTER_BOOTSTRAP_MODULE))
+                if (!footer.contains(firebase.footerBootstrapFragment)) {
+                    add(MissingFirebaseAsset("${firebase.footerTemplate} → ${firebase.footerBootstrapFragment}"))
                 }
-                if (!example.contains("firebase:")) {
-                    add(MissingFirebaseAsset(EXAMPLE_SURFACE))
+                if (!example.contains(firebase.exampleSurface)) {
+                    add(MissingFirebaseAsset("${firebase.exampleFile} → ${firebase.exampleSurface}"))
                 }
             }
 
@@ -116,7 +120,7 @@ class FirebaseConfigGuard(
                 .relativize(file.toPath())
                 .toString()
                 .replace('\\', '/')
-        return SECRET_PATTERNS
+        return firebase.secretPatterns
             .filter { text.contains(it) }
             .map { LeakedFirebaseSecret(relativePath, it) }
     }
@@ -142,11 +146,5 @@ class FirebaseConfigGuard(
         const val MISSING_PROJECT_DIRECTORY = "<project-directory-missing>"
 
         private const val BUILD_DIRECTORY = "build"
-
-        private val SECRET_PATTERNS =
-            listOf(
-                "AIza",
-                "firebaseapp.com",
-            )
     }
 }

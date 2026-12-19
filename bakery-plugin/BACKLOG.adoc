@@ -75,7 +75,7 @@
   `VariantDeploymentAudit` S-326) + `DeploymentContract` mince (S-124).
 * Rapport `.agents/sessions/310-seo-search-langswitch-us9f.adoc`.
 
-== 🟡 EPIC BKY-SITE-STRUCTURES — Modes de structure de site data-free (CADRÉ S-311)
+== ✅ EPIC BKY-SITE-STRUCTURES — Modes de structure de site data-free (CADRÉ S-311, TERMINÉ S-345)
 
 _Cadrage_ : `.agents/CADRAGE_EPIC_BKY_SITE_STRUCTURES.adoc` (S-311, gouvernance
 pure) ; **vision consolidée** : `.agents/VISION_BAKERY_SITE_STRUCTURES.adoc`
@@ -105,8 +105,8 @@ puis US-9g (Mains → tâches + `DeploymentContract` mince, ✅ S-319→S-326).
 | SS-4 | `captureSiteStructure` (lecture seule, data-free) | SS-1/2 | ✅ S-315 (domaine) + S-316 (tâche Gradle)
 | SS-5 | `verifySiteStructure` (garde `check`) + fixture bake | SS-2 | ✅ S-316
 | SS-6 | `generateSite -Pstructure=…` déterministe + TestKit | SS-2/3 | ✅ S-317
-| SS-7 | Bascule cheroliv.com (US-9d-3→9g→adoption→retrait build) | SS-2/5 + US-9g | 🟡 SS-7-1 ✅ S-126 · SS-7-2 ✅ S-127 · SS-7-3 ✅ S-128 · **SS-7-4 ✅ S-329→S-332** (8 surfaces data-driven ; releases `0.0.80`/`0.0.81`/`0.0.82` ; adoption cheroliv) ; SS-7-5 ✅ S-140 (`verifyBaked*` adoptés) · SS-7-6 ✅ S-141→S-144 (`verifyDeployedSite` + chrome/SEO/langswitch/diagram, source-only) ; reste SS-7-7 (artifact/tree/report, labels, tests→fixtures anonymisées) et SS-7-8 (retrait build)
-| SS-8 | talaria `pos` + cccp `software-lib` + magic-stick sous-site `/magic-stick/` (2ᵉ/3ᵉ consommateurs) | SS-3/5 | 🟡 S-318 ressource `software-lib` ; **SS-8b ✅ S-320** (cccp + magic-stick : modèles + vérif runner + deploys) ; **SS-8c partiel S-322** (talaria `pos` : modèle + vérif runner + deploy ; extraction du build restante)
+| SS-7 | Bascule cheroliv.com (US-9d-3→9g→adoption→retrait build) | SS-2/5 + US-9g | ✅ SS-7-1 ✅ S-126 · SS-7-2 ✅ S-127 · SS-7-3 ✅ S-128 · SS-7-4 ✅ S-329→S-332 · SS-7-5 ✅ S-333 · SS-7-6 ✅ S-340→S-344 · **SS-7-7 ✅ S-344** (arbre/rapports + gardes data-only) · **SS-7-8 ✅ S-145** (cheroliv data-only : `src/` + build + wrapper retirés)
+| SS-8 | talaria `pos` + cccp `software-lib` + magic-stick sous-site `/magic-stick/` (2ᵉ/3ᵉ consommateurs) | SS-3/5 | ✅ S-318 ressource `software-lib` ; **SS-8b ✅ S-320** (cccp + magic-stick) ; **SS-8c ✅ S-322** (talaria data-only) + **S-345** (dataification complète `bakery.pos` : `pos.*` porte selecteurs/regex/fichiers/tokens/collections/inventaires)
 |===
 
 == ✅ S-309 — Audits bakés + client i18n (2026-12-13)

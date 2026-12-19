@@ -1,5 +1,7 @@
 package bakery.pos.deploy
 
+import bakery.pos.PosSpec
+import bakery.pos.loadPosSpec
 import java.io.File
 
 data class ContactFormViolation(
@@ -28,7 +30,11 @@ data class ContactFormReport(
  * `contact.js` only flips `style.display` — it never toggles the class. A copy
  * that ships `class="toast"` therefore shows nothing when a message is sent.
  */
-class ContactFormGuard {
+class ContactFormGuard(
+    private val spec: PosSpec = loadPosSpec(File(System.getProperty("site.projectDir", "."))),
+) {
+    private val contact = spec.contact
+
     fun verify(projectDir: File): ContactFormReport {
         if (!projectDir.exists() || !projectDir.isDirectory) {
             return ContactFormReport(
@@ -48,7 +54,7 @@ class ContactFormGuard {
 
     /** Every contact-form copy must carry the toast contract and the Turnstile mounts. */
     private fun pageViolations(projectDir: File): List<ContactFormViolation> =
-        CONTACT_PAGES.flatMap { page ->
+        contact.pages.flatMap { page ->
             val source = projectDir.resolve(page)
             if (!source.exists() || !source.isFile) {
                 emptyList()
@@ -68,15 +74,17 @@ class ContactFormGuard {
         page: String,
         html: String,
     ): List<ContactFormViolation> {
-        if (!html.contains(CONTACT_FORM_ID)) {
+        if (!html.contains(contact.contactFormId)) {
             return emptyList()
         }
         val violations = mutableListOf<ContactFormViolation>()
-        if (!html.contains(TURNSTILE_MOUNT)) {
-            violations += ContactFormViolation(MISSING_TURNSTILE_MOUNT, "$page → cf-turnstile-mount")
+        if (!html.contains(contact.turnstileMount)) {
+            violations +=
+                ContactFormViolation(MISSING_TURNSTILE_MOUNT, "$page → ${contact.turnstileMountName}")
         }
-        if (!html.contains(TURNSTILE_TOKEN_FIELD)) {
-            violations += ContactFormViolation(MISSING_TURNSTILE_TOKEN_FIELD, "$page → cf_turnstile_token")
+        if (!html.contains(contact.tokenField)) {
+            violations +=
+                ContactFormViolation(MISSING_TURNSTILE_TOKEN_FIELD, "$page → ${contact.tokenFieldName}")
         }
         return violations
     }
@@ -86,18 +94,18 @@ class ContactFormGuard {
      * placeholder config → resolver (mirroring the Firebase bootstrap).
      */
     private fun wiringViolations(projectDir: File): List<ContactFormViolation> {
-        val footer = projectDir.resolve(FOOTER_TEMPLATE)
+        val footer = projectDir.resolve(contact.footerTemplate)
         if (!footer.exists() || !footer.isFile) {
             return emptyList()
         }
         val text = footer.readText()
-        return TURNSTILE_WIRING
+        return contact.turnstileWiring
             .filterNot { text.contains(it) }
-            .map { ContactFormViolation(MISSING_TURNSTILE_WIRING, "$FOOTER_TEMPLATE → $it") }
+            .map { ContactFormViolation(MISSING_TURNSTILE_WIRING, "${contact.footerTemplate} → $it") }
     }
 
     private fun moduleViolations(projectDir: File): List<ContactFormViolation> =
-        TURNSTILE_MODULES
+        contact.turnstileModules
             .map { projectDir.resolve(it) }
             .filterNot { it.exists() && it.isFile }
             .map { ContactFormViolation(MISSING_TURNSTILE_MODULE, projectDir.relativize(it)) }
@@ -108,10 +116,10 @@ class ContactFormGuard {
      * leak (mirrors the Firebase anti-secret rule).
      */
     private fun leakedKeyViolations(projectDir: File): List<ContactFormViolation> =
-        LEAK_GUARDED_FILES
+        contact.leakGuardedFiles
             .map { projectDir.resolve(it) }
             .filter { it.exists() && it.isFile }
-            .filter { SITE_KEY_PATTERN.containsMatchIn(it.readText()) }
+            .filter { Regex(contact.siteKeyPattern).containsMatchIn(it.readText()) }
             .map { ContactFormViolation(LEAKED_TURNSTILE_SECRET, projectDir.relativize(it)) }
 
     private fun File.relativize(file: File): String = toPath().relativize(file.toPath()).toString().replace('\\', '/')
@@ -124,7 +132,7 @@ class ContactFormGuard {
         page: String,
         html: String,
     ): List<ContactFormViolation> {
-        val marker = """id="contact-success-message""""
+        val marker = """id="${contact.successMessageId}""""
         if (!html.contains(marker)) {
             return emptyList()
         }
@@ -134,10 +142,15 @@ class ContactFormGuard {
                 .firstOrNull { it.value.contains(marker) }
                 ?.value
                 .orEmpty()
-        return if (TOAST_SHOW_PATTERN.containsMatchIn(tag)) {
+        return if (Regex(contact.toastShowPattern).containsMatchIn(tag)) {
             emptyList()
         } else {
-            listOf(ContactFormViolation(INVISIBLE_SUCCESS_TOAST, "$page → contact-success-message"))
+            listOf(
+                ContactFormViolation(
+                    INVISIBLE_SUCCESS_TOAST,
+                    "$page → ${contact.successMessageName}",
+                ),
+            )
         }
     }
 
@@ -150,44 +163,6 @@ class ContactFormGuard {
         const val MISSING_TURNSTILE_MODULE = "missing-turnstile-module"
         const val LEAKED_TURNSTILE_SECRET = "leaked-turnstile-secret"
 
-        /**
-         * The three copies of the same hardened contact form: the editorial page
-         * and the support page of the site, plus the prototype the site mirrors.
-         */
-        private val CONTACT_PAGES =
-            listOf(
-                "jbake/templates/contact.thyme",
-                "jbake/templates/support.thyme",
-                "maquette/support.html",
-            )
-
-        private const val CONTACT_FORM_ID = """id="contact-form""""
-        private const val TURNSTILE_MOUNT = """id="cf-turnstile-mount""""
-        private const val TURNSTILE_TOKEN_FIELD = """name="cf_turnstile_token""""
-        private const val FOOTER_TEMPLATE = "jbake/templates/footer.thyme"
-
-        /** Modules the footer must load, in order (placeholder first). */
-        private val TURNSTILE_WIRING =
-            listOf(
-                "turnstile-config.local.js",
-                "turnstile.js",
-            )
-
-        /** The Turnstile modules the site must ship (prototype mirrored by parity). */
-        private val TURNSTILE_MODULES =
-            listOf(
-                "jbake/assets/js/turnstile.js",
-                "jbake/assets/js/turnstile-config.local.js",
-            )
-
-        /** Committed sources that must never carry a Cloudflare site-key literal. */
-        private val LEAK_GUARDED_FILES =
-            listOf(
-                "jbake/assets/js/turnstile-config.local.js",
-            )
-
         private val TAG_PATTERN = Regex("""<[a-zA-Z][^>]*>""")
-        private val TOAST_SHOW_PATTERN = Regex("""class="[^"]*\btoast\b[^"]*\bshow\b[^"]*"""")
-        private val SITE_KEY_PATTERN = Regex("""0x[A-Za-z0-9]{10,}""")
     }
 }

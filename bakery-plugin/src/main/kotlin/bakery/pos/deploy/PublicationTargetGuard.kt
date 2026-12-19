@@ -16,7 +16,7 @@ data class PublicationTargetReport(
 /**
  * Guards the publication *target* of the site (EPIC T-DEPLOY-404, S-061).
  *
- * Symptom: `https://talaria.school` served GitHub Pages' "Site not found" 404
+ * Symptom: the canonical host served GitHub Pages' "Site not found" 404
  * even though the CI deploy was green. Root cause: the Pages repository
  * (`pages-content/trainings`) is shared by a second producer that force-pushes
  * its own tree **without a `CNAME`**, so GitHub Pages detaches the custom

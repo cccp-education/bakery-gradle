@@ -1,5 +1,7 @@
 package bakery.pos.deploy
 
+import bakery.pos.PosSpec
+import bakery.pos.loadPosSpec
 import java.io.File
 
 data class MaquetteParityViolation(
@@ -42,7 +44,15 @@ data class MaquetteParityReport(
  * are not reachable from the shared navigation, so the reachable-page rule never
  * sees them — but a page that *is* linked by `header.js`/`nav.js` must exist.
  */
-class MaquetteParityGuard {
+class MaquetteParityGuard(
+    private val spec: PosSpec = loadPosSpec(File(System.getProperty("site.projectDir", "."))),
+) {
+    private val parity = spec.maquette
+    private val navigationModules = parity.navigationModules
+    private val pageLinkPattern = Regex(parity.pageLinkPattern)
+    private val i18nAttributePattern = Regex(parity.i18nAttributePattern)
+    private val imageExtensions = parity.imageExtensions.map { it.lowercase() }.toSet()
+
     fun verify(projectDir: File): MaquetteParityReport {
         val maquette = projectDir.resolve("maquette")
         if (!maquette.exists() || !maquette.isDirectory) {
@@ -81,7 +91,7 @@ class MaquetteParityGuard {
         if (!assets.exists() || !assets.isDirectory) {
             return emptyList()
         }
-        val known = (SHARED_MODULES + REQUIRED_MODULES).toSet()
+        val known = (parity.sharedModules + parity.requiredModules).toSet()
         return assets
             .listFiles()
             .orEmpty()
@@ -112,8 +122,9 @@ class MaquetteParityGuard {
      * The raw brand *sources* (the untouched `talaria_logo*.png` exports and the
      * `logo2/` vector originals the derivation tools read) live only in the site
      * tree by design — they are not served assets and never get a maquette copy.
-     * They are exempted by [RAW_IMAGE_SOURCES] so the rule keeps its one-way
-     * meaning (maquette mirrors the published site, not its working files).
+     * They are exempted by the `pos.maquette.rawImageSources` / `rawSourceDir`
+     * site data so the rule keeps its one-way meaning (maquette mirrors the
+     * published site, not its working files).
      */
     private fun imageInventoryViolations(
         projectDir: File,
@@ -125,7 +136,7 @@ class MaquetteParityGuard {
         }
         return img
             .walkTopDown()
-            .filter { it.isFile && it.extension.lowercase() in IMAGE_EXTENSIONS }
+            .filter { it.isFile && it.extension.lowercase() in imageExtensions }
             .map { file ->
                 val relative =
                     img
@@ -149,7 +160,7 @@ class MaquetteParityGuard {
     }
 
     /** The raw derivation sources that live only in the site tree (never served directly). */
-    private fun isRawImageSource(relative: String): Boolean = relative.startsWith(RAW_SOURCE_DIR) || relative in RAW_IMAGE_SOURCES
+    private fun isRawImageSource(relative: String): Boolean = relative.startsWith(parity.rawSourceDir) || relative in parity.rawImageSources
 
     /** The maquette must never carry a committed Firebase project identity. */
     private fun leakedSecretViolations(maquette: File): List<MaquetteParityViolation> =
@@ -169,7 +180,7 @@ class MaquetteParityGuard {
                         .relativize(file.toPath())
                         .toString()
                         .replace('\\', '/')
-                SECRET_PATTERNS
+                parity.secretPatterns
                     .filter { text.contains(it) }
                     .map { MaquetteParityViolation(LEAKED_SECRET, "$relative → $it") }
             }.sortedWith(compareBy({ it.kind }, { it.detail }))
@@ -179,7 +190,7 @@ class MaquetteParityGuard {
         projectDir: File,
         maquette: File,
     ): List<MaquetteParityViolation> =
-        (SHARED_MODULES + REQUIRED_MODULES).flatMap { module ->
+        (parity.sharedModules + parity.requiredModules).flatMap { module ->
             val prototype = maquette.resolve("js/$module")
             val asset = projectDir.resolve("jbake/assets/js/$module")
             when {
@@ -195,7 +206,8 @@ class MaquetteParityGuard {
         projectDir: File,
         maquette: File,
     ): List<MaquetteParityViolation> =
-        MIRRORED_PAGES
+        parity.mirroredPages.entries
+            .map { (maquetteFile, templateFile) -> MirroredPage(maquetteFile, templateFile) }
             .flatMap { page ->
                 val prototype = maquette.resolve(page.maquetteFile)
                 if (!prototype.exists()) {
@@ -204,10 +216,10 @@ class MaquetteParityGuard {
                 val html = prototype.readText()
                 val template = projectDir.resolve(page.templateFile)
                 buildList {
-                    if (!html.contains(MAIN_CONTENT)) {
+                    if (!html.contains(parity.mainContent)) {
                         add(MaquetteParityViolation(MISSING_LANDMARK, page.maquetteFile))
                     }
-                    if (!html.contains("skip-link")) {
+                    if (!html.contains(parity.skipLink)) {
                         add(MaquetteParityViolation(MISSING_SKIP_LINK, page.maquetteFile))
                     }
                     if (template.exists()) {
@@ -220,18 +232,18 @@ class MaquetteParityGuard {
                                 add(MaquetteParityViolation(MISSING_I18N_KEY, "${page.maquetteFile} → $key"))
                             }
                     }
-                    if (html.contains(CONTACT_FORM) && !html.contains("js/contact.js")) {
+                    if (html.contains(parity.contactForm) && !html.contains("js/contact.js")) {
                         add(MaquetteParityViolation(MISSING_CONTACT_FORM, page.maquetteFile))
                     }
-                    if (html.contains(PHONE_FIELD) &&
+                    if (html.contains(parity.phoneField) &&
                         (!html.contains("js/phone-format.js") || !html.contains("js/phone-input.js"))
                     ) {
                         add(MaquetteParityViolation(MISSING_PHONE_PLUMBING, page.maquetteFile))
                     }
-                    if (FIREBASE_WIRING.any { !html.contains(it) }) {
+                    if (parity.firebaseWiring.any { !html.contains(it) }) {
                         add(MaquetteParityViolation(MISSING_FIREBASE_WIRING, page.maquetteFile))
                     }
-                    if (html.contains(CONTACT_FORM_MARKER) && TURNSTILE_WIRING.any { !html.contains(it) }) {
+                    if (html.contains(parity.contactForm) && parity.turnstileWiring.any { !html.contains(it) }) {
                         add(MaquetteParityViolation(MISSING_TURNSTILE_WIRING, page.maquetteFile))
                     }
                     if (template.exists() &&
@@ -242,7 +254,7 @@ class MaquetteParityGuard {
                 }
             }.let { violations ->
                 val support = maquette.resolve("support.html")
-                if (support.exists() && !support.readText().contains(CONTACT_FORM)) {
+                if (support.exists() && !support.readText().contains(parity.contactForm)) {
                     violations + MaquetteParityViolation(MISSING_CONTACT_FORM, "support.html")
                 } else {
                     violations
@@ -254,10 +266,15 @@ class MaquetteParityGuard {
         if (!stylesheet.exists()) {
             return listOf(MaquetteParityViolation(MISSING_SKIP_LINK_STYLE, "css/style.css"))
         }
-        return if (stylesheet.readText().contains(SKIP_LINK_SELECTOR)) {
+        return if (stylesheet.readText().contains(parity.skipLinkSelector)) {
             emptyList()
         } else {
-            listOf(MaquetteParityViolation(MISSING_SKIP_LINK_STYLE, "css/style.css → $SKIP_LINK_SELECTOR"))
+            listOf(
+                MaquetteParityViolation(
+                    MISSING_SKIP_LINK_STYLE,
+                    "css/style.css → ${parity.skipLinkSelector}",
+                ),
+            )
         }
     }
 
@@ -271,12 +288,12 @@ class MaquetteParityGuard {
      * violation.
      */
     private fun reachablePageViolations(maquette: File): List<MaquetteParityViolation> =
-        NAVIGATION_MODULES.flatMap { module ->
+        navigationModules.flatMap { module ->
             val navigation = maquette.resolve("js/$module")
             if (!navigation.exists()) {
                 emptyList()
             } else {
-                PAGE_LINK_PATTERN
+                pageLinkPattern
                     .findAll(navigation.readText())
                     .map { it.groupValues[1] }
                     .filter { !it.startsWith("http") }
@@ -289,7 +306,7 @@ class MaquetteParityGuard {
         }
 
     private fun i18nKeys(html: String): List<String> =
-        I18N_ATTRIBUTE_PATTERN
+        i18nAttributePattern
             .findAll(html)
             .map { it.groupValues[1] }
             .filter { it.isNotBlank() }
@@ -353,24 +370,6 @@ class MaquetteParityGuard {
         const val DRIFTED_PAGE_MARKUP = "drifted-page-markup"
         const val LEAKED_SECRET = "leaked-secret"
 
-        private const val MAIN_CONTENT = """id="main-content""""
-        private const val CONTACT_FORM = """id="contact-form""""
-        private const val PHONE_FIELD = """id="phone""""
-        private const val SKIP_LINK_SELECTOR = ".skip-link"
-
-        /** The Firebase modules every mirrored page must load, in order. */
-        private val FIREBASE_WIRING =
-            listOf(
-                "js/firebase-config.local.js",
-                "js/firebase-config.js",
-                "js/firebase-app.js",
-            )
-
-        /** Literals the maquette must never carry (committed project identity). */
-        private val SECRET_PATTERNS = listOf("AIza", "firebaseapp.com")
-
-        private val I18N_ATTRIBUTE_PATTERN = Regex("""data-i18n(?:-ph)?="([^"]*)"""")
-
         /**
          * Normalisation patterns for [markupSkeleton] — everything that differs by
          * construction between the prototype and the JBake template.
@@ -389,12 +388,7 @@ class MaquetteParityGuard {
         private val TH_ATTRIBUTE_PATTERN = Regex("""\bth:[a-zA-Z-]+="[^"]*"""")
         private val WHITESPACE_PATTERN = Regex("""\s+""")
 
-        /** Shared modules that link pages the prototype must therefore mirror. */
-        val NAVIGATION_MODULES = listOf("header.js", "nav.js")
-
-        private val PAGE_LINK_PATTERN = Regex("""(?:href|src)="([^"#][^"]*\.html)"""")
-
-        /** Modules that must be byte-identical in both trees. */
+        /** Default inventory the POS mode ships (site data mirrors it). */
         val SHARED_MODULES =
             listOf(
                 "cart.js",
@@ -424,51 +418,6 @@ class MaquetteParityGuard {
                 "contact.js",
                 "phone-format.js",
                 "phone-input.js",
-            )
-
-        /** Image formats the prototype mirrors from the published site tree. */
-        private val IMAGE_EXTENSIONS = setOf("png", "svg")
-
-        /**
-         * Raw brand sources kept only in `jbake/assets/img/` (the untouched logo
-         * exports read by the obsolete `tools/generate-brand-assets.sh`). They are
-         * not served assets, so the one-way image inventory skips them. Since
-         * T-BRAND US-1' (S-082) they live under `logo2/` (see [RAW_SOURCE_DIR]) —
-         * this set keeps the legacy bare-path names exempt for safety (a stray copy
-         * at the img root stays out of the inventory, never mirrors into maquette).
-         */
-        private val RAW_IMAGE_SOURCES =
-            setOf(
-                "talaria_logo.png",
-                "talaria_logo_simple.png",
-                "talaria_logo_simple_copie.png",
-            )
-
-        /** The derivation workshop folder (all raw sources live under it, US-1'). */
-        const val RAW_SOURCE_DIR = "logo2"
-
-        /**
-         * Turnstile modules the contact pages must load, placeholder first (the
-         * mirror of the Firebase bootstrap order every mirrored page respects).
-         */
-        private val TURNSTILE_WIRING =
-            listOf(
-                "js/turnstile-config.local.js",
-                "js/turnstile.js",
-            )
-
-        /** Turnstile only matters where the contact form lives. */
-        private val CONTACT_FORM_MARKER = """id="contact-form""""
-
-        private val MIRRORED_PAGES =
-            listOf(
-                MirroredPage("index.html", "jbake/templates/index.thyme"),
-                MirroredPage("catalogue.html", "jbake/templates/catalogue.thyme"),
-                MirroredPage("details.html", "jbake/templates/details.thyme"),
-                MirroredPage("panier.html", "jbake/templates/panier.thyme"),
-                MirroredPage("suivi.html", "jbake/templates/suivi.thyme"),
-                MirroredPage("confirmation.html", "jbake/templates/confirmation.thyme"),
-                MirroredPage("support.html", "jbake/templates/support.thyme"),
             )
     }
 }

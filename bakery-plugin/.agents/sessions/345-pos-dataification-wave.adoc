@@ -1,0 +1,98 @@
+= Session 345 — Dataification `bakery.pos` (vague 5, guards restants)
+
+:date: 2026-12-18
+:epic: BKY-SITE-STRUCTURES — SS-8c (talaria data-only)
+:statut: ✅ TERMINÉ (source-only, aucun bump ni publication)
+
+== Mission
+
+Poursuivre la dataification du mode POS : plus aucune valeur du site dans les
+gardes `bakery.pos` ; toutes les valeurs vivent dans `site.model.yml` (`pos.*`),
+chargées par `loadPosSpec`.
+
+== Livré
+
+[cols="2,2,3", options="header"]
+|===
+| Garde | Section `pos.*` | Données sorties du code
+
+| `BrandScrollGuard`
+| `design.brandScroll`
+| nav module (swapper/manager), sélecteur `.brand-text`, image `brand-mark`,
+regex pastille TS, token `object-fit`, logo, apple-touch/og, hero, RTL,
+fichiers hero, scope + regex hide (scopée/globale)
+
+| `ResponsiveGuard`
+| `design.responsive`
+| sélecteurs requis/disclosure, échelle `--bp-sm/md/lg`, paliers 600/760/900,
+budget piste 272 px, patterns zig-zag/overflow/lang-menu, réductions mobile,
+marqueurs header, pattern `.main-nav { display:none }`
+
+| `JbakeDesignSystemGuard`
+| `design.jbake`
+| tokens, compat selectors, pageSelectors/pageMarkers, classes Bootstrap
+orphelines, viewport, mounts, breakpoints, fragments partagés/templates XML
+
+| `MaquetteDesignSystemGuard`
+| `design.maquette`
+| tokens, pageSelectors/pageMarkers, viewport, header module, bouton icône
+(sélecteur/reset/icône)
+
+| `FirebaseConfigGuard`
+| `firebase`
+| chemins local/config/bootstrap, footer + fragments, `site.yml.example` +
+surface, patterns anti-secret
+
+| `FirestoreContractGuard`
+| `firestore`
+| collections (orders/contact_messages), modules client, index composite +
+recherche, patterns anti-secret
+
+| `PhoneInputGuard`
+| `phone`
+| version (25.10.1), fragments CSS/JS (template `{version}`), modules footer,
+marqueur d'init, marqueur E.164
+
+| `ContactFormGuard`
+| `contact`
+| pages, formulaire/mount/token, footer, wiring + modules Turnstile,
+fichiers anti-secret, toast (`successMessageName`), regex toast/site key
+
+| `MaquetteParityGuard`
+| `maquette`
+| inventaire modules (shared/required/navigation), extensions image, sources
+brutes, wiring Firebase/Turnstile, patterns i18n/lien, pages miroir
+|===
+
+Hygiène KDoc : mentions `talaria`/`FPA` neutralisées dans les gardes et les
+domaines `pos.forms`/`pos.orders` (vocabulaire générique, valeurs en data).
+
+== Preuves (Local = Build, `posTest` = preuve POS)
+
+----
+./gradlew compileKotlin compileTestKotlin compileFunctionalTestKotlin \
+  compilePosTestKotlin validatePlugins        # BUILD SUCCESSFUL
+./gradlew ktlintCheck                          # BUILD SUCCESSFUL
+./gradlew posTest -PsiteProjectDir=~/workspace/office/sites/talaria.school
+                                               # BUILD SUCCESSFUL 1m04s
+----
+
+* `posTest` : **526 tests, 0 failure, 0 error** (44 suites).
+* `check` bakery (hors `posTest`, `kover` exclut `bakery.pos.*`) inchangé :
+  preuve par la CI déclenchée à la demande après push.
+
+== Décisions
+
+. **Zéro package au nom d'un site** : `bakery.pos` = mode POS ; les valeurs
+  sont `pos.*` dans `site.model.yml`.
+. **Contrat de vocabulaire** : les kinds de violation restent en code
+  (API publique des gardes), les *valeurs* (sélecteurs, fichiers, regex) sont
+  en data.
+. **Compat tests** : la fixture `posTest` fournit les valeurs historiques ;
+  seuls les emplacements changent (spec au lieu de constantes privées).
+
+== Reste
+
+* Train de release `0.0.85+` (Central + Portal) quand la surface consommateur
+  sera figée ; catalogue MEMPHIS + pin runner.
+* CI `office` bloquée (facturation) : preuve locale `posTest` + node.

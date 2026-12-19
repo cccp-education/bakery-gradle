@@ -1,5 +1,7 @@
 package bakery.pos.deploy
 
+import bakery.pos.PosSpec
+import bakery.pos.loadPosSpec
 import java.io.File
 
 data class BrandScrollViolation(
@@ -16,9 +18,9 @@ data class BrandScrollReport(
 /**
  * Guards the brand-on-scroll contract of the site (EPIC T-NAV-POLISH US-3).
  *
- * Constat C-4/C-5 (S-069): talaria shipped a bespoke `NavTitleSwapper` in
+ * Constat C-4/C-5 (S-069): the site shipped a bespoke `NavTitleSwapper` in
  * `maquette/js/nav.js` that swapped the brand at a blunt 40px threshold and
- * produced the bugged « Ttalaria.school ». The reference (`BrandVisibilityManager`,
+ * produced a duplicated initial in the displayed name. The reference (`BrandVisibilityManager`,
  * cccp.education / magic-stick, verified live) instead shows the **icon alone** at
  * the top and fades the **name** in proportionally as the hero scrolls past, the
  * name living in a dedicated brand element of the hero at the top.
@@ -39,7 +41,26 @@ data class BrandScrollReport(
  * and [JbakeDesignSystemGuard] (CSS); this guard reads the source and the baked
  * output, never the copies.
  */
-class BrandScrollGuard {
+class BrandScrollGuard(
+    private val spec: PosSpec = loadPosSpec(File(System.getProperty("site.projectDir", "."))),
+) {
+    private val brandScroll = spec.design.brandScroll
+    private val navTitleSwapper = brandScroll.navTitleSwapper
+    private val brandVisibilityManager = brandScroll.brandVisibilityManager
+    private val brandTextSelector = brandScroll.brandTextSelector
+    private val brandMarkImg = brandScroll.brandMarkImage
+    private val tsTextPastille = Regex(brandScroll.brandTextPastillePattern)
+    private val brandMarkImgCss = brandScroll.brandMarkStyleToken
+    private val brandLogoFile = brandScroll.brandLogoFile
+    private val appleTouchLink = brandScroll.appleTouchLink
+    private val ogImageMeta = brandScroll.ogImageMeta
+    private val brandHeroMarker = brandScroll.brandHeroMarker
+    private val rtlBrandRule = brandScroll.rtlBrandRule
+    private val heroHomeFiles = brandScroll.heroHomeFiles
+    private val hideScope = brandScroll.hideScope
+    private val scopedHiddenBrandTextRule = Regex(brandScroll.scopedHiddenPattern)
+    private val globalHiddenBrandTextRule = Regex(brandScroll.globalHiddenPattern)
+
     fun verify(projectDir: File): BrandScrollReport {
         val maquette = projectDir.resolve("maquette")
         if (!maquette.exists() || !maquette.isDirectory) {
@@ -78,11 +99,11 @@ class BrandScrollGuard {
                     add(BrandScrollViolation(MISSING_STYLESHEET, "css/style.css"))
                 } else {
                     val css = stylesheet.readText()
-                    if (GLOBAL_HIDDEN_BRAND_TEXT_RULE.containsMatchIn(css)) {
+                    if (globalHiddenBrandTextRule.containsMatchIn(css)) {
                         add(
                             BrandScrollViolation(
                                 GLOBAL_HIDDEN_BRAND_TEXT,
-                                "css/style.css → .brand-text { opacity: 0 } (must be scoped to $HIDE_SCOPE)",
+                                "css/style.css → .brand-text { opacity: 0 } (must be scoped to $hideScope)",
                             ),
                         )
                     }
@@ -90,7 +111,7 @@ class BrandScrollGuard {
                         add(
                             BrandScrollViolation(
                                 BAKED_BRAND_TEXT_NOT_HIDDEN,
-                                "css/style.css → $HIDE_SCOPE .brand-text { opacity: 0 }",
+                                "css/style.css → $hideScope .brand-text { opacity: 0 }",
                             ),
                         )
                     }
@@ -99,11 +120,11 @@ class BrandScrollGuard {
                 val nav = outputDir.resolve("js/nav.js")
                 if (!nav.exists()) {
                     add(BrandScrollViolation(MISSING_NAV_MODULE, "js/nav.js"))
-                } else if (!nav.readText().contains(BRAND_VISIBILITY_MANAGER)) {
+                } else if (!nav.readText().contains(brandVisibilityManager)) {
                     add(
                         BrandScrollViolation(
                             BAKED_BRAND_VISIBILITY_MISSING,
-                            "js/nav.js → $BRAND_VISIBILITY_MANAGER",
+                            "js/nav.js → $brandVisibilityManager",
                         ),
                     )
                 }
@@ -111,17 +132,17 @@ class BrandScrollGuard {
                 val index = outputDir.resolve("index.html")
                 if (!index.exists()) {
                     add(BrandScrollViolation(MISSING_BRAND_HERO, "index.html"))
-                } else if (!index.readText().contains(BRAND_HERO_MARKER)) {
+                } else if (!index.readText().contains(brandHeroMarker)) {
                     add(BrandScrollViolation(BAKED_BRAND_HERO_MISSING, "index.html"))
                 }
 
-                val logo = outputDir.resolve(BRAND_LOGO_FILE)
+                val logo = outputDir.resolve(brandLogoFile)
                 if (!logo.exists()) {
-                    add(BrandScrollViolation(MISSING_BRAND_LOGO, BRAND_LOGO_FILE))
+                    add(BrandScrollViolation(MISSING_BRAND_LOGO, brandLogoFile))
                 }
 
                 val head = outputDir.resolve("index.html").let { if (it.exists()) it.readText() else "" }
-                if (!head.contains(APPLE_TOUCH_LINK) || !head.contains(OG_IMAGE_META)) {
+                if (!head.contains(appleTouchLink) || !head.contains(ogImageMeta)) {
                     add(
                         BrandScrollViolation(
                             BAKED_BRAND_HEAD_MISSING,
@@ -140,27 +161,27 @@ class BrandScrollGuard {
         }
         val source = nav.readText()
         return buildList {
-            if (source.contains(NAV_TITLE_SWAPPER)) {
+            if (source.contains(navTitleSwapper)) {
                 add(
                     BrandScrollViolation(
                         BRAND_SWAPPER_STILL_PRESENT,
-                        "js/nav.js → $NAV_TITLE_SWAPPER",
+                        "js/nav.js → $navTitleSwapper",
                     ),
                 )
             }
-            if (!source.contains(BRAND_VISIBILITY_MANAGER)) {
+            if (!source.contains(brandVisibilityManager)) {
                 add(
                     BrandScrollViolation(
                         MISSING_BRAND_VISIBILITY,
-                        "js/nav.js → $BRAND_VISIBILITY_MANAGER",
+                        "js/nav.js → $brandVisibilityManager",
                     ),
                 )
             }
-            if (!source.contains(BRAND_TEXT_SELECTOR)) {
+            if (!source.contains(brandTextSelector)) {
                 add(
                     BrandScrollViolation(
                         MISSING_BRAND_TEXT_SELECTOR,
-                        "js/nav.js → $BRAND_TEXT_SELECTOR",
+                        "js/nav.js → $brandTextSelector",
                     ),
                 )
             }
@@ -178,11 +199,11 @@ class BrandScrollGuard {
         val css = stylesheet.readText()
         return buildList {
             addAll(hiddenBrandTextViolations(css, "maquette/css/style.css"))
-            if (!css.contains(RTL_BRAND_RULE)) {
+            if (!css.contains(rtlBrandRule)) {
                 add(
                     BrandScrollViolation(
                         MISSING_RTL_BRAND,
-                        "maquette/css/style.css → $RTL_BRAND_RULE",
+                        "maquette/css/style.css → $rtlBrandRule",
                     ),
                 )
             }
@@ -201,11 +222,11 @@ class BrandScrollGuard {
         label: String,
     ): List<BrandScrollViolation> =
         buildList {
-            if (GLOBAL_HIDDEN_BRAND_TEXT_RULE.containsMatchIn(css)) {
+            if (globalHiddenBrandTextRule.containsMatchIn(css)) {
                 add(
                     BrandScrollViolation(
                         GLOBAL_HIDDEN_BRAND_TEXT,
-                        "$label → .brand-text { opacity: 0 } (must be scoped to $HIDE_SCOPE)",
+                        "$label → .brand-text { opacity: 0 } (must be scoped to $hideScope)",
                     ),
                 )
             }
@@ -213,7 +234,7 @@ class BrandScrollGuard {
                 add(
                     BrandScrollViolation(
                         MISSING_HIDDEN_BRAND_TEXT,
-                        "$label → $HIDE_SCOPE .brand-text { opacity: 0 }",
+                        "$label → $hideScope .brand-text { opacity: 0 }",
                     ),
                 )
             }
@@ -224,7 +245,7 @@ class BrandScrollGuard {
         projectDir: File,
         maquette: File,
     ): List<BrandScrollViolation> =
-        HERO_HOME_FILES.mapNotNull { path ->
+        heroHomeFiles.mapNotNull { path ->
             val file =
                 if (path.startsWith("maquette/")) {
                     maquette.resolve(path.removePrefix("maquette/"))
@@ -233,7 +254,7 @@ class BrandScrollGuard {
                 }
             when {
                 !file.exists() -> BrandScrollViolation(MISSING_BRAND_HERO, path)
-                !file.readText().contains(BRAND_HERO_MARKER) ->
+                !file.readText().contains(brandHeroMarker) ->
                     BrandScrollViolation(MISSING_BRAND_HERO, path)
                 else -> null
             }
@@ -254,15 +275,15 @@ class BrandScrollGuard {
                     add(BrandScrollViolation(MISSING_BRAND_LOGO_REF, "js/header.js"))
                 } else {
                     val js = header.readText()
-                    if (!js.contains(BRAND_MARK_IMG)) {
+                    if (!js.contains(brandMarkImg)) {
                         add(
                             BrandScrollViolation(
                                 MISSING_BRAND_LOGO_REF,
-                                "js/header.js → $BRAND_MARK_IMG",
+                                "js/header.js → $brandMarkImg",
                             ),
                         )
                     }
-                    if (TS_TEXT_PASTILLE.containsMatchIn(js)) {
+                    if (tsTextPastille.containsMatchIn(js)) {
                         add(
                             BrandScrollViolation(
                                 BRAND_TS_PASTILLE_STILL_PRESENT,
@@ -274,24 +295,24 @@ class BrandScrollGuard {
                 val css = maquette.resolve("css/style.css")
                 if (!css.exists()) {
                     add(BrandScrollViolation(MISSING_STYLESHEET, "css/style.css"))
-                } else if (!css.readText().contains(BRAND_MARK_IMG_CSS)) {
+                } else if (!css.readText().contains(brandMarkImgCss)) {
                     add(
                         BrandScrollViolation(
                             MISSING_BRAND_LOGO_STYLE,
-                            "maquette/css/style.css → $BRAND_MARK_IMG_CSS",
+                            "maquette/css/style.css → $brandMarkImgCss",
                         ),
                     )
                 }
-                val logo = maquette.resolve(BRAND_LOGO_FILE)
+                val logo = maquette.resolve(brandLogoFile)
                 if (!logo.exists()) {
-                    add(BrandScrollViolation(MISSING_BRAND_LOGO, BRAND_LOGO_FILE))
+                    add(BrandScrollViolation(MISSING_BRAND_LOGO, brandLogoFile))
                 }
             }
         return violations
     }
 
     /** The name is hidden at the top, scoped to the home that carries the hero. */
-    private fun scopedBrandTextHidden(css: String): Boolean = SCOPED_HIDDEN_BRAND_TEXT_RULE.containsMatchIn(css)
+    private fun scopedBrandTextHidden(css: String): Boolean = scopedHiddenBrandTextRule.containsMatchIn(css)
 
     companion object {
         const val MISSING_DIRECTORY = "<maquette-directory-missing>"
@@ -312,62 +333,5 @@ class BrandScrollGuard {
         const val MISSING_BRAND_LOGO_STYLE = "missing-brand-logo-style"
         const val MISSING_BRAND_LOGO = "missing-brand-logo"
         const val BAKED_BRAND_HEAD_MISSING = "baked-brand-head-missing"
-
-        /** The nav brand image the shared `header.js` must render. */
-        private const val BRAND_MARK_IMG =
-            "<img class=\"brand-mark\" src=\"\${SCRIPT_BASE}../img/logo.png\""
-
-        /** The old text pastille replaced by the logo image. */
-        private val TS_TEXT_PASTILLE = Regex("""brand-mark[^>]*>\s*TS\s*<""")
-
-        /** The stylesheet must actually style the brand image (not the old grid). */
-        private const val BRAND_MARK_IMG_CSS = "object-fit: contain"
-
-        /** The brand logo asset in the dev source (`maquette/img/logo.png`). */
-        private const val BRAND_LOGO_FILE = "img/logo.png"
-
-        private const val APPLE_TOUCH_LINK = "apple-touch-icon"
-        private const val OG_IMAGE_META = "og:image"
-
-        /** The bugged bespoke swap (C-4) the reference port replaces. */
-        private const val NAV_TITLE_SWAPPER = "NavTitleSwapper"
-
-        /** The reference implementation ported from cccp.education / magic-stick. */
-        private const val BRAND_VISIBILITY_MANAGER = "BrandVisibilityManager"
-
-        /** The nav name element the manager fades in (`opacity: progress`). */
-        private const val BRAND_TEXT_SELECTOR = ".brand-text"
-
-        /** The dedicated home element carrying the site name at the top. */
-        private const val BRAND_HERO_MARKER = "brand-hero"
-
-        /** The RTL rule putting the name to the left of the icon in the nav. */
-        private const val RTL_BRAND_RULE = """html[dir="rtl"] .brand"""
-
-        /** The home files that must carry the brand hero (prototype + template). */
-        private val HERO_HOME_FILES =
-            listOf(
-                "maquette/index.html",
-                "jbake/templates/index.thyme",
-            )
-
-        /** The scope that hides the name only on the home carrying the brand hero. */
-        private const val HIDE_SCOPE = "body:has(.brand-hero)"
-
-        /**
-         * `.brand-text` hidden at the top, **scoped** to the page that carries the
-         * brand hero (`body:has(.brand-hero)`) — the manager raises its opacity as
-         * the hero scrolls past (reference behaviour). Every other page keeps the
-         * name visible next to the icon.
-         */
-        private val SCOPED_HIDDEN_BRAND_TEXT_RULE =
-            Regex("""body:has\(\.brand-hero\)\s+\.brand-text\s*\{[^}]*opacity\s*:\s*0""")
-
-        /**
-         * A **global** `.brand-text { opacity: 0 }` — the pilot bug: the name stays
-         * invisible on every page that has no brand hero (catalogue, panier, suivi…).
-         */
-        private val GLOBAL_HIDDEN_BRAND_TEXT_RULE =
-            Regex("""(?:^|[},])\s*\.brand-text\s*\{[^}]*opacity\s*:\s*0""")
     }
 }

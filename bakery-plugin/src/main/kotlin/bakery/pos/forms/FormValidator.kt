@@ -12,7 +12,7 @@ sealed interface FormError {
 /**
  * Pure client-side rule set mirroring cheroliv.com contact form validation:
  * name non-blank, email shape, optional phone (national 10-15 digits or E.164),
- * message >= 10 chars. The subject field was dropped from the talaria contact
+ * message >= 10 chars. The subject field was dropped from the site contact
  * form (free text that routes nothing) — see EPIC T-CONTACT-SUBJECT. Honeypot
  * content is ignored here — the [FormSubmissionService] handles it separately.
  */

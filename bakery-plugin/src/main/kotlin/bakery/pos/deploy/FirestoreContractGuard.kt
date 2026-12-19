@@ -1,5 +1,7 @@
 package bakery.pos.deploy
 
+import bakery.pos.PosSpec
+import bakery.pos.loadPosSpec
 import com.fasterxml.jackson.databind.ObjectMapper
 import java.io.File
 
@@ -15,7 +17,7 @@ data class FirestoreContractReport(
 }
 
 /**
- * Guards the Firestore backend contract of the talaria shop (EPIC T-PAYMENT, US-2).
+ * Guards the Firestore backend contract of the POS shop (EPIC T-PAYMENT, US-2).
  *
  * The site already talks to two collections through its injected adapters — the
  * order store writes `orders`, the contact form writes `contact_messages` — but
@@ -44,7 +46,13 @@ data class FirestoreContractReport(
  *     `contact.phone` search indexes;
  *   - no service-account secret is committed with the backend artifacts.
  */
-class FirestoreContractGuard {
+class FirestoreContractGuard(
+    private val spec: PosSpec = loadPosSpec(File(System.getProperty("site.projectDir", "."))),
+) {
+    private val firestore = spec.firestore
+    private val orders = firestore.orders
+    private val contactMessages = firestore.contactMessages
+
     fun verify(projectDir: File): FirestoreContractReport {
         if (!projectDir.exists() || !projectDir.isDirectory) {
             return FirestoreContractReport(
@@ -115,31 +123,31 @@ class FirestoreContractGuard {
         val violations = mutableListOf<FirestoreViolation>()
 
         val declared = declaredCollections(rules)
-        val expected = (KNOWN_COLLECTIONS + clientCollectionsOf(projectDir)).distinct()
+        val expected = (firestore.knownCollections + clientCollectionsOf(projectDir)).distinct()
         expected
             .filterNot { it in declared }
             .forEach {
                 violations += FirestoreViolation(MISSING_COLLECTION_RULE, "$RULES_FILE → $it")
             }
 
-        ruleBlock(rules, ORDERS)?.let { block ->
+        ruleBlock(rules, orders)?.let { block ->
             if (!ORDERS_WRITE_DENIED.containsMatchIn(block)) {
-                violations += FirestoreViolation(ORDERS_WRITE_NOT_DENIED, "$RULES_FILE → $ORDERS")
+                violations += FirestoreViolation(ORDERS_WRITE_NOT_DENIED, "$RULES_FILE → $orders")
             }
             // Decision D7: the browser must never enumerate `orders`. A bare
             // `allow read` grants both `get` AND `list` (queries/collection
             // reads), so it is as dangerous as an explicit `allow list: if true`.
             if (ORDERS_BROAD_READ.containsMatchIn(block) || !ORDERS_LIST_DENIED.containsMatchIn(block)) {
-                violations += FirestoreViolation(ORDERS_LIST_NOT_DENIED, "$RULES_FILE → $ORDERS")
+                violations += FirestoreViolation(ORDERS_LIST_NOT_DENIED, "$RULES_FILE → $orders")
             }
             // The confirmation page reads its own order by id — the single-document
             // read stays allowed (mirror of the denied listing).
             if (!ORDERS_GET_ALLOWED.containsMatchIn(block)) {
-                violations += FirestoreViolation(ORDERS_GET_NOT_ALLOWED, "$RULES_FILE → $ORDERS")
+                violations += FirestoreViolation(ORDERS_GET_NOT_ALLOWED, "$RULES_FILE → $orders")
             }
         }
 
-        ruleBlock(rules, CONTACT_MESSAGES)?.let { block ->
+        ruleBlock(rules, contactMessages)?.let { block ->
             val create =
                 CREATE_RULE
                     .find(block)
@@ -152,14 +160,14 @@ class FirestoreContractGuard {
                     violations +=
                         FirestoreViolation(
                             CONTACT_MESSAGES_CREATE_NOT_PUBLIC,
-                            "$RULES_FILE → $CONTACT_MESSAGES",
+                            "$RULES_FILE → $contactMessages",
                         )
 
                 !VALIDATION_CALL.containsMatchIn(create) ->
                     violations +=
                         FirestoreViolation(
                             MISSING_MESSAGE_VALIDATION,
-                            "$RULES_FILE → $CONTACT_MESSAGES",
+                            "$RULES_FILE → $contactMessages",
                         )
             }
         }
@@ -180,17 +188,17 @@ class FirestoreContractGuard {
 
         val hasComposite =
             entries.any { entry ->
-                entry["collectionGroup"] == ORDERS &&
-                    entry.fieldPaths().containsAll(COMPOSITE_FIELDS)
+                entry["collectionGroup"] == orders &&
+                    entry.fieldPaths().containsAll(firestore.compositeFields)
             }
         if (!hasComposite) {
-            violations += FirestoreViolation(MISSING_COMPOSITE_INDEX, "$INDEXES_FILE → $ORDERS")
+            violations += FirestoreViolation(MISSING_COMPOSITE_INDEX, "$INDEXES_FILE → $orders")
         }
 
         val missingSearch =
-            CONTACT_SEARCH_FIELDS.filterNot { field ->
+            firestore.contactSearchFields.filterNot { field ->
                 entries.any { entry ->
-                    entry["collectionGroup"] == ORDERS && field in entry.fieldPaths()
+                    entry["collectionGroup"] == orders && field in entry.fieldPaths()
                 }
             }
         if (missingSearch.isNotEmpty()) {
@@ -212,7 +220,7 @@ class FirestoreContractGuard {
                 } catch (_: Exception) {
                     return@flatMap emptyList()
                 }
-            SECRET_PATTERNS
+            firestore.secretPatterns
                 .filter { text.contains(it) }
                 .map { FirestoreViolation(LEAKED_SECRET, "${file.name} → $it") }
         }
@@ -233,10 +241,12 @@ class FirestoreContractGuard {
 
     /** The client modules that talk to Firestore (byte-identical copies included). */
     private fun clientCollectionsOf(projectDir: File): List<String> =
-        CLIENT_MODULES
+        firestore.clientModules
             .mapNotNull { projectDir.resolve(it).takeIf { file -> file.isFile } }
-            .flatMap { clientCollections(it.readText()) }
-            .distinct()
+            .flatMap { source ->
+                firestore.knownCollections
+                    .filter { quoted(it).containsMatchIn(source.readText()) }
+            }.distinct()
             .sorted()
 
     companion object {
@@ -275,9 +285,6 @@ class FirestoreContractGuard {
                 "jbake/assets/js/contact.js",
             )
 
-        private val COMPOSITE_FIELDS = listOf("status", "createdAt")
-        private val CONTACT_SEARCH_FIELDS = listOf("contact.email", "contact.phone")
-
         private val OBJECT_MATCH = Regex("""match\s+/([A-Za-z_][A-Za-z0-9_]*)/\{""")
         private const val ROOT_MATCH = "databases"
 
@@ -301,13 +308,6 @@ class FirestoreContractGuard {
 
         private val CREATE_RULE = Regex("""allow\s+create\s*:\s*(?:if\s+)?([^;]+);""")
         private val VALIDATION_CALL = Regex("""[A-Za-z_][A-Za-z0-9_]*\s*\(""")
-
-        private val SECRET_PATTERNS =
-            listOf(
-                "private_key",
-                "BEGIN PRIVATE KEY",
-                "service_account",
-            )
 
         private val MAPPER = ObjectMapper()
 

@@ -1,7 +1,7 @@
 package bakery.pos.forms
 
 /**
- * Pure phone-number normalisation shared by every talaria form.
+ * Pure phone-number normalisation shared by every POS form.
  *
  * The `intl-tel-input` dial-code selector (see `phone-input.js`) formats the value
  * it controls using the selected country's grouping — e.g. `06 12 34 56 78`. A raw

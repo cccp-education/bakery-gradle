@@ -1,5 +1,7 @@
 package bakery.pos.deploy
 
+import bakery.pos.PosSpec
+import bakery.pos.loadPosSpec
 import java.io.File
 
 data class ResponsiveViolation(
@@ -48,7 +50,28 @@ data class ResponsiveReport(
  *   - the `.lang-menu` mobile rule must keep its panel on-screen (anchor right,
  *     C-7) — a `left: 0` anchor spilled ~80px past a 320px viewport.
  */
-class ResponsiveGuard {
+class ResponsiveGuard(
+    private val spec: PosSpec = loadPosSpec(File(System.getProperty("site.projectDir", "."))),
+) {
+    private val responsive = spec.design.responsive
+    private val requiredSelectors = responsive.requiredSelectors
+    private val disclosureSelectors = responsive.disclosureSelectors
+    private val breakpointTokens = responsive.breakpointTokens
+    private val allowedBreakpoints = responsive.allowedBreakpoints.toSet()
+    private val gridTrackBudgetPx = responsive.gridTrackBudgetPx
+    private val maxWidthBreakpoint = Regex(responsive.maxWidthBreakpointPattern)
+    private val fixedGridTrack = Regex(responsive.fixedGridTrackPattern)
+    private val orphanStatsCellRule = Regex(responsive.orphanStatsCellPattern)
+    private val contentPanels = responsive.contentPanels
+    private val audiencePillZigzag = Regex(responsive.audiencePillZigzagPattern)
+    private val rowStepRule = Regex(responsive.rowStepPattern)
+    private val bareOneFrStepsRule = Regex(responsive.bareOneFrStepsPattern)
+    private val clippedHeaderRule = Regex(responsive.clippedHeaderPattern)
+    private val langMenuLeftRule = Regex(responsive.langMenuLeftPattern)
+    private val mobileReductions = responsive.mobileReductions.map { it.detail to Regex(it.pattern) }
+    private val requiredHeaderMarkers = responsive.requiredHeaderMarkers
+    private val hiddenMainNav = Regex(responsive.hiddenMainNavPattern)
+
     fun verify(projectDir: File): ResponsiveReport {
         val maquette = projectDir.resolve("maquette")
         if (!maquette.exists() || !maquette.isDirectory) {
@@ -83,17 +106,17 @@ class ResponsiveGuard {
             violations += ResponsiveViolation(HIDDEN_NAV, "maquette/css/style.css → .main-nav { display: none")
         }
 
-        REQUIRED_SELECTORS
+        requiredSelectors
             .filterNot { rules.contains(it) }
             .forEach { selector ->
                 violations +=
                     ResponsiveViolation(
-                        REQUIRED_SELECTOR_KINDS.getValue(selector),
+                        REQUIRED_SELECTOR_KINDS[selector] ?: MISSING_REQUIRED_SELECTOR,
                         "maquette/css/style.css → $selector",
                     )
             }
 
-        BREAKPOINT_TOKENS
+        breakpointTokens
             .filterNot { css.contains(it) }
             .forEach { token ->
                 violations += ResponsiveViolation(MISSING_BREAKPOINT_SCALE, "maquette/css/style.css → $token")
@@ -171,7 +194,7 @@ class ResponsiveGuard {
                 )
         }
 
-        MOBILE_REDUCTIONS
+        mobileReductions
             .filterNot { (_, rule) -> rule.containsMatchIn(rules) }
             .forEach { (detail, _) ->
                 violations +=
@@ -190,29 +213,29 @@ class ResponsiveGuard {
      * four legacy ones were folded onto the three paliers in US-2 (S-051).
      */
     private fun orphanBreakpoints(css: String): List<Int> =
-        MAX_WIDTH_BREAKPOINT
+        maxWidthBreakpoint
             .findAll(css)
             .map { it.groupValues[1].toInt() }
-            .filterNot { it in ALLOWED_BREAKPOINTS }
+            .filterNot { it in allowedBreakpoints }
             .distinct()
             .toList()
 
     /**
-     * C-5: at a 320px viewport the usable container is [GRID_TRACK_BUDGET_PX]px, so
+     * C-5: at a 320px viewport the usable container is [gridTrackBudgetPx]px, so
      * an `auto-fit` track with a larger fixed minimum overflows horizontally. The
      * safe form is `minmax(min(Npx, 100%), 1fr)`, which never matches
-     * [FIXED_GRID_TRACK] because `min(` follows `minmax(`.
+     * [fixedGridTrack] because `min(` follows `minmax(`.
      */
     private fun overflowingGridTracks(css: String): List<String> =
-        FIXED_GRID_TRACK
+        fixedGridTrack
             .findAll(css)
-            .filter { it.groupValues[1].toInt() > GRID_TRACK_BUDGET_PX }
+            .filter { it.groupValues[1].toInt() > gridTrackBudgetPx }
             .map { it.value }
             .distinct()
             .toList()
 
     /** C-5: three stats split across two columns leave an orphan cell — stack them. */
-    private fun hasOrphanStatsCell(css: String): Boolean = ORPHAN_STATS_CELL_RULE.containsMatchIn(css)
+    private fun hasOrphanStatsCell(css: String): Boolean = orphanStatsCellRule.containsMatchIn(css)
 
     /**
      * C-3 (EPIC T-RESPONSIVE, US-3): `.hero-panel` and `.audience-visual` carry
@@ -222,7 +245,7 @@ class ResponsiveGuard {
      * violation; stacking them under the content keeps the information.
      */
     private fun hiddenContentPanels(css: String): List<String> =
-        CONTENT_PANELS.filter { panel ->
+        contentPanels.filter { panel ->
             Regex("""$panel\s*\{[^}]*display\s*:\s*none""").containsMatchIn(css)
         }
 
@@ -232,9 +255,9 @@ class ResponsiveGuard {
      * `.nav-toggle` and the `.main-nav.open` state can bring it back.
      */
     private fun hidesMainNavWithoutDisclosure(css: String): Boolean {
-        val hidesPanel = HIDDEN_MAIN_NAV.containsMatchIn(css)
+        val hidesPanel = hiddenMainNav.containsMatchIn(css)
         if (!hidesPanel) return false
-        val hasAlternative = css.contains(".nav-toggle") && css.contains(".main-nav.open")
+        val hasAlternative = disclosureSelectors.all { css.contains(it) }
         return !hasAlternative
     }
 
@@ -249,7 +272,7 @@ class ResponsiveGuard {
      * the only safe form is a single left edge (the `.audience-pill` base rule
      * already sets `align-self: flex-start`).
      */
-    private fun misalignedAudiencePills(css: String): Boolean = AUDIENCE_PILL_ZIGZAG.containsMatchIn(css)
+    private fun misalignedAudiencePills(css: String): Boolean = audiencePillZigzag.containsMatchIn(css)
 
     /**
      * C-2 (US-2): `.step` contains `icon + h4 + p (+ btn)` as siblings, so a
@@ -257,14 +280,14 @@ class ResponsiveGuard {
      * step lands beside its title with a different left edge per title width.
      * The mobile layout stacks them in a column instead.
      */
-    private fun hasRowStepLayout(css: String): Boolean = ROW_STEP_RULE.containsMatchIn(css)
+    private fun hasRowStepLayout(css: String): Boolean = rowStepRule.containsMatchIn(css)
 
     /**
      * C-3 (US-2): a bare `1fr` track keeps an implicit `min-content` floor, so a
      * long unbreakable content overflows the container at 320px (measured 104px
      * of lateral scroll). `minmax(0, 1fr)` removes that floor.
      */
-    private fun hasOverflowingStepsGrid(css: String): Boolean = BARE_ONE_FR_STEPS_RULE.containsMatchIn(css)
+    private fun hasOverflowingStepsGrid(css: String): Boolean = bareOneFrStepsRule.containsMatchIn(css)
 
     /**
      * C-6 (EPIC T-RESPONSIVE-ALIGN US-4): S-079 brought the header flex row's
@@ -274,7 +297,7 @@ class ResponsiveGuard {
      * `.lang-menu` dropdown** (absolutely positioned below the 58px header,
      * measured y 52→392) down to a 6px sliver. The clip is a false fix.
      */
-    private fun hasClippedHeaderOverflow(css: String): Boolean = CLIPPED_HEADER_RULE.containsMatchIn(css)
+    private fun hasClippedHeaderOverflow(css: String): Boolean = clippedHeaderRule.containsMatchIn(css)
 
     /**
      * C-7 (US-4): the `.lang-menu` panel is anchored to the lang button, which
@@ -285,7 +308,7 @@ class ResponsiveGuard {
      * exempt: `html[dir="rtl"] .lang-menu` legitimately opens from the left.
      */
     private fun misanchoredLangMenus(css: String): List<String> =
-        LANG_MENU_LEFT_RULE
+        langMenuLeftRule
             .findAll(css)
             .mapNotNull { it.groupValues.getOrNull(1) }
             .filterNot { it.contains("rtl") }
@@ -308,12 +331,12 @@ class ResponsiveGuard {
         val source = header.readText()
         val violations = mutableListOf<ResponsiveViolation>()
 
-        REQUIRED_HEADER_MARKERS
+        requiredHeaderMarkers
             .filterNot { source.contains(it) }
             .forEach { marker ->
                 violations +=
                     ResponsiveViolation(
-                        HEADER_KINDS.getValue(marker),
+                        HEADER_KINDS[marker] ?: MISSING_HEADER_MARKER,
                         "maquette/js/header.js → $marker",
                     )
             }
@@ -352,100 +375,19 @@ class ResponsiveGuard {
         const val MISSING_ARIA_EXPANDED = "missing-aria-expanded"
         const val MISSING_ARIA_CONTROLS = "missing-aria-controls"
         const val MISSING_PURE_CONTROLLER = "missing-pure-controller"
+        const val MISSING_REQUIRED_SELECTOR = "missing-required-selector"
+        const val MISSING_HEADER_MARKER = "missing-header-marker"
 
         /**
-         * Selectors the mobile disclosure relies on. The single source of truth
-         * must keep defining them, otherwise the header silently loses either the
-         * hamburger or the ability to reveal the panel.
+         * The contract vocabulary of the required selectors and header markers.
+         * The *selectors/markers* are site data (`pos.design.responsive`); the
+         * violation kinds they map to are the guard's public contract.
          */
-        private val REQUIRED_SELECTORS = listOf(".nav-toggle", ".main-nav.open", ".sr-only")
-
         private val REQUIRED_SELECTOR_KINDS =
             mapOf(
                 ".nav-toggle" to MISSING_NAV_TOGGLE_SELECTOR,
                 ".main-nav.open" to MISSING_OPEN_STATE,
                 ".sr-only" to MISSING_SCREEN_READER_UTILITY,
-            )
-
-        /** The documented 3-step breakpoint scale (EPIC T-RESPONSIVE, S-050). */
-        private val BREAKPOINT_TOKENS = listOf("--bp-sm", "--bp-md", "--bp-lg")
-
-        /** The three paliers of the scale: 600 (`sm`), 760 (`md`), 900 (`lg`). */
-        private val ALLOWED_BREAKPOINTS = setOf(600, 760, 900)
-
-        /**
-         * The usable content width at a 320px viewport (`.container`: 1120px max +
-         * 1.5rem padding each side) — a track minimum above it overflows (C-5).
-         */
-        private const val GRID_TRACK_BUDGET_PX = 272
-
-        /** `@media (max-width: <N>px)` — used to detect orphan breakpoints (C-2). */
-        private val MAX_WIDTH_BREAKPOINT = Regex("""@media\s*\(max-width:\s*(\d+)px""")
-
-        /**
-         * A fixed `minmax(Npx, 1fr)` track — the safe `minmax(min(Npx, 100%), …)`
-         * form does not match because the minimum starts with `min(`, not a digit.
-         */
-        private val FIXED_GRID_TRACK = Regex("""minmax\(\s*(\d+)px\s*,\s*1fr\s*\)""")
-
-        /** C-5: the two-column stats rule that leaves the third stat orphan. */
-        private val ORPHAN_STATS_CELL_RULE =
-            Regex("""\.stats-inner\s*\{[^}]*grid-template-columns\s*:\s*1fr\s+1fr""")
-
-        /** C-3: information panels that must stack on small screens, never hide. */
-        private val CONTENT_PANELS = listOf(".hero-panel", ".audience-visual")
-
-        /**
-         * C-1 (US-1): the desktop zig-zag is forbidden at **every** width (pilot
-         * decision S-069 #1) — the audience pills must share a single left edge.
-         */
-        private val AUDIENCE_PILL_ZIGZAG =
-            Regex("""\.audience-pill:nth-child\(even\)\s*\{[^}]*align-self\s*:\s*flex-end""")
-
-        /** C-2 (US-2): the one-line step layout that misplaces the body text. */
-        private val ROW_STEP_RULE = Regex("""\.step\s*\{[^}]*flex-direction\s*:\s*row""")
-
-        /** C-3 (US-2): the steps grid track without a zero floor. */
-        private val BARE_ONE_FR_STEPS_RULE =
-            Regex("""\.steps\s*\{[^}]*grid-template-columns\s*:\s*1fr(?![^}]*minmax)""")
-
-        /**
-         * C-6 (US-4): the `.header-inner` clip S-079 added as a false fix — it
-         * cuts the absolutely positioned `.lang-menu` dropdown.
-         */
-        private val CLIPPED_HEADER_RULE =
-            Regex("""\.header-inner\s*\{[^}]*overflow\s*:\s*hidden""")
-
-        /**
-         * C-7 (US-4): a `left: 0` anchor on the lang menu panel. The selector is
-         * captured so the legitimate `html[dir="rtl"]` rule can be exempt.
-         */
-        private val LANG_MENU_LEFT_RULE =
-            Regex("""([^{}]*\.lang-menu\s*\{[^}]*left\s*:\s*0[^}]*\})""")
-
-        /**
-         * US-4: the three mobile reductions S-079 introduced to bring the header
-         * flex row's min-content under 320px (measured 413px → 232px). They are
-         * the contract; the removed `overflow: hidden` was not. Each pair is
-         * `detail to rule` — the rule is a regex tolerant of line breaks.
-         */
-        private val MOBILE_REDUCTIONS =
-            listOf(
-                ".brand-text { display: none; }" to Regex("""\.brand-text\s*\{[^}]*display\s*:\s*none"""),
-                ".cart-link span#cart-count { display: none; }" to
-                    Regex("""\.cart-link\s+span#cart-count\s*\{[^}]*display\s*:\s*none"""),
-                ".lang-btn { font-size: 0.75rem; padding: 0.38rem 0.55rem; }" to
-                    Regex("""\.lang-btn\s*\{[^}]*font-size\s*:\s*0\.75rem"""),
-            )
-
-        /** Markers the shared header module must keep (US-1). */
-        private val REQUIRED_HEADER_MARKERS =
-            listOf(
-                "nav-toggle",
-                "aria-expanded",
-                """aria-controls="main-nav"""",
-                "nav.menu",
-                "createNavDisclosure",
             )
 
         private val HEADER_KINDS =
@@ -455,8 +397,5 @@ class ResponsiveGuard {
                 """aria-controls="main-nav"""" to MISSING_ARIA_CONTROLS,
                 "createNavDisclosure" to MISSING_PURE_CONTROLLER,
             )
-
-        /** A `display: none` applied to the non-open `.main-nav` rule. */
-        private val HIDDEN_MAIN_NAV = Regex("""\.main-nav\s*\{[^}]*display\s*:\s*none""")
     }
 }

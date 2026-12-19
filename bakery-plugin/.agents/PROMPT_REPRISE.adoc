@@ -1,161 +1,52 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin
-:session: 345
+:session: 346
 :date: 2026-12-18
-:etat: ✅ S-344 — SS-7-7 (gate/report) + **T-DATA-ONLY talaria** : `bakery.pos.*` (mode POS, 49 prod + 47 tests + 4 features, source set `posTest`, `-PsiteProjectDir`) ; **dataification en cours** (`PosSpec` : commerce, workflows, brand, favicon, content, editorial, design.fixedHeader). `posTest` **527/0**, node **189/0**.
-:epic_actif: `BKY-SITE-STRUCTURES` — SS-7 (cheroliv data-only ✅) / SS-8c (talaria data-only + dataification `pos`).
-:epic_suivant: finir la dataification `pos` (design restant, firebase/firestore/phone/contact, maquette) ; train `0.0.85+` ; maintenance.
+:etat: ✅ S-345 — **dataification `bakery.pos` terminée (vague 5)** : les gardes ne portent plus aucune valeur du site ; tout est `pos.*` dans `site.model.yml` (brand scroll, responsive, design systems jbake/maquette, firebase, firestore, phone, contact, parité maquette). `posTest` **526/0**, ktlint + compiles + validatePlugins VERTS. Source-only, aucun bump ni publication.
+:epic_actif: `BKY-SITE-STRUCTURES` — SS-7 (cheroliv data-only ✅) / SS-8c (talaria data-only ✅)
+:epic_suivant: train `0.0.85+` (Central + Portal) + catalogue MEMPHIS + pin runner ; maintenance.
 
-== Session 345 — Mission (dataification `pos`)
+== Mission S-346
 
-Aucun package au nom d'un site : `bakery.pos` est le **mode POS**, les valeurs du
-site sont dans `site.model.yml` `pos.*` (chargées par `loadPosSpec`).
-
-. `BrandScrollGuard` → `pos.design.brandScroll`.
-. `ResponsiveGuard` → `pos.design.responsive`.
-. `JbakeDesignSystemGuard` / `MaquetteDesignSystemGuard` → `pos.design`.
-. `FirebaseConfigGuard`, `FirestoreContractGuard`, `PhoneInputGuard`,
-  `ContactFormGuard` → `pos.firebase`/`pos.firestore`/`pos.phone`/`pos.contact`.
-. `MaquetteParityGuard` → `pos.maquette`.
-. Hygiène KDoc ; puis **train release** (Central+Portal) + catalogue MEMPHIS +
-  pin runner.
-
-Preuve : `./gradlew posTest -PsiteProjectDir=<site>` (527/0) + node 189/0 ;
-bakery `check` (CI) inchangé (le source set `posTest` est hors `check`, `kover`
-exclut `bakery.pos.*`).
-
-== Session 335 — Hygiène AsciiDoc (2026-12-16)
-* Réparation documentaire : 0 ERROR / 0 WARNING (`INDEX.adoc`).
-* Aucun code/test/build modifié ; étapes 5/6/7 sans objet.
-
-== Session 333 (CLÔTURÉE) — verifyBaked* + release 0.0.83
-
-* Domaine `bakery.verify` (BakedVariantOutput/BakedDiagramOutput/BakedDiagramBaseline)
-  + tâches `verifyBakedVariants`/`verifyBakedDiagrams` (data `-Pverify*`) ; tests +8 ;
-  correctif registrar `findProperty` (NPE ProjectBuilder) → CI verte `49582216079`.
-* DAG `0.0.230` → `0.0.83` Central + Portal, tag `v0.0.83` ; adoption cheroliv différée.
-
-== Session 332 (CLÔTURÉE) — seo (sitemap+robots) + release 0.0.82
-
-* `AppearanceSpec.seo`/`SeoSpec` + 8ᵉ passe `AppearanceApplier.seo`
-  (`HreflangTreeApplier` + `SitemapDocument`/`RobotsTxt`) ; `SeoAppearanceTest` ;
-  CI `Test` verte `49541704152`.
-* DAG MEMPHIS `0.0.228` (bakery `0.0.82`) → Central + Portal, tag `v0.0.82`,
-  propagation 200. Adoption cheroliv S-132 : `seo` = 0 changed/44, 7 passes à 0
-  (couverture d'apparence complète 8 surfaces).
-
-== Session 331 (CLÔTURÉE) — chromeSurfaces + release 0.0.81
-
-* `AppearanceSpec.chromeSurfaces: List<ChromeSurfaceSpec>` (templates + slots TSV +
-  labels TSV, `includeReference`/`skipWhenTemplateMissing`) + 7ᵉ passe
-  `AppearanceApplier.chromeSurfaces` (via `ChromeRewrite`+`ChromeTreeApplier`) ;
-  `ChromeSurfacesAppearanceTest` ; CI `Test` verte `49533751490`.
-* DAG MEMPHIS catalogue/BOM `0.0.227` (bakery `0.0.81`) → Central `4188a345` +
-  Portal, tag `v0.0.81`, propagation 200. Adoption cheroliv S-131 : 8 surfaces,
-  `chromeSurfaces` = 0 changed/264 (parité byte-identique).
+. **Train de release** : figer la surface consommateur (`verifyDeployedSite`,
+   `reportDeployedSite`, `bakery.pos` déjà publiés ? non — source locale `0.0.84`),
+   puis un train unique publie `0.0.85+` (Central + Portal, tag `vX.Y.Z`).
+. **Catalogue MEMPHIS** : déclarer la version bakery publiée + re-pin runner.
+. **Consommateurs data-only** : cheroliv (SS-7-8 : retrait build/src déjà fait,
+   CI `office` bloquée), talaria (`posTest` + node), cccp/magic-stick (SS-8b).
+. **Preuve CI** quand la facturation `office` revient ; sinon preuves locales
+   (`posTest`, `check` cheroliv, bake réel).
 
 == État vérifié (ne pas refaire)
 
-* **Versions publiées** : bakery **`0.0.80`** (tag `v0.0.80`, Central `df442895` +
-  Portal, propagation repo1 200), document **`0.0.46`**, plantuml **`0.0.23`**,
-  conventions `0.0.29`. Catalogue MEMPHIS **`0.0.224`** (bakery 0.0.80, bundle
-  `80d63185`, propagation 200).
-* **SS-7 cheroliv** : SS-7-1 ✅ S-126, SS-7-2 ✅ S-127 (golden 10 208), SS-7-3 ✅
-  S-128 (labels → TSV), **SS-7-4 socle ✅ S-329 + adoption cheroliv ✅ S-330**
-  (5 passes `AppearanceSpec`, `applySiteAppearance` = 0 changed / parité
-  byte-identique, `check` site VERT).
-* **SS-8** : SS-8a ✅ S-318, SS-8b ✅ S-320, SS-8c partiel S-322 (talaria `pos` +
-  verify + bake + deploy ; extraction du build restante).
-
-== Session 330 (CLÔTURÉE) — release 0.0.80 + adoption cheroliv
-
-* DAG N0→N2 : MEMPHIS catalogue/BOM `0.0.224` (bakery `0.0.80`) → Central bundle
-  `80d63185`, propagation repo1 200 ; bakery re-pin `v0.0.224` + toml `0.0.80` →
-  Central `df442895` + Portal, tag `v0.0.80`, propagation 200 (POM + marker).
-* Adoption cheroliv : `site.model.yml` `appearance:` (5 passes, `labelsRoot` =
-  `src/main/resources/i18n`, ordre des langues curaté) ; `applySiteAppearance`
-  (runner N3) ; **0 changed** sur les 5 passes (22+110+66+22+84 fichiers), zéro
-  diff `jbake` ; `check` site VERT 5m10s.
-* Rapport cheroliv `.agents/sessions/129-ss7-4-appearance-pipeline-adoption.adoc`.
-
-== Session 329 (CLÔTURÉE) — SS-7-4 socle
-
-* Domaine `bakery.site.appearance` (`AppearanceSpec`, `AppearanceApplier` 6 passes,
-  `ContactFormLegend`, `LabelCatalogReader` fichier) + `applySiteAppearance` ;
-  6 passes exposées, chrome×6 / seo / baked restants. CI `49512143506`.
-
-== Ordre du jour — prochaine session agentique (S-331)
-
-1. **chrome ×6** : passe `chromeSurfaces` dans `AppearanceSpec` (article, blog,
-   contact, home, footer, interface) réutilisant `ChromeTreeApplier` +
-   `ChromeRewrite` — sans nouvelle mécanique.
-2. **seo** : `sitemap.thyme` + `robots.txt` comme données (host + filtres) pour
-   couvrir le `hreflang` complet et retirer `InjectHreflangMain`.
-3. **retrait** des 5 appliers couverts côté cheroliv une fois le batch opérateur
-   basculé sur `applySiteAppearance`.
-4. SS-7-5→SS-7-8 (baked/serve, `verifyDeployedSite`, tests→fixtures, retrait
-   build) ; SS-8c talaria (extraction du build).
-5. Maintenance : `FixtureAlignmentAuditorTest`, refus restants, PlantUML éval/bake.
+* **Versions publiées** : bakery **`0.0.84`** (tag `v0.0.84`, Central + Portal) ;
+  document `0.0.46`, plantuml `0.0.23`, conventions `0.0.29` ;
+  catalogue MEMPHIS `0.0.250`.
+* **SS-7** : SS-7-1→SS-7-4 ✅ ; SS-7-5 (`verifyBaked*`) ✅ S-333 ;
+  SS-7-6/7 (`verifyDeployedSite`, chrome/SEO/langswitch/blank, arbre/rapports)
+  ✅ S-340→S-344 **source-only** (mavenLocal `0.0.84`).
+* **SS-8** : SS-8a ✅ S-318, SS-8b ✅ S-320, SS-8c ✅ S-322/S-344 (talaria `pos`
+  + dataification S-345).
+* **`bakery.pos`** : `PosSpec` (commerce, workflows, brand, favicon, content,
+  editorial, design.*, firebase, firestore, phone, contact, maquette) ;
+  source set `posTest` (hors `check`, `kover` exclut `bakery.pos.*`) ;
+  `-PsiteProjectDir=<site>`.
 
 == Règles
 
-* **Local = Build, Tests = CI** : preuve = CI du commit poussé. Exception :
-  cheroliv.com (CI `office` bloquée) → tests/check **locaux** permis.
-* Publication canal **dual Central + Portal** (`-Pchannel=central`) ; un
-  tag/commit = une version, jamais republier ; ordre DAG N0→N1→N2.
-* Sessions concurrentes : ne jamais committer un working tree partagé d'un autre
-  agent (ex. `runner-gradle` S-330). Ne lire aucun fichier gitignoré (`site.yml`).
-* English only code/tests/features ; gouvernance en français.
+* **Local = Build, Tests = CI** : preuve = CI du commit poussé. Exceptions :
+  cheroliv.com et talaria POS (CI `office` bloquée) → preuves locales
+  (`check` site, `posTest`, node, bake).
+* **Un train publie**, jamais une session : aucune publication sans surface
+  consommateur modifiée ; un tag = un commit = Central + Portal.
+* **Aucune valeur de site dans le code** : `bakery.pos` = mécanique POS ; le
+  vocabulaire du site (sélecteurs, fichiers, regex, collections) va dans
+  `site.model.yml` `pos.*`.
+* **Zéro package au nom d'un site** ; English only code/tests/features.
+* Sessions concurrentes : ne jamais committer un working tree partagé ;
+  ne lire aucun fichier gitignoré (`site.yml`).
 
-== Alignement Kotlin 2.5.0 (cross-borough)
+== Références
 
-* Toml + conventions `2.5.0` / `0.0.28→0.0.29` ; compiles + CI du push.
-
-== Historique détaillé
-
-* Sessions 300→330 : `.agents/INDEX.adoc`, `.agents/SESSIONS_HISTORY.adoc`,
-  `.agents/archives/COMPLETED_TASKS_ARCHIVE_2026-12.adoc`.
-
-== Cloture session — catalogue 0.0.249 (2026-12-18)
-* Re-pin catalogue/BOM `0.0.248 -> 0.0.249` (commit `1412ec85`), CI verte. Surface consommateur modifiee ? oui (build pin).
-* Prochaine session : vague de release des plugins stdlib (codex/document/plantuml/hyperframes/youtube-auth/container-provision/bakery).
-
-== Clôture S-339 — Release 0.0.84 (train 0.0.250)
-
-Correctif issue #5 publié Central + Portal (bundle cd48c53d), tag v0.0.84 ; CI 50277490094 verte.
-Rapport : `.agents/sessions/339-release-0.0.84-train-0.0.250.adoc`.
-
-== Clôture S-340 — verifyDeployedSite (source-only)
-
-`SiteStructureModel.deployment` + `DeployedSiteAudit` + `verifyDeployedSite` (4 tests) ; consommé en local (mavenLocal 0.0.84), **aucun bump ni Central**. Preuve cheroliv : 0 finding, 492 défauts, 0 non documenté. Rapport `.agents/sessions/340-verify-deployed-site-source.adoc`.
-
-== Clôture S-341 — chrome-surface audit (source-only)
-
-`ChromeSurfaceAudit` (read-only) intégré à `DeployedSiteAudit`/`verifyDeployedSite` ; 2 tests ; cheroliv 0/492/0/0 chrome. Rapport `.agents/sessions/341-chrome-surface-audit.adoc`.
-
-== Clôture S-342 — SEO head + langswitch audits (source-only)
-
-`SeoHeadLocaleAudit` + `LangSwitchReachabilityAudit` intégrés à `verifyDeployedSite` ; 7 tests ; cheroliv 0/492/0/0/0/0. Rapport `.agents/sessions/342-seo-head-langswitch-audits.adoc`.
-
-== Clôture S-343 — blank-diagram audit (source-only)
-
-`DiagramIntegrity` + `DiagramIntegrityAudit` intégrés à `verifyDeployedSite` ; 7 tests ; cheroliv 0 blank diagram. Rapport `.agents/sessions/343-blank-diagram-audit.adoc`.
-
-== Clôture S-344 — SS-7-7 : gardes data-only + arbre/rapports (source-only)
-
-`LanguageCoverageBaseline` + `DeployedSiteAudit` étendu (coverage/draft/reference) +
-`TranslationTree*` + `ArtifactIntegrityReport` + `DiagramTranslationAudit` +
-`reportDeployedSite` ; `SiteViolation`/`DeployedSiteGate` ; 30 tests ciblés ;
-ktlint vert ; consommateur cheroliv (runner `0.0.84` mavenLocal) : gate
-**0/492/0 + 0 surfaces + 0 gap/draft/ref**, arbre 4 nœuds, apparence 8×0 changed,
-bake 10 208 pages. **Aucun bump ni publication** — source locale `0.0.84` ; la
-prochaine release (train) publiera `0.0.85+` quand la surface consommateur sera
-figée. Rapport `.agents/sessions/344-ss7-7-gate-mechanics.adoc`.
-
-== Clôture S-344 (suite) — T-DATA-ONLY talaria : migration totale
-
-Tout le Kotlin talaria (49 prod + 47 tests + 4 features) est dans
-`bakery.pos.*` (source set `posTest`, hors `check`,
-`-PsiteProjectDir=<site>`). `posTest` **527/0**, node **189/0**.
-`kover` exclut `bakery.pos`. Le site est data-only (build/src/wrapper
-supprimés) ; `validate-talaria.yml` lance `posTest` + node.
-Rapport `.agents/sessions/344-ss7-7-gate-mechanics.adoc`.
+* `.agents/CADRAGE_EPIC_BKY_SITE_STRUCTURES.adoc` ; `.agents/INDEX.adoc`.
+* Rapports : S-344 `344-ss7-7-gate-mechanics.adoc`, S-345
+  `345-pos-dataification-wave.adoc`.

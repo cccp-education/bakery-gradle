@@ -1,5 +1,7 @@
 package bakery.pos.deploy
 
+import bakery.pos.PosSpec
+import bakery.pos.loadPosSpec
 import java.io.File
 
 data class MissingPhoneInputAsset(
@@ -13,10 +15,10 @@ data class PhoneInputReport(
 }
 
 /**
- * Guards the international dial-code selector on the talaria phone field.
+ * Guards the international dial-code selector on the site phone field.
  *
- * `cheroliv.com` gives its phone input a country flag + dial-code dropdown through
- * the `intl-tel-input` library. talaria must mirror that plumbing: the stylesheet in
+ * The reference site gives its phone input a country flag + dial-code dropdown
+ * through the `intl-tel-input` library. This site must mirror that plumbing: the stylesheet in
  * `header.thyme`, the library and the wiring module in `footer.thyme`, and the
  * `intlTelInput(...)` initialisation in `phone-input.js`. A silent drift (dropped
  * asset, stale version, removed init) degrades the field back to a bare input — this
@@ -28,8 +30,13 @@ data class PhoneInputReport(
  * contract: without it the form silently rejects every dial-code-formatted number.
  */
 class PhoneInputGuard(
-    private val version: String = CONVENTION_VERSION,
+    private val spec: PosSpec = loadPosSpec(File(System.getProperty("site.projectDir", "."))),
 ) {
+    private val phone = spec.phone
+    private val version = phone.version
+    private val headerStylesheet = phone.headerStylesheet.replace(VERSION_TOKEN, version)
+    private val footerLibrary = phone.footerLibrary.replace(VERSION_TOKEN, version)
+
     fun expectedVersion(): String = version
 
     fun verify(jbakeDir: File): PhoneInputReport {
@@ -44,22 +51,22 @@ class PhoneInputGuard(
 
         val missing =
             buildList {
-                if (!header.contains("intl-tel-input@$version/build/css/intlTelInput.css")) {
+                if (!header.contains(headerStylesheet)) {
                     add(MissingPhoneInputAsset(HEADER_STYLESHEET))
                 }
-                if (!footer.contains("intl-tel-input@$version/build/js/intlTelInput.min.js")) {
+                if (!footer.contains(footerLibrary)) {
                     add(MissingPhoneInputAsset(FOOTER_LIBRARY))
                 }
-                if (!footer.contains("phone-input.js")) {
+                if (!footer.contains(phone.footerModule)) {
                     add(MissingPhoneInputAsset(FOOTER_MODULE))
                 }
-                if (!footer.contains("phone-format.js")) {
+                if (!footer.contains(phone.footerFormatModule)) {
                     add(MissingPhoneInputAsset(FOOTER_FORMAT_MODULE))
                 }
-                if (!module.contains("initialCountry")) {
+                if (!module.contains(phone.moduleInit)) {
                     add(MissingPhoneInputAsset(MODULE_INIT))
                 }
-                if (!format.contains("E164")) {
+                if (!format.contains(phone.formatMarker)) {
                     add(MissingPhoneInputAsset(FORMAT_MODULE))
                 }
             }
@@ -69,6 +76,7 @@ class PhoneInputGuard(
     private fun File.contains(fragment: String): Boolean = exists() && isFile && readText().contains(fragment)
 
     companion object {
+        const val VERSION_TOKEN = "{version}"
         const val CONVENTION_VERSION = "25.10.1"
         const val HEADER_STYLESHEET = "templates/header.thyme → intlTelInput.css"
         const val FOOTER_LIBRARY = "templates/footer.thyme → intlTelInput.min.js"

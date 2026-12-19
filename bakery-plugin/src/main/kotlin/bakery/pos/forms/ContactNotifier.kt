@@ -41,7 +41,7 @@ data class ContactNotification(
  *
  * Reuses the reference pattern of `cheroliv.com/functions/index.js`
  * (`onContactMessage` → SMTP Gmail), but **parameterised** by the site name and
- * mailbox: the talaria deployment must never send a mail labelled or addressed
+ * mailbox: a site deployment must never send a mail labelled or addressed
  * as another site. The function only decides the message; it never sends.
  */
 object ContactNotifier {

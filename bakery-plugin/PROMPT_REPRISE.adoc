@@ -1,32 +1,16 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin (résumé)
-:session: 343
+:session: 346
 :date: 2026-12-18
-:etat: ✅ S-340→S-343 — `verifyDeployedSite` (source-only) : politique de déploiement + artefact + chrome + SEO head + langswitch + diagramme blanc ; consommé **localement** (mavenLocal `0.0.84`), **aucun bump ni Central**.
+:etat: ✅ S-345 — dataification `bakery.pos` terminée : gardes sans valeur de site, tout en `site.model.yml` (`pos.*`). `posTest` 526/0, compiles/ktlint/validatePlugins VERTS. Source-only, aucun bump.
 
-La source canonique est **`.agents/PROMPT_REPRISE.adoc`** (session 343).
+La source canonique est **`.agents/PROMPT_REPRISE.adoc`** (session 346).
 
-Résumé : bakery fournit désormais le **gate de déploiement data-driven** que
-cheroliv consomme via le runner (`verifyDeployedSite`) :
-`SiteStructureModel.deployment` + `DeployedSiteAudit` (`VariantDeploymentAudit`,
-`ArtifactIntegrityScanner`, `ChromeSurfaceAudit`, `SeoHeadLocaleAudit`,
-`LangSwitchReachabilityAudit`, `DiagramIntegrityAudit`).
+Résumé : bakery fournit le gate de déploiement data-driven (`verifyDeployedSite`,
+`reportDeployedSite`) et les gardes POS (`bakery.pos.*`) entièrement pilotées par
+`site.model.yml`. Prochaine étape : train de release `0.0.85+` (Central + Portal)
++ catalogue MEMPHIS + pin runner, puis preuves CI quand `office` est débloqué.
 
-Preuve cheroliv : **0 finding / 492 défauts / 0 non documenté / 0 chrome /
-0 SEO-head / 0 langswitch / 0 blank diagram** ; `check` LOCAL VERT 2m36s
-(154/0 + 22/0) ; site 32 fichiers / 1 732 l.
+== Clôtures récentes
 
-== Clôtures S-340→S-343 (source-only)
-
-* S-340 `verifyDeployedSite` (politique + artefact) — `.agents/sessions/340-…`
-* S-341 `ChromeSurfaceAudit` (8 surfaces) — `.agents/sessions/341-…`
-* S-342 `SeoHeadLocaleAudit` + `LangSwitchReachabilityAudit` — `.agents/sessions/342-…`
-* S-343 `DiagramIntegrityAudit` (SVG blanc) — `.agents/sessions/343-…`
-
-== Suite
-
-SS-7-7 : artifact contract/report, `TranslationTreeAudit/Report`,
-`LanguageCoverage*`, catalogues de labels → data TSV ; tests → fixtures
-**anonymisées**. Puis SS-7-8 : retrait `build.gradle.kts` + `src/` + wrapper,
-deploy cheroliv sur runner (`cccp.education`). Le code source bakery est **en
-avance** sur le Central `0.0.84` : la release partira avec un train motivé, pas
-dans la boucle de dev.
+* S-340→S-344 `verifyDeployedSite` + arbre/rapports (source-only)
+* S-345 dataification `bakery.pos` (wave 5) — `.agents/sessions/345-pos-dataification-wave.adoc`

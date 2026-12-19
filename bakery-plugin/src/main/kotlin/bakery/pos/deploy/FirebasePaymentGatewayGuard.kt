@@ -13,7 +13,7 @@ data class FirebasePaymentGatewayReport(
  *
  * `firebase-payment-gateway.js` is the client adapter that turns the checkout
  * page's local order into the Firebase **callable** `checkout` request. The
- * Kotlin `talaria.orders.PaymentGateway` port is the mock-side contract; on the
+ * Kotlin `bakery.pos.orders.PaymentGateway` port is the mock-side contract; on the
  * web, decision D6 makes the server the price authority, so the adapter sends
  * only *what* is bought (`items`) and *who* buys it (`contact`).
  *

@@ -1,6 +1,8 @@
 = TODO — Bakery Plugin
 :description: Pense-bête informel — idées, pas un plan. Voir BACKLOG.adoc pour les priorités.
 
+_Dernière mise à jour : 2026-12-18 — Session 345 (dataification `bakery.pos` terminée ; reste train `0.0.85+`)._
+
 _Dernière mise à jour : 2026-12-14 — Session 324 (US-9g partie 2 : reopen tasks, release `0.0.74`, READMEs) ; restent adoption cheroliv `0.0.74`, reopen/chrome/audits + `DeploymentContract`, SS-7, extraction build talaria.
 
 _Dernière mise à jour : 2026-12-13 — Session 309 (US-9d-2 audits bakés + US-9e client i18n ; releases `0.0.67`/`0.0.68` ; reste US-9f/9g)._
@@ -324,3 +326,12 @@ Tous les tests (68 UT + 10 Cucumber) utilisent des templates synthétiques dans 
 * [x] **NETLIFY-6** : BDD `@netlify` + runner + FT TestKit + câblage CI sans jeton ✅ S-282
 * [x] **NETLIFY-7** : `netlify.toml`/`_headers`/`_redirects` + docs ✅ S-282
 * [ ] **NETLIFY-8** : dogfooding réel (accord pilote) + smoke 200 + release `-Pchannel` — **BLOQUÉ** (jeton + site réel)
+
+== EPIC BKY-SITE-STRUCTURES — dataification POS (S-345)
+
+* [x] **POS-DATA-1** : `BrandScrollGuard` → `pos.design.brandScroll`.
+* [x] **POS-DATA-2** : `ResponsiveGuard` → `pos.design.responsive`.
+* [x] **POS-DATA-3** : design systems jbake/maquette → `pos.design.{jbake,maquette}`.
+* [x] **POS-DATA-4** : Firebase/Firestore/Phone/Contact → `pos.{firebase,firestore,phone,contact}`.
+* [x] **POS-DATA-5** : `MaquetteParityGuard` → `pos.maquette`.
+* [ ] **POS-RELEASE** : train `0.0.85+` (Central + Portal) + catalogue MEMPHIS + pin runner.

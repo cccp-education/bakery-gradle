@@ -1,5 +1,19 @@
 = Archive des tâches complétées — Décembre 2026
 
+== Session 345 — 2026-12-18 — Dataification `bakery.pos` (wave 5)
+
+=== Fait
+* `PosSpec` étendu : `design.{brandScroll,responsive,jbake,maquette}`,
+  `firebase`, `firestore`, `phone`, `contact`, `maquette`.
+* 9 gardes migrées : plus aucune valeur de site en code ; `site.model.yml`
+  (`pos.*`) porte sélecteurs, regex, fichiers, tokens, collections, inventaires.
+* Hygiène KDoc (`talaria`/`FPA` neutralisés).
+* Preuves : compiles 3 source sets + ktlint + validatePlugins VERTS ;
+  `posTest` 526/0. Source-only, zéro bump/publication.
+
+=== Prochaine session
+* Train `0.0.85+` + catalogue MEMPHIS + pin runner.
+
 == Session 308 — 2026-12-13 — `ChromeTreeApplier` (CHE-SITE-MODELS US-9d)
 
 === Fait

@@ -18,6 +18,90 @@ data class PosSpec(
     val content: ContentSpec = ContentSpec(),
     val editorial: EditorialSpec = EditorialSpec(),
     val design: DesignSpec = DesignSpec(),
+    val firebase: FirebaseSpec = FirebaseSpec(),
+    val firestore: FirestoreSpec = FirestoreSpec(),
+    val phone: PhoneSpec = PhoneSpec(),
+    val contact: ContactSpec = ContactSpec(),
+    val maquette: MaquetteParitySpec = MaquetteParitySpec(),
+)
+
+/** The Firebase bootstrap contract (footer wiring, placeholder, anti-secret). */
+data class FirebaseSpec(
+    val localConfigFile: String = "",
+    val configModule: String = "",
+    val bootstrapModule: String = "",
+    val footerTemplate: String = "",
+    val footerLocalFragment: String = "",
+    val footerConfigFragment: String = "",
+    val footerBootstrapFragment: String = "",
+    val exampleFile: String = "",
+    val exampleSurface: String = "",
+    val secretPatterns: List<String> = emptyList(),
+)
+
+/** The Firestore backend contract (collections, rules, indexes, anti-secret). */
+data class FirestoreSpec(
+    val firebaseJson: String = "",
+    val rulesFile: String = "",
+    val indexesFile: String = "",
+    val orders: String = "",
+    val contactMessages: String = "",
+    val knownCollections: List<String> = emptyList(),
+    val clientModules: List<String> = emptyList(),
+    val compositeFields: List<String> = emptyList(),
+    val contactSearchFields: List<String> = emptyList(),
+    val secretPatterns: List<String> = emptyList(),
+    val rootMatch: String = "",
+)
+
+/** The international phone input contract (library version + wiring). */
+data class PhoneSpec(
+    val version: String = "",
+    val headerStylesheet: String = "",
+    val footerLibrary: String = "",
+    val footerModule: String = "",
+    val footerFormatModule: String = "",
+    val moduleInit: String = "",
+    val formatMarker: String = "",
+)
+
+/** The shared contact-form contract (pages, Turnstile wiring, anti-secret). */
+data class ContactSpec(
+    val pages: List<String> = emptyList(),
+    val contactFormId: String = "",
+    val turnstileMount: String = "",
+    val tokenField: String = "",
+    val footerTemplate: String = "",
+    val turnstileWiring: List<String> = emptyList(),
+    val turnstileModules: List<String> = emptyList(),
+    val leakGuardedFiles: List<String> = emptyList(),
+    val successMessageId: String = "",
+    val successMessageName: String = "",
+    val turnstileMountName: String = "",
+    val tokenFieldName: String = "",
+    val toastShowPattern: String = "",
+    val siteKeyPattern: String = "",
+)
+
+/** The prototype/site parity inventory (modules, images, pages, plumbing). */
+data class MaquetteParitySpec(
+    val mainContent: String = "",
+    val skipLink: String = "",
+    val contactForm: String = "",
+    val phoneField: String = "",
+    val skipLinkSelector: String = "",
+    val firebaseWiring: List<String> = emptyList(),
+    val turnstileWiring: List<String> = emptyList(),
+    val secretPatterns: List<String> = emptyList(),
+    val i18nAttributePattern: String = "",
+    val pageLinkPattern: String = "",
+    val navigationModules: List<String> = emptyList(),
+    val sharedModules: List<String> = emptyList(),
+    val requiredModules: List<String> = emptyList(),
+    val imageExtensions: List<String> = emptyList(),
+    val rawImageSources: List<String> = emptyList(),
+    val rawSourceDir: String = "",
+    val mirroredPages: Map<String, String> = emptyMap(),
 )
 
 /** Words a POS site must never claim (legal positioning). */
@@ -97,6 +181,36 @@ data class FaviconSpec(
 /** The design-system contracts of the POS storefront. */
 data class DesignSpec(
     val fixedHeader: FixedHeaderSpec = FixedHeaderSpec(),
+    val brandScroll: BrandScrollSpec = BrandScrollSpec(),
+    val responsive: ResponsiveSpec = ResponsiveSpec(),
+    val jbake: JbakeDesignSystemSpec = JbakeDesignSystemSpec(),
+    val maquette: MaquetteDesignSystemSpec = MaquetteDesignSystemSpec(),
+)
+
+/** The design system the baked JBake templates and stylesheet must carry. */
+data class JbakeDesignSystemSpec(
+    val designTokens: List<String> = emptyList(),
+    val compatSelectors: List<String> = emptyList(),
+    val pageSelectors: Map<String, List<String>> = emptyMap(),
+    val pageMarkers: Map<String, List<String>> = emptyMap(),
+    val orphanBootstrapClasses: List<String> = emptyList(),
+    val viewportMeta: String = "",
+    val disclosureMounts: List<String> = emptyList(),
+    val allowedBreakpoints: List<Int> = emptyList(),
+    val sharedFragments: List<String> = emptyList(),
+    val nonHtmlTemplates: List<String> = emptyList(),
+)
+
+/** The design system the prototype (`maquette/`) must carry. */
+data class MaquetteDesignSystemSpec(
+    val designTokens: List<String> = emptyList(),
+    val pageSelectors: Map<String, List<String>> = emptyMap(),
+    val pageMarkers: Map<String, List<String>> = emptyMap(),
+    val viewportMeta: String = "",
+    val headerModule: String = "",
+    val iconButtonSelector: String = "",
+    val iconButtonResetToken: String = "",
+    val iconButtonIconSelector: String = "",
 )
 
 /** The fixed-header selectors the stylesheet and the baked DOM must satisfy. */
@@ -105,4 +219,50 @@ data class FixedHeaderSpec(
     val fixedPattern: String = "",
     val bodyOffsetPattern: String = "",
     val headerMount: String = "",
+)
+
+/** The brand-on-scroll contract (nav module, brand image, hero, hide rules). */
+data class BrandScrollSpec(
+    val navTitleSwapper: String = "",
+    val brandVisibilityManager: String = "",
+    val brandTextSelector: String = "",
+    val brandMarkImage: String = "",
+    val brandTextPastillePattern: String = "",
+    val brandMarkStyleToken: String = "",
+    val brandLogoFile: String = "",
+    val appleTouchLink: String = "",
+    val ogImageMeta: String = "",
+    val brandHeroMarker: String = "",
+    val rtlBrandRule: String = "",
+    val heroHomeFiles: List<String> = emptyList(),
+    val hideScope: String = "",
+    val scopedHiddenPattern: String = "",
+    val globalHiddenPattern: String = "",
+)
+
+/** The responsive navigation contract (selectors, scale, budgets, reductions). */
+data class ResponsiveSpec(
+    val requiredSelectors: List<String> = emptyList(),
+    val disclosureSelectors: List<String> = emptyList(),
+    val breakpointTokens: List<String> = emptyList(),
+    val allowedBreakpoints: List<Int> = emptyList(),
+    val gridTrackBudgetPx: Int = 0,
+    val maxWidthBreakpointPattern: String = "",
+    val fixedGridTrackPattern: String = "",
+    val orphanStatsCellPattern: String = "",
+    val contentPanels: List<String> = emptyList(),
+    val audiencePillZigzagPattern: String = "",
+    val rowStepPattern: String = "",
+    val bareOneFrStepsPattern: String = "",
+    val clippedHeaderPattern: String = "",
+    val langMenuLeftPattern: String = "",
+    val mobileReductions: List<PatternSpec> = emptyList(),
+    val requiredHeaderMarkers: List<String> = emptyList(),
+    val hiddenMainNavPattern: String = "",
+)
+
+/** A documented rule: the human detail shown on violation plus its regex. */
+data class PatternSpec(
+    val detail: String = "",
+    val pattern: String = "",
 )

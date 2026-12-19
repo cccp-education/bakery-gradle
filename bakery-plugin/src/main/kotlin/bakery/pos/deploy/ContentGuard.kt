@@ -15,10 +15,10 @@ data class ContentReport(
 }
 
 /**
- * Guards the editorial positioning of the talaria source.
+ * Guards the editorial positioning of the site source.
  *
- * talaria.school sells ready-made training modules (FPA/CDA) — it is a *training
- * seller*, not a `Qualiopi` certified training organism (OF). Any leftover claim
+ * The storefront sells ready-made training modules — it is a *training seller*,
+ * not a `Qualiopi` certified training organism (OF). Any leftover claim
  * pretending otherwise (regulatory wording copied from the sibling institutional
  * sites) is misleading and must fail the build.
  *

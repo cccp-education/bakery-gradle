@@ -18,7 +18,7 @@ data class FixedHeaderReport(
 /**
  * Guards the sticky-navigation contract of the site (EPIC T-NAV-POLISH US-2).
  *
- * Constat C-2 (S-069): on `talaria.school` the `.site-header` was declared
+ * Constat C-2 (S-069): on the site the `.site-header` was declared
  * `position: sticky`, but the baked DOM is `BODY > div > header` — the fragment
  * `menu.thyme` wraps the mount point in a `<div>`, so `sticky` is **confined** to
  * that 58px parent and the header scrolls out of view (`headerTop = -600` after a

@@ -4,8 +4,8 @@ package bakery.pos.orders
  * Represents an item in an order: a training module or the complete bloc.
  */
 data class OrderItem(
-    val trainingId: String, // "fpa" or "cda"
-    val trainingName: String, // "Formateur Professionnel d'Adultes" or "Concepteur Développeur d'Applications"
+    val trainingId: String, // the sellable training id (site data)
+    val trainingName: String, // the training display name (site data)
     val type: String, // "module" or "bloc"
     val moduleIds: List<String>, // module IDs for type="module"; empty for "bloc"
     val moduleLabel: String, // label of the module or bloc
@@ -20,7 +20,7 @@ data class OrderItem(
             require(moduleIds.isNotEmpty()) { "moduleIds must not be empty for module type" }
             require(moduleLabel.isNotBlank()) { "moduleLabel must not be blank for module type" }
         } else {
-            // For bloc, moduleIds should be empty and moduleLabel is the label of the bloc (e.g., "Bloc complet FPA")
+            // For bloc, moduleIds should be empty and moduleLabel is the bloc label (site data)
             require(moduleIds.isEmpty()) { "moduleIds must be empty for bloc type" }
             require(moduleLabel.isNotBlank()) { "moduleLabel must not be blank for bloc type" }
         }
