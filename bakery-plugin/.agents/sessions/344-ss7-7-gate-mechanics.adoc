@@ -96,3 +96,9 @@ donc publiable Apache 2.0. Tout le Kotlin du site est déplacé dans bakery :
 `SiteStructureModel.pos` ; `PriceCatalog` (instance) et `CheckoutService` lisent
 la donnée du site (`site.model.yml` `pos.commerce`). `posTest` **527/0**.
 Le catalogue de prix n'est plus une constante bakery.
+
+== Addendum — dataification workflows (pos)
+
+`PosSpec.WorkflowSpec` + `site.model.yml` `pos.workflows` ;
+`CiContractGuard`/`PostDeploySmokeGuard` lisent `spec.workflows` (plus de chemin
+en dur). `PublicationTargetGuard` déjà générique. `posTest` **527/0**.

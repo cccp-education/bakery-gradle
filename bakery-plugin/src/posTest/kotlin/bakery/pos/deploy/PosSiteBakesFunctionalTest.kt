@@ -1059,7 +1059,7 @@ class PosSiteBakesFunctionalTest {
         // content, and fail the run — the exact three conditions the guard locks.
         val workflow =
             projectDir.parentFile.parentFile
-                .resolve(PostDeploySmokeGuard.WORKFLOW_RELATIVE)
+                .resolve(PosSiteData.posSpec().workflows.deploy)
                 .readText()
         val canonicalHost =
             PostDeploySmokeGuard.cnameOf(

@@ -129,7 +129,7 @@ class PostDeploySmokeGuardTest {
             """.trimIndent(),
         )
         if (workflow != null) {
-            val file = File(root, PostDeploySmokeGuard.WORKFLOW_RELATIVE)
+            val file = File(root, PosSiteData.posSpec().workflows.deploy)
             file.parentFile.mkdirs()
             file.writeText(workflow)
         }

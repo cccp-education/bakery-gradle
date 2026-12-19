@@ -108,7 +108,7 @@ class CiContractGuardTest {
         val project = File(root, "sites/talaria.school")
         project.mkdirs()
         if (workflow != null) {
-            val file = File(root, CiContractGuard.WORKFLOW_RELATIVE)
+            val file = File(root, PosSiteData.posSpec().workflows.validate)
             file.parentFile.mkdirs()
             file.writeText(workflow)
         }

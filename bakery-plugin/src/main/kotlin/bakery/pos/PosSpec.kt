@@ -12,6 +12,13 @@ import java.io.File
  */
 data class PosSpec(
     val commerce: CommerceSpec = CommerceSpec(),
+    val workflows: WorkflowSpec = WorkflowSpec(),
+)
+
+/** The CI workflows that gate a POS site (site data, never bakery code). */
+data class WorkflowSpec(
+    val validate: String = "",
+    val deploy: String = "",
 )
 
 /** The server-side shop catalogue data (the JS runtime mirrors the same values). */

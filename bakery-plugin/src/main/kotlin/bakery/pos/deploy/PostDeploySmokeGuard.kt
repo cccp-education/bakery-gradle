@@ -1,5 +1,7 @@
 package bakery.pos.deploy
 
+import bakery.pos.PosSpec
+import bakery.pos.loadPosSpec
 import java.io.File
 
 data class SmokeViolation(
@@ -42,7 +44,9 @@ data class PostDeploySmokeReport(
  *     foreign bake served at the domain fails the run;
  *   - a mismatch **fails the workflow** (`exit 1`), never warns silently.
  */
-class PostDeploySmokeGuard {
+class PostDeploySmokeGuard(
+    private val spec: PosSpec = loadPosSpec(File(System.getProperty("site.projectDir", "."))),
+) {
     fun verify(projectDir: File): PostDeploySmokeReport {
         if (!projectDir.exists() || !projectDir.isDirectory) {
             return PostDeploySmokeReport(
@@ -52,7 +56,7 @@ class PostDeploySmokeGuard {
 
         val workflow = workflowFileOf(projectDir)
         if (!workflow.exists() || !workflow.isFile) {
-            return PostDeploySmokeReport(listOf(SmokeViolation(MISSING_WORKFLOW, WORKFLOW_RELATIVE)))
+            return PostDeploySmokeReport(listOf(SmokeViolation(MISSING_WORKFLOW, spec.workflows.deploy)))
         }
 
         val example = projectDir.resolve(EXAMPLE_FILE)
@@ -73,20 +77,20 @@ class PostDeploySmokeGuard {
                 }
                 when {
                     curlSteps.isEmpty() ->
-                        add(SmokeViolation(MISSING_SMOKE_STEP, "$WORKFLOW_RELATIVE → a post-deploy `curl` smoke step"))
+                        add(SmokeViolation(MISSING_SMOKE_STEP, "$spec.workflows.deploy → a post-deploy `curl` smoke step"))
                     canonicalHost.isNotBlank() -> {
                         // The *curl invocation* must reach the canonical host — not the
                         // step's error-message text (which legitimately names the site).
                         val smoke = curlSteps.filter { step -> step.lines().any { CURL_LINE.containsMatchIn(it) && it.contains(canonicalHost) } }
                         if (smoke.isEmpty()) {
-                            add(SmokeViolation(WRONG_SMOKE_HOST, "$WORKFLOW_RELATIVE → smoke must reach $canonicalHost"))
+                            add(SmokeViolation(WRONG_SMOKE_HOST, "$spec.workflows.deploy → smoke must reach $canonicalHost"))
                         } else {
                             val step = smoke.first()
                             if (!MARKER_ASSERTION.containsMatchIn(step)) {
-                                add(SmokeViolation(MISSING_SMOKE_MARKER, "$WORKFLOW_RELATIVE → smoke asserts the served content"))
+                                add(SmokeViolation(MISSING_SMOKE_MARKER, "$spec.workflows.deploy → smoke asserts the served content"))
                             }
                             if (!FAILURE_ASSERTION.containsMatchIn(step)) {
-                                add(SmokeViolation(MISSING_SMOKE_FAILURE, "$WORKFLOW_RELATIVE → smoke fails the run on mismatch"))
+                                add(SmokeViolation(MISSING_SMOKE_FAILURE, "$spec.workflows.deploy → smoke fails the run on mismatch"))
                             }
                         }
                     }
@@ -104,9 +108,9 @@ class PostDeploySmokeGuard {
      */
     private fun workflowFileOf(projectDir: File): File =
         generateSequence(projectDir.absoluteFile) { it.parentFile }
-            .map { it.resolve(WORKFLOW_RELATIVE) }
+            .map { it.resolve(spec.workflows.deploy) }
             .firstOrNull { it.isFile }
-            ?: projectDir.absoluteFile.resolve(WORKFLOW_RELATIVE)
+            ?: projectDir.absoluteFile.resolve(spec.workflows.deploy)
 
     /**
      * Strip YAML comments (a `#` opening a line or preceded by whitespace). A rule
@@ -138,7 +142,6 @@ class PostDeploySmokeGuard {
     }
 
     companion object {
-        const val WORKFLOW_RELATIVE = ".github/workflows/deploy-talaria.yml"
         const val EXAMPLE_FILE = "site.yml.example"
 
         const val MISSING_PROJECT_DIRECTORY = "<project-directory-missing>"

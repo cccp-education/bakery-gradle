@@ -16,7 +16,9 @@ object PosSiteData {
     fun siteDir(): File = File(System.getProperty("site.projectDir", ".")).absoluteFile
 
     /** The shop catalogue of the real site data (`site.model.yml` `pos.commerce`). */
-    fun catalog(): PriceCatalog = PriceCatalog(loadPosSpec(siteDir()).commerce)
+    fun posSpec(): bakery.pos.PosSpec = loadPosSpec(siteDir())
+
+    fun catalog(): PriceCatalog = PriceCatalog(posSpec().commerce)
 
     val PAGES =
         listOf(
