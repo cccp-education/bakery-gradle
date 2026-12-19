@@ -11,6 +11,7 @@ import java.io.File
  * brand book, workflows) are the site's data, never bakery code.
  */
 data class PosSpec(
+    val schemaVersion: Int = SCHEMA_VERSION,
     val commerce: CommerceSpec = CommerceSpec(),
     val workflows: WorkflowSpec = WorkflowSpec(),
     val brand: BrandSpec = BrandSpec(),
@@ -23,7 +24,11 @@ data class PosSpec(
     val phone: PhoneSpec = PhoneSpec(),
     val contact: ContactSpec = ContactSpec(),
     val maquette: MaquetteParitySpec = MaquetteParitySpec(),
-)
+) {
+    companion object {
+        const val SCHEMA_VERSION: Int = 1
+    }
+}
 
 /** The Firebase bootstrap contract (footer wiring, placeholder, anti-secret). */
 data class FirebaseSpec(
@@ -154,12 +159,24 @@ data class TrainingSpec(
     fun modules(modulesPerFormation: Int): List<String> = (1..modulesPerFormation).map { "$modulePrefix-m$it" }
 }
 
-/** Loads the POS data from the site model; a missing section fails fast. */
+/**
+ * Loads the POS data from the site model; a missing or incomplete section fails
+ * fast (GBL-024). The guards must never run on a vacuous model: an omitted
+ * section would silently disable the check that consumes it.
+ */
 fun loadPosSpec(siteRoot: File): PosSpec {
     val modelFile = siteRoot.resolve("site.model.yml")
     require(modelFile.isFile) { "Missing site model: ${modelFile.path}" }
     val model = SiteStructureYaml.parse(modelFile.readText())
-    return model.pos ?: error("site.model.yml at ${modelFile.path} has no 'pos:' section")
+    val spec = model.pos ?: error("site.model.yml at ${modelFile.path} has no 'pos:' section")
+    val violations = PosSpecValidator.validate(spec)
+    require(violations.isEmpty()) {
+        buildString {
+            append("Invalid 'pos:' section in ${modelFile.path}:")
+            violations.forEach { append("\n  - [${it.code}] ${it.path}: ${it.message}") }
+        }
+    }
+    return spec
 }
 
 /** The served icon set and its derivation data. */
