@@ -1,6 +1,8 @@
 = TEST_COVERAGE_ANALYSIS — Bakery Gradle Plugin
 :description: Suivi de la couverture de tests (Kover, JUnit5, Cucumber, fonctionnels)
 
+_Dernière mise à jour : 2026-12-19 — Session 348 — **GBL-024 US-5 : scaffold `site-pos`**. Test **créé** : `PosSpecScaffoldTest` (2 : bloc `pos:` présent + `PosSpecValidator` vide ; absence de données `talaria`/`cheroliv`/`fpa`/`cda`). Test **aligné** : `SiteStructureResourceAssertions.assertNoLeak` (`Int.MAX_VALUE`, comme la production — un modèle de structure n'est pas de la prose). Preuves : `bakery.pos.*` + `bakery.site.structure.*` **77/0**, `posTest` talaria VERT, `ktlintCheck` VERT. Aucun test local complet (Local = Build).
+
 _Dernière mise à jour : 2026-12-15 — Session 333 — **`verifyBakedVariants`/`verifyBakedDiagrams`**. Tests **créés** : `BakedVariantOutputTest` (3 : pages attendues, missing, percent-encoding), `BakedDiagramOutputTest` (3 : dégradation, source plantuml ignoré, marker), `BakedDiagramBaselineTest` (2 : entries, newFindings). Total **+8**. CI verte `49582216079` (correctif registrar `findProperty`). Release `0.0.83`.
 
 _Dernière mise à jour : 2026-12-15 — Session 332 — **pass `seo` (sitemap+robots)**. Test **créé** : `SeoAppearanceTest` (2 : sitemap+robots rendus réf+variante + robots liste, idempotent). Total **+2**. Compiles 3 source sets + `ktlintCheck` VERTS ; **CI `Test` verte `49541704152`** (commit `25e51121`). Release `0.0.82` (catalogue `0.0.228`).

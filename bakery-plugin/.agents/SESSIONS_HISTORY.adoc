@@ -1,5 +1,16 @@
 = Historique des Sessions — Bakery Gradle Plugin
 
+== Session 348 — 2026-12-19
+
+Titre:: GBL-024 US-5 — scaffold `site-pos` (POS-FAIL-CLOSED)
+Bloc `pos:` complet/data-free (placeholders `example`, `templates/...`,
+`assets/...`, palette `#000000`) ; `PosSpecScaffoldTest` 2/2 (contrat + data-free) ;
+`bakery.pos.*` + `bakery.site.structure.*` **77/0** ; compiles 3 source sets,
+`posTest` talaria, `ktlintCheck` VERTS ; `generateSite -Pstructure=pos` +
+`verifySiteStructure` OK (composite `/tmp`, zéro publication). GBL-024 **5/5**.
+Scaffold privé aligné production (`Int.MAX_VALUE`). Rapport
+`.agents/sessions/348-gbl-024-us5-pos-scaffold.adoc`.
+
 == Session 344 — 2026-12-18
 
 Titre:: SS-7-7 — gardes data-only + arbre/rapports

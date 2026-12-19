@@ -1,6 +1,8 @@
 = TODO — Bakery Plugin
 :description: Pense-bête informel — idées, pas un plan. Voir BACKLOG.adoc pour les priorités.
 
+_Dernière mise à jour : 2026-12-19 — Session 348 (GBL-024 US-5 : scaffold `site-pos` complet/data-free + test ; GBL-024 terminé 5/5 ; reste GBL-025)._
+
 _Dernière mise à jour : 2026-12-18 — Session 345 (dataification `bakery.pos` terminée ; reste train `0.0.85+`)._
 
 _Dernière mise à jour : 2026-12-14 — Session 324 (US-9g partie 2 : reopen tasks, release `0.0.74`, READMEs) ; restent adoption cheroliv `0.0.74`, reopen/chrome/audits + `DeploymentContract`, SS-7, extraction build talaria.
@@ -339,5 +341,5 @@ Tous les tests (68 UT + 10 Cucumber) utilisent des templates synthétiques dans 
 * [x] **POS-RELEASE** : `bakery-plugin 0.0.85` publié (Central + Portal, tag `v0.0.85`) + catalogue MEMPHIS `0.0.251` + runner re-pinné (S-346).
 
 * [x] **GBL-024 US-1→4** : fail-closed POS (S-347).
-* [ ] **GBL-024 US-5** : scaffold `site-pos`.
+* [x] **GBL-024 US-5** : scaffold `site-pos` — bloc `pos:` complet/data-free + `PosSpecScaffoldTest` 2/2, `generateSite -Pstructure=pos` + `verifySiteStructure` OK (S-348).
 * [ ] **GBL-025** : preuve CI POS.

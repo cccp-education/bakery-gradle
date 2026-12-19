@@ -1,0 +1,67 @@
+= Session 348 — GBL-024 US-5 : scaffold `site-pos` (POS-FAIL-CLOSED)
+
+:date: 2026-12-19
+:epic: GBL-024
+:statut: ✅ US-5 TERMINÉE (GBL-024 5/5)
+
+== Constat
+
+Le scaffold `bakery-plugin/src/main/resources/site-pos/site.model.yml`
+(68 lignes) ne portait **aucun bloc `pos:`**. `generateSite -Pstructure=pos`
+produisait donc un site POS sans contrat : les gardes `bakery.pos.deploy.*`
+s'instanciaient sur un modèle absent, ou `loadPosSpec` échouait après coup.
+C'était le trou laissé par US-1→4 (S-347).
+
+== Livré
+
+* **Bloc `pos:` complet, data-free et générique** ajouté au scaffold
+  `site-pos/site.model.yml` : couvre **tous** les champs exigés par
+  `PosSpecValidator` (commerce, workflows, brand, content, editorial, favicon,
+  design.fixedHeader/brandScroll/responsive/jbake/maquette, firebase, firestore,
+  phone, contact, maquette).
+* **Placeholders neutres uniquement** : `example.test` (identité existante),
+  `Example Training` (`id`/`modulePrefix: example`), chemins `templates/...` et
+  `assets/...`, palette `{"--accent": "#000000"}`, phrases interdites génériques
+  (`guaranteed certification`, `official accreditation`), regex compilables.
+  **Aucune** donnée talaria/FPA/CDA, aucun domaine réel, e-mail ni secret
+  (vérifié par test : `talaria`/`cheroliv`/`fpa`/`cda` absents).
+* **Test** `src/test/kotlin/bakery/pos/PosSpecScaffoldTest.kt` : lit la ressource
+  `site-pos/site.model.yml` depuis le classpath, prouve que `pos:` existe et que
+  `PosSpecValidator.validate(spec)` est vide ; garde anti-données-site.
+* **Alignement test/production** `SiteStructureResourceAssertions.assertNoLeak` :
+  `maxTextLength = Int.MAX_VALUE` (comme `SiteStructureVerifier` et
+  `SiteStructureCapturer`). Un modèle de structure est un contrat, pas de la
+  prose ; un `pos:` complet dépasse légitimement `DEFAULT_MAX_TEXT_LENGTH`
+  (4 000). Les secrets, e-mails, chemins et termes interdits restent gardés.
+
+== Preuves
+
+* RED prouvé : `PosSpecScaffoldTest` → `spec` nul (`Expecting actual not to be
+  null`) avant l'ajout du bloc.
+* `./gradlew test --tests 'bakery.pos.PosSpecScaffoldTest'` : **2/2 PASSED**
+  (contrat complet + data-free).
+* `./gradlew test --tests 'bakery.pos.*' --tests 'bakery.site.structure.*'` :
+  **77 tests, 0 échec** (scaffold POS, privacy, validator, YAML, verifier).
+* `./gradlew compileKotlin compileTestKotlin compilePosTestKotlin` : **VERT**.
+* `./gradlew posTest -PsiteProjectDir=/home/cheroliv/workspace/office/sites/talaria.school`
+  : **VERT** (modèle réel inchangé).
+* `./gradlew ktlintCheck` : **VERT**.
+* `generateSite -Pstructure=pos` prouvé par consommateur jetable `/tmp` en
+  **composite build** (`includeBuild` du plugin, zéro publication) :
+  `✓ Copied 26 files from site-pos` + `✓ Site scaffolded (type: pos)`,
+  `verifySiteStructure -PsiteStructureRoot=site-pos` → `OK — mode=pos`.
+
+== Décisions
+
+* Le scaffold porte un **contrat complet** plutôt qu'un refus explicite : un
+  site POS généré est utilisable immédiatement, et une omission redevient une
+  erreur (fail-closed) au lieu d'un faux vert.
+* Aucune donnée de site, aucun bump de version, aucune publication.
+* `site.yml` (gitignoré) non lu ; modèle talaria non modifié.
+
+== Reste
+
+* **GBL-025** : preuve CI POS (fixture `site-pos` + job dédié) — `posTest`
+  demeure local tant que la CI `office` est bloquée.
+* Prochain delta bakery `0.0.86` seulement si la surface consommateur change
+  (le scaffold est une ressource publiée : à évaluer au train).

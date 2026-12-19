@@ -1,5 +1,24 @@
 = Archive des tâches complétées — Décembre 2026
 
+== Session 348 — 2026-12-19 — GBL-024 US-5 : scaffold `site-pos`
+
+=== Fait
+* Bloc `pos:` complet, data-free et générique ajouté à `site-pos/site.model.yml`
+  (commerce, workflows, brand, content, editorial, favicon, design, firebase,
+  firestore, phone, contact, maquette) ; aucun bloc `pos:` n'existait.
+* `PosSpecScaffoldTest` (classpath) : contrat présent + `PosSpecValidator`
+  vide + garde data-free (`talaria`/`cheroliv`/`fpa`/`cda`).
+* `SiteStructureResourceAssertions.assertNoLeak` aligné sur la production
+  (`Int.MAX_VALUE`) : un modèle de structure n'est pas de la prose.
+* Preuves : `bakery.pos.*` + `bakery.site.structure.*` 77/0 ; compiles 3 source
+  sets, `posTest` talaria, `ktlintCheck` VERTS ; `generateSite -Pstructure=pos`
+  + `verifySiteStructure` OK (composite `/tmp`, zéro publication).
+* GBL-024 **5/5 TERMINÉ**. Zéro bump, zéro publication, talaria inchangé.
+
+=== Prochaine session
+* GBL-025 preuve CI POS (fixture + job dédié) ; train `0.0.86` si surface
+  consommateur modifiée.
+
 == Session 347 — 2026-12-19 — GBL-024 POS-FAIL-CLOSED (US-1→4)
 
 === Fait

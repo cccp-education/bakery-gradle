@@ -4006,8 +4006,8 @@ double compte)._
   réappliqué.
   Rapport historique `.agents/sessions/279-gbl-014-5b-relabelled-catalogue-audit.adoc`.
 
-== GBL-024 — POS-FAIL-CLOSED
+== ✅ GBL-024 — POS-FAIL-CLOSED (TERMINÉ 5/5)
 
 * [x] US-1→4 : `PosSpecValidator`, `pos.schemaVersion`, `loadPosSpec` fail-fast, tests 5/5 + `posTest` 527/0 (S-347).
-* [ ] US-5 : scaffold `site-pos` (bloc `pos:` data-free ou refus explicite).
+* [x] US-5 : scaffold `site-pos` (bloc `pos:` complet, data-free et générique) + `PosSpecScaffoldTest` 2/2 ; `bakery.pos.*` + `bakery.site.structure.*` 77/0 ; `posTest` talaria et `ktlintCheck` VERTS ; `generateSite -Pstructure=pos` + `verifySiteStructure` OK (composite `/tmp`, S-348). Rapport `.agents/sessions/348-gbl-024-us5-pos-scaffold.adoc`.
 * [ ] GBL-025 : preuve CI POS (fixture + job dédié).

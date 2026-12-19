@@ -1,45 +1,44 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin
-:session: 348
+:session: 349
 :date: 2026-12-19
-:etat: ✅ S-347 — **GBL-024 US-1→4** : `PosSpecValidator` fail-closed + `pos.schemaVersion` + `loadPosSpec` fail-fast ; tests 5/5, `posTest` **527/0**, ktlint VERT, CI **50494038704** verte. Reste US-5 (scaffold `site-pos`).
+:etat: ✅ S-348 — **GBL-024 US-5** : bloc `pos:` complet/data-free dans le scaffold `site-pos`, test `PosSpecScaffoldTest` (2/2), scaffold privé aligné production (`Int.MAX_VALUE`). GBL-024 **5/5 TERMINÉ**.
 :epic_actif: `BKY-SITE-STRUCTURES` — SS-7 (cheroliv data-only ✅) / SS-8c (talaria data-only ✅)
-:epic_suivant: maintenance + prochain delta `0.0.86` (un train publie quand la surface change).
+:epic_suivant: GBL-025 (preuve CI POS) ; maintenance ; prochain delta `0.0.86` si surface consommateur modifiée.
 
-== Mission S-348
+== Mission S-349
 
-. **GBL-024 US-5** : scaffold `site-pos` — compléter un bloc `pos:` data-free
-   ou refuser explicitement la génération POS sans données (décision pilote).
-. **GBL-025** : preuve CI POS (fixture `site-pos` + job dédié, sans dépendre
-   de `office`).
-. **GBL-026** : intégrité du train (bump idempotent, pending cumulatif,
-   tag↔commit↔lock) — owner MEMPHIS + conventions.
-. **Maintenance** : prochain delta bakery `0.0.86` ; aucun bump sans changement
-   de surface consommateur (GBL-017 D10/D12).
+. **GBL-025** : preuve CI POS — fixture `site-pos` + job dédié, sans dépendre
+   de `office` (le `posTest` local reste la preuve tant que `office` est bloqué).
+. **Train** : aucun bump par session (GBL-017 D10/D12). Le scaffold `site-pos`
+   est une ressource publiée : décider si le prochain train `0.0.86` doit porter
+   le contrat POS (surface consommateur).
 . **Backlog produit** : T-PAYMENT / T-FULFILLMENT / T-LEGAL côté talaria.
+. **Maintenance** : aucun test local hors preuves ciblées ; CI = preuve.
 
 == État vérifié (ne pas refaire)
 
+* **GBL-024** : US-1→4 ✅ S-347 (`PosSpecValidator`, `pos.schemaVersion`,
+  `loadPosSpec` fail-fast) ; **US-5 ✅ S-348** (scaffold `site-pos`).
+* **Preuves S-348** : `PosSpecScaffoldTest` 2/2 ; `bakery.pos.*` +
+  `bakery.site.structure.*` 77/0 ; compiles 3 source sets VERTS ;
+  `posTest` talaria VERT ; `ktlintCheck` VERT ; `generateSite -Pstructure=pos`
+  (composite `/tmp`) + `verifySiteStructure` OK.
 * **Versions publiées** : bakery **`0.0.85`** (tag `v0.0.85`, Central + Portal),
-  catalogue MEMPHIS **`0.0.251`** (train lock 28 artefacts, propagation 28/28) ;
-  document `0.0.47`, plantuml `0.0.24`, conventions `0.0.49`, runner `0.0.251`.
-* **SS-7** : SS-7-1→SS-7-4 ✅ ; SS-7-5 (`verifyBaked*`) ✅ S-333 ;
-  SS-7-6/7 ✅ S-340→S-344 ; SS-7-8 (cheroliv data-only) ✅.
-* **SS-8** : SS-8a ✅ S-318, SS-8b ✅ S-320, SS-8c ✅ S-322/S-344/S-345.
-* **`bakery.pos`** : `PosSpec` (commerce, workflows, brand, favicon, content,
-  editorial, design.*, firebase, firestore, phone, contact, maquette) ;
-  source set `posTest` (hors `check`, `kover` exclut `bakery.pos.*`) ;
-  `-PsiteProjectDir=<site>`.
+  catalogue MEMPHIS **`0.0.251`** ; document `0.0.47`, plantuml `0.0.24`,
+  conventions `0.0.49`, runner `0.0.251`.
+* **SS-7 / SS-8** : SS-7 ✅ (cheroliv data-only) ; SS-8a/b/c ✅.
+* **`bakery.pos`** : source set `posTest` (hors `check`, `kover` exclut
+  `bakery.pos.*`) ; `-PsiteProjectDir=<site>`.
 
 == Règles
 
 * **Local = Build, Tests = CI** : preuve = CI du commit poussé. Exceptions :
   cheroliv.com et talaria POS (CI `office` bloquée) → preuves locales
   (`check` site, `posTest`, node, bake).
-* **Un train publie**, jamais une session : aucune publication sans surface
+* **Un train publie**, jamais une session ; pas de bump sans surface
   consommateur modifiée ; un tag = un commit = Central + Portal.
-* **Aucune valeur de site dans le code** : `bakery.pos` = mécanique POS ; le
-  vocabulaire du site (sélecteurs, fichiers, regex, collections) va dans
-  `site.model.yml` `pos.*`.
+* **Aucune valeur de site dans le code** : le vocabulaire du site va dans
+  `site.model.yml` `pos.*` ; le scaffold `site-pos` reste data-free.
 * **Zéro package au nom d'un site** ; English only code/tests/features.
 * Sessions concurrentes : ne jamais committer un working tree partagé ;
   ne lire aucun fichier gitignoré (`site.yml`).
@@ -47,6 +46,6 @@
 == Références
 
 * `.agents/CADRAGE_EPIC_BKY_SITE_STRUCTURES.adoc` ; `.agents/INDEX.adoc`.
-* Rapports : S-344 `344-ss7-7-gate-mechanics.adoc`, S-345
-  `345-pos-dataification-wave.adoc`, S-346
+* Rapports : S-347 `347-gbl-024-pos-fail-closed.adoc`, S-348
+  `348-gbl-024-us5-pos-scaffold.adoc` ; S-346
   `346-release-0.0.85-train-0.0.251.adoc`.
