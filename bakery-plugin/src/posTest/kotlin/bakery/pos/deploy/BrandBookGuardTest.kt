@@ -1,5 +1,6 @@
 package bakery.pos.deploy
 
+import bakery.pos.BrandSpec
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.Test
 import java.io.File
@@ -8,14 +9,14 @@ import java.io.File
  * Unit contract of the brand book guard (EPIC T-BRAND US-2', S-083).
  *
  * `BRAND.adoc` is the single EAGER reference for the identity (palette, sources,
- * derivation, guards, invariants) that the cadrage S-081 (C-6/C-7) found scattered
- * across four sessions. A document that nothing audits drifts: this guard locks the
- * documented values to the product (`maquette/css/style.css`, the derivation tool,
- * the vector source) and to the guards it names — the ABIDJAN `WorkspaceBom` /
- * graphify D5-RACE pattern applied to the brand.
+ * derivation, guards, invariants). The guard locks the documented values to the
+ * product (stylesheet, derivation tool, vector source) and to the guards it names.
+ * The brand values are the site data (`site.model.yml` `pos.brand`), so the test
+ * builds its fixture from `PosSiteData.posSpec().brand`.
  */
 class BrandBookGuardTest {
-    private val projectDir: File = File(System.getProperty("site.projectDir", ".")).absoluteFile
+    private val projectDir: File = PosSiteData.siteDir()
+    private val brand: BrandSpec = PosSiteData.posSpec().brand
 
     @Test
     fun `the shipped brand book passes the guard`() {
@@ -28,7 +29,7 @@ class BrandBookGuardTest {
     @Test
     fun `a missing brand book is reported`() {
         val temp = compliantTree()
-        temp.resolve(BrandBookGuard.BRAND_BOOK).delete()
+        temp.resolve(brand.brandBook).delete()
 
         val report = BrandBookGuard().verify(temp)
 
@@ -39,7 +40,7 @@ class BrandBookGuardTest {
     @Test
     fun `a brand book missing a documented anchor is reported`() {
         val temp = compliantTree()
-        temp.resolve(BrandBookGuard.BRAND_BOOK).writeText(brandBookDocument().replace("== Gardes\n", ""))
+        temp.resolve(brand.brandBook).writeText(brandBookDocument().replace("${brand.docAnchors.last()}\n", ""))
 
         val report = BrandBookGuard().verify(temp)
 
@@ -50,7 +51,7 @@ class BrandBookGuardTest {
     @Test
     fun `an agent not pointing at the brand book is reported`() {
         val temp = compliantTree()
-        temp.resolve(BrandBookGuard.AGENT_FILE).writeText("= Configuration du Projet\n")
+        temp.resolve(brand.agentFile).writeText("= Configuration du Projet\n")
 
         val report = BrandBookGuard().verify(temp)
 
@@ -61,7 +62,7 @@ class BrandBookGuardTest {
     @Test
     fun `a palette token whose value drifted from the stylesheet is reported`() {
         val temp = compliantTree()
-        temp.resolve("maquette/css/style.css").writeText(
+        temp.resolve(brand.stylesheet).writeText(
             """
             :root {
               --navy:       #000000;
@@ -81,9 +82,7 @@ class BrandBookGuardTest {
     @Test
     fun `a derivation tool missing a geometry invariant is reported`() {
         val temp = compliantTree()
-        temp
-            .resolve(BrandBookGuard.DERIVATION_TOOL)
-            .writeText("MENU=\"#0f1b33\"\nNAVY=\"#16213e\"\nMARINE=\"#0F2E3F\"\nCREAM=\"#fcf9f0\"\n")
+        temp.resolve(brand.derivationTool).writeText("MENU=\"#0f1b33\"\nNAVY=\"#16213e\"\n")
 
         val report = BrandBookGuard().verify(temp)
 
@@ -95,7 +94,7 @@ class BrandBookGuardTest {
     fun `a served asset carrying a c2pa manifest is reported`() {
         val temp = compliantTree()
         temp
-            .resolve("maquette/img/favicon.svg")
+            .resolve(brand.servedAssets.first())
             .writeText("""<svg xmlns="http://www.w3.org/2000/svg"><c2pa:manifest>stub</c2pa:manifest></svg>""")
 
         val report = BrandBookGuard().verify(temp)
@@ -107,7 +106,7 @@ class BrandBookGuardTest {
     @Test
     fun `a missing vector source of truth is reported`() {
         val temp = compliantTree()
-        temp.resolve(BrandBookGuard.MARINE_SOURCE).delete()
+        temp.resolve(brand.sourceAsset).delete()
 
         val report = BrandBookGuard().verify(temp)
 
@@ -131,40 +130,31 @@ class BrandBookGuardTest {
      */
     private fun compliantTree(): File =
         File(System.getProperty("java.io.tmpdir"), "brand-book-${System.nanoTime()}").apply {
-            // BRAND.adoc / AGENT.adoc live at the tree root; create the directory
-            // before writing them (a File write does not create parent dirs) — a
-            // latent failure since S-083, surfaced the first time CI ran the suite.
             mkdirs()
-            resolve(BrandBookGuard.BRAND_BOOK).writeText(brandBookDocument())
-            resolve(BrandBookGuard.AGENT_FILE).writeText(
-                "= Configuration du Projet\n\nVoir `BRAND.adoc` pour l'identité.\n",
-            )
-            resolve("maquette/css").mkdirs()
-            resolve("maquette/css/style.css").writeText(
-                """
-                :root {
-                  --navy:       #16213e;
-                  --navy-dark:  #0f1b33;
-                  --amber:      #d97706;
-                }
-                .brand-mark { width: 50px; height: 50px; object-fit: contain; }
-                """.trimIndent(),
-            )
-            resolve(BrandBookGuard.DERIVATION_TOOL).apply {
+            resolve(brand.brandBook).writeText(brandBookDocument())
+            resolve(brand.agentFile).writeText("= Configuration du Projet\n\nVoir `${brand.brandBook}` pour l'identité.\n")
+            resolve(brand.stylesheet).apply {
                 parentFile.mkdirs()
                 writeText(
-                    """
-                    # generate-favicon-sandal2.sh
-                    MENU="#0f1b33"
-                    NAVY="#16213e"
-                    MARINE="#0F2E3F"
-                    CREAM="#fcf9f0"
-                    local r=$(( size * 22 / 100 ))
-                    convert \( "${'$'}src" -resize $(( size * 90 / 100 ))x$(( size * 90 / 100 )) \)
-                    """.trimIndent(),
+                    buildString {
+                        appendLine(":root {")
+                        brand.palette.forEach { (token, value) -> appendLine("  $token: $value;") }
+                        appendLine("}")
+                        appendLine(".brand-mark { width: 50px; height: 50px; object-fit: contain; }")
+                    },
                 )
             }
-            resolve(BrandBookGuard.MARINE_SOURCE).apply {
+            resolve(brand.derivationTool).apply {
+                parentFile.mkdirs()
+                writeText(
+                    buildString {
+                        appendLine("# derivation tool")
+                        brand.toolPaletteValues.forEach { appendLine("VALUE=\"$it\"") }
+                        brand.geometryInvariants.forEach { appendLine("# $it") }
+                    },
+                )
+            }
+            resolve(brand.sourceAsset).apply {
                 parentFile.mkdirs()
                 writeText(
                     """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1002 1062">""" +
@@ -172,54 +162,26 @@ class BrandBookGuardTest {
                         """<path fill="#0F2E3F" d="M0,0"/></svg>""",
                 )
             }
-            resolve("maquette/img").mkdirs()
-            resolve("maquette/img/favicon.svg").writeText(
-                """<svg xmlns="http://www.w3.org/2000/svg"><path fill="#0F2E3F" d="M0,0"/></svg>""",
-            )
-            resolve("jbake/assets/img").mkdirs()
-            resolve("jbake/assets/img/favicon.svg").writeText(
-                """<svg xmlns="http://www.w3.org/2000/svg"><path fill="#0F2E3F" d="M0,0"/></svg>""",
-            )
-            IDENTITY_GUARD_SOURCES.forEach { (name, _) ->
-                resolve("src/main/kotlin/talaria/deploy/$name.kt").apply {
+            brand.servedAssets.forEach { asset ->
+                resolve(asset).apply {
                     parentFile.mkdirs()
-                    writeText("package talaria.deploy\n\nclass $name\n")
+                    writeText("""<svg xmlns="http://www.w3.org/2000/svg"><path fill="#0F2E3F" d="M0,0"/></svg>""")
                 }
             }
         }
 
     private fun brandBookDocument(): String =
         buildString {
-            appendLine("= BRAND — Identité visuelle de talaria.school")
+            appendLine("= BRAND")
             appendLine()
-            appendLine("== Palette")
-            appendLine("--navy-dark #0f1b33 · --navy #16213e · marine #0F2E3F · crème #fcf9f0")
-            appendLine("terracotta #c46f44 / #c36e43 · ambre #d97706")
+            brand.docAnchors.forEach { appendLine(it) }
             appendLine()
-            appendLine("== Variantes")
-            appendLine("nav, favicon, apple-touch, og:image, .brand-mark 50px")
+            brand.palette.forEach { (token, value) -> append("$token $value · ") }
             appendLine()
-            appendLine("== Source de vérité")
-            appendLine("jbake/assets/img/logo2/talaria_sandale_marine.svg")
-            appendLine()
-            appendLine("== Régénération")
-            appendLine("tools/generate-favicon-sandal2.sh")
-            appendLine()
-            appendLine("== Gardes")
-            appendLine("FaviconGuard · BrandScrollGuard · MaquetteParityGuard · JbakeDesignSystemGuard")
-            appendLine()
-            appendLine("== Invariants")
-            appendLine("pastille 22 % · mark 90 % · maquette/ = source de dev, copie byte-identique")
+            brand.toolPaletteValues.forEach { appendLine(it) }
+            brand.geometryTokens.forEach { appendLine(it) }
+            brand.sourceAsset.let { appendLine(it) }
+            brand.derivationTool.let { appendLine(it) }
+            brand.identityGuards.forEach { appendLine(it) }
         }
-
-    private companion object {
-        /** Guards the brand book must name, and the sources it must find present. */
-        val IDENTITY_GUARD_SOURCES =
-            listOf(
-                "FaviconGuard" to "favicon",
-                "BrandScrollGuard" to "brand",
-                "MaquetteParityGuard" to "parity",
-                "JbakeDesignSystemGuard" to "design system",
-            )
-    }
 }

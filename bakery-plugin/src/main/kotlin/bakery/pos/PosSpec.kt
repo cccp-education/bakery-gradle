@@ -16,9 +16,20 @@ data class PosSpec(
     val brand: BrandSpec = BrandSpec(),
 )
 
-/** The brand palette the site ships (token → value), locked against the brand book. */
+/** The brand data the site ships, locked against the brand book. */
 data class BrandSpec(
+    val brandBook: String = "BRAND.adoc",
+    val agentFile: String = "AGENT.adoc",
+    val derivationTool: String = "",
+    val sourceAsset: String = "",
+    val stylesheet: String = "",
+    val servedAssets: List<String> = emptyList(),
+    val docAnchors: List<String> = emptyList(),
     val palette: Map<String, String> = emptyMap(),
+    val toolPaletteValues: List<String> = emptyList(),
+    val geometryInvariants: List<String> = emptyList(),
+    val geometryTokens: List<String> = emptyList(),
+    val identityGuards: List<String> = emptyList(),
 )
 
 /** The CI workflows that gate a POS site (site data, never bakery code). */

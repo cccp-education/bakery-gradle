@@ -107,3 +107,9 @@ en dur). `PublicationTargetGuard` déjà générique. `posTest` **527/0**.
 
 `PosSpec.BrandSpec` + `pos.brand.palette` ; `BrandBookGuard` lit la palette du
 site. `posTest` **527/0**. Reste : chemins/assets/ancres/géométrie du brand.
+
+== Addendum — dataification brand complète (pos)
+
+`PosSpec.BrandSpec` complet (`pos.brand.*`) ; `BrandBookGuard` lit le brand du site
+(plus de constante talaria). `posTest` **527/0**. Reste : Favicon, content,
+design, firebase/firestore/phone/contact, maquette parity.

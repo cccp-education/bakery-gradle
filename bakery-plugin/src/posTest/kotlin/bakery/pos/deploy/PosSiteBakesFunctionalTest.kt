@@ -821,13 +821,13 @@ class PosSiteBakesFunctionalTest {
 
         // The book is the EAGER reference the project config points at, and it
         // locks the palette to the stylesheet that actually ships.
-        assertThat(projectDir.resolve(BrandBookGuard.BRAND_BOOK)).exists()
-        assertThat(projectDir.resolve(BrandBookGuard.AGENT_FILE).readText())
-            .contains(BrandBookGuard.BRAND_BOOK)
-        assertThat(projectDir.resolve(BrandBookGuard.STYLESHEET).readText())
+        assertThat(projectDir.resolve(PosSiteData.posSpec().brand.brandBook)).exists()
+        assertThat(projectDir.resolve(PosSiteData.posSpec().brand.agentFile).readText())
+            .contains(PosSiteData.posSpec().brand.brandBook)
+        assertThat(projectDir.resolve(PosSiteData.posSpec().brand.stylesheet).readText())
             .contains("--navy-dark")
-        assertThat(projectDir.resolve(BrandBookGuard.DERIVATION_TOOL)).exists()
-        assertThat(projectDir.resolve(BrandBookGuard.MARINE_SOURCE)).exists()
+        assertThat(projectDir.resolve(PosSiteData.posSpec().brand.derivationTool)).exists()
+        assertThat(projectDir.resolve(PosSiteData.posSpec().brand.sourceAsset)).exists()
     }
 
     @Test
