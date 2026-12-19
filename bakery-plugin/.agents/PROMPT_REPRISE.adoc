@@ -1,7 +1,7 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin
 :session: 348
 :date: 2026-12-19
-:etat: ✅ S-347 — **GBL-024 US-1→4** : `PosSpecValidator` fail-closed + `pos.schemaVersion` + `loadPosSpec` fail-fast ; tests 5/5, `posTest` **527/0**, ktlint VERT. Reste US-5 (scaffold `site-pos`).
+:etat: ✅ S-347 — **GBL-024 US-1→4** : `PosSpecValidator` fail-closed + `pos.schemaVersion` + `loadPosSpec` fail-fast ; tests 5/5, `posTest` **527/0**, ktlint VERT, CI **50494038704** verte. Reste US-5 (scaffold `site-pos`).
 :epic_actif: `BKY-SITE-STRUCTURES` — SS-7 (cheroliv data-only ✅) / SS-8c (talaria data-only ✅)
 :epic_suivant: maintenance + prochain delta `0.0.86` (un train publie quand la surface change).
 

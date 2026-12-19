@@ -40,3 +40,9 @@ produire un **faux vert**.
   volumineux ; un scaffold vide est un piège).
 * GBL-025 (preuve CI POS) reste ouvert : `posTest` demeure local tant que
   `office` est bloqué.
+
+== Preuve CI
+
+Run `50494038704` **VERT** (18/18 jobs) : la garde fail-closed et ses tests
+unitaires passent dans le job `Unit Tests` ; le seuil de couverture mergé reste
+vert.
