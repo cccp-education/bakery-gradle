@@ -1,18 +1,20 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin
-:session: 347
+:session: 348
 :date: 2026-12-19
-:etat: ✅ S-346 — release `bakery-plugin 0.0.85` publiée (Central + Portal, tag `v0.0.85`, train 0.0.251, propagation 200) ; 15 consommateurs re-pinnés 0.0.251. Code source = run CI vert `50486498215`.
+:etat: ✅ S-347 — **GBL-024 US-1→4** : `PosSpecValidator` fail-closed + `pos.schemaVersion` + `loadPosSpec` fail-fast ; tests 5/5, `posTest` **527/0**, ktlint VERT. Reste US-5 (scaffold `site-pos`).
 :epic_actif: `BKY-SITE-STRUCTURES` — SS-7 (cheroliv data-only ✅) / SS-8c (talaria data-only ✅)
 :epic_suivant: maintenance + prochain delta `0.0.86` (un train publie quand la surface change).
 
-== Mission S-347
+== Mission S-348
 
+. **GBL-024 US-5** : scaffold `site-pos` — compléter un bloc `pos:` data-free
+   ou refuser explicitement la génération POS sans données (décision pilote).
+. **GBL-025** : preuve CI POS (fixture `site-pos` + job dédié, sans dépendre
+   de `office`).
+. **GBL-026** : intégrité du train (bump idempotent, pending cumulatif,
+   tag↔commit↔lock) — owner MEMPHIS + conventions.
 . **Maintenance** : prochain delta bakery `0.0.86` ; aucun bump sans changement
    de surface consommateur (GBL-017 D10/D12).
-. **Consommateurs data-only** : cheroliv (SS-7-8 ✅, CI `office` bloquée),
-   talaria (`posTest` + node), cccp/magic-stick (SS-8b ✅).
-. **Preuve CI** quand la facturation `office` revient ; sinon preuves locales
-   (`posTest`, `check` cheroliv, bake réel).
 . **Backlog produit** : T-PAYMENT / T-FULFILLMENT / T-LEGAL côté talaria.
 
 == État vérifié (ne pas refaire)

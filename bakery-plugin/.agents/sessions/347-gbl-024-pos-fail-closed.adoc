@@ -1,0 +1,42 @@
+= Session 347 — GBL-024 POS-FAIL-CLOSED (US-1→4)
+
+:date: 2026-12-19
+:epic: GBL-024
+:statut: ✅ US-1→4 TERMINÉES (reste US-5 scaffold)
+
+== Constat
+
+`PosSpec` et ses sous-objets avaient des **défauts vides** : une section absente,
+une clé mal orthographiée ou une liste vide désactivait silencieusement la garde
+consommatrice (`ContentGuard` sans phrases, `MaquetteParityGuard` sans
+inventaire, `ContactFormGuard` sans pages…). La dataification pouvait donc
+produire un **faux vert**.
+
+== Livré
+
+* `bakery.pos.PosSpecValidator` : contrat fail-closed complet — sections et
+  champs obligatoires, listes/maps non vides, entiers > 0, regex compilables,
+  diagnostic `[code] path: message` trié.
+* `pos.schemaVersion` (`PosSpec.SCHEMA_VERSION = 1`) ; une version inconnue est
+  une violation `unsupported-schema`.
+* `loadPosSpec` valide le modèle après parsing : **aucune garde ne peut
+  s'instancier sur un modèle invalide**.
+* Tests : `PosSpecValidatorTest` (5 unit — spec vide, schema, regex
+  invalide/blanche, modèle incomplet) + `PosModelValidationTest` (`posTest`,
+  arbre talaria réel).
+
+== Preuves
+
+* `./gradlew test --tests 'bakery.pos.PosSpecValidatorTest'` : **5/5 PASSED**.
+* `./gradlew posTest -PsiteProjectDir=…/talaria.school` : **527 tests, 0 échec**
+  (dont le test de validation du modèle réel).
+* `ktlintCheck` VERT ; compiles main/test/posTest VERTS.
+
+== Reste
+
+* US-5 : le scaffold `src/main/resources/site-pos/site.model.yml` ne porte aucun
+  bloc `pos:` — compléter un modèle data-free ou refuser explicitement la
+  génération POS sans données. Décision à prendre (le bloc complet est
+  volumineux ; un scaffold vide est un piège).
+* GBL-025 (preuve CI POS) reste ouvert : `posTest` demeure local tant que
+  `office` est bloqué.

@@ -337,3 +337,7 @@ Tous les tests (68 UT + 10 Cucumber) utilisent des templates synthétiques dans 
 * [ ] **POS-RELEASE** : train `0.0.85+` (Central + Portal) + catalogue MEMPHIS + pin runner.
 
 * [x] **POS-RELEASE** : `bakery-plugin 0.0.85` publié (Central + Portal, tag `v0.0.85`) + catalogue MEMPHIS `0.0.251` + runner re-pinné (S-346).
+
+* [x] **GBL-024 US-1→4** : fail-closed POS (S-347).
+* [ ] **GBL-024 US-5** : scaffold `site-pos`.
+* [ ] **GBL-025** : preuve CI POS.

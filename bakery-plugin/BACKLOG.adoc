@@ -4005,3 +4005,9 @@ double compte)._
   publié `0.0.43` depuis `8c1856b4`. Le patch `ee496ac3` ne doit pas être
   réappliqué.
   Rapport historique `.agents/sessions/279-gbl-014-5b-relabelled-catalogue-audit.adoc`.
+
+== GBL-024 — POS-FAIL-CLOSED
+
+* [x] US-1→4 : `PosSpecValidator`, `pos.schemaVersion`, `loadPosSpec` fail-fast, tests 5/5 + `posTest` 527/0 (S-347).
+* [ ] US-5 : scaffold `site-pos` (bloc `pos:` data-free ou refus explicite).
+* [ ] GBL-025 : preuve CI POS (fixture + job dédié).
