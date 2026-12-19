@@ -1,7 +1,7 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin
 :session: 346
 :date: 2026-12-18
-:etat: ✅ S-345 — **dataification `bakery.pos` terminée (vague 5)** : les gardes ne portent plus aucune valeur du site ; tout est `pos.*` dans `site.model.yml` (brand scroll, responsive, design systems jbake/maquette, firebase, firestore, phone, contact, parité maquette). `posTest` **526/0**, ktlint + compiles + validatePlugins VERTS. Source-only, aucun bump ni publication.
+:etat: ✅ S-345 — **dataification `bakery.pos` terminée (vague 5)** — CI verte `50486498215` : les gardes ne portent plus aucune valeur du site ; tout est `pos.*` dans `site.model.yml` (brand scroll, responsive, design systems jbake/maquette, firebase, firestore, phone, contact, parité maquette). `posTest` **526/0**, ktlint + compiles + validatePlugins VERTS. Source-only, aucun bump ni publication.
 :epic_actif: `BKY-SITE-STRUCTURES` — SS-7 (cheroliv data-only ✅) / SS-8c (talaria data-only ✅)
 :epic_suivant: train `0.0.85+` (Central + Portal) + catalogue MEMPHIS + pin runner ; maintenance.
 
