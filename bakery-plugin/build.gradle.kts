@@ -546,6 +546,11 @@ val posTestTask =
         classpath = posTest.runtimeClasspath
         useJUnitPlatform()
         systemProperty("site.projectDir", providers.gradleProperty("siteProjectDir").getOrElse(""))
+        filter {
+            // The fixture BDD runner is the office-independent proof; keep the
+            // talaria instance suite unchanged.
+            excludeTestsMatching("bakery.pos.PosFixtureCucumberRunner")
+        }
         testLogging {
             events("passed", "skipped", "failed")
             exceptionFormat = FULL
@@ -557,24 +562,23 @@ val posTestTask =
 // contract, the pure business domain and the non-deployment BDD. The
 // site-dependent deploy guards stay in `posTest` (talaria workflow).
 val sitePosFixture = layout.projectDirectory.dir("src/main/resources/site-pos").asFile
-// Kept in a list so the functional-shard coverage guard (which parses literal
-// `includeTestsMatching("…")` calls) does not mistake these for functional
-// shard selections.
-val posFixtureClasses =
-    listOf(
-        "bakery.pos.PosModelValidationTest",
-        "bakery.pos.forms.*",
-        "bakery.pos.orders.*",
-    )
 tasks.register<Test>("posFixtureTest") {
     group = "verification"
-    description = "POS contract + business against the data-free site-pos fixture."
+    description = "POS contract, business and guard units against the data-free site-pos fixture."
     testClassesDirs = posTest.output.classesDirs
     classpath = posTest.runtimeClasspath
-    useJUnitPlatform()
+    useJUnitPlatform {
+        // The `site` tag marks assertions bound to the private talaria tree.
+        // They stay in `posTest`; the fixture proof runs everything else.
+        excludeTags("site")
+    }
     systemProperty("site.projectDir", sitePosFixture.absolutePath)
     filter {
-        posFixtureClasses.forEach { includeTestsMatching(it) }
+        // The talaria BDD runner and the deploy guards build their fixtures from
+        // the private site tree; only the fixture runner and the business/domain
+        // proofs are office-independent.
+        excludeTestsMatching("bakery.pos.PosCucumberRunner")
+        excludeTestsMatching("bakery.pos.deploy.*")
     }
     testLogging {
         events("passed", "skipped", "failed")

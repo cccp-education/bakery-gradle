@@ -10,9 +10,11 @@ import bakery.verify.TemplateExtensionAudit
 import org.assertj.core.api.Assertions.assertThat
 import org.jbake.app.Oven
 import org.junit.jupiter.api.AfterEach
+import org.junit.jupiter.api.Tag
 import org.junit.jupiter.api.Test
 import java.io.File
 
+@Tag("site")
 class PosSiteBakesFunctionalTest {
     private val projectDir: File = File(System.getProperty("site.projectDir", ".")).absoluteFile
     private val sourceDir: File = projectDir.resolve("jbake")

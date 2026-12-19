@@ -1,11 +1,13 @@
 package bakery.pos.deploy
 
 import org.assertj.core.api.Assertions.assertThat
+import org.junit.jupiter.api.Tag
 import org.junit.jupiter.api.Test
 import java.io.File
 
 class TrackFunctionGuardTest {
     @Test
+    @Tag("site")
     fun `verify passes on the real talaria suivi function`() {
         val projectDir = File(System.getProperty("site.projectDir", ".")).absoluteFile
 

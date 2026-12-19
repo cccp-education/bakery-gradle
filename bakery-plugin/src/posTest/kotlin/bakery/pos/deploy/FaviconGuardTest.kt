@@ -1,6 +1,7 @@
 package bakery.pos.deploy
 
 import org.assertj.core.api.Assertions.assertThat
+import org.junit.jupiter.api.Tag
 import org.junit.jupiter.api.Test
 import java.io.File
 
@@ -16,6 +17,7 @@ class FaviconGuardTest {
     private val projectDir: File = File(System.getProperty("site.projectDir", ".")).absoluteFile
 
     @Test
+    @Tag("site")
     fun `the shipped assets pass the source guard`() {
         val report = FaviconGuard().verify(projectDir)
         assertThat(report.violations)

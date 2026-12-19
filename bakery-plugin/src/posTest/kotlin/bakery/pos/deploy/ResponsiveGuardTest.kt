@@ -1,6 +1,7 @@
 package bakery.pos.deploy
 
 import org.assertj.core.api.Assertions.assertThat
+import org.junit.jupiter.api.Tag
 import org.junit.jupiter.api.Test
 import java.io.File
 
@@ -393,6 +394,7 @@ class ResponsiveGuardTest {
     }
 
     @Test
+    @Tag("site")
     fun `verify passes on the real talaria maquette`() {
         val projectDir = File(System.getProperty("site.projectDir", ".")).absoluteFile
 

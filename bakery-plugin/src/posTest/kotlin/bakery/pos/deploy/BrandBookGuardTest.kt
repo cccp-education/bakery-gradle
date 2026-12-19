@@ -2,6 +2,7 @@ package bakery.pos.deploy
 
 import bakery.pos.BrandSpec
 import org.assertj.core.api.Assertions.assertThat
+import org.junit.jupiter.api.Tag
 import org.junit.jupiter.api.Test
 import java.io.File
 
@@ -14,6 +15,7 @@ import java.io.File
  * The brand values are the site data (`site.model.yml` `pos.brand`), so the test
  * builds its fixture from `PosSiteData.posSpec().brand`.
  */
+@Tag("site")
 class BrandBookGuardTest {
     private val projectDir: File = PosSiteData.siteDir()
     private val brand: BrandSpec = PosSiteData.posSpec().brand

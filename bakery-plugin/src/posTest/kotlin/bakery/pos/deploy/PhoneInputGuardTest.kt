@@ -1,6 +1,7 @@
 package bakery.pos.deploy
 
 import org.assertj.core.api.Assertions.assertThat
+import org.junit.jupiter.api.Tag
 import org.junit.jupiter.api.Test
 import java.io.File
 
@@ -165,6 +166,7 @@ class PhoneInputGuardTest {
     }
 
     @Test
+    @Tag("site")
     fun `verify passes on the real talaria phone plumbing`() {
         val projectDir = File(System.getProperty("site.projectDir", ".")).absoluteFile
         val jbake = projectDir.resolve("jbake")

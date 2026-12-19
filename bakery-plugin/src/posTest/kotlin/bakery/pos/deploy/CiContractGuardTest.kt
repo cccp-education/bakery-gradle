@@ -1,6 +1,7 @@
 package bakery.pos.deploy
 
 import org.assertj.core.api.Assertions.assertThat
+import org.junit.jupiter.api.Tag
 import org.junit.jupiter.api.Test
 import java.io.File
 
@@ -20,6 +21,7 @@ import java.io.File
  */
 class CiContractGuardTest {
     @Test
+    @Tag("site")
     fun `verify passes on the real talaria validate workflow`() {
         val projectDir = File(System.getProperty("site.projectDir", ".")).absoluteFile
 

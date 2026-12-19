@@ -1,11 +1,13 @@
 package bakery.pos.deploy
 
 import org.assertj.core.api.Assertions.assertThat
+import org.junit.jupiter.api.Tag
 import org.junit.jupiter.api.Test
 import java.io.File
 
 class PublicationTargetGuardTest {
     @Test
+    @Tag("site")
     fun `verify passes on the real talaria publication target`() {
         val projectDir = File(System.getProperty("site.projectDir", ".")).absoluteFile
 
