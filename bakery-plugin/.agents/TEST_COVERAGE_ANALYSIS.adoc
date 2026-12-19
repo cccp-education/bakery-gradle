@@ -296,3 +296,11 @@ _Session 344 (addendum talaria total)_ : le code et les tests talaria vivent dan
 _Session 344 (suite) — dataification `pos`_ : `PosSpec` (commerce, workflows,
 brand, favicon, content, editorial, design.fixedHeader) ; gardes génériques.
 `posTest` **527/0**.
+
+_Session 349 (GBL-025) — preuve CI POS_ : nouveau `posFixtureTest`
+(`src/posTest`, `excludeTags("site")`, exclusion des guards d'instance et du
+runner talaria) ; `PosFixtureCucumberRunner` (`@forms`/`@orders`/tunnel,
+`not @deployment`) ; `TestCatalog` découple les tests métier du site ;
+`PosFixtureCiContractTest` (2 tests) verrouille le câblage CI. Preuve locale
+`posFixtureTest` : 123 tests + 19 scénarios, 0 échec (52 `@deployment` skippés) ;
+CI `50519356071` verte (Unit, `pos-fixture`, shards, coverage).

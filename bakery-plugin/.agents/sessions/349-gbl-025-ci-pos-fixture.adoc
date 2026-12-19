@@ -1,0 +1,54 @@
+= Session 349 — GBL-025 : preuve CI POS sur la fixture `site-pos`
+
+:date: 2026-12-19
+:epic: GBL-025
+:statut: ✅ TERMINÉE — job CI dédié, sans dépendre de `office`
+
+== Constat
+
+Le `posTest` (527 scénarios/tests) dépendait du site privé `office/sites/talaria.school`
+et n'était donc prouvé qu'en local, la CI `office` étant bloquée (facturation).
+GBL-025 demande une preuve CI **sans `office`**.
+
+== Design retenu
+
+* **Fixture = ressource publiée `site-pos`** : le scaffold data-free (S-348) sert
+  de modèle POS pour `PosModelValidationTest` (contrat fail-closed).
+* **Découplage du domaine** : `PriceCatalogTest` et `CheckoutServiceTest` ne
+  lisent plus la tree du site ; ils construisent `TestCatalog` (catalogue de test
+  génériqe) — les règles testées (prix, sélection, rejet) sont génériques.
+* **Frontière explicite** : les assertions liées à l'instance talaria (guards
+  `bakery.pos.deploy.*`, `PosSiteBakesFunctionalTest`, feature `@deployment`)
+  sont marquées `@Tag("site")` ; elles restent dans `posTest` (workflow site).
+* **BDD fixture** : `PosFixtureCucumberRunner` exécute `@forms`, `@orders` et le
+  tunnel de vente, avec `not @deployment`.
+
+== Livré
+
+* Tâche Gradle `posFixtureTest` (`src/posTest`, `excludeTags("site")`) et job CI
+  `pos-fixture` dans `.github/workflows/test.yml` (`./gradlew posFixtureTest
+  ktlintPosTestSourceSetCheck`).
+* `TestCatalog` (catalogue de test) ; `PriceCatalogTest`/`CheckoutServiceTest`
+  découplés de `PosSiteData`.
+* `PosFixtureCucumberRunner` ; `PosCucumberRunner` taggé `site` et exclu du run
+  fixture ; `posTest` exclut le runner fixture (pas de double BDD).
+* `@Tag("site")` : 21 guards `bakery.pos.deploy.*`, `BrandBookGuardTest`,
+  `FaviconGuardTest` (source shipped), `PosSiteBakesFunctionalTest`.
+* Garde `PosFixtureCiContractTest` (le job et la tâche restent câblés).
+
+== Preuves
+
+* `./gradlew posFixtureTest` (local, exception POS autorisée) : **123 tests
+  métier/contrat + 19 scénarios BDD** (`@forms` 8, `@orders` 5, tunnel 6),
+  **0 échec** ; les 52 scénarios `@deployment` sont skippés par tag.
+* `compileKotlin`/`compileTestKotlin`/`compilePosTestKotlin`, `ktlintCheck`,
+  `ktlintPosTestSourceSetCheck` VERTS.
+* **CI verte `50519356071`** : `Unit Tests`, `POS · contract + business
+  (site-pos fixture)`, 6 shards functional, 8 shards BDD, E2E, coverage mergée.
+* Le `posTest` talaria reste inchangé (hors exclusion du runner fixture) et
+  continue de porter les guards d'instance.
+
+== Surface consommateur
+
+**Non modifiée** : `src/main` et les ressources publiées sont inchangés (le
+scaffold `site-pos` n'a pas bougé). Aucun bump, aucun train (`0.0.86` non requis).

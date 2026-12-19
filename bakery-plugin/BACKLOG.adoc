@@ -4010,4 +4010,4 @@ double compte)._
 
 * [x] US-1→4 : `PosSpecValidator`, `pos.schemaVersion`, `loadPosSpec` fail-fast, tests 5/5 + `posTest` 527/0 (S-347).
 * [x] US-5 : scaffold `site-pos` (bloc `pos:` complet, data-free et générique) + `PosSpecScaffoldTest` 2/2 ; `bakery.pos.*` + `bakery.site.structure.*` 77/0 ; `posTest` talaria et `ktlintCheck` VERTS ; `generateSite -Pstructure=pos` + `verifySiteStructure` OK (composite `/tmp`, S-348). Rapport `.agents/sessions/348-gbl-024-us5-pos-scaffold.adoc`.
-* [ ] GBL-025 : preuve CI POS (fixture + job dédié).
+* [x] GBL-025 : preuve CI POS (fixture `site-pos` + job `pos-fixture`) — `posFixtureTest` (contract + business + BDD `@forms`/`@orders`/tunnel), guards d'instance talaria taggés `site` et conservés dans `posTest` ; CI `50519356071` verte (S-349). Rapport `.agents/sessions/349-gbl-025-ci-pos-fixture.adoc`.

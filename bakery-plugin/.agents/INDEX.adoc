@@ -1,5 +1,7 @@
 = Index des Sessions — Bakery Gradle Plugin
 
+_Derniere mise a jour_ : 2026-12-19 — Session 349 — **GBL-025 ✅** : preuve CI POS sans `office` — tâche `posFixtureTest` (fixture = `site-pos`, `excludeTags("site")`), job CI `pos-fixture`, runner BDD `PosFixtureCucumberRunner` (`@forms`/`@orders`/tunnel), guards d'instance talaria taggés `site` et conservés dans `posTest` ; tests métier découplés du site (`TestCatalog`). **CI verte `50519356071`**. Rapport `.agents/sessions/349-gbl-025-ci-pos-fixture.adoc`._
+
 _Derniere mise a jour_ : 2026-12-19 — Session 348 — **GBL-024 US-5 ✅** : bloc `pos:` complet/data-free dans le scaffold `site-pos`, `PosSpecScaffoldTest` 2/2, `bakery.pos.*` + `bakery.site.structure.*` 77/0, `posTest` talaria VERT, `ktlintCheck` VERT, `generateSite -Pstructure=pos` + `verifySiteStructure` OK. **GBL-024 5/5 TERMINÉ**. Rapport `.agents/sessions/348-gbl-024-us5-pos-scaffold.adoc`._
 
 _Derniere mise a jour_ : 2026-12-19 — Session 347 — **GBL-024 US-1→4** : `PosSpecValidator` fail-closed, `schemaVersion`, `loadPosSpec` fail-fast ; 5 unit + `posTest` **527/0**. Rapport `.agents/sessions/347-gbl-024-pos-fail-closed.adoc`._
