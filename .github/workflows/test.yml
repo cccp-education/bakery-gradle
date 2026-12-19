@@ -308,6 +308,7 @@ jobs:
         run: >
           ./gradlew koverXmlReport koverThresholdCheck
           -x test -x functionalTest -x cucumberTest -x e2eTest -x nodeTest
+          -x posTest
           -x functionalTestShardA -x functionalTestShardB -x functionalTestShardC
           -x functionalTestShardD -x functionalTestShardE -x functionalTestShardF
           -x cucumberTestShardJbakeCoreFoundations -x cucumberTestShardJbakeCoreComponents

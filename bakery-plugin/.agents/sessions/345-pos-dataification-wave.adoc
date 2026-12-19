@@ -96,3 +96,12 @@ domaines `pos.forms`/`pos.orders` (vocabulaire générique, valeurs en data).
 * Train de release `0.0.85+` (Central + Portal) quand la surface consommateur
   sera figée ; catalogue MEMPHIS + pin runner.
 * CI `office` bloquée (facturation) : preuve locale `posTest` + node.
+
+== CI — découverte (run 50484457796)
+
+Les 18 shards (unit/functional/BDD/node/E2E) sont VERTS. Le job
+`Coverage (merged)` était ROUGE : `koverXmlReport` instrumente **tous** les
+`Test`, y compris `posTest`, qui exige `-PsiteProjectDir` (absente en CI).
+Correctif : exclusion `-x posTest` dans le step de seuil mergé
+(`.github/workflows/test.yml`) — cohérent avec la décision « `posTest` hors
+`check`/coverage ». La preuve POS reste le run dédié `posTest` du site.
