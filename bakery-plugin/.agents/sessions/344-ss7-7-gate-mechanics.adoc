@@ -118,3 +118,9 @@ design, firebase/firestore/phone/contact, maquette parity.
 
 `PosSpec.ContentSpec`/`EditorialSpec`/`FaviconSpec` ; guards Content/Editorial/
 Favicon lisent le site. `posTest` **527/0**.
+
+== Addendum — dataification design fixed header (pos, partiel)
+
+`PosSpec.DesignSpec`/`FixedHeaderSpec` + `pos.design.fixedHeader` ;
+`FixedHeaderGuard` lit le site. `posTest` **527/0**. Reste les 4 autres gardes
+design.

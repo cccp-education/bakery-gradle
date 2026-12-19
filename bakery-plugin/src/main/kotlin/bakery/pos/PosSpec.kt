@@ -17,6 +17,7 @@ data class PosSpec(
     val favicon: FaviconSpec = FaviconSpec(),
     val content: ContentSpec = ContentSpec(),
     val editorial: EditorialSpec = EditorialSpec(),
+    val design: DesignSpec = DesignSpec(),
 )
 
 /** Words a POS site must never claim (legal positioning). */
@@ -91,4 +92,17 @@ data class FaviconSpec(
     val obsoleteTool: String = "",
     val imageExtensions: Set<String> = emptySet(),
     val prototypePages: List<String> = emptyList(),
+)
+
+/** The design-system contracts of the POS storefront. */
+data class DesignSpec(
+    val fixedHeader: FixedHeaderSpec = FixedHeaderSpec(),
+)
+
+/** The fixed-header selectors the stylesheet and the baked DOM must satisfy. */
+data class FixedHeaderSpec(
+    val stickyPattern: String = "",
+    val fixedPattern: String = "",
+    val bodyOffsetPattern: String = "",
+    val headerMount: String = "",
 )

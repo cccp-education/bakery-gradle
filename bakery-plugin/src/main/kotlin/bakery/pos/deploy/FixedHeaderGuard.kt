@@ -1,5 +1,7 @@
 package bakery.pos.deploy
 
+import bakery.pos.PosSpec
+import bakery.pos.loadPosSpec
 import java.io.File
 
 data class FixedHeaderViolation(
@@ -39,7 +41,14 @@ data class FixedHeaderReport(
  * The byte-identity of the site copy stays owned by [JbakeDesignSystemGuard];
  * this guard reads the source and the baked output, never the copy.
  */
-class FixedHeaderGuard {
+class FixedHeaderGuard(
+    private val spec: PosSpec = loadPosSpec(File(System.getProperty("site.projectDir", "."))),
+) {
+    private val fixedHeader = spec.design.fixedHeader
+    private val stickyRule = Regex(fixedHeader.stickyPattern)
+    private val fixedRule = Regex(fixedHeader.fixedPattern)
+    private val bodyOffsetRule = Regex(fixedHeader.bodyOffsetPattern)
+
     fun verify(projectDir: File): FixedHeaderReport {
         val maquette = projectDir.resolve("maquette")
         if (!maquette.exists() || !maquette.isDirectory) {
@@ -90,7 +99,7 @@ class FixedHeaderGuard {
                 }
 
                 bakedPages(outputDir).forEach { page ->
-                    if (!page.readText().contains(HEADER_MOUNT)) {
+                    if (!page.readText().contains(fixedHeader.headerMount)) {
                         add(
                             FixedHeaderViolation(
                                 BAKED_HEADER_MOUNT_MISSING,
@@ -135,12 +144,12 @@ class FixedHeaderGuard {
         }
 
     /** C-2: a `sticky` header scoped by the fragment wrapper scrolls away. */
-    private fun headerIsSticky(css: String): Boolean = STICKY_HEADER_RULE.containsMatchIn(css)
+    private fun headerIsSticky(css: String): Boolean = stickyRule.containsMatchIn(css)
 
-    private fun headerIsFixed(css: String): Boolean = FIXED_HEADER_RULE.containsMatchIn(css)
+    private fun headerIsFixed(css: String): Boolean = fixedRule.containsMatchIn(css)
 
     /** The `fixed` header leaves the flow, so the body must reserve its height. */
-    private fun bodyReservesNavbarHeight(css: String): Boolean = BODY_OFFSET_RULE.containsMatchIn(css)
+    private fun bodyReservesNavbarHeight(css: String): Boolean = bodyOffsetRule.containsMatchIn(css)
 
     private fun bakedPages(outputDir: File): List<File> =
         outputDir
@@ -157,29 +166,5 @@ class FixedHeaderGuard {
         const val MISSING_BODY_OFFSET = "missing-body-offset"
         const val BAKED_HEADER_NOT_PINNED = "baked-header-not-pinned"
         const val BAKED_HEADER_MOUNT_MISSING = "baked-header-mount-missing"
-
-        /**
-         * The `sticky` rule on `.site-header` — the confined position the
-         * fragment `menu.thyme` neutralises in the baked DOM (C-2).
-         */
-        private val STICKY_HEADER_RULE =
-            Regex("""\.site-header\s*\{[^}]*position\s*:\s*sticky""")
-
-        /** The reference position that does not depend on the fragment wrapper. */
-        private val FIXED_HEADER_RULE =
-            Regex("""\.site-header\s*\{[^}]*position\s*:\s*fixed""")
-
-        /**
-         * The navbar-height reservation on `body` — `fixed` takes the header out
-         * of flow, so without it the first section slides under the header.
-         */
-        private val BODY_OFFSET_RULE =
-            Regex("""body\s*\{[^}]*padding-top\s*:\s*var\(\s*--navbar-height\s*\)""")
-
-        /**
-         * The mount point `js/header.js` replaces with the injected `<header>`
-         * at DOMContentLoaded.
-         */
-        private const val HEADER_MOUNT = """id="site-header""""
     }
 }
