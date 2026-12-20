@@ -1,15 +1,23 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin (résumé)
-:session: 347
+:session: 350
 :date: 2026-12-19
-:etat: ✅ S-346 — `bakery-plugin 0.0.85` publiée (Central + Portal, tag `v0.0.85`, train 0.0.251, propagation 200) ; runner re-pinné. Code source = CI verte `50486498215`.
+:etat: ✅ S-349 — GBL-025 : preuve CI POS sur la fixture `site-pos` (job `pos-fixture`, `posFixtureTest`, BDD `@forms`/`@orders`/tunnel) ; guards d'instance talaria marqués `@Tag("site")` et conservés dans `posTest`. CI `50519356071` verte.
 
-La source canonique est **`.agents/PROMPT_REPRISE.adoc`** (session 347).
+Ce fichier est un **pointeur**. Document opératoire :
+**`.agents/PROMPT_REPRISE.adoc`** (session 350, mis à jour à chaque clôture).
 
-Résumé : bakery fournit le gate de déploiement data-driven (`verifyDeployedSite`,
-`reportDeployedSite`) et les gardes POS (`bakery.pos.*`) entièrement pilotées par
-`site.model.yml`. Prochain delta `0.0.86` ; un train publie quand la surface change.
+== Résumé S-349
 
-== Clôtures récentes
+* Tâche `posFixtureTest` (fixture = `src/main/resources/site-pos`,
+  `excludeTags("site")`) + job CI `pos-fixture`.
+* `PosFixtureCucumberRunner` (`@forms`/`@orders`/tunnel, `not @deployment`) ;
+  `TestCatalog` découple les tests métier du site.
+* `@Tag("site")` sur 21 guards d'instance + `BrandBookGuardTest`,
+  `FaviconGuardTest`, `PosSiteBakesFunctionalTest`.
+* Preuves : 123 tests + 19 scénarios BDD côté fixture ; CI `50519356071` verte.
+* Rapport `.agents/sessions/349-gbl-025-ci-pos-fixture.adoc`.
 
-* S-345 dataification `bakery.pos` (wave 5) — `.agents/sessions/345-pos-dataification-wave.adoc`
-* S-346 release `0.0.85` / train `0.0.251` — `.agents/sessions/346-release-0.0.85-train-0.0.251.adoc`
+== Prochaine session (350)
+
+Backlog talaria T-PAYMENT/T-FULFILLMENT/T-LEGAL ; aucun bump (surface
+consommateur inchangée). Détail : `.agents/PROMPT_REPRISE.adoc`.
