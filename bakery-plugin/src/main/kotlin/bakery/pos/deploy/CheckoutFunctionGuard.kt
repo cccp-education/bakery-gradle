@@ -115,19 +115,23 @@ class CheckoutFunctionGuard {
             if (!ORDERS_COLLECTION.containsMatchIn(source)) {
                 add(CheckoutFunctionViolation(ORDERS_NOT_PERSISTED, "$ENTRY_POINT → $ORDERS_WRITE_MISSING"))
             }
-            if (!source.contains(PAYMENT_VERIFICATION)) {
+            // US-8 BS-2 — the payment is confirmed either inline (BS-1 fail-closed)
+            // or by the signed webhook handler; one of the two must be wired.
+            if (!source.contains(PAYMENT_VERIFICATION) && !source.contains(PAYMENT_HANDLER)) {
                 add(
                     CheckoutFunctionViolation(
                         PAYMENT_NOT_FAIL_CLOSED,
-                        "$ENTRY_POINT → missing $PAYMENT_VERIFICATION",
+                        "$ENTRY_POINT → missing $PAYMENT_VERIFICATION or $PAYMENT_HANDLER",
                     ),
                 )
             }
-            if (!source.contains(PAYMENT_APPLICATION)) {
+            // US-8 BS-2 — the callable must never mint a PAID order itself:
+            // `applyPayment` belongs to the webhook, never to the callable.
+            if (source.contains("$PAYMENT_APPLICATION(")) {
                 add(
                     CheckoutFunctionViolation(
-                        PAYMENT_NOT_FAIL_CLOSED,
-                        "$ENTRY_POINT → missing $PAYMENT_APPLICATION",
+                        PAYMENT_APPLIED_IN_CALLABLE,
+                        "$ENTRY_POINT → $PAYMENT_APPLICATION must stay in the webhook handler",
                     ),
                 )
             }
@@ -222,8 +226,11 @@ class CheckoutFunctionGuard {
                 "verifyPaymentWithProvider",
             )
 
+        /** US-8 BS-2 — verification happens in the webhook handler. */
         private const val PAYMENT_VERIFICATION = "verifyPaymentWithProvider"
+        private const val PAYMENT_HANDLER = "handlePaymentEvent"
         private const val PAYMENT_APPLICATION = "applyPayment"
+        const val PAYMENT_APPLIED_IN_CALLABLE = "payment-applied-in-callable"
 
         private const val CALLABLE_REGISTRATION_MISSING = "does not register the 'checkout' callable"
         private const val ORDERS_WRITE_MISSING = "does not write the 'orders' collection"

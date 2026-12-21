@@ -1,5 +1,7 @@
 = Index des Sessions — Bakery Gradle Plugin
 
+_Derniere mise a jour_ : 2026-12-21 — Session 350 — **garde `CheckoutFunctionGuard` alignée sur T-PAYMENT US-8 BS-2** (talaria S-097) : vérification acceptée **inline** (BS-1) **ou** via `handlePaymentEvent` (BS-2) ; **`applyPayment` interdit dans le callable** (kind `payment-applied-in-callable`) ; fixture réalignée + 1 test. `posTest` ciblé **45/45** (Checkout 16, Parity 22, Gateway 7), node **204/204** ; **aucun bump**. Rapport `.agents/sessions/350-us8-bs2-checkout-guard.adoc`._
+
 _Derniere mise a jour_ : 2026-12-19 — Session 349 — **GBL-025 ✅** : preuve CI POS sans `office` — tâche `posFixtureTest` (fixture = `site-pos`, `excludeTags("site")`), job CI `pos-fixture`, runner BDD `PosFixtureCucumberRunner` (`@forms`/`@orders`/tunnel), guards d'instance talaria taggés `site` et conservés dans `posTest` ; tests métier découplés du site (`TestCatalog`). **CI verte `50519356071`**. Rapport `.agents/sessions/349-gbl-025-ci-pos-fixture.adoc`._
 
 _Derniere mise a jour_ : 2026-12-19 — Session 348 — **GBL-024 US-5 ✅** : bloc `pos:` complet/data-free dans le scaffold `site-pos`, `PosSpecScaffoldTest` 2/2, `bakery.pos.*` + `bakery.site.structure.*` 77/0, `posTest` talaria VERT, `ktlintCheck` VERT, `generateSite -Pstructure=pos` + `verifySiteStructure` OK. **GBL-024 5/5 TERMINÉ**. Rapport `.agents/sessions/348-gbl-024-us5-pos-scaffold.adoc`._

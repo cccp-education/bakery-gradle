@@ -172,13 +172,26 @@ class CheckoutFunctionGuardTest {
     fun `verify reports an entry point that writes without verifying the payment`() {
         val project = baseProject()
         File(project, CheckoutFunctionGuard.ENTRY_POINT)
-            .writeText(entryPoint().replace("verifyPaymentWithProvider", "noop"))
+            .writeText(entryPoint().replace("handlePaymentEvent", "noop"))
 
         val result = CheckoutFunctionGuard().verify(project)
 
         assertThat(result.isSuccess).isFalse
         assertThat(result.violations.map { it.kind })
             .contains(CheckoutFunctionGuard.PAYMENT_NOT_FAIL_CLOSED)
+    }
+
+    @Test
+    fun `verify reports a callable that mints a PAID order itself`() {
+        val project = baseProject()
+        File(project, CheckoutFunctionGuard.ENTRY_POINT)
+            .writeText(entryPoint() + "\n// const paid = applyPayment(pending, payment);")
+
+        val result = CheckoutFunctionGuard().verify(project)
+
+        assertThat(result.isSuccess).isFalse
+        assertThat(result.violations.map { it.kind })
+            .contains(CheckoutFunctionGuard.PAYMENT_APPLIED_IN_CALLABLE)
     }
 
     @Test
@@ -226,18 +239,22 @@ class CheckoutFunctionGuardTest {
 
     private fun entryPoint(): String =
         """
-        const { onCall } = require('firebase-functions/v2/https');
-        const { createOrderFromRequest, applyPayment } = require('./lib/checkout');
-        const { verifyPaymentWithProvider } = require('./lib/payment');
+        const { onCall, onRequest } = require('firebase-functions/v2/https');
+        const { createOrderFromRequest } = require('./lib/checkout');
+        const { handlePaymentEvent } = require('./lib/webhook');
         const CHECKOUT_CALLABLE = 'checkout';
         exports[CHECKOUT_CALLABLE] = onCall({ region: 'europe-west1' }, async (request) => {
           const pending = createOrderFromRequest(request.data);
-          const payment = await verifyPaymentWithProvider(request.data.paymentSessionId, pending.total, null);
-          const order = applyPayment(pending, payment);
+          const order = Object.assign({}, pending, { paymentSessionId: 'cs_test' });
           await db.collection('orders').doc(order.id).set(order);
           return order;
         });
+        exports['stripeWebhook'] = onRequest({ region: 'europe-west1' }, async (request, response) => {
+          const result = await handlePaymentEvent({ event: request.body, provider: null, orders: null, processedEvents: null });
+          response.status(200).json(result);
+        });
         """.trimIndent()
+
 
     private fun packageManifest(): String = """{ "name": "talaria-functions", "main": "index.js", "engines": { "node": "20" } }"""
 }

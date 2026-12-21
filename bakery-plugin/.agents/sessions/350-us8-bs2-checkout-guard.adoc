@@ -1,0 +1,50 @@
+= Session 350 — garde `CheckoutFunctionGuard` : le callable ne paie jamais (T-PAYMENT US-8 BS-2)
+
+:date: 2026-12-21
+:epic: T-PAYMENT US-8 BS-2 (côté consommateur talaria)
+:statut: ✅ garde étendue + fixture réalignée ; **aucun bump, aucune publication**
+
+== Contexte
+
+Le site `talaria.school` a livré US-8 BS-2 (session 097) : le `checkout` ouvre une
+session Stripe et persiste une commande **PENDING** ; la transition `PAYE` se fait
+dans un webhook signé (`handlePaymentEvent` → `verifyPaymentWithProvider`).
+
+La garde `CheckoutFunctionGuard` imposait encore l'ancien invariant (le callable
+appelle `applyPayment`), ce qui aurait fait échouer le posTest sur le projet réel.
+
+== Livré
+
+* `CheckoutFunctionGuard` (main, `bakery.pos.deploy`) :
+  * la vérification est acceptée **inline** (`verifyPaymentWithProvider`, BS-1
+    fail-closed) **ou** via `handlePaymentEvent` (BS-2) ;
+  * **nouvel invariant** : `applyPayment(` est **interdit** dans l'entry point
+    (le callable ne mint jamais une commande payée) → kind
+    `payment-applied-in-callable` ;
+  * le callable doit toujours persister `orders` et enregistrer `'checkout'`.
+* `CheckoutFunctionGuardTest` : fixture réalignée sur BS-2 (session + PENDING,
+  webhook) ; +1 test (callable qui applique un paiement = rouge) ; le test
+  « écrit sans vérifier » cible désormais `handlePaymentEvent`.
+
+== Preuves (tests scoped, aucune publication)
+
+[cols="2,3"]
+|===
+| Suite | Résultat
+
+| `posTest --tests CheckoutFunctionGuardTest` | 16/16, 0 échec (projet réel inclus)
+| `posTest --tests MaquetteParityGuardTest` | 22/22, 0 échec
+| `posTest --tests FirebasePaymentGatewayGuardTest` | 7/7, 0 échec
+| `node --test "tools/tests/node/*.test.mjs"` (site) | 204/204
+|===
+
+== Décisions
+
+* La garde encode **l'invariant**, pas l'implémentation : deux chemins de
+  vérification sont acceptés (inline / webhook), mais écrire `PAYE` depuis le
+  callable est structurellement refusé.
+* Aucun changement de la mécanique POS ; aucun bump de version (GBL-017).
+
+== Reste
+
+* `T-FULFILLMENT` / `T-LEGAL` (talaria), activation prod Stripe (secrets), US-7 E2E.

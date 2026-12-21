@@ -1,16 +1,21 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin
-:session: 350
-:date: 2026-12-19
-:etat: ✅ S-349 — **GBL-025** : preuve CI POS sur la fixture `site-pos` (job `pos-fixture`, `posFixtureTest`, BDD `@forms`/`@orders`/tunnel) ; guards d'instance talaria marqués `@Tag("site")` et conservés dans `posTest`. CI **50519356071** verte.
+:session: 351
+:date: 2026-12-21
+:etat: ✅ S-350 — garde `CheckoutFunctionGuard` (T-PAYMENT US-8 BS-2) : le callable ne paie **jamais** (`applyPayment` interdit, kind `payment-applied-in-callable`), vérification acceptée **inline** (BS-1) **ou** via `handlePaymentEvent` (BS-2) ; posTest ciblé 45/45 (Checkout 16, Parity 22, Gateway 7), node 204/204 ; **aucun bump, aucune publication**.
+:rapport: .agents/sessions/350-us8-bs2-checkout-guard.adoc
 :epic_actif: `BKY-SITE-STRUCTURES` — SS-7 (cheroliv data-only ✅) / SS-8c (talaria data-only ✅)
-:epic_suivant: T-PAYMENT / T-FULFILLMENT / T-LEGAL (talaria) ; maintenance ; prochain delta `0.0.86` seulement si surface consommateur.
+:epic_suivant: T-PAYMENT (US-7 E2E, activation prod), T-FULFILLMENT, T-LEGAL (talaria) ; maintenance.
 
-== Mission S-350
+== Mission S-351
 
-. **Backlog produit** : T-PAYMENT / T-FULFILLMENT / T-LEGAL côté talaria.
-. **Maintenance** : surveiller la CI `bakery` (le job `pos-fixture` est désormais
-   bloquant) ; conserver `@Tag("site")` sur toute nouvelle assertion d'instance.
-. **Train** : aucun bump par session (GBL-017 D10/D12) ; la surface consommateur
+. **Backlog produit** : T-PAYMENT US-7 (E2E émulateur, dépend de l'environnement
+   Firebase), activation prod BS-2 (secrets/Blaze — décision pilote),
+   T-FULFILLMENT, T-LEGAL.
+. **Maintenance** : `pos-fixture` bloquant en CI ; `@Tag("site")` sur toute
+   assertion d'instance ; garder la garde alignée sur l'invariant (le callable
+   ne paie jamais).
+. **Aucun bump par session** : la mécanique POS n'a pas changé en S-350.
+
    n'a pas changé en S-349.
 
 == État vérifié (ne pas refaire)
