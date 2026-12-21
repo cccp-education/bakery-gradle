@@ -955,7 +955,7 @@ V5→V8 préexistaient (stash-prouvé) mais étaient masqués par V1/V5/V6.
 * ✅ **Workflow `Publish website` RÉPARÉ (S-247)** — 2 bugs superposés : secret `BAKERY_GRADLE_PLUGIN` inexistant (bascule **`SITE_YML`** + garde fail-fast) et pin `bakery 0.0.10` périmé (`NoClassDefFoundError` `OllamaConfig`) → **`0.0.20`**. CI `Publish website` **success** (run `36353017220`), site démo déployé (`pages-content/bakery` commit `860da602`).
 * 🟡 **F50 cross-borough** : sémantique de traduction `:summary:`/`:description:` portée par `document-gradle` (candidat S-248+).
 * ✅ **`SESSION_CHECKLIST.adoc` bakery — S-290** : créé (`.agents/SESSION_CHECKLIST.adoc`, working dir `bakery-plugin/`, Local = Build / Tests = CI).
-* 🟡 **Propagation gouvernance transverse** : règle EAGER globale « Local = Build, Tests = CI » encore absente des `AGENT.adoc`/`PROMPT_REPRISE.adoc` de certains boroughs (hors bakery).
+* 🟡 **Propagation gouvernance transverse** : règle EAGER globale « Local = Build, Tests = CI » — propagée S-444 à MEMPHIS (`.agents/AGENT.adoc`) et talaria (`AGENT.adoc`, variante data-only) ; reste les boroughs hors périmètre (office privé, edster, vestiges).
 
 == EPIC BKY-KTLINT-CLEANUP — Résorption de la dette ktlint (baseline 171 → 0) ✅ TERMINÉ (S-244)
 
