@@ -1,171 +1,377 @@
-<!-- translated from README.md rev 0.0.2 -->
-# bakery-gradle — Руководство потребителя
+<!-- translated from README.md rev 0.0.85 -->
+# bakery-gradle — Пример потребителя
 
-> Плагин Gradle для генерации статических сайтов — JBake + Thymeleaf + Firebase Auth + Analytics + Knowledge Graph + LLM.
+> Клонируемый пример потребителя плагина `bakery-gradle` — настройка build-скрипта и `site.yml` для генератора статических сайтов на **JBake 2.7.0 + Thymeleaf**, с data-free структурами сайта, i18n на 22 языках, детерминированным обслуживанием вариантов, LLM-ассистированным созданием контента и многоканальной доставкой.
 
 [![Maven Central](https://img.shields.io/maven-central/v/education.cccp/bakery-plugin.svg?label=Maven%20Central)](https://central.sonatype.com/artifact/education.cccp/bakery-plugin)
 [![Gradle Plugin Portal](https://img.shields.io/gradle-plugin-portal/v/education.cccp.bakery.svg?label=Plugin%20Portal)](https://plugins.gradle.org/plugin/education.cccp.bakery)
-[![CI](https://img.shields.io/github/actions/workflow/status/cheroliv/bakery-gradle/test.yml?branch=main&label=tests)](https://github.com/cheroliv/bakery-gradle/actions/workflows/test.yml)
-[![License](https://img.shields.io/github/license/cheroliv/bakery-gradle?label=License)](../LICENSE)
+[![CI](https://img.shields.io/github/actions/workflow/status/cccp-education/bakery-gradle/test.yml?branch=main&label=tests)](https://github.com/cccp-education/bakery-gradle/actions/workflows/test.yml)
+[![Лицензия](https://img.shields.io/github/license/cccp-education/bakery-gradle?label=%D0%9B%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F)](../bakery-plugin/LICENCE)
 
-- **Версия**: `0.0.2` · **Группа**: `education.ccp` · **ID плагина**: `education.cccp.bakery`
-- **Сборка**: `./gradlew build` · **Тесты**: `./gradlew check` (JUnit5 + functionalTest + Cucumber + E2E Playwright)
-- **Покрытие**: ≥ 85 % (Kover `koverThresholdCheck`, подключён к `check`) · **Cucumber**: 129/129 PASS
+- **Версия плагина**: `0.0.85` · **Group**: `education.cccp` · **Plugin ID**: `education.cccp.bakery`
+- **Toolchain**: Java 25 · Kotlin 2.5.0 · Gradle 9.9.4
+- **Публикация**: Maven Central **и** Gradle Plugin Portal — один коммит, тег `vX.Y.Z`
 
-🌐 Languages: [English](README.md) | **中文** | [हिन्दी](README.hi.md) | [Español](README.es.md) | [Français](README.fr.md) | [العربية](README.ar.md) | [বাংলা](README.bn.md) | [Português](README.pt.md) | [Русский](README.ru.md) | [اردو](README.ur.md)
+🌐 Языки: [English](../README.md) | [中文](README.zh.md) | [हिन्दी](README.hi.md) | [Español](README.es.md) | [Français](README.fr.md) | [العربية](README.ar.md) | [বাংলা](README.bn.md) | [Português](README.pt.md) | **Русский** | [اردو](README.ur.md)
 
 ---
 
-## Что делает
+## Что это за репозиторий
 
-`bakery-gradle` генерирует и развёртывает статический сайт через **JBake 2.7.0** (шаблоны Thymeleaf,
-содержимое AsciiDoc/Markdown). Он встраивает Firebase Auth + комментарии, Google Forms, Analytics/Newsletter,
-систему тем, аудит доступности (WCAG/RGAA), миграцию i18n на 10 языков, генерацию статей/скаффолда/тем
-с помощью ИИ (LangChain4j + Ollama) и паттерн расширенного контекста **LENtille**, питающий
-составной контекст N3 для runner-gradle. Агрегатная задача `publishSite` выпекает и развёртывает
-на `gh-pages` одной командой.
-
-Часть мультиплагинной экосистемы CCCP Education:
+Этот репозиторий — **готовый к клонированию пример потребителя**: корневой build применяет
+опубликованный плагин так же, как это сделал бы внешний проект, и показывает ожидаемую
+конфигурацию `site.yml`. Сам плагин живёт в **независимой сборке** в
+[`bakery-plugin/`](../bakery-plugin/README.md) (свой wrapper, settings, каталог версий,
+исходники, тесты и CI). Корень никогда не собирает плагин: он потребляет опубликованную версию.
 
 ```
-content (AsciiDoc/Markdown) → [bakery-gradle] bake → deploy gh-pages
-                                                 ↑
-                     codebase-gradle (RAG) + graphify-gradle (KG) + LLM (Ollama)
+.
+├── build.gradle.kts              # build потребителя — применяет education.cccp.bakery
+├── settings.gradle.kts           # rootProject.name = "bakery-gradle"
+├── gradle/libs.versions.toml     # минимальный каталог потребителя (версии плагина)
+├── site.yml                      # значения экземпляра и секреты (gitignored — никогда не коммитить)
+├── site/                         # контент, шаблоны и assets JBake (демо-сайт)
+├── maquette/                     # UI-макет и клиентские assets
+└── bakery-plugin/                # независимая сборка плагина (см. его README для руководства по запуску задач)
 ```
+
+`site.yml` находится в **gitignored** и содержит значения экземпляра (хост, бренд, репозиторий,
+токены, провайдеры). Версионируемая структура принадлежит `site.model.yml` (см. ниже).
 
 ## Быстрый старт
 
-### 1. Применить плагин
+```bash
+git clone <url-репозитория>
+cd bakery-gradle
 
-```gradle
-plugins {
-    id("education.cccp.bakery") version "0.0.2"
-}
+./gradlew tasks                       # build потребителя разрешает опубликованный плагин
+./gradlew bake                        # рендерит демо-сайт через JBake
+./gradlew serve                       # локально подаёт собранный сайт (порт 8820)
 ```
 
-### 2. Настроить через DSL или `site.yml`
-
-```gradle
-bakery {
-    configPath = file("site.yml").absolutePath
-    siteType    = "blog"        // "blog" | "basic"
-    language    = "fr"          // ISO 639-1
-    supportedLanguages = listOf("fr", "en", "ar")
-    ia {
-        baseUrl  = "http://localhost:11464"
-        modelName = "gpt-oss:120b-cloud"
-    }
-}
-```
-
-`site.yml` (не под версионным контролем — никогда не перезаписывать без резервной копии) управляет
-JBake, развёртыванием, Firebase, аналитикой, темой, макетом и конфигурацией расширенного контекста.
-
-### 3. Выпекать и развёртывать
+Чтобы использовать локальную сборку плагина вместо опубликованной версии:
 
 ```bash
-./gradlew publishSite        # агрегат: bake + развёртывание на gh-pages
-./gradlew bake               # только рендер JBake
-./gradlew deploySite          # отправить выпеченный вывод на gh-pages
+cd bakery-plugin && ./gradlew publishToMavenLocal && cd ..
+./gradlew tasks
 ```
 
-## Доступные задачи
+## Использование плагина в build-скрипте
 
-| Задача | Группа | Описание |
-|------|-------|-------------|
-| `bake`                      | —        | Рендер JBake (настраивается через `configureBakeTask`) |
-| `generateSite`              | generate | Инициализация папок сайта + maquette (тип: `blog`/`basic`) |
-| `generateSiteFromIntention` | generate | AI-ассистируемый скаффолд сайта (интерактивный, Ollama) |
-| `generateTheme`             | generate | Генерация темы из каталога (вариант + переопределения) |
-| `generateArticle`           | generate | AI-ассистируемая статья блога → `content/blog/YYYY/MM/` |
-| `migrateToI18n`             | transform | Миграция существующего сайта bakery на i18n (сканирование шаблонов, извлечение захардкоженного текста, генерация `messages_{lang}.properties`) |
-| `pagefind`                  | transform | Индексация выпеченного сайта с помощью Pagefind для полнотекстового поиска |
-| `deploySite`                | deploy    | Отправка выпеченного вывода в ветку `gh-pages` GitHub (JGit) |
-| `deployMaquette`            | deploy    | Отправка файлов maquette в репозиторий |
-| `deployProfile`             | deploy    | Отправка файлов профиля (напр. README.md) в репозиторий GitHub |
-| `publishSite`               | publish   | **Агрегат** — bake + развёртывание `gh-pages` (удобство) |
-| `collectSiteConfig`         | collect   | Инициализация конфигурации Bakery |
-| `collectSiteContext`        | collect   | Сбор контекста выпеченного сайта → `build/bakery/metadata.json` для runner-gradle N3 |
-| `collectAugmentedContext`   | collect   | Сбор расширенного контекста LENS (сегрегация + обогащение + бюджет) → `build/bakery/augmented-context.json` |
-| `serve`                     | info      | Локальное обслуживание выпеченного сайта (JavaExec) |
-| `validateFirebaseConfig`   | validate  | Проверка согласованности конфигурации Firebase (механическая + опциональная IA) |
-| `verifyConfigurationMapping`| verification | Проверка маппинга YAML `site.yml` → `SiteConfiguration` и сокрытие секретов |
-| `accessibilityAudit`       | audit     | Аудит доступности WCAG/RGAA выпеченного сайта — отчёт JSON/ASCII |
-| `installPlaywright`         | verification | Установка браузера Playwright Chromium для E2E-тестов |
+`settings.gradle.kts` разрешает плагин из стандартных репозиториев (`mavenLocal()` даёт
+приоритет локально опубликованной сборке):
 
-> **Режим деградации**: когда `configPath` отсутствует/недействителен, плагин откатывается к
-> режиму **только скаффолд** (`generateSite`, `generateSiteFromIntention`, `deployProfile`). Задайте
-> `configPath` через DSL, `gradle.properties` (`bakery.config.path=site.yml`) или `-Pbakery.config.path=...`.
-
-## DSL расширения
-
-```gradle
-bakery {
-    configPath        = "site.yml"
-    sitesBaseDir      = "..."
-    siteName          = "..."
-    siteType          = "blog"          // "blog" | "basic"
-    language          = "fr"
-    supportedLanguages = listOf("fr", "en", "zh", "hi", "es", "ar", "bn", "pt", "ru", "ur")
-
-    ia {
-        baseUrl   = "http://localhost:11464"
-        modelName = "gpt-oss:120b-cloud"
+```kotlin
+pluginManagement {
+    repositories {
+        mavenCentral()
+        gradlePluginPortal()
+        mavenLocal()
     }
-    googleForms   { /* BKY-JB-3 */ }
-    firebaseAuth  { /* BKY-JB-4 */ }
-    commentsConfig { /* BKY-JB-4 Firestore */ }
-    analytics     { /* BKY-JB-5 Plausible/Matomo */ }
-    newsletter    { /* BKY-JB-5 mail footer */ }
-    theme         { /* BKY-JB-6 CSS vars, dark/light, logo */ }
-    layout        { /* BKY-JB-7 FULL_WIDTH, SIDEBAR_LEFT, SIDEBAR_RIGHT, CENTERED */ }
-    articleIntention  { /* BKY-JB-8 topic, ton, audience, keywords, lang */ }
-    augmentedContext  { /* BKY-LENS budget + injection */ }
-    scaffoldIntention { /* BKY-IA-1 description, siteType, lang, projectName */ }
-    themeIntention    { /* BKY-IA-2 description, variante, surcharges */ }
-    i18nMigration     { /* BKY-I18N-MIG siteDir, languages, defaultLanguage, dryRun */ }
-    a11y              { /* BKY-A11Y-1 auditDir, reportPath, conformanceLevel (AA/AAA), failOnNonCompliant */ }
 }
 ```
+
+`build.gradle.kts` применяет плагин и указывает на YAML-конфигурацию:
+
+```kotlin
+plugins {
+    id("education.cccp.bakery") version "0.0.85"
+}
+
+bakery {
+    configPath = file("site.yml").absolutePath
+    language = "fr"
+    ia {
+        baseUrl = "http://localhost:11464"
+        modelName = "gpt-oss:120b-cloud"
+    }
+}
+```
+
+`configPath` также может задаваться в `gradle.properties` (`bakery.config.path=site.yml`)
+или из командной строки (`-Pbakery.config.path=site.yml`). Если `configPath` отсутствует,
+файл не найден или невалиден, плагин переходит в **режим scaffold-only**:
+доступны `generateSite`, `generateSiteFromIntention` и `deployProfile`. Все остальные пути
+`site.yml` (`bake.srcPath`, `pushPage.from`, `pushMaquette.from`, `pushProfile.from`)
+разрешаются относительно каталога файла конфигурации.
+
+## YAML-конфигурация — `site.yml`
+
+Секции верхнего уровня необязательны: сайт включает только то, что объявляет. Секреты
+хранятся здесь (файл в gitignored) и маскируются в логах и отчётах.
+
+### Сборка и деплой
+
+```yaml
+bake:
+  srcPath: "site"          # корень исходников JBake (content, templates, assets)
+  destDirPath: "bake"      # выход сборки, относительно каталога build
+  cname: ""                # CNAME, записываемый в payload Pages
+
+pushPage:                  # деплой на GitHub Pages (git push, JGit)
+  from: "bake"
+  to: "cvs"
+  repo:
+    name: "site-pages"
+    repository: "https://github.com/<org>/<repo>.git"
+    credentials:
+      username: "<user>"
+      password: "<token>"
+  branch: "gh-pages"
+  message: "publish site"
+
+pushMaquette:              # опционально: пуш UI-макета
+  from: "maquette"
+  to: "cvs"
+  repo: { name: "", repository: "", credentials: { username: "", password: "" } }
+  branch: "main"
+  message: "maquette"
+
+pushProfile:               # опционально: пуш файлов профиля (README.adoc, …)
+  from: "."
+  to: "cvs"
+  repo: { name: "", repository: "", credentials: { username: "", password: "" } }
+  branch: "main"
+  message: "profile"
+profileFiles: ["README.adoc"]
+
+pushCiMirror:              # опционально: публикует исходники сайта + CI-зеркало в другой репозиторий
+  from: "."
+  to: "ci-mirror-push"
+  repo: { name: "", repository: "", credentials: { username: "", password: "" } }
+  branch: "main"
+  message: "ci mirror"
+```
+
+### Язык и i18n
+
+```yaml
+language: "fr"             # активный язык-эталон
+supportedLanguages: [fr, en, ar]   # опциональное ограничение (каталог N0: 22 языка)
+
+i18n:
+  mode: auto               # auto | baked | client | none
+  sourceLanguage: "fr"
+  languages: [fr, en, ar]  # пусто = каталог N0
+  dictionaries: []         # режим client: пути i18n*.js (автоопределение по соглашению)
+```
+
+- `baked` — дерево вариантов на язык под `{bake}/i18n/{lang}/`, каждый собирается
+  со своим head, бандлом Pagefind и переключателем языка.
+- `client` — одно дерево + JS-словари, переключаемые во время выполнения, с
+  покрытием ключей и паритетом публикации.
+- `none` — одноязычный сайт.
+- `auto` (по умолчанию) — решение по раскладке (варианты → `baked`, словари →
+  `client`, ничего → `none`). Явный режим, противоречащий дереву, — ошибка
+  конфигурации (`verifyConfigurationMapping`).
+
+### SEO, Netlify, DNS
+
+```yaml
+seo:                       # opt-in: вставляет canonical, hreflang, OG, Twitter, JSON-LD
+  siteName: "<имя сайта>"
+  brand: "<бренд>"
+  defaultOgImage: "/img/og-default.png"
+  twitterHandle: "@handle"
+  websiteUrl: "https://example.org/"
+  inLanguage: "fr"
+  person:
+    name: "<автор>"
+    url: "https://example.org/about/"
+    jobTitle: "<должность>"
+    sameAs: ["https://github.com/<user>"]
+
+netlify:                   # opt-in дополнительная цель (API прямой загрузки)
+  siteId: "<site-id>"      # никогда не секрет
+  tokenEnv: NETLIFY_AUTH_TOKEN   # ИМЯ переменной окружения, никогда не значение
+  deploy:
+    exclude: ["**/*.bak"]
+    message: "bakery deploy"
+    force: false
+    dryRun: false
+  verifyUrl: "https://example.org/"
+  toml:
+    enabled: false
+    publishDir: ""
+    notFound: "/404.html"
+    securityHeaders: true
+    redirects: false
+
+dns:                       # opt-in провижининг OVH (по умолчанию dry-run)
+  provider: "ovh"
+  domain: "example.org"
+  dryRun: true
+  records:
+    - { type: "A", name: "@", value: "185.199.108.153", ttl: 3600 }
+    - { type: "CNAME", name: "www", value: "<org>.github.io.", ttl: 3600 }
+  credentials: { applicationKey: "", applicationSecret: "", consumerKey: "" }
+```
+
+### Изображения статей, безопасность формы, chrome сайта
+
+```yaml
+images:                    # opt-in AI-карточки статей / og:image (цепочка провайдеров)
+  enabled: false
+  provider: "auto"         # auto | cloudflare-flux | huggingface | gemini | qwen-image | pollinations
+  providerOrder: [cloudflare-flux, huggingface, gemini, qwen-image, pollinations]
+  style: "editorial illustration, flat, clean"
+  scope: "homepage"
+  maxPerRun: 25
+  width: 1024
+  height: 1024
+  force: false
+  dryRun: false
+  timeoutSeconds: 60
+  # учётные данные провайдеров — ИМЕНА переменных окружения
+  # (cloudflareAccountIdEnv, cloudflareTokenEnv, huggingFaceTokenEnv,
+  # geminiApiKeyEnv, qwenApiKeyEnv) — никогда не инлайн-значения
+
+contact:                   # opt-in усиление формы обратной связи
+  enabled: false
+  endpointUrl: ""
+  firestoreCollection: "contacts"
+  turnstile: { siteKey: "" }
+  maxHpFields: 1
+  minRenderTimeMs: 2500
+  rateLimit: { perHour: 3, perDay: 30 }
+  dailyGlobalCap: 50
+
+theme:
+  mode: "auto"             # auto | light | dark
+  primaryColor: "#0d6efd"
+  secondaryColor: "#6c757d"
+  fontFamily: ""
+  logoUrl: ""
+  faviconUrl: ""
+
+layout:
+  layoutType: FULL_WIDTH   # FULL_WIDTH | SIDEBAR_LEFT | SIDEBAR_RIGHT | CENTERED
+```
+
+Унаследованные секции `firebase`, `googleForms`, `firebaseAuth`, `comments`, `analytics`,
+`newsletter` и `ollama` поддерживаются в той же форме (см. `SiteConfiguration.kt`).
+`ollama` содержит endpoint/модель LLM для задач перевода; DSL `bakery { ia { … } }` —
+предпочтительная точка входа.
+
+## Data-free структура сайта — `site.model.yml`
+
+Сайт может версионировать **контракт структуры** рядом со своим gitignored `site.yml`.
+Модель не содержит ни прозы, ни секретов: значения идентичности — это `{{placeholders}}`,
+разрешаемые из `site.yml` во время выполнения. Парсинг строгий — неизвестный ключ
+приводит к явной ошибке.
+
+```yaml
+schemaVersion: 1
+mode: personal-brand      # basic | blog | personal-brand | pos | software-lib
+identity:
+  name: "{{site.name}}"
+  host: "{{site.host}}"
+  defaultLocale: fr
+i18n:
+  mode: baked             # auto | baked | client | none
+  source: fr
+  languages: [fr, en]
+structure:
+  bakeRoot: jbake
+  content: content
+  templates: templates
+  assets: assets
+  i18n: i18n
+  maquette: maquette
+sections:
+  - { id: home, path: "", type: page, template: index }
+  - { id: blog, path: blog, type: index, template: blog, content: blog.adoc }
+templates:
+  required: [index, page, post, blog, header, menu, footer, sitemap, feed]
+  fragments: []
+chrome:
+  slots:
+    header: { keys: [nav.blog, nav.contact] }
+guards:
+  artifactIntegrity: true
+  languageCoverage: true
+  referenceLanguage: true
+  draftExclusion: true
+  langSwitchReachability: true
+```
+
+Опциональные блоки:
+
+- `subsite: { id, mount, parent }` — подсайт, смонтированный под путём (например,
+  документация под `/magic-stick/`), — это **экземпляр** существующего режима, а не новый режим.
+- `appearance:` — объявляет проходы оформления (подпись контакта, область Pagefind,
+  подключение поиска, hreflang, переключатель языка, chrome заголовка, поверхности chrome,
+  SEO sitemap/robots). Метки, слоты, якоря и маркеры — данные сайта.
+- `deployment:` — политика аудита деплоя и baseline артефактов/диаграмм/покрытия языков,
+  потребляемые `verifyDeployedSite`.
+- `pos:` — только для `mode: pos`; содержит данные точки продаж (цены, обучения,
+  workflow, brand book, контракты Firebase/Firestore), валидируемые fail-fast.
+
+Задачи структуры (не требуют `site.yml`):
+
+| Задача | Назначение |
+|--------|-----------|
+| `generateSite -Pstructure=<mode>` | Детерминированный scaffold из режима (`basic`, `blog`, `personal-brand`, `pos`, `software-lib`) |
+| `captureSiteStructure` | Выводит `site.model.yml` из сайта (пути + `jbake.properties`, никогда тела контента и не `site.yml`) |
+| `verifySiteStructure` | Контрактная проверка: каталоги, шаблоны, контент, раскладка i18n, монтирование подсайта, приватность |
+| `applySiteAppearance` | Применяет проходы оформления, объявленные в `appearance:` |
+| `captureBakedStructure` / `compareBakedSite` | Отпечаток собранного дерева и ошибка при структурном дрейфе (роли/слоты, никогда проза) |
+| `verifyBakedVariants` / `verifyBakedDiagrams` | Проверяет собранные варианты и диаграммы относительно эталонного дерева |
+| `verifyDeployedSite` / `reportDeployedSite` | Аудит развёрнутого артефакта по политике `deployment:` и baseline |
+
+Полезные свойства: `-PsiteStructureRoot=<dir>` (по умолчанию `.`),
+`-PsiteStructureModel=<file>`, `-PsiteStructureForbiddenTerms=<csv>`,
+`-PbakedStructureGolden=<file>`, `-PdeployedSiteReportDir=<dir>`,
+`-PdeployedSiteWriteBaseline=true`.
+
+## Повседневные команды
+
+```bash
+./gradlew generateSite -Pstructure=pos            # детерминированный scaffold
+./gradlew verifySiteStructure -PsiteStructureRoot=.
+./gradlew bake                                    # эталонное дерево JBake
+./gradlew bakeVariants                            # каждый публикуемый i18n-вариант
+./gradlew pagefind                                # индекс полнотекстового поиска
+./gradlew serve                                   # локальный статический сервер (порт 8820, -PservePort)
+./gradlew publishSite                             # bake (+ варианты, pagefind) + deploy gh-pages
+./gradlew publishSiteAll                          # все настроенные цели (Pages + Netlify)
+```
+
+Полный каталог задач (перевод i18n, обслуживание и повторное открытие вариантов, аудиты,
+изображения, Netlify, DNS) и все свойства `-P` описаны в
+[руководстве по плагину](../bakery-plugin/README.md).
 
 ## Предварительные требования
 
-- **Java** 24+ (тулчейн Kotlin 2.3.20)
-- **Gradle** 9.5.1+
-- **Node.js** (для Pagefind + Playwright через плагин Gradle Node `7.1.0`)
-- **Ollama** на порту `11437–11465` (порты `11434–11436` запрещены) — модели `gpt-oss:120b-cloud`, `gemma4:31b-cloud`
-- **GPG** (только для публикации в Maven Central)
+- **Java** 25 (toolchain)
+- **Gradle** 9.9.4+ (wrapper поставляется в каждом потребителе)
+- **Node.js** 26 (Pagefind, Playwright, через Gradle Node plugin `7.1.0`)
+- **Ollama** для перевода и авторинга — ротация `11437–11465`; `11435–11436` запрещены;
+  `11434` зарезервирован (только явный dogfooding). Разрешённые модели:
+  `gpt-oss:120b-cloud`, `gemma4:31b-cloud`, `deepseek-v4.1-flash:cloud`. CI использует
+  выделенные порты `11466–11467` с `qwen3:0.6b`.
 
-## Сборка и тесты
-
-```bash
-./gradlew build                     # полная сборка (UT + functionalTest + Cucumber)
-./gradlew test                      # модульные тесты JUnit5 (исключает движок Cucumber)
-./gradlew functionalTest            # функциональные тесты GradleTestKit
-./gradlew cucumberTest              # Cucumber BDD (129/129 PASS)
-./gradlew e2eTest                   # Playwright E2E (устанавливает Chromium)
-./gradlew check                      # functionalTest + cucumberTest + koverThresholdCheck
-./gradlew koverThresholdCheck       # покрытие ≥ 85 %
-./gradlew publishToMavenLocal       # локальная публикация
-./gradlew publishAggregationToCentralPortal --no-daemon   # Maven Central
-```
-
-## Устранение неисправностей
+## Устранение неполадок
 
 | Симптом | Решение |
-|---------|-----|
-| `configPath is not set`          | Задайте `bakery { configPath = "site.yml" }`, `gradle.properties` или `-Pbakery.config.path=...` |
-| `Failed to read site.yml`        | Проверьте существование файла и корректность YAML; плагин откатится к только скаффолду |
-| `Java heap space`                | `export GRADLE_OPTS="-Xmx2g"` (cucumberTest maxHeap 1g) |
-| Playwright Chromium отсутствует      | `./gradlew installPlaywright` (автозапуск через `e2eTest`) |
-| Ollama connection refused        | Проверьте порт в `11437–11465`; `11434–11436` запрещены |
-| gh-pages push denied             | Проверьте SSH-ключ JGit + конфигурацию pushPage в `site.yml` |
+|---------|---------|
+| `configPath is not set` | Задать `bakery { configPath = "site.yml" }`, `bakery.config.path` в `gradle.properties` или `-Pbakery.config.path=...` |
+| `Failed to parse configuration file` | Исправить YAML; плагин переходит в scaffold-only |
+| `Unknown site structure '<mode>'` | Использовать `basic`, `blog`, `personal-brand`, `pos` или `software-lib` |
+| `i18n.mode=baked requires a variants tree` | Создать `{bake}/i18n/{lang}/` или использовать `mode: auto` |
+| `missing toc-title label` | Предоставить файл данных сайта через `-PvariantTocTitleLabels=<file.properties>` |
+| Нет токена Netlify | Экспортировать переменную окружения, указанную в `netlify.tokenEnv` |
+| `Java heap space` | `export GRADLE_OPTS="-Xmx2g"` |
+| Нет Chromium Playwright | `./gradlew installPlaywright` |
+| Push gh-pages отклонён | Проверить credentials JGit и `pushPage` в `site.yml` |
 
-См. [AGENT.adoc](../bakery-plugin/AGENT.adoc) для управления и [README.adoc](../README.adoc) для контекста проекта.
+См. [`bakery-plugin/AGENT.adoc`](../bakery-plugin/AGENT.adoc) для управления и
+[`bakery-plugin/README.md`](../bakery-plugin/README.md) для руководства по запуску задач
+и внутренностей плагина.
 
 ## Лицензия
 
-Apache License 2.0 — см. [LICENSE](../bakery-plugin/LICENCE).
+Apache License 2.0 — см. [`bakery-plugin/LICENCE`](../bakery-plugin/LICENCE).
 
 ---
 

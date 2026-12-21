@@ -1,171 +1,379 @@
-<!-- translated from README.md rev 0.0.2 -->
-# bakery-gradle — Guia do consumidor
+<!-- translated from README.md rev 0.0.85 -->
+# bakery-gradle — Exemplo de Consumidor
 
-> Plugin Gradle para geração de sites estáticos — JBake + Thymeleaf + Firebase Auth + Analytics + Knowledge Graph + LLM.
+> Consumidor clonável do plugin `bakery-gradle` — configuração do build script e do `site.yml` para um gerador de sites estáticos construído sobre **JBake 2.7.0 + Thymeleaf**, com estruturas de site data-free, i18n em 22 idiomas, manutenção determinística de variantes, autoria assistida por LLM e entrega multicanal.
 
 [![Maven Central](https://img.shields.io/maven-central/v/education.cccp/bakery-plugin.svg?label=Maven%20Central)](https://central.sonatype.com/artifact/education.cccp/bakery-plugin)
 [![Gradle Plugin Portal](https://img.shields.io/gradle-plugin-portal/v/education.cccp.bakery.svg?label=Plugin%20Portal)](https://plugins.gradle.org/plugin/education.cccp.bakery)
-[![CI](https://img.shields.io/github/actions/workflow/status/cheroliv/bakery-gradle/test.yml?branch=main&label=tests)](https://github.com/cheroliv/bakery-gradle/actions/workflows/test.yml)
-[![License](https://img.shields.io/github/license/cheroliv/bakery-gradle?label=License)](../LICENSE)
+[![CI](https://img.shields.io/github/actions/workflow/status/cccp-education/bakery-gradle/test.yml?branch=main&label=tests)](https://github.com/cccp-education/bakery-gradle/actions/workflows/test.yml)
+[![Licença](https://img.shields.io/github/license/cccp-education/bakery-gradle?label=Licen%C3%A7a)](../bakery-plugin/LICENCE)
 
-- **Versão**: `0.0.2` · **Grupo**: `education.ccp` · **ID do plugin**: `education.cccp.bakery`
-- **Build**: `./gradlew build` · **Testes**: `./gradlew check` (JUnit5 + functionalTest + Cucumber + E2E Playwright)
-- **Cobertura**: ≥ 85 % (Kover `koverThresholdCheck`, integrado em `check`) · **Cucumber**: 129/129 PASS
+- **Versão do plugin**: `0.0.85` · **Group**: `education.cccp` · **Plugin ID**: `education.cccp.bakery`
+- **Toolchain**: Java 25 · Kotlin 2.5.0 · Gradle 9.9.4
+- **Publicação**: Maven Central **e** Gradle Plugin Portal — mesmo commit, tag `vX.Y.Z`
 
-🌐 Languages: [English](README.md) | **中文** | [हिन्दी](README.hi.md) | [Español](README.es.md) | [Français](README.fr.md) | [العربية](README.ar.md) | [বাংলা](README.bn.md) | [Português](README.pt.md) | [Русский](README.ru.md) | [اردو](README.ur.md)
+🌐 Idiomas: [English](../README.md) | [中文](README.zh.md) | [हिन्दी](README.hi.md) | [Español](README.es.md) | [Français](README.fr.md) | [العربية](README.ar.md) | [বাংলা](README.bn.md) | **Português** | [Русский](README.ru.md) | [اردو](README.ur.md)
 
 ---
 
-## O que faz
+## O que é este repositório
 
-O `bakery-gradle` gera e implanta um site estático via **JBake 2.7.0** (modelos Thymeleaf,
-conteúdo AsciiDoc/Markdown). Ele embute Firebase Auth + comentários, Google Forms, Analytics/Newsletter,
-um sistema de temas, auditoria de acessibilidade (WCAG/RGAA), migração i18n para 10 idiomas, geração
-de artigo/scaffold/tema assistida por IA (LangChain4j + Ollama) e o padrão de contexto aumentado
-**LENtille** que alimenta o contexto composto N3 do runner-gradle. A tarefa agregada `publishSite`
-compila e implanta para `gh-pages` em um único comando.
-
-Parte do ecossistema multi-plugin CCCP Education:
+Este repositório é um **exemplo de consumidor pronto para clonar**: o build raiz aplica o
+plugin publicado exatamente como um projeto externo faria e mostra a configuração
+esperada do `site.yml`. O plugin vive em seu próprio **build independente** em
+[`bakery-plugin/`](../bakery-plugin/README.md) (seu wrapper, settings, catálogo de
+versões, fontes, testes e CI). A raiz nunca compila o plugin: consome uma versão publicada.
 
 ```
-content (AsciiDoc/Markdown) → [bakery-gradle] bake → deploy gh-pages
-                                                 ↑
-                     codebase-gradle (RAG) + graphify-gradle (KG) + LLM (Ollama)
+.
+├── build.gradle.kts              # build consumidor — aplica education.cccp.bakery
+├── settings.gradle.kts           # rootProject.name = "bakery-gradle"
+├── gradle/libs.versions.toml     # catálogo consumidor mínimo (versões do plugin)
+├── site.yml                      # valores de instância e segredos (gitignored — nunca commitar)
+├── site/                         # conteúdo, templates e assets JBake (site demo)
+├── maquette/                     # maquete UI e assets cliente
+└── bakery-plugin/                # build independente do plugin (ver seu README para o guia do runner de tarefas)
 ```
+
+`site.yml` é **gitignored** e carrega os valores de instância (host, marca, repositório,
+tokens, providers). A estrutura versionada pertence ao `site.model.yml` (ver abaixo).
 
 ## Início rápido
 
-### 1. Aplicar o plugin
+```bash
+git clone <url-do-repositório>
+cd bakery-gradle
 
-```gradle
-plugins {
-    id("education.cccp.bakery") version "0.0.2"
-}
+./gradlew tasks                       # o build consumidor resolve o plugin publicado
+./gradlew bake                        # renderiza o site demo com JBake
+./gradlew serve                       # serve o site assado localmente (porta 8820)
 ```
 
-### 2. Configurar via DSL ou `site.yml`
-
-```gradle
-bakery {
-    configPath = file("site.yml").absolutePath
-    siteType    = "blog"        // "blog" | "basic"
-    language    = "fr"          // ISO 639-1
-    supportedLanguages = listOf("fr", "en", "ar")
-    ia {
-        baseUrl  = "http://localhost:11464"
-        modelName = "gpt-oss:120b-cloud"
-    }
-}
-```
-
-`site.yml` (não versionado — nunca sobrescrever sem backup) controla JBake, implantação, Firebase,
-analytics, tema, layout e configuração de contexto aumentado.
-
-### 3. Compilar e implantar
+Para exercitar um build local do plugin em vez da versão publicada:
 
 ```bash
-./gradlew publishSite        # agregado: bake + implantação para gh-pages
-./gradlew bake               # apenas render JBake
-./gradlew deploySite          # enviar a saída compilada para gh-pages
+cd bakery-plugin && ./gradlew publishToMavenLocal && cd ..
+./gradlew tasks
 ```
 
-## Tarefas disponíveis
+## Consumir o plugin em um build script
 
-| Tarefa | Grupo | Descrição |
-|------|-------|-------------|
-| `bake`                      | —        | Render JBake (configurado por `configureBakeTask`) |
-| `generateSite`              | generate | Inicializar pastas do site + maquette (tipo: `blog`/`basic`) |
-| `generateSiteFromIntention` | generate | Scaffold de site assistido por IA (interativo, Ollama) |
-| `generateTheme`             | generate | Gerar um tema a partir do catálogo (variante + overrides) |
-| `generateArticle`           | generate | Artigo de blog assistido por IA → `content/blog/YYYY/MM/` |
-| `migrateToI18n`             | transform | Migrar um site bakery existente para i18n (escanear modelos, extrair texto codificado, gerar `messages_{lang}.properties`) |
-| `pagefind`                  | transform | Indexar o site compilado com Pagefind para busca de texto completo |
-| `deploySite`                | deploy    | Enviar a saída compilada para o branch `gh-pages` do GitHub (JGit) |
-| `deployMaquette`            | deploy    | Enviar arquivos maquette para o repositório |
-| `deployProfile`             | deploy    | Enviar arquivos de perfil (ex.: README.md) para o repositório GitHub |
-| `publishSite`               | publish   | **Agregado** — bake + implantação `gh-pages` (conveniência) |
-| `collectSiteConfig`         | collect   | Inicializar configuração do Bakery |
-| `collectSiteContext`        | collect   | Coletar contexto do site compilado → `build/bakery/metadata.json` para runner-gradle N3 |
-| `collectAugmentedContext`   | collect   | Coletar contexto aumentado LENS (segregação + enriquecimento + orçamento) → `build/bakery/augmented-context.json` |
-| `serve`                     | info      | Servir o site compilado localmente (JavaExec) |
-| `validateFirebaseConfig`   | validate  | Validar a coerência da configuração Firebase (mecânica + IA opcional) |
-| `verifyConfigurationMapping`| verification | Validar mapeamento YAML `site.yml` → `SiteConfiguration` e ocultar segredos |
-| `accessibilityAudit`       | audit     | Auditoria de acessibilidade WCAG/RGAA do site compilado — relatório JSON/ASCII |
-| `installPlaywright`         | verification | Instalar o navegador Chromium do Playwright para testes E2E |
+`settings.gradle.kts` resolve o plugin dos repositórios padrão (`mavenLocal()` dá
+prioridade a um build publicado localmente):
 
-> **Modo de degradação**: quando `configPath` está ausente/inválido, o plugin recorre ao
-> modo **somente scaffold** (`generateSite`, `generateSiteFromIntention`, `deployProfile`). Defina
-> `configPath` via DSL, `gradle.properties` (`bakery.config.path=site.yml`) ou `-Pbakery.config.path=...`.
-
-## DSL de extensão
-
-```gradle
-bakery {
-    configPath        = "site.yml"
-    sitesBaseDir      = "..."
-    siteName          = "..."
-    siteType          = "blog"          // "blog" | "basic"
-    language          = "fr"
-    supportedLanguages = listOf("fr", "en", "zh", "hi", "es", "ar", "bn", "pt", "ru", "ur")
-
-    ia {
-        baseUrl   = "http://localhost:11464"
-        modelName = "gpt-oss:120b-cloud"
+```kotlin
+pluginManagement {
+    repositories {
+        mavenCentral()
+        gradlePluginPortal()
+        mavenLocal()
     }
-    googleForms   { /* BKY-JB-3 */ }
-    firebaseAuth  { /* BKY-JB-4 */ }
-    commentsConfig { /* BKY-JB-4 Firestore */ }
-    analytics     { /* BKY-JB-5 Plausible/Matomo */ }
-    newsletter    { /* BKY-JB-5 mail footer */ }
-    theme         { /* BKY-JB-6 CSS vars, dark/light, logo */ }
-    layout        { /* BKY-JB-7 FULL_WIDTH, SIDEBAR_LEFT, SIDEBAR_RIGHT, CENTERED */ }
-    articleIntention  { /* BKY-JB-8 topic, ton, audience, keywords, lang */ }
-    augmentedContext  { /* BKY-LENS budget + injection */ }
-    scaffoldIntention { /* BKY-IA-1 description, siteType, lang, projectName */ }
-    themeIntention    { /* BKY-IA-2 description, variante, surcharges */ }
-    i18nMigration     { /* BKY-I18N-MIG siteDir, languages, defaultLanguage, dryRun */ }
-    a11y              { /* BKY-A11Y-1 auditDir, reportPath, conformanceLevel (AA/AAA), failOnNonCompliant */ }
 }
 ```
+
+`build.gradle.kts` aplica o plugin e aponta para a configuração YAML:
+
+```kotlin
+plugins {
+    id("education.cccp.bakery") version "0.0.85"
+}
+
+bakery {
+    configPath = file("site.yml").absolutePath
+    language = "fr"
+    ia {
+        baseUrl = "http://localhost:11464"
+        modelName = "gpt-oss:120b-cloud"
+    }
+}
+```
+
+`configPath` também pode vir do `gradle.properties` (`bakery.config.path=site.yml`) ou
+da linha de comando (`-Pbakery.config.path=site.yml`). Quando `configPath` está ausente,
+faltando ou inválido, o plugin entra em **modo scaffold-only**: `generateSite`,
+`generateSiteFromIntention` e `deployProfile` continuam disponíveis. Todos os demais
+caminhos do `site.yml` (`bake.srcPath`, `pushPage.from`, `pushMaquette.from`,
+`pushProfile.from`) são resolvidos relativos ao diretório do arquivo de configuração.
+
+## Configuração YAML — `site.yml`
+
+As seções de primeiro nível são opcionais: um site só ativa o que declara. Os segredos
+vivem aqui (o arquivo é gitignored) e são mascarados em logs e relatórios.
+
+### Bake e implantação
+
+```yaml
+bake:
+  srcPath: "site"          # raiz fonte JBake (content, templates, assets)
+  destDirPath: "bake"      # saída assada, relativa ao diretório de build
+  cname: ""                # CNAME escrito no payload Pages
+
+pushPage:                  # implantação GitHub Pages (git push, JGit)
+  from: "bake"
+  to: "cvs"
+  repo:
+    name: "site-pages"
+    repository: "https://github.com/<org>/<repo>.git"
+    credentials:
+      username: "<user>"
+      password: "<token>"
+  branch: "gh-pages"
+  message: "publish site"
+
+pushMaquette:              # opcional: envia a maquete UI
+  from: "maquette"
+  to: "cvs"
+  repo: { name: "", repository: "", credentials: { username: "", password: "" } }
+  branch: "main"
+  message: "maquette"
+
+pushProfile:               # opcional: envia arquivos de perfil (README.adoc, …)
+  from: "."
+  to: "cvs"
+  repo: { name: "", repository: "", credentials: { username: "", password: "" } }
+  branch: "main"
+  message: "profile"
+profileFiles: ["README.adoc"]
+
+pushCiMirror:              # opcional: publica fonte do site + espelho CI para outro repo
+  from: "."
+  to: "ci-mirror-push"
+  repo: { name: "", repository: "", credentials: { username: "", password: "" } }
+  branch: "main"
+  message: "ci mirror"
+```
+
+### Idioma e i18n
+
+```yaml
+language: "fr"             # idioma de referência ativo
+supportedLanguages: [fr, en, ar]   # restrição opcional (catálogo N0: 22 idiomas)
+
+i18n:
+  mode: auto               # auto | baked | client | none
+  sourceLanguage: "fr"
+  languages: [fr, en, ar]  # vazio = catálogo N0
+  dictionaries: []         # modo client: caminhos i18n*.js (autodetectados por convenção)
+```
+
+- `baked` — uma árvore de variantes por idioma em `{bake}/i18n/{lang}/`, assada
+  com seu próprio head, bundle Pagefind e seletor de idioma.
+- `client` — uma única árvore mais dicionários JS trocados em tempo de execução, com
+  cobertura de chaves e paridade de publicação.
+- `none` — site monolíngue.
+- `auto` (padrão) — a disposição decide (variantes → `baked`, dicionários → `client`,
+  nenhum → `none`). Um modo explícito que contradiz a árvore é um erro de configuração
+  (`verifyConfigurationMapping`).
+
+### SEO, Netlify, DNS
+
+```yaml
+seo:                       # opt-in: injeta canonical, hreflang, OG, Twitter, JSON-LD
+  siteName: "<nome do site>"
+  brand: "<marca>"
+  defaultOgImage: "/img/og-default.png"
+  twitterHandle: "@handle"
+  websiteUrl: "https://example.org/"
+  inLanguage: "fr"
+  person:
+    name: "<autor>"
+    url: "https://example.org/about/"
+    jobTitle: "<cargo>"
+    sameAs: ["https://github.com/<user>"]
+
+netlify:                   # alvo aditivo opt-in (API de upload direto)
+  siteId: "<site-id>"      # nunca um segredo
+  tokenEnv: NETLIFY_AUTH_TOKEN   # NOME da variável de ambiente, nunca seu valor
+  deploy:
+    exclude: ["**/*.bak"]
+    message: "bakery deploy"
+    force: false
+    dryRun: false
+  verifyUrl: "https://example.org/"
+  toml:
+    enabled: false
+    publishDir: ""
+    notFound: "/404.html"
+    securityHeaders: true
+    redirects: false
+
+dns:                       # provisionamento OVH opt-in (dry-run por padrão)
+  provider: "ovh"
+  domain: "example.org"
+  dryRun: true
+  records:
+    - { type: "A", name: "@", value: "185.199.108.153", ttl: 3600 }
+    - { type: "CNAME", name: "www", value: "<org>.github.io.", ttl: 3600 }
+  credentials: { applicationKey: "", applicationSecret: "", consumerKey: "" }
+```
+
+### Imagens de artigos, segurança do formulário, chrome do site
+
+```yaml
+images:                    # cartões de artigo IA / og:image opt-in (cadeia de providers)
+  enabled: false
+  provider: "auto"         # auto | cloudflare-flux | huggingface | gemini | qwen-image | pollinations
+  providerOrder: [cloudflare-flux, huggingface, gemini, qwen-image, pollinations]
+  style: "editorial illustration, flat, clean"
+  scope: "homepage"
+  maxPerRun: 25
+  width: 1024
+  height: 1024
+  force: false
+  dryRun: false
+  timeoutSeconds: 60
+  # as credenciais dos providers são NOMES de variáveis de ambiente
+  # (cloudflareAccountIdEnv, cloudflareTokenEnv, huggingFaceTokenEnv,
+  # geminiApiKeyEnv, qwenApiKeyEnv) — nunca valores inline
+
+contact:                   # endurecimento do formulário de contato opt-in
+  enabled: false
+  endpointUrl: ""
+  firestoreCollection: "contacts"
+  turnstile: { siteKey: "" }
+  maxHpFields: 1
+  minRenderTimeMs: 2500
+  rateLimit: { perHour: 3, perDay: 30 }
+  dailyGlobalCap: 50
+
+theme:
+  mode: "auto"             # auto | light | dark
+  primaryColor: "#0d6efd"
+  secondaryColor: "#6c757d"
+  fontFamily: ""
+  logoUrl: ""
+  faviconUrl: ""
+
+layout:
+  layoutType: FULL_WIDTH   # FULL_WIDTH | SIDEBAR_LEFT | SIDEBAR_RIGHT | CENTERED
+```
+
+As seções legadas `firebase`, `googleForms`, `firebaseAuth`, `comments`, `analytics`,
+`newsletter` e `ollama` continuam suportadas com a mesma forma (ver
+`SiteConfiguration.kt`). `ollama` carrega o endpoint/modelo LLM usado pelas tarefas de
+tradução; o DSL `bakery { ia { … } }` é o ponto de entrada preferido.
+
+## Estrutura de site data-free — `site.model.yml`
+
+Um site pode versionar um **contrato de estrutura** ao lado de seu `site.yml`
+gitignored. O modelo não contém prosa nem segredo: os valores de identidade são
+`{{placeholders}}` resolvidos do `site.yml` em tempo de execução. O parsing é estrito —
+uma chave desconhecida falha explicitamente.
+
+```yaml
+schemaVersion: 1
+mode: personal-brand      # basic | blog | personal-brand | pos | software-lib
+identity:
+  name: "{{site.name}}"
+  host: "{{site.host}}"
+  defaultLocale: fr
+i18n:
+  mode: baked             # auto | baked | client | none
+  source: fr
+  languages: [fr, en]
+structure:
+  bakeRoot: jbake
+  content: content
+  templates: templates
+  assets: assets
+  i18n: i18n
+  maquette: maquette
+sections:
+  - { id: home, path: "", type: page, template: index }
+  - { id: blog, path: blog, type: index, template: blog, content: blog.adoc }
+templates:
+  required: [index, page, post, blog, header, menu, footer, sitemap, feed]
+  fragments: []
+chrome:
+  slots:
+    header: { keys: [nav.blog, nav.contact] }
+guards:
+  artifactIntegrity: true
+  languageCoverage: true
+  referenceLanguage: true
+  draftExclusion: true
+  langSwitchReachability: true
+```
+
+Blocos opcionais:
+
+- `subsite: { id, mount, parent }` — um subsite montado sob um caminho (por exemplo um
+  site de documentação sob `/magic-stick/`) é uma **instância** de um modo existente,
+  não um novo modo.
+- `appearance:` — declara as passadas de aparência (legenda de contato, escopo
+  Pagefind, fiação de busca, hreflang, seletor de idioma, chrome de cabeçalho,
+  superfícies de chrome, SEO sitemap/robots). Rótulos, slots, âncoras e marcadores são
+  dados do site.
+- `deployment:` — política de auditoria de implantação e baselines de
+  artefatos/diagramas/cobertura de idiomas consumidas por `verifyDeployedSite`.
+- `pos:` — apenas para `mode: pos`; carrega os dados do ponto de venda (preços,
+  formações, workflows, brand book, contratos Firebase/Firestore), validados fail-fast.
+
+Tarefas de estrutura (não exigem `site.yml`):
+
+| Tarefa | Propósito |
+|--------|-----------|
+| `generateSite -Pstructure=<mode>` | Scaffold determinístico a partir de um modo (`basic`, `blog`, `personal-brand`, `pos`, `software-lib`) |
+| `captureSiteStructure` | Deriva um `site.model.yml` de um site (caminhos + `jbake.properties`, nunca corpos de conteúdo nem `site.yml`) |
+| `verifySiteStructure` | Guarda de contrato: diretórios, templates, conteúdo, disposição i18n, montagem de subsite, privacidade |
+| `applySiteAppearance` | Aplica as passadas de aparência declaradas em `appearance:` |
+| `captureBakedStructure` / `compareBakedSite` | Impressão digital de árvore assada e falha em deriva estrutural (papéis/slots, nunca prosa) |
+| `verifyBakedVariants` / `verifyBakedDiagrams` | Verifica variantes assadas e diagramas renderizados contra a árvore de referência |
+| `verifyDeployedSite` / `reportDeployedSite` | Audita o artefato implantado contra a política `deployment:` e baselines |
+
+Propriedades úteis: `-PsiteStructureRoot=<dir>` (padrão `.`),
+`-PsiteStructureModel=<file>`, `-PsiteStructureForbiddenTerms=<csv>`,
+`-PbakedStructureGolden=<file>`, `-PdeployedSiteReportDir=<dir>`,
+`-PdeployedSiteWriteBaseline=true`.
+
+## Comandos do dia a dia
+
+```bash
+./gradlew generateSite -Pstructure=pos            # scaffold determinístico
+./gradlew verifySiteStructure -PsiteStructureRoot=.
+./gradlew bake                                    # árvore de referência JBake
+./gradlew bakeVariants                            # cada variante i18n implantável
+./gradlew pagefind                                # índice de busca full-text
+./gradlew serve                                   # servidor estático local (porta 8820, -PservePort)
+./gradlew publishSite                             # bake (+ variantes, pagefind) + deploy gh-pages
+./gradlew publishSiteAll                          # todos os alvos configurados (Pages + Netlify)
+```
+
+O catálogo completo de tarefas (tradução i18n, manutenção e reabertura de variantes,
+auditorias, imagens, Netlify, DNS) e todas as propriedades `-P` estão documentados no
+[guia do plugin](../bakery-plugin/README.md).
 
 ## Pré-requisitos
 
-- **Java** 24+ (toolchain Kotlin 2.3.20)
-- **Gradle** 9.5.1+
-- **Node.js** (para Pagefind + Playwright via plugin Gradle Node `7.1.0`)
-- **Ollama** na porta `11437–11465` (portas `11434–11436` proibidas) — modelos `gpt-oss:120b-cloud`, `gemma4:31b-cloud`
-- **GPG** (apenas para publicação no Maven Central)
-
-## Build e teste
-
-```bash
-./gradlew build                     # build completo (UT + functionalTest + Cucumber)
-./gradlew test                      # testes de unidade JUnit5 (exclui motor Cucumber)
-./gradlew functionalTest            # testes funcionais GradleTestKit
-./gradlew cucumberTest              # Cucumber BDD (129/129 PASS)
-./gradlew e2eTest                   # Playwright E2E (instala Chromium)
-./gradlew check                      # functionalTest + cucumberTest + koverThresholdCheck
-./gradlew koverThresholdCheck       # cobertura ≥ 85 %
-./gradlew publishToMavenLocal       # publicação local
-./gradlew publishAggregationToCentralPortal --no-daemon   # Maven Central
-```
+- **Java** 25 (toolchain)
+- **Gradle** 9.9.4+ (wrapper incluído em cada consumidor)
+- **Node.js** 26 (Pagefind, Playwright, via o plugin Gradle Node `7.1.0`)
+- **Ollama** para tradução e autoria — rotação `11437–11465`; `11435–11436` proibidos;
+  `11434` reservado (dogfooding explícito apenas). Modelos permitidos:
+  `gpt-oss:120b-cloud`, `gemma4:31b-cloud`, `deepseek-v4.1-flash:cloud`. A CI usa
+  portas dedicadas `11466–11467` com `qwen3:0.6b`.
 
 ## Solução de problemas
 
-| Sintoma | Correção |
-|---------|-----|
-| `configPath is not set`          | Defina `bakery { configPath = "site.yml" }`, `gradle.properties` ou `-Pbakery.config.path=...` |
-| `Failed to read site.yml`        | Verifique se o arquivo existe e é YAML válido; o plugin recorre a somente scaffold |
-| `Java heap space`                | `export GRADLE_OPTS="-Xmx2g"` (cucumberTest maxHeap 1g) |
-| Chromium do Playwright ausente      | `./gradlew installPlaywright` (executado automaticamente por `e2eTest`) |
-| Conexão Ollama recusada        | Verifique a porta em `11437–11465`; `11434–11436` são proibidas |
-| push para gh-pages negado             | Verifique a chave SSH do JGit + configuração pushPage do `site.yml` |
+| Sintoma | Solução |
+|---------|---------|
+| `configPath is not set` | Definir `bakery { configPath = "site.yml" }`, `bakery.config.path` no `gradle.properties`, ou `-Pbakery.config.path=...` |
+| `Failed to parse configuration file` | Corrigir o YAML; o plugin volta ao scaffold-only |
+| `Unknown site structure '<mode>'` | Usar `basic`, `blog`, `personal-brand`, `pos` ou `software-lib` |
+| `i18n.mode=baked requires a variants tree` | Criar `{bake}/i18n/{lang}/` ou usar `mode: auto` |
+| `missing toc-title label` | Fornecer o arquivo de dados do site via `-PvariantTocTitleLabels=<file.properties>` |
+| Token Netlify ausente | Exportar a variável de ambiente nomeada por `netlify.tokenEnv` |
+| `Java heap space` | `export GRADLE_OPTS="-Xmx2g"` |
+| Chromium Playwright ausente | `./gradlew installPlaywright` |
+| Push gh-pages recusado | Verificar credenciais JGit e `pushPage` no `site.yml` |
 
-Consulte [AGENT.adoc](../bakery-plugin/AGENT.adoc) para governança e [README.adoc](../README.adoc) para contexto do projeto.
+Ver [`bakery-plugin/AGENT.adoc`](../bakery-plugin/AGENT.adoc) para governança e
+[`bakery-plugin/README.md`](../bakery-plugin/README.md) para o guia do runner de tarefas
+e internos do plugin.
 
 ## Licença
 
-Apache License 2.0 — consulte [LICENSE](../bakery-plugin/LICENCE).
+Apache License 2.0 — ver [`bakery-plugin/LICENCE`](../bakery-plugin/LICENCE).
 
 ---
 

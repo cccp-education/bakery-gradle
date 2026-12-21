@@ -1,213 +1,337 @@
-<!-- translated from README.md rev 0.0.2 -->
-# bakery-gradle — प्लगइन आंतरिक गाइड
+<!-- translated from README.md rev 0.0.85 -->
+# bakery-gradle — प्लगइन गाइड
 
-> `bakery-plugin` Gradle प्लगइन के लिए डेवलपर और योगदानकर्ता गाइड।
+> Gradle प्लगइन `bakery-plugin` के लिए टास्क-रनर गाइड और internals — हर कार्य, उसका कॉन्फ़िगरेशन, प्रकाशन चैनल और मॉड्यूल लेआउट। बिल्ड-स्क्रिप्ट सेटअप और YAML उपभोक्ता उदाहरण के लिए [रूट README](../../README.md) देखें।
 
 [![Maven Central](https://img.shields.io/maven-central/v/education.cccp/bakery-plugin.svg?label=Maven%20Central)](https://central.sonatype.com/artifact/education.cccp/bakery-plugin)
 [![Gradle Plugin Portal](https://img.shields.io/gradle-plugin-portal/v/education.cccp.bakery.svg?label=Plugin%20Portal)](https://plugins.gradle.org/plugin/education.cccp.bakery)
-[![CI](https://img.shields.io/github/actions/workflow/status/cheroliv/bakery-gradle/test.yml?branch=main&label=tests)](https://github.com/cheroliv/bakery-gradle/actions/workflows/test.yml)
+[![CI](https://img.shields.io/github/actions/workflow/status/cccp-education/bakery-gradle/test.yml?branch=main&label=tests)](https://github.com/cccp-education/bakery-gradle/actions/workflows/test.yml)
 [![Coverage](https://img.shields.io/static/v1?label=coverage&message=%E2%89%A585%25&color=green)]()
-[![License](https://img.shields.io/github/license/cheroliv/bakery-gradle?label=License)](../LICENSE)
+[![License](https://img.shields.io/github/license/cccp-education/bakery-gradle?label=License)](../LICENCE)
 
-- **संस्करण**: `0.0.2` · **Group**: `education.ccp` · **प्लगइन ID**: `education.cccp.bakery`
-- **टूलचेन**: Java 24 · Kotlin 2.3.20 · Gradle 9.5.1
-- **बिल्ड**: `./gradlew build` · **परीक्षण**: `./gradlew check` · **कवरेज गेट**: `./gradlew koverThresholdCheck` (≥85 %)
+- **संस्करण**: `0.0.85` · **Group**: `education.cccp` · **Plugin ID**: `education.cccp.bakery`
+- **Toolchain**: Java 25 · Kotlin 2.5.0 · Gradle 9.9.4 · conventions `education.cccp.build.*` 0.0.32
+- **प्रकाशन**: Maven Central (nmcp) **और** Gradle Plugin Portal (`publishPlugins`) — एक ही commit, tag `vX.Y.Z`
+- **Build**: `./gradlew build` · **Tests**: `./gradlew check` · **Coverage gate**: `koverThresholdCheck` (≥ 85 %)
 
-🌐 Languages: [English](README.md) | **中文** | [हिन्दी](README.hi.md) | [Español](README.es.md) | [Français](README.fr.md) | [العربية](README.ar.md) | [বাংলা](README.bn.md) | [Português](README.pt.md) | [Русский](README.ru.md) | [اردو](README.ur.md)
+🌐 भाषाएँ: [English](../README.md) | [中文](README.zh.md) | **हिन्दी** | [Español](README.es.md) | [Français](README.fr.md) | [العربية](README.ar.md) | [বাংলা](README.bn.md) | [Português](README.pt.md) | [Русский](README.ru.md) | [اردو](README.ur.md)
 
 ---
+
+## प्लगइन लागू करना
+
+```kotlin
+plugins {
+    id("education.cccp.bakery") version "0.0.85"
+}
+
+bakery {
+    configPath = file("site.yml").absolutePath
+    ia {
+        baseUrl = "http://localhost:11464"
+        modelName = "gpt-oss:120b-cloud"
+    }
+}
+```
+
+मान्य `configPath` के साथ पूरा pipeline पंजीकृत होता है; उसके बिना (या फ़ाइल गायब/अमान्य होने पर)
+प्लगइन **scaffold-only मोड** में आता है (`generateSite`, `generateSiteFromIntention`,
+`deployProfile`)। संरचना, appearance, baked-verification और वेरिएंट-रखरखाव कार्य
+**बिना शर्त** पंजीकृत होते हैं: वे कभी `site.yml` की माँग नहीं करते, साइट अपना डेटा देती है।
+
+कमांड लाइन: `./gradlew <task>` — प्रत्येक section में सूचीबद्ध properties के लिए
+`-P<property>=<value>` जोड़ें। `gradle.properties` में `bakery.config.path=site.yml` मान्य है।
+
+## कार्य कैटलॉग
+
+### जीवनचक्र और डिलीवरी
+
+| कार्य | समूह | क्या करता है |
+|-------|------|--------------|
+| `bake` | — | JBake संदर्भ render |
+| `bakeVariants` | transform | हर तैनात-योग्य `i18n/{lang}/` वेरिएंट को diagram-सक्षम इंजन से बेक करता है |
+| `pagefind` | transform | बेक्ड ट्री को Pagefind से index करता है (प्रति भाषा) |
+| `validateSearchIndex` | validate | Guard: हर staged भाषा के लिए एक non-empty index |
+| `serve` | info | बेक्ड ट्री (संदर्भ + वेरिएंट) के लिए स्टैटिक सर्वर। `-PservePort` (डिफ़ॉल्ट `8820`) |
+| `publishSite` | publish | Aggregated: `bake` + `deploySite` + `accessibilityAudit` |
+| `deploySite` / `deployMaquette` / `deployProfile` | deploy | बेक्ड ट्री / UI मॉक / profile फ़ाइलों का JGit push |
+| `pushCiMirror` | deploy | साइट स्रोत + CI mirror overlay प्रकाशित करता है (`pushCiMirror`) |
+| `deployNetlify` | deploy | Netlify को direct-upload deploy (digest-aware, `dryRun` उपलब्ध) |
+| `publishSiteNetlify` | publish | `bake` + `deployNetlify` + `accessibilityAudit` |
+| `publishSiteAll` | publish | सभी कॉन्फ़िगर किए गए लक्ष्य (Pages + Netlify) |
+| `generateNetlifyToml` | deploy | `netlify.toml`, `_headers`, `_redirects` लिखता है (केवल opt-in आउटपुट) |
+| `provisionDns` | deploy | `dns:` section के विरुद्ध OVH DNS records reconcile करता है (डिफ़ॉल्ट dry-run) |
+
+### साइट संरचनाएँ और data-only सत्यापन
+
+| कार्य | समूह | अनुबंध और कॉन्फ़िगरेशन |
+|-------|------|------------------------|
+| `generateSite` | generate | निर्धारक scaffold। `-Pstructure=basic\|blog\|personal-brand\|pos\|software-lib` |
+| `captureSiteStructure` | — | पथ + `jbake.properties` से `site.model.yml` निकालता है (कभी bodies या `site.yml` नहीं) |
+| `verifySiteStructure` | — | संरचना अनुबंध guard। `-PsiteStructureRoot` (`.`), `-PsiteStructureModel` (`<root>/site.model.yml`), `-PsiteStructureForbiddenTerms` (CSV) |
+| `applySiteAppearance` | — | `appearance:` में घोषित appearance passes चलाता है |
+| `captureBakedStructure` / `compareBakedSite` | verification | संरचनात्मक golden manifest और drift guard। `-PbakeDir` (`build/bake`), `-PbakedStructureGolden` |
+| `verifyBakedVariants` / `verifyBakedDiagrams` | — | बेक्ड वेरिएंट और diagrams सत्यापित करता है। `-PverifyBakeDir`, `-PverifyReferenceDir`, `-PverifyLanguages` (CSV), `-PverifyBaselineFile` |
+| `verifyDeployedSite` / `reportDeployedSite` | — | `deployment:` के विरुद्ध तैनात artifact का audit। `-PsiteStructureRoot`, `-PsiteStructureModel`, `-PdeployedSiteReportDir`, `-PdeployedSiteWriteBaseline=true` |
+
+### सामग्री और i18n
+
+| कार्य | समूह | क्या करता है |
+|-------|------|--------------|
+| `generateSiteFromIntention` / `generateArticle` / `generateTheme` | generate | DSL intentions से LLM-सहायित scaffold, लेख और थीम |
+| `generateArticleImages` | generate | provider श्रृंखला से लेख कार्ड / `og:image` (opt-in, manifest-cached) |
+| `migrateToI18n` | transform | टेम्पलेट को `i18n/{lang}/` में migrate करता है, संदेश निकालता है (`i18nMigration {}`) |
+| `migrateContentI18n` | transform | `document-gradle` के माध्यम से लेखों का delta अनुवाद (`contentI18nMigration {}`), block-aware, `PENDING` blocks का retry |
+| `translateTemplates` / `materializeTemplates` | transform | टेम्पलेट localise करता है; frozen bundle से तैनात-योग्य ट्री materialise करता है (शून्य LLM) |
+| `translateI18nClient` | transform | JS शब्दकोशों का delta अनुवाद (`i18nClient {}`), nested catalogues समर्थित |
+| `injectLangSwitch` / `injectSeo` / `localizeSeoHead` | transform | same-page भाषा स्विचर, SEO chrome, प्रति-वेरिएंट localised `<head>` |
+| `injectRtlDirection` | transform | अनुवादित लेखों में `:jbake-lang:` और RTL दिशा (`ar`, `ur`, `fa`) जोड़ता है |
+| `scaffoldContactSec` | transform | सुदृढ़ संपर्क फ़ॉर्म scaffold (Turnstile, rate limit, honeypot, PoW) |
+| `generatePivotYaml` | transform | AsciiDoc फ़ाइल को YAML pivot में बदलता है (संरचना/सामग्री विभाजन) |
+
+LLM प्रतिक्रिया गुणवत्ता guard: refusal या reasoning leak अनुवाद विफलता है, कभी लिखी हुई
+फ़ाइल नहीं (`LlmResponseQuality`)। `ia {}` विकल्प: `baseUrl`, `modelName`, `timeout`,
+`enabled`, `portRange`, `plantumlModelName` (diagrams के लिए समर्पित मॉडल),
+`parseRepairEnabled` (opt-in assisted parse repair)।
+
+### वेरिएंट रखरखाव और पुनःखोलना (निर्धारक, कोई LLM नहीं)
+
+| कार्य युग्म | विधेय (predicate) |
+|-------------|-------------------|
+| `scanVariantDefects` / `repairVariantDefects` | संरचनात्मक frontmatter, PlantUML label, toc macro, table options, LLM sentinels |
+| `scanCorruptedTranslations` / `purgeCorruptedTranslations` | लेखों **और** टेम्पलेटों में reference leak / model sentinel |
+| `scanFrozenProse` / `reopenFrozenProse` | संदर्भ prose अब भी verbatim |
+| `scanBrokenDiagrams` / `reopenBrokenDiagrams` | quoted PlantUML label में raw newline (surgical block retry) |
+| `scanRefusals` / `reopenRefusals` | LLM refusal (संरचना मिलने पर block-level) |
+| `scanIncompleteDiagrams` / `reopenIncompleteDiagrams` | diagram अब भी संदर्भ भाषा में; divergent articles neutralised |
+| `reportConvergence` | प्रति-भाषा convergence रिपोर्ट (`build/bakery/convergence-report.adoc`) |
+
+कॉन्फ़िगरेशन: `-PvariantBakeRoot` (`jbake`), `-PvariantLanguages` (CSV, डिफ़ॉल्ट: हर
+वेरिएंट), `-PreferenceLanguage` (`fr`), `-PvariantTocTitleLabels`
+(`i18n/toc-title-labels.properties`), `-PconvergenceSiteName`। रिपोर्ट
+`build/bakery/*.txt` में जाती हैं; हर लेखन delta-only है (Ink Economy Law)। गायब
+`toc-title` label कार्य-योग्य संदेश के साथ विफल होता है।
+
+### Audits और सत्यापन
+
+| कार्य | समूह | क्या करता है |
+|-------|------|--------------|
+| `accessibilityAudit` | audit | बेक्ड साइट का WCAG/RGAA audit (JSON/ASCII) — `a11y {}` DSL |
+| `validateFirebaseConfig` | validate | Firebase कॉन्फ़िगरेशन की सुसंगति |
+| `verifyConfigurationMapping` | verification | YAML → `SiteConfiguration` mapping, secret masking, i18n mode सुसंगति |
+| `collectSiteConfig` | collect | Bakery कॉन्फ़िगरेशन प्रारंभ करता है |
+| `collectSiteContext` | collect | साइट संदर्भ → `build/bakery/metadata.json` |
+| `collectAugmentedContext` | collect | संवर्धित संदर्भ (segregation + enrichment + budget) → `build/bakery/augmented-context.json` |
+| `installPlaywright` | verification | E2E के लिए Chromium इंस्टॉल करता है |
+
+## DSL संदर्भ — `bakery { … }`
+
+शीर्ष-स्तरीय properties: `configPath`, `sitesBaseDir`, `siteName`, `siteType`
+(`blog`/`basic`), `language`, `supportedLanguages`। उप-ब्लॉक:
+
+```kotlin
+bakery {
+    configPath = file("site.yml").absolutePath
+    language = "fr"
+    supportedLanguages = listOf("fr", "en", "ar")
+
+    ia { baseUrl = "http://localhost:11464"; modelName = "gpt-oss:120b-cloud"; timeout = java.time.Duration.ofSeconds(120); enabled = true }
+    googleForms { /* formId, width, height, allowMultiple */ }
+    firebaseAuth { /* apiKey, authDomain, projectId */ }
+    commentsConfig { /* enabled, collection */ }
+    analytics { /* provider, domain, scriptSrc */ }
+    newsletter { /* enabled, provider, endpoint */ }
+    theme { /* mode, primaryColor, secondaryColor, fontFamily, logoUrl, faviconUrl, variant, … */ }
+    layout { /* layoutType: FULL_WIDTH | SIDEBAR_LEFT | SIDEBAR_RIGHT | CENTERED */ }
+    articleIntention { /* topic, ton, audience, keywords, lang */ }
+    augmentedContext { /* budget + injection */ }
+    scaffoldIntention { /* description, siteType, lang, projectName */ }
+    themeIntention { /* description, variante, surcharges */ }
+    i18nMigration { /* siteDir, languages, defaultLanguage, dryRun */ }
+    contentI18nMigration { /* sourceDir, outputDir, sourceLanguage, targetLanguages, dryRun, excludePaths, parallelism, validation, reopenDivergent */ }
+    i18nClient { /* sourceDirs, referenceLanguage, targetLanguages, dryRun (default true), propagate (default true) */ }
+    a11y { /* auditDir, reportPath, conformanceLevel, failOnNonCompliant */ }
+    netlify { /* siteId, tokenEnv, verifyUrl, exclude, message, force, dryRun, toml* */ }
+    images { /* enabled, provider, providerOrder, style, scope, maxPerRun, width, height, force, dryRun */ }
+}
+```
+
+अनुवाद intentions पर डिफ़ॉल्ट `dryRun = true`: आकस्मिक आह्वान कभी मीटर्ड LLM को नहीं बुलाता।
+`-P` overrides इन fields को दर्शाते हैं (`contentI18nSource`, `contentI18nOutput`,
+`contentI18nTargetLangs`, `contentI18nDryRun`, `i18nClientSource`,
+`i18nClientTargetLangs`, `materializeSourceLang`, `templateSourceLang`,
+`templateTargetLangs`, …).
+
+## साइट संरचनाएँ (data-free मोड)
+
+एक **मोड** `src/main/resources/site-<mode>/` में रहता है (jbake.properties, डेमो सामग्री,
+पैरामीट्रीकृत टेम्पलेट, placeholders वाला `site.model.yml`, assets)। एक **instance** अपने
+gitignored `site.yml` के पास data-free `site.model.yml` संस्करणबद्ध करती है (मोड, identity
+placeholders, sections, templates, chrome slots, i18n आकार, guards, और वैकल्पिक `subsite`,
+`appearance`, `deployment`, `pos`)।
+
+| मोड | सामान्य रूप |
+|-----|-------------|
+| `basic` | न्यूनतम साइट (index, about, contact) |
+| `blog` | लेख, tags, archives वाला ब्लॉग |
+| `personal-brand` | ब्लॉग, sections और chrome guards वाली व्यक्तिगत साइट |
+| `pos` | point-of-sale साइट: catalogue, offer, checkout, payment-return, legal, contact; `pos:` डेटा ब्लॉक |
+| `software-lib` | सॉफ़्टवेयर लाइब्रेरी / दस्तावेज़ साइट; sub-site mounts समर्थित |
+
+sub-site (जैसे `/magic-stick/` के अंतर्गत दस्तावेज़) `software-lib` का **instance overlay**
+है (`subsite { id, mount, parent }`), नया मोड नहीं। Scaffold संसाधन privacy-रक्षित हैं
+(`SiteStructurePrivacyGuard`) और `captureSiteStructure` कभी content bodies या `site.yml`
+नहीं पढ़ता।
+
+## वेरिएंट रखरखाव रिपोर्ट और कॉन्फ़िगरेशन
+
+सभी रखरखाव/पुनःखोलना कार्य वेरिएंट लेआउट (`VariantLayout`) का पालन करते हैं:
+`referenceContent`, `blog`, `blockChecksums`, `{bake}/i18n/{lang}/` के अंतर्गत वेरिएंट।
+नियम data-driven हैं (labels साइट की `toc-title-labels.properties` से, संदर्भ भाषा और
+bake root properties से), इसलिए वही प्लगइन एकभाषी, baked-i18n और client-i18n साइटों की सेवा करता है।
+
+## संस्करण और चैनल
+
+- प्लगइन का स्व-संस्करण प्रकाशित workspace कैटलॉग (`ws.versions.bakery.plugin`) से
+  निकलता है; `-Pversion` tag-driven बिल्ड के लिए उसे override करता है।
+- `-Pchannel=central` (डिफ़ॉल्ट) Maven Central के माध्यम से `education.cccp:*` resolve
+  करता है और Central + Plugin Portal पर प्रकाशित करता है। `-Pchannel=jitpack` विरासत
+  projection है, डिफ़ॉल्ट रूप से अक्षम (Central निर्देशांकों के साथ कभी नहीं मिलाया जाता)।
+- कोई संस्करण केवल तब **प्रकाशित** है जब वह चैनल पर मौजूद हो; निकाला गया संस्करण
+  release नहीं है (`BakeryPluginPublicationTest` इसकी रक्षा करता है)।
+
+## N0 contracts (MEMPHIS)
+
+Contracts `education.cccp:workspace-catalog` (संस्करणों का एकमात्र स्रोत) से resolve होते
+हैं और `ws` catalog / BOM platform के माध्यम से उपभोग किए जाते हैं:
+
+| Contract | प्रदान करता है |
+|----------|----------------|
+| `agent-contracts` | Epic, UserStory, GradleTask, AgentState |
+| `codebase-contracts` | ContextChannel, ChannelBudget, CompositeContext |
+| `i18n-contracts` | SupportedLanguage, LanguageCatalog (22 भाषाएँ), I18nConfig, LocaleResolver, MessageBundle |
+| `ocr-contracts` | OcrEngine, OcrRequest, OcrResult |
+| `plantuml-contracts` | diagram ownership / translation port |
+| `pipeline-contracts`, `runtime-contracts`, `llm-pool-contracts` | release notes, runtime session contract, LLM pool |
+
+## मुख्य निर्भरताएँ
+
+- **JBake** `2.7.0` + `jbake-gradle-plugin` `5.5.0` — स्टैटिक साइट इंजन
+- **Thymeleaf** `3.0.14.RELEASE` — टेम्पलेट rendering परीक्षण
+- **JGit** `7.8.0` (core + ssh + archive) + **xz** `1.12` — gh-pages deployment
+- **AsciidoctorJ Diagram** `3.2.1` + PlantUML `1.2026.2` — diagrams
+- **LangChain4j** `1.22.0` + Ollama — LLM सेवा (intentions, अनुवाद)
+- **Arrow-kt** `2.3.0` — functional core (Either/NonEmptyList) seams पर
+- **Rome** `2.1.0` — RSS parsing
+- **Gradle Node plugin** `7.1.0` (Node 26) — Pagefind + Playwright
+- **Playwright** `1.52.0` — E2E
+- **Jackson** `2.21.2` (kotlin + yaml) — YAML/JSON
+- **Mockito** `6.2.3` / `5.23.0`, **AssertJ** `3.27.7`, **JUnit Platform** `1.14.3`,
+  **Cucumber** `7.34.3`, **Kover** `0.9.8`
 
 ## मॉड्यूल लेआउट
 
 ```
 bakery-plugin/
-├── src/main/kotlin/
-│   ├── bakery/
-│   │   ├── BakeryPlugin.kt             # प्लगइन प्रवेश बिंदु — सभी कार्य पंजीकृत करता है (afterEvaluate ब्रांचिंग)
-│   │   ├── BakeryExtension.kt           # DSL एक्सटेंशन (configPath, siteType, language, ia, themes, a11y, …)
-│   │   ├── BakeryConstants.kt           # कार्य समूह (generate/deploy/publish/transform/info/collect/validate/audit)
-│   │   ├── SiteConfiguration.kt         # site.yml मॉडल (bake, pushMaquette, pushPage, pushProfile, …)
-│   │   ├── SiteManager.kt / SiteScaffolder.kt / ConfigResolver.kt
-│   │   ├── SiteTaskRegistrar.kt        # bake, generateSite, pagefind, serve, collectSiteConfig
-│   │   ├── DeployTaskRegistrar.kt      # deploySite, deployMaquette, deployProfile, publishSite (समुच्चय)
-│   │   ├── LensTaskRegistrar.kt        # collectSiteContext, collectAugmentedContext (LENtille)
-│   │   ├── ContentTaskRegistrar.kt     # generateArticle, generateSiteFromIntention, generateTheme, migrateToI18n, validateFirebaseConfig
-│   │   ├── a11y/                        # पहुँच WCAG/RGAA (AuditTask, Auditor, ColorContrast, Dsl)
-│   │   ├── llm/                         # LlmService, OllamaLlmService (LangChain4j), IaConfig
-│   │   ├── i18n/                        # I18nMigrationService, LlmTranslationApplier, audit/FixtureAlignmentAuditor
-│   │   ├── lens/                        # AugmentedContextDsl (LENtille: segregation + enrichment + budget)
-│   │   ├── article/ theme/ scaffold/   # इरादा DSLs (BKY-JB-8, BKY-IA-2, BKY-IA-1)
-│   │   ├── site/GenerateSiteService.kt
-│   │   ├── ProfilePublisher.kt
-│   │   └── util/Slugify.kt, JsonEscape.kt, AnalyticsDsl.kt, FirebaseAuthDsl.kt, GoogleFormsDsl.kt, ThemeDsl.kt, LayoutDsl.kt
-│   └── contracts/                       # स्थानीय रूप से मिरर किए गए N0 अनुबंध (i18n, pipeline)
-│       ├── i18n/                        # SupportedLanguage, LanguageCatalog, I18nConfig, LocaleResolver, MessageBundle
-│       └── pipeline/                    # ReleaseNotesGenerator, ConventionalCommit, GitLogParser, ReleaseNotesRenderer, ReleaseNotesConfig
-├── src/functionalTest/kotlin/bakery/    # GradleTestKit कार्यात्मक परीक्षण
-├── src/e2eTest/kotlin/bakery/e2e/       # Playwright E2E परीक्षण
-├── src/test/{kotlin,features,scenarios} # JUnit5 + Cucumber BDD
-└── gradle/libs.versions.toml            # संस्करण कैटलॉग
+├── src/main/kotlin/bakery/
+│   ├── BakeryPlugin.kt              # प्रवेश बिंदु — कार्य पंजीकृत करता है (structure/verification/maintenance बिना शर्त, बाकी afterEvaluate)
+│   ├── BakeryExtension.kt           # DSL (configPath, ia, theme, a11y, netlify, images, intentions…)
+│   ├── BakeryConstants.kt           # कार्य समूह और साझा भाषा कैटलॉग
+│   ├── SiteConfiguration.kt         # site.yml मॉडल (bake, push*, firebase, seo, netlify, dns, images, i18n, contact…)
+│   ├── SiteTaskRegistrar.kt         # bake, generateSite, pagefind, serve, validateSearchIndex, collectSiteConfig
+│   ├── ContentTaskRegistrar.kt      # generate*, migrate*, translate*, inject*, materialize*, scaffoldContactSec, bakeVariants
+│   ├── DeployTaskRegistrar.kt       # deploySite/Maquette/Profile, pushCiMirror, publishSite
+│   ├── LensTaskRegistrar.kt         # collectSiteContext / collectAugmentedContext
+│   ├── DnsTaskRegistrar.kt          # provisionDns (OVH)
+│   ├── site/structure/              # data-free मोड: model, validator, capturer, verifier, privacy guard, tasks
+│   ├── site/appearance/             # applySiteAppearance (chrome, pagefind scope, search wiring, hreflang, langswitch, seo)
+│   ├── site/golden/                 # captureBakedStructure / compareBakedSite
+│   ├── site/deploy/                 # verifyDeployedSite / reportDeployedSite
+│   ├── verify/                      # verifyBakedVariants / verifyBakedDiagrams
+│   ├── pos/                         # point-of-sale मॉडल (PosSpec, validator, brand/commerce/firebase specs)
+│   ├── i18n/
+│   │   ├── repair/                  # निर्धारक repairs + VariantMaintenanceTaskRegistrar
+│   │   ├── variant/                 # VariantLayout, VariantWorkState, VariantDeployability, bakeVariants, convergence report
+│   │   │   └── reopen/              # FrozenProseReopener, BrokenDiagramReopener, RefusalReopener, IncompleteDiagramReopener
+│   │   ├── audit/                   # ArtifactIntegrity, ChromeContract, LanguageCoverageAuditor, DraftExclusionAudit, ReferenceLanguageAudit, RefusalCatalog
+│   │   ├── client/                  # client i18n (dictionaries, key/coverage/template/catalogue audits)
+│   │   ├── shared/                  # LabelCatalogReader
+│   │   └── model/                   # I18nMode, SiteModel, SiteModelResolver
+│   ├── seo/ search/ langswitch/     # hreflang/canonical, Pagefind wiring/scope, page-aware switcher + reachability
+│   ├── image/                       # provider श्रृंखला (Cloudflare FLUX, HuggingFace, Gemini, Qwen-Image, Pollinations)
+│   ├── netlify/                     # अतिरिक्त deploy लक्ष्य (planner, API client, toml)
+│   ├── a11y/                        # WCAG/RGAA audit (rules, contrast, DSL)
+│   ├── llm/                         # LlmService / Ollama pool, IaConfig (rotation)
+│   ├── article/ theme/ scaffold/    # intention DSLs
+│   ├── contact/ dns/ tree/ pivot/ serve/ # contact hardening, OVH client, site tree, pivot, static server
+│   └── util/                        # Slugify, JsonEscape, analytics/firebase/forms DSLs
+├── src/functionalTest/kotlin/       # Gradle TestKit functional tests (CI में shards A–F)
+├── src/e2eTest/kotlin/              # Playwright E2E
+├── src/test/{kotlin,features,scenarios}  # JUnit 5 + Cucumber BDD (CI में 8 BDD shards)
+└── gradle/libs.versions.toml        # local catalog (self version + channel projection)
 ```
 
-## N0 अनुबंध (workspace-bom MEMPHIS से)
+## CI
 
-| अनुबंध | कलाकृति | प्रदान करता है |
-|----------|----------|----------|
-| `codebase-contracts`  | `education.cccp:codebase-contracts:0.0.1` | ContextChannel, ChannelBudget, CompositeContext |
-| `i18n-contracts`      | `education.cccp:i18n-contracts:0.0.1`     | SupportedLanguage, LanguageCatalog, I18nConfig, LocaleResolver, MessageBundle _(`contracts/i18n/` में मिरर)_ |
-| `pipeline-contracts`  | `education.cccp:pipeline-contracts`       | ReleaseNotesGenerator, ConventionalCommit, GitLogParser _(`contracts/pipeline/` में मिरर)_ |
-| `agent-contracts`     | `education.cccp:agent-contracts:0.0.1`    | Epic, UserStory, GradleTask, AgentState |
-| `llm-pool-contracts`  | `education.cccp:llm-pool-contracts:0.0.1` | LlmInstancePool, LlmInstance, QuotaConfig |
+- `test.yml` चलाता है `ci/run.sh test` (unit) + **8 BDD shards** + **6 functional shards**
+  + POS fixture job + Node + E2E + merged Kover coverage job; shard coverage और lint gates
+  build script से निकाले जाते हैं (`BakeryCucumberShardCoverageTest`)।
+- Lint: `ktlintCheck` **खाली** baseline के साथ; उल्लंघन वास्तविक विफलता है।
+- स्थानीय नियम: **स्थानीय रूप से compile/bake, परीक्षण CI में**; लाल CI ही एकमात्र प्रमाण है।
 
-BOM `bakery-plugin/build.gradle.kts:29` में `implementation(platform("education.cccp:workspace-bom:0.0.1"))` के माध्यम से जुड़ा है।
+## Ollama instances (वैश्विक प्रतिबंध)
 
-## प्रमुख निर्भरताएँ
+- `11435–11436`: निषिद्ध। `11434`: आरक्षित (केवल स्पष्ट dogfooding)।
+- रोटेशन: `11437–11465`। CI integration tests: `11466–11467` + `qwen3:0.6b`
+  (`OLLAMA_TEST_PORT` / `OLLAMA_TEST_MODEL`)।
+- अनुमत मॉडल: `gpt-oss:120b-cloud`, `gemma4:31b-cloud`,
+  `deepseek-v4.1-flash:cloud`। Bakery डिफ़ॉल्ट: `http://localhost:11464`।
 
-- **JBake** `2.7.0` + `jbake-gradle-plugin` `5.5.0` — स्थैतिक साइट इंजन (api)
-- **Thymeleaf** `3.0.14.RELEASE` — टेम्पलेट रेंडरिंग (testImplementation + e2e)
-- **JGit** `6.10.0` (core + ssh + archive) + **xz** `1.10` — gh-pages तैनाती (api)
-- **AsciidoctorJ Diagram** `3.0.1` + PlantUML `1.2026.2` — AsciiDoc आरेख (api, jbake bundle में)
-- **Firebase Auth + Comments** — BKY-JB-4 (maquette + site)
-- **Analytics + Newsletter** — BKY-JB-5 (Plausible/Matomo)
-- **LangChain4j + Ollama** (`langchain4j-ollama`) — BKY-IA-0 LLM सेवा
-- **kotlinx-coroutines** `1.10.2` (core + jdk8) — OllamaLlmService के लिए अतुल्यकालिक
-- **Arrow-kt** (core + fx-coroutines) — फंक्शनल प्रोग्रामिंग (Either, Validation, Raise DSL)
-- **Rome** `2.1.0` — RSS पार्सिंग (CS-8, भंगुर DocumentBuilderFactory DOM को प्रतिस्थापित करता है)
-- **commons-io** `2.13.0` — फ़ाइल उपयोगिताएँ (api)
-- **Node Gradle plugin** `7.1.0` — Pagefind + Playwright (NpxTask)
-- **Playwright** — E2E ब्राउज़र परीक्षण
-- **Jackson** (kotlin + yaml) — YAML कॉन्फ़िग, JSON क्रमानुवादन
-- **Graphify plugin** `0.0.2` — नॉलेज ग्राफ एकीकरण (LENtille)
-- **codebase-plugin** `0.0.2` + **codebase-contracts** `0.0.1` — RAG / संवर्धित संदर्भ उपभोक्ता
+## Deployment लक्ष्य (Pages + Netlify)
 
-## Ollama इंस्टेंस (वैश्विक बाधा)
+`deploySite` (git push, GitHub Pages द्वारा served) अपरिवर्तित है। Netlify एक **अतिरिक्त**
+लक्ष्य है: `netlify:` section न होने वाली साइट को कोई नया कार्य नहीं दिखता।
 
-पोर्ट `11434–11436` निषिद्ध हैं। `11437–11465` (29 पोर्ट) पर रोटेट करें।
-अधिकृत मॉडल: `gpt-oss:120b-cloud`, `gemma4:31b-cloud`।
-Bakery डिफ़ॉल्ट: `http://localhost:11464` + `gpt-oss:120b-cloud` (`IaConfig.kt` देखें)।
+```yaml
+# site.yml — वैकल्पिक
+netlify:
+  siteId: "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"   # कभी secret नहीं
+  tokenEnv: NETLIFY_AUTH_TOKEN                      # env variable का नाम
+  deploy:
+    exclude: ["**/*.bak"]
+    message: "bakery deploy"
+    force: false
+    dryRun: false
+  verifyUrl: "https://example.org/"                 # वैकल्पिक live smoke
+  toml:
+    enabled: false                                  # netlify.toml + _headers/_redirects
+```
 
-## परीक्षण मैट्रिक्स
+नियम:
+- Payload **साझा** है: `build/<bake.destDirPath>` `deploySite` के बाद भी बचा रहता है
+  (केवल अस्थायी Git repo हटता है), इसलिए दोनों लक्ष्य एक ही ट्री भेजते हैं।
+- `CNAME`, `**/*.bak` और कोई भी `.git` डायरेक्टरी Netlify payload का हिस्सा कभी नहीं होते।
+- Cascade: CLI (`-Pbakery.netlify.*`) > `gradle.properties` > DSL > `site.yml` >
+  defaults; token environment variable का **नाम** है, कभी value नहीं।
 
-| कार्य | SourceSet | दायरा | समय समाप्ति | समानांतरता |
-|------|-----------|-------|---------|-------------|
-| `test`           | test          | JUnit5 यूनिट (Cucumber इंजन + `bakery.scenarios.*` को बाहर रखता है) | 5 min | maxParallelForks=2 |
-| `functionalTest` | functionalTest | GradleTestKit कार्यात्मक | — | = availableProcessors |
-| `cucumberTest`   | test          | Cucumber BDD (129/129 PASS) | 5 min | 1 (forkEvery=0, maxHeap 1g) |
-| `e2eTest`         | e2eTest       | Playwright ब्राउज़र (`installPlaywright` पर निर्भर) | 10 min | 1 (forkEvery=1) |
-| `koverThresholdCheck` | —       | कवरेज ≥ 85 % (Kover XML पार्स करता है) | — | — |
-
-सत्यापन वायरिंग (`build.gradle.kts`):
-- `tasks.check { dependsOn(functionalTestTask); dependsOn(cucumberTest) }`
-- `tasks.check { dependsOn("koverThresholdCheck") }`
-- `e2eTest` `check` में **नहीं** जुड़ा है — स्पष्ट रूप से `./gradlew e2eTest` से चलाएँ।
-- Cucumber चरण `src/test/scenarios` में, features `src/test/features` में।
-- `testImplementation` `functionalTest` implementation से विस्तारित होता है (विपरीत नहीं)।
-
-## JVM ट्यूनिंग
-
-- सभी `Test` कार्य: `jvmArgs("-XX:+EnableDynamicAgentLoading")`
-- `cucumberTest`: `maxHeapSize = "1g"`, `doLast` में 1h से पुराने स्थिर `gradle-test-*` टेम्प डायर साफ़ करता है
-- `e2eTest`: `maxParallelForks = 1`, `forkEvery = 1` (ब्राउज़र संसाधन संघर्ष से बचें)
-- Kover: `includedSourceSets = ["main", "functionalTest"]`, `check` पर HTML + XML रिपोर्ट
-
-## बिल्ड कमांड
+## Build, परीक्षण और प्रकाशन
 
 ```bash
-./gradlew build                                   # पूर्ण बिल्ड (UT + functionalTest + Cucumber)
-./gradlew build -x test                            # केवल कंपाइल
-./gradlew test                                     # JUnit5 यूनिट परीक्षण
-./gradlew functionalTest                           # GradleTestKit कार्यात्मक
-./gradlew cucumberTest                             # Cucumber BDD (129/129 PASS)
-./gradlew e2eTest                                  # Playwright E2E (Chromium ऑटो-इंस्टॉल)
-./gradlew check                                    # functionalTest + cucumberTest + koverThresholdCheck
-./gradlew koverThresholdCheck                      # कवरेज ≥ 85 %
-./gradlew publishToMavenLocal                      # स्थानीय प्रकाशन
-./gradlew publishAggregationToCentralPortal --no-daemon   # Maven Central (NMCP)
-./gradlew installPlaywright                        # E2E के लिए Chromium इंस्टॉल करें
+./gradlew build                                   # compile + unit + functional + BDD
+./gradlew test                                    # JUnit 5 unit tests
+./gradlew functionalTest                          # Gradle TestKit functional tests
+./gradlew cucumberTest                            # Cucumber BDD
+./gradlew e2eTest                                 # Playwright E2E (Chromium इंस्टॉल करता है)
+./gradlew check                                   # functional + cucumber + kover (≥ 85 %)
+./gradlew publishToMavenLocal -Pchannel=central   # स्थानीय प्रकाशन
+./gradlew publishAggregationToCentralPortal -Pchannel=central   # Maven Central
+./gradlew publishPlugins -Pchannel=central        # Gradle Plugin Portal
 ```
-
-> **नियम 0 (AGENT.adoc)**: किसी भी स्रोत परिवर्तन के बाद `./gradlew -q publishToMavenLocal` **अनिवार्य** है,
-> उपभोक्ता प्रोजेक्ट से किसी भी फंक्शनल परीक्षण से पहले।
-
-## CI पाइपलाइन
-
-`.github/workflows/test.yml` (एकल कार्य, `ubuntu-latest`, समय समाप्ति 20 min, JDK 24 temurin):
-1. `./gradlew build` (UT + Cucumber) — `bakery-plugin/` में
-2. `./gradlew installPlaywright` — Chromium इंस्टॉल करता है
-3. `./gradlew e2eTest` — Playwright E2E
-
-सहायक वर्कफ़्लो: `website.yml` (साइट तैनाती), `readme_plantuml.yml` (readme-gradle द्वारा README निर्माण)।
-
-## प्रकाशन (NMCP)
-
-`bakery-plugin/settings.gradle.kts` में `com.gradleup.nmcp.settings` (`1.5.0`) के माध्यम से कॉन्फ़िगर किया गया।
-क्रेडेंशियल `~/.gradle/gradle.properties` (`ossrhUsername`, `ossrhPassword`) से पढ़े जाते हैं,
-`publishingType = "AUTOMATIC"`।
-साइनिंग `useGpgCmd()` का उपयोग करती है; जब `CI=true` या संस्करण `-SNAPSHOT` पर समाप्त होता है तो साइनिंग छोड़ दी जाती है।
-POM (`withType<MavenPublication>` पर) घोषित करता है:
-- Apache 2.0 लाइसेंस, डेवलपर `cccp-education` (cccp.edu@gmail.com)
-- `github.com/cccp-education/bakery-gradle` की ओर इशारा करता SCM
-- groupId माइग्रेशन के लिए वैकल्पिक `relocationGroup` इंजेक्शन
-
-`gradlePlugin` ब्लॉक: `id = education.cccp.bakery`, `implementationClass = bakery.BakeryPlugin`,
-displayName "Bakery Plugin", टैग `[jbake, static-site-generator, blog, jgit, asciidoc, markdown, thymeleaf]`,
-`website = https://cccp-education.github.io/`, `vcsUrl = https://github.com/cccp-education/bakery-gradle.git`।
-
-प्रकाशन कमांड:
-```bash
-./gradlew publishAggregationToCentralPortal --no-daemon
-```
-
-## EPIC स्थिति
-
-सभी EPIC बंद (देखें `bakery-plugin/.agents/INDEX.adoc`):
-- EPICs 1–13 (शासन, Supabase→Firebase, बिल्ड, संपर्क फ़ॉर्म, Cucumber समय समाप्ति, publishProfile,
-  YAML सहनशीलता, 0.1.4 रिलीज़, स्कैफ़ोल्डिंग TDD, परीक्षण अवधि, KG, कवरेज) — ✅
-- **BKY-JB-0→9** (JBake विशेषज्ञ: स्कैफ़ोल्ड, Thymeleaf, Google Forms, Firebase Auth, Analytics,
-  थीम, लेआउट, AI लेख, E2E) — ✅
-- **BKY-LENS-1→6** (LENtille: segregation, enrichment, budget, BDD rewrite, N3 connect, augmented templates) — ✅
-- **BKY-IA-2** (पैरामीट्रिक IA थीम) — ✅
-- **BKY-KOV-1** (Kover 78 % → 85.88 %) — ✅
-- **BKY-PUB-1** (Maven Central 0.0.1, session 109) — ✅
-- **BKY-PUB-2** (Maven Central + Portal 0.0.2, session 143) — ✅
-- **BKY-COV-2** (माइक्रोफिशर DeployProfileTask/ProfilePublisher/BakeryPlugin/ToolsKt) — ✅
-- **BKY-I18N** (10 भाषाएँ, 23/23 pts) — ✅
-- **BKY-I18N-MIG** (`migrateToI18n`, 16/16 pts) — ✅
-- **BKY-I18N-PROD-MIG / -VAL / -GEN** (वास्तविक माइग्रेशन magic-stick, cccp.education, cccp.education) — ✅
-- **BKY-I18N-DELTA** (स्याही अर्थव्यवस्था का नियम, 3/3 pts) — ✅
-- **BKY-CR-V5** (60 कोड स्मेल) — ✅
-- **BKY-CR-V6** (3 संरचनात्मक दोहराव, 8/8 pts) — ✅
-- **BKY-A11Y-1** (WCAG/RGAA पहुँच, 13/13 pts) — ✅
-- **BKY-FIX-1** (site.yml के बिना deployProfile) — ✅
-
-## आर्किटेक्चर दस्तावेज़
-
-- [AGENT.adoc](../bakery-plugin/AGENT.adoc) — निरपेक्ष नियम और शासन
-- [INDEX.adoc](../bakery-plugin/.agents/INDEX.adoc) — सत्र, EPICs, रोडमैप
-- [BACKLOG.adoc](../bakery-plugin/BACKLOG.adoc) — शेष कार्य
-- [PROMPT_REPRISE.adoc](../bakery-plugin/PROMPT_REPRISE.adoc) — वर्तमान सत्र मिशन
-- [BAKERY_ROADMAP_JBake.adoc](../bakery-plugin/.agents/BAKERY_ROADMAP_JBake.adoc) — JBake विशेषज्ञ रोडमैप
-- [CODE_REVIEW.adoc](../bakery-plugin/.agents/CODE_REVIEW.adoc) — कोड समीक्षा V2→V6
-- [TEST_COVERAGE_ANALYSIS.adoc](../bakery-plugin/.agents/TEST_COVERAGE_ANALYSIS.adoc) — कवरेज विश्लेषण
-- [LAZY_EAGER_ESSENTIALS.adoc](../bakery-plugin/LAZY_EAGER_ESSENTIALS.adoc) — Lazy/Eager पैटर्न
-- [README.adoc](../README.adoc) — प्रोजेक्ट-स्तर README (AsciiDoc)
-- [LICENCE](../bakery-plugin/LICENCE) — Apache 2.0
-
-## योगदान
-
-1. बिल्ड कंपाइल होता है: `./gradlew build -x test`
-2. स्थानीय रूप से पुनः प्रकाशित करें: `./gradlew -q publishToMavenLocal` (नियम 0, अनिवार्य)
-3. यूनिट परीक्षण हरे: `./gradlew test`
-4. Cucumber हरे: `./gradlew cucumberTest` (129/129)
-5. कवरेज का पालन: `./gradlew koverThresholdCheck` (≥ 85 %)
-6. DDD सम्मेलनों का पालन करें (value objects, ports/adapters, Arrow `Either`/`Raise`, no leaks)
-7. `site.yml` को बिना बैकअप के कभी अधिलेखित न करें (AGENT.adoc §1b — सुरक्षा नियम)
-8. सत्र अंत में 6-चरण समापन प्रक्रिया चलाएँ (AGENT.adoc §3)
 
 ## लाइसेंस
 
-Apache License 2.0 — [LICENCE](../bakery-plugin/LICENCE) देखें।
+Apache License 2.0 — देखें [`LICENCE`](../LICENCE)।
 
 ---
 
-_CCCP Education इकोसिस्टम का हिस्सा — `groupId: education.cccp`।_
+_CCCP Education पारिस्थितिकी का हिस्सा — `groupId: education.cccp`._

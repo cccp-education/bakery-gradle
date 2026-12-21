@@ -1,213 +1,330 @@
-<!-- translated from README.md rev 0.0.2 -->
-# bakery-gradle — 插件内部指南
+<!-- translated from README.md rev 0.0.85 -->
+# bakery-gradle — 插件指南
 
-> `bakery-plugin` Gradle 插件的开发者与贡献者指南。
+> Gradle 插件 `bakery-plugin` 的任务运行器指南与内部说明 —— 每项任务、其配置、发布通道与模块布局。构建脚本配置与消费者 YAML 示例见[根 README](../../README.md)。
 
 [![Maven Central](https://img.shields.io/maven-central/v/education.cccp/bakery-plugin.svg?label=Maven%20Central)](https://central.sonatype.com/artifact/education.cccp/bakery-plugin)
 [![Gradle Plugin Portal](https://img.shields.io/gradle-plugin-portal/v/education.cccp.bakery.svg?label=Plugin%20Portal)](https://plugins.gradle.org/plugin/education.cccp.bakery)
-[![CI](https://img.shields.io/github/actions/workflow/status/cheroliv/bakery-gradle/test.yml?branch=main&label=tests)](https://github.com/cheroliv/bakery-gradle/actions/workflows/test.yml)
-[![Coverage](https://img.shields.io/static/v1?label=coverage&message=%E2%89%A585%25&color=green)]()
-[![License](https://img.shields.io/github/license/cheroliv/bakery-gradle?label=License)](../LICENSE)
+[![CI](https://img.shields.io/github/actions/workflow/status/cccp-education/bakery-gradle/test.yml?branch=main&label=tests)](https://github.com/cccp-education/bakery-gradle/actions/workflows/test.yml)
+[![覆盖率](https://img.shields.io/static/v1?label=%E8%A6%86%E7%9B%96%E7%8E%87&message=%E2%89%A585%25&color=green)]()
+[![License](https://img.shields.io/github/license/cccp-education/bakery-gradle?label=License)](../LICENCE)
 
-- **版本**：`0.0.2` · **Group**：`education.cccp` · **插件 ID**：`education.cccp.bakery`
-- **工具链**：Java 24 · Kotlin 2.3.20 · Gradle 9.5.1
-- **构建**：`./gradlew build` · **测试**：`./gradlew check` · **覆盖率闸门**：`./gradlew koverThresholdCheck` (≥85 %)
+- **版本**：`0.0.85` · **Group**：`education.cccp` · **插件 ID**：`education.cccp.bakery`
+- **Toolchain**：Java 25 · Kotlin 2.5.0 · Gradle 9.9.4 · conventions `education.cccp.build.*` 0.0.32
+- **发布**：Maven Central（nmcp）**与** Gradle Plugin Portal（`publishPlugins`）—— 同一提交、标签 `vX.Y.Z`
+- **Build**：`./gradlew build` · **Tests**：`./gradlew check` · **覆盖率门禁**：`koverThresholdCheck`（≥ 85 %）
 
-🌐 Languages: [English](README.md) | **中文** | [हिन्दी](README.hi.md) | [Español](README.es.md) | [Français](README.fr.md) | [العربية](README.ar.md) | [বাংলা](README.bn.md) | [Português](README.pt.md) | [Русский](README.ru.md) | [اردو](README.ur.md)
+🌐 语言：[English](../README.md) | **中文** | [हिन्दी](README.hi.md) | [Español](README.es.md) | [Français](README.fr.md) | [العربية](README.ar.md) | [বাংলা](README.bn.md) | [Português](README.pt.md) | [Русский](README.ru.md) | [اردو](README.ur.md)
 
 ---
+
+## 应用插件
+
+```kotlin
+plugins {
+    id("education.cccp.bakery") version "0.0.85"
+}
+
+bakery {
+    configPath = file("site.yml").absolutePath
+    ia {
+        baseUrl = "http://localhost:11464"
+        modelName = "gpt-oss:120b-cloud"
+    }
+}
+```
+
+具有有效 `configPath` 时注册完整流水线；缺失该配置（或文件缺失/无效）时插件进入
+**scaffold-only 模式**（`generateSite`、`generateSiteFromIntention`、`deployProfile`）。
+结构、外观、烘焙校验与变体维护任务**无条件**注册：它们从不要求 `site.yml`，由站点提供数据。
+
+命令行：`./gradlew <任务>` —— 使用 `-P<属性>=<值>` 传入各节列出的属性。
+`gradle.properties` 支持 `bakery.config.path=site.yml`。
+
+## 任务目录
+
+### 生命周期与交付
+
+| 任务 | 分组 | 作用 |
+|------|------|------|
+| `bake` | — | JBake 参考渲染 |
+| `bakeVariants` | transform | 用支持图表的引擎烘焙每个可部署的 `i18n/{lang}/` 变体 |
+| `pagefind` | transform | 用 Pagefind 为烘焙树建索引（按语言） |
+| `validateSearchIndex` | validate | 守卫：每个登台语言都有非空索引 |
+| `serve` | info | 烘焙树静态服务器（参考 + 变体）。`-PservePort`（默认 `8820`） |
+| `publishSite` | publish | 聚合：`bake` + `deploySite` + `accessibilityAudit` |
+| `deploySite` / `deployMaquette` / `deployProfile` | deploy | 用 JGit 推送烘焙树 / UI 原型 / profile 文件 |
+| `pushCiMirror` | deploy | 发布站点源码 + CI 镜像覆盖层（`pushCiMirror`） |
+| `deployNetlify` | deploy | 直传到 Netlify（digest-aware，支持 `dryRun`） |
+| `publishSiteNetlify` | publish | `bake` + `deployNetlify` + `accessibilityAudit` |
+| `publishSiteAll` | publish | 所有已配置目标（Pages + Netlify） |
+| `generateNetlifyToml` | deploy | 写出 `netlify.toml`、`_headers`、`_redirects`（仅 opt-in 输出） |
+| `provisionDns` | deploy | 按 `dns:` 区段核对 OVH DNS 记录（默认 dry-run） |
+
+### 站点结构与 data-only 校验
+
+| 任务 | 分组 | 契约与配置 |
+|------|------|-----------|
+| `generateSite` | generate | 确定性脚手架。`-Pstructure=basic\|blog\|personal-brand\|pos\|software-lib` |
+| `captureSiteStructure` | — | 从路径与 `jbake.properties` 派生 `site.model.yml`（绝不读正文与 `site.yml`） |
+| `verifySiteStructure` | — | 结构契约守卫。`-PsiteStructureRoot`（`.`）、`-PsiteStructureModel`（`<root>/site.model.yml`）、`-PsiteStructureForbiddenTerms`（CSV） |
+| `applySiteAppearance` | — | 执行 `appearance:` 中声明的外观通道 |
+| `captureBakedStructure` / `compareBakedSite` | verification | 结构 golden 清单与漂移守卫。`-PbakeDir`（`build/bake`）、`-PbakedStructureGolden` |
+| `verifyBakedVariants` / `verifyBakedDiagrams` | — | 校验烘焙变体与图表。`-PverifyBakeDir`、`-PverifyReferenceDir`、`-PverifyLanguages`（CSV）、`-PverifyBaselineFile` |
+| `verifyDeployedSite` / `reportDeployedSite` | — | 按 `deployment:` 审计部署产物。`-PsiteStructureRoot`、`-PsiteStructureModel`、`-PdeployedSiteReportDir`、`-PdeployedSiteWriteBaseline=true` |
+
+### 内容与 i18n
+
+| 任务 | 分组 | 作用 |
+|------|------|------|
+| `generateSiteFromIntention` / `generateArticle` / `generateTheme` | generate | 根据 DSL 意图由 LLM 辅助生成脚手架、文章与主题 |
+| `generateArticleImages` | generate | 通过 provider 链生成文章卡片 / `og:image`（opt-in，按清单缓存） |
+| `migrateToI18n` | transform | 将模板迁移到 `i18n/{lang}/`，提取消息（`i18nMigration {}`） |
+| `migrateContentI18n` | transform | 经 `document-gradle` 增量翻译文章（`contentI18nMigration {}`），block-aware，`PENDING` 块重试 |
+| `translateTemplates` / `materializeTemplates` | transform | 本地化模板；从冻结 bundle 物化可部署树（零 LLM） |
+| `translateI18nClient` | transform | JS 字典增量翻译（`i18nClient {}`），支持嵌套目录 |
+| `injectLangSwitch` / `injectSeo` / `localizeSeoHead` | transform | 同页语言选择器、SEO chrome、按变体本地化的 `<head>` |
+| `injectRtlDirection` | transform | 为已翻译文章添加 `:jbake-lang:` 与 RTL（`ar`、`ur`、`fa`） |
+| `scaffoldContactSec` | transform | 加固的联系表单脚手架（Turnstile、rate limit、honeypot、PoW） |
+| `generatePivotYaml` | transform | 将 AsciiDoc 文件转为 YAML pivot（结构/内容分离） |
+
+LLM 响应质量守卫：拒绝或推理泄露视为翻译失败，绝不写入文件（`LlmResponseQuality`）。
+`ia {}` 选项：`baseUrl`、`modelName`、`timeout`、`enabled`、`portRange`、
+`plantumlModelName`（图表专用模型）、`parseRepairEnabled`（opt-in 解析修复辅助）。
+
+### 变体维护与重开（确定性，无 LLM）
+
+| 任务对 | 判定 |
+|--------|------|
+| `scanVariantDefects` / `repairVariantDefects` | 结构 frontmatter、PlantUML 标签、toc macro、表格选项、LLM 哨兵 |
+| `scanCorruptedTranslations` / `purgeCorruptedTranslations` | 文章**与**模板中的参考泄露 / 模型哨兵 |
+| `scanFrozenProse` / `reopenFrozenProse` | 仍为逐字参考 prose 的文章 |
+| `scanBrokenDiagrams` / `reopenBrokenDiagrams` | 引号 PlantUML 标签中的裸换行（块级精准重试） |
+| `scanRefusals` / `reopenRefusals` | LLM 拒绝（结构对齐时按块处理） |
+| `scanIncompleteDiagrams` / `reopenIncompleteDiagrams` | 图表仍为参考语言；发散文章被中和 |
+| `reportConvergence` | 按语言收敛报告（`build/bakery/convergence-report.adoc`） |
+
+配置：`-PvariantBakeRoot`（`jbake`）、`-PvariantLanguages`（CSV，默认每个变体）、
+`-PreferenceLanguage`（`fr`）、`-PvariantTocTitleLabels`（`i18n/toc-title-labels.properties`）、
+`-PconvergenceSiteName`。报告写入 `build/bakery/*.txt`；每次写入均为 delta-only（墨水经济律）。
+缺少 `toc-title` 标签会以可操作消息失败。
+
+### 审计与校验
+
+| 任务 | 分组 | 作用 |
+|------|------|------|
+| `accessibilityAudit` | audit | 烘焙站点 WCAG/RGAA 审计（JSON/ASCII）—— `a11y {}` DSL |
+| `validateFirebaseConfig` | validate | Firebase 配置一致性 |
+| `verifyConfigurationMapping` | verification | YAML → `SiteConfiguration` 映射、密钥掩码、i18n 模式一致性 |
+| `collectSiteConfig` | collect | 初始化 Bakery 配置 |
+| `collectSiteContext` | collect | 站点上下文 → `build/bakery/metadata.json` |
+| `collectAugmentedContext` | collect | 增强上下文（隔离 + 富化 + 预算）→ `build/bakery/augmented-context.json` |
+| `installPlaywright` | verification | 为 E2E 安装 Chromium |
+
+## DSL 参考 —— `bakery { … }`
+
+顶层属性：`configPath`、`sitesBaseDir`、`siteName`、`siteType`（`blog`/`basic`）、
+`language`、`supportedLanguages`。子块：
+
+```kotlin
+bakery {
+    configPath = file("site.yml").absolutePath
+    language = "fr"
+    supportedLanguages = listOf("fr", "en", "ar")
+
+    ia { baseUrl = "http://localhost:11464"; modelName = "gpt-oss:120b-cloud"; timeout = java.time.Duration.ofSeconds(120); enabled = true }
+    googleForms { /* formId, width, height, allowMultiple */ }
+    firebaseAuth { /* apiKey, authDomain, projectId */ }
+    commentsConfig { /* enabled, collection */ }
+    analytics { /* provider, domain, scriptSrc */ }
+    newsletter { /* enabled, provider, endpoint */ }
+    theme { /* mode, primaryColor, secondaryColor, fontFamily, logoUrl, faviconUrl, variant, … */ }
+    layout { /* layoutType: FULL_WIDTH | SIDEBAR_LEFT | SIDEBAR_RIGHT | CENTERED */ }
+    articleIntention { /* topic, ton, audience, keywords, lang */ }
+    augmentedContext { /* budget + injection */ }
+    scaffoldIntention { /* description, siteType, lang, projectName */ }
+    themeIntention { /* description, variante, surcharges */ }
+    i18nMigration { /* siteDir, languages, defaultLanguage, dryRun */ }
+    contentI18nMigration { /* sourceDir, outputDir, sourceLanguage, targetLanguages, dryRun, excludePaths, parallelism, validation, reopenDivergent */ }
+    i18nClient { /* sourceDirs, referenceLanguage, targetLanguages, dryRun (default true), propagate (default true) */ }
+    a11y { /* auditDir, reportPath, conformanceLevel, failOnNonCompliant */ }
+    netlify { /* siteId, tokenEnv, verifyUrl, exclude, message, force, dryRun, toml* */ }
+    images { /* enabled, provider, providerOrder, style, scope, maxPerRun, width, height, force, dryRun */ }
+}
+```
+
+翻译意图默认 `dryRun = true`：意外调用绝不会触发计费 LLM。`-P` 覆盖对应这些字段
+（`contentI18nSource`、`contentI18nOutput`、`contentI18nTargetLangs`、
+`contentI18nDryRun`、`i18nClientSource`、`i18nClientTargetLangs`、
+`materializeSourceLang`、`templateSourceLang`、`templateTargetLangs` 等）。
+
+## 站点结构（data-free 模式）
+
+**模式**位于 `src/main/resources/site-<mode>/`（jbake.properties、演示内容、参数化模板、
+带 placeholder 的 `site.model.yml`、资源）。**实例**在其 gitignored `site.yml` 旁版本化
+data-free `site.model.yml`（模式、身份 placeholder、sections、模板、chrome 插槽、i18n 形态、
+guards，以及可选 `subsite`、`appearance`、`deployment`、`pos`）。
+
+| 模式 | 典型形态 |
+|------|----------|
+| `basic` | 最小站点（index、about、contact） |
+| `blog` | 含文章、标签、归档的博客 |
+| `personal-brand` | 含博客、sections 与 chrome guards 的个人站点 |
+| `pos` | 销售点站点：catalog、offer、checkout、payment-return、legal、contact；`pos:` 数据块 |
+| `software-lib` | 软件库/文档站点；支持子站点挂载 |
+
+子站点（例如挂载在 `/magic-stick/` 下的文档站）是 `software-lib` 的**实例覆盖**
+（`subsite { id, mount, parent }`），不是新模式。脚手架资源受隐私守卫保护
+（`SiteStructurePrivacyGuard`），`captureSiteStructure` 从不读取内容正文或 `site.yml`。
+
+## 变体维护报告与配置
+
+所有维护/重开任务遵循变体布局（`VariantLayout`）：`referenceContent`、`blog`、
+`blockChecksums`、`{bake}/i18n/{lang}/` 下的变体。规则由数据驱动（标签来自站点
+`toc-title-labels.properties`，参考语言与烘焙根来自属性），因此同一插件服务单语、
+baked-i18n 与 client-i18n 站点。
+
+## 版本与通道
+
+- 插件自身版本派生自已发布的 workspace 目录（`ws.versions.bakery.plugin`）；
+  `-Pversion` 可在 tag-driven 构建中覆盖。
+- `-Pchannel=central`（默认）经 Maven Central 解析 `education.cccp:*`，并发布到
+  Central + Plugin Portal。`-Pchannel=jitpack` 是遗留投影，默认禁用（绝不与 Central 坐标混用）。
+- 只有当版本在通道上存在时才算**已发布**；派生版本不是 release
+  （由 `BakeryPluginPublicationTest` 守卫）。
+
+## N0 契约（MEMPHIS）
+
+契约从 `education.cccp:workspace-catalog`（版本单一来源）解析，经由 `ws` 目录 /
+BOM platform 消费：
+
+| 契约 | 提供 |
+|------|------|
+| `agent-contracts` | Epic, UserStory, GradleTask, AgentState |
+| `codebase-contracts` | ContextChannel, ChannelBudget, CompositeContext |
+| `i18n-contracts` | SupportedLanguage, LanguageCatalog（22 种语言）, I18nConfig, LocaleResolver, MessageBundle |
+| `ocr-contracts` | OcrEngine, OcrRequest, OcrResult |
+| `plantuml-contracts` | 图表归属 / 翻译端口 |
+| `pipeline-contracts`, `runtime-contracts`, `llm-pool-contracts` | release notes, runtime 会话契约, LLM 池 |
+
+## 关键依赖
+
+- **JBake** `2.7.0` + `jbake-gradle-plugin` `5.5.0` — 静态站点引擎
+- **Thymeleaf** `3.0.14.RELEASE` — 模板渲染测试
+- **JGit** `7.8.0`（core + ssh + archive）+ **xz** `1.12` — gh-pages 部署
+- **AsciidoctorJ Diagram** `3.2.1` + PlantUML `1.2026.2` — 图表
+- **LangChain4j** `1.22.0` + Ollama — LLM 服务（意图、翻译）
+- **Arrow-kt** `2.3.0` — 函数式核心（Either/NonEmptyList）于 seam
+- **Rome** `2.1.0` — RSS 解析
+- **Gradle Node 插件** `7.1.0`（Node 26）— Pagefind + Playwright
+- **Playwright** `1.52.0` — E2E
+- **Jackson** `2.21.2`（kotlin + yaml）— YAML/JSON
+- **Mockito** `6.2.3` / `5.23.0`、**AssertJ** `3.27.7`、**JUnit Platform** `1.14.3`、
+  **Cucumber** `7.34.3`、**Kover** `0.9.8`
 
 ## 模块布局
 
 ```
 bakery-plugin/
-├── src/main/kotlin/
-│   ├── bakery/
-│   │   ├── BakeryPlugin.kt             # 插件入口点 — 注册所有任务（afterEvaluate 分支）
-│   │   ├── BakeryExtension.kt           # DSL 扩展（configPath、siteType、language、ia、themes、a11y 等）
-│   │   ├── BakeryConstants.kt           # 任务分组（generate/deploy/publish/transform/info/collect/validate/audit）
-│   │   ├── SiteConfiguration.kt         # site.yml 模型（bake、pushMaquette、pushPage、pushProfile 等）
-│   │   ├── SiteManager.kt / SiteScaffolder.kt / ConfigResolver.kt
-│   │   ├── SiteTaskRegistrar.kt        # bake, generateSite, pagefind, serve, collectSiteConfig
-│   │   ├── DeployTaskRegistrar.kt      # deploySite, deployMaquette, deployProfile, publishSite（聚合）
-│   │   ├── LensTaskRegistrar.kt        # collectSiteContext, collectAugmentedContext（LENtille）
-│   │   ├── ContentTaskRegistrar.kt     # generateArticle, generateSiteFromIntention, generateTheme, migrateToI18n, validateFirebaseConfig
-│   │   ├── a11y/                        # 无障碍 WCAG/RGAA（AuditTask、Auditor、ColorContrast、Dsl）
-│   │   ├── llm/                         # LlmService、OllamaLlmService（LangChain4j）、IaConfig
-│   │   ├── i18n/                        # I18nMigrationService、LlmTranslationApplier、audit/FixtureAlignmentAuditor
-│   │   ├── lens/                        # AugmentedContextDsl（LENtille：隔离 + 富化 + 预算）
-│   │   ├── article/ theme/ scaffold/   # 意图 DSL（BKY-JB-8、BKY-IA-2、BKY-IA-1）
-│   │   ├── site/GenerateSiteService.kt
-│   │   ├── ProfilePublisher.kt
-│   │   └── util/Slugify.kt, JsonEscape.kt, AnalyticsDsl.kt, FirebaseAuthDsl.kt, GoogleFormsDsl.kt, ThemeDsl.kt, LayoutDsl.kt
-│   └── contracts/                       # 本地镜像的 N0 契约（i18n、pipeline）
-│       ├── i18n/                        # SupportedLanguage, LanguageCatalog, I18nConfig, LocaleResolver, MessageBundle
-│       └── pipeline/                    # ReleaseNotesGenerator, ConventionalCommit, GitLogParser, ReleaseNotesRenderer, ReleaseNotesConfig
-├── src/functionalTest/kotlin/bakery/    # GradleTestKit 功能测试
-├── src/e2eTest/kotlin/bakery/e2e/       # Playwright E2E 测试
-├── src/test/{kotlin,features,scenarios} # JUnit5 + Cucumber BDD
-└── gradle/libs.versions.toml            # 版本目录
+├── src/main/kotlin/bakery/
+│   ├── BakeryPlugin.kt              # 入口 — 注册任务（结构/校验/维护无条件，其余 afterEvaluate）
+│   ├── BakeryExtension.kt           # DSL（configPath, ia, theme, a11y, netlify, images, 意图…）
+│   ├── BakeryConstants.kt           # 任务分组与共享语言目录
+│   ├── SiteConfiguration.kt         # site.yml 模型（bake, push*, firebase, seo, netlify, dns, images, i18n, contact…）
+│   ├── SiteTaskRegistrar.kt         # bake, generateSite, pagefind, serve, validateSearchIndex, collectSiteConfig
+│   ├── ContentTaskRegistrar.kt      # generate*, migrate*, translate*, inject*, materialize*, scaffoldContactSec, bakeVariants
+│   ├── DeployTaskRegistrar.kt       # deploySite/Maquette/Profile, pushCiMirror, publishSite
+│   ├── LensTaskRegistrar.kt         # collectSiteContext / collectAugmentedContext
+│   ├── DnsTaskRegistrar.kt          # provisionDns (OVH)
+│   ├── site/structure/              # data-free 模式：模型、校验器、捕获、验证、隐私守卫、任务
+│   ├── site/appearance/             # applySiteAppearance（chrome、pagefind scope、search wiring、hreflang、langswitch、seo）
+│   ├── site/golden/                 # captureBakedStructure / compareBakedSite
+│   ├── site/deploy/                 # verifyDeployedSite / reportDeployedSite
+│   ├── verify/                      # verifyBakedVariants / verifyBakedDiagrams
+│   ├── pos/                         # 销售点模型（PosSpec、校验器、brand/commerce/firebase specs）
+│   ├── i18n/
+│   │   ├── repair/                  # 确定性修复 + VariantMaintenanceTaskRegistrar
+│   │   ├── variant/                 # VariantLayout, VariantWorkState, VariantDeployability, bakeVariants, 收敛报告
+│   │   │   └── reopen/              # FrozenProseReopener, BrokenDiagramReopener, RefusalReopener, IncompleteDiagramReopener
+│   │   ├── audit/                   # ArtifactIntegrity, ChromeContract, LanguageCoverageAuditor, DraftExclusionAudit, ReferenceLanguageAudit, RefusalCatalog
+│   │   ├── client/                  # client i18n（字典、key/覆盖/模板/目录审计）
+│   │   ├── shared/                  # LabelCatalogReader
+│   │   └── model/                   # I18nMode, SiteModel, SiteModelResolver
+│   ├── seo/ search/ langswitch/     # hreflang/canonical、Pagefind 接线/范围、page-aware switcher + reachability
+│   ├── image/                       # provider 链（Cloudflare FLUX, HuggingFace, Gemini, Qwen-Image, Pollinations）
+│   ├── netlify/                     # 附加部署目标（planner、API 客户端、toml）
+│   ├── a11y/                        # WCAG/RGAA 审计（规则、对比度、DSL）
+│   ├── llm/                         # LlmService / Ollama 池，IaConfig（轮换）
+│   ├── article/ theme/ scaffold/    # 意图 DSL
+│   ├── contact/ dns/ tree/ pivot/ serve/ # 联系加固、OVH 客户端、站点树、pivot、静态服务器
+│   └── util/                        # Slugify, JsonEscape, analytics/firebase/forms DSL
+├── src/functionalTest/kotlin/       # Gradle TestKit 功能测试（CI 中分片 A–F）
+├── src/e2eTest/kotlin/              # Playwright E2E
+├── src/test/{kotlin,features,scenarios}  # JUnit 5 + Cucumber BDD（CI 中 8 个 BDD 分片）
+└── gradle/libs.versions.toml        # 本地目录（self 版本 + 通道投影）
 ```
 
-## N0 契约（来自 workspace-bom MEMPHIS）
+## CI
 
-| 契约 | 构件 | 提供 |
-|----------|----------|----------|
-| `codebase-contracts`  | `education.cccp:codebase-contracts:0.0.1` | ContextChannel, ChannelBudget, CompositeContext |
-| `i18n-contracts`      | `education.cccp:i18n-contracts:0.0.1`     | SupportedLanguage, LanguageCatalog, I18nConfig, LocaleResolver, MessageBundle _（镜像于 `contracts/i18n/`）_ |
-| `pipeline-contracts`  | `education.cccp:pipeline-contracts`       | ReleaseNotesGenerator, ConventionalCommit, GitLogParser _（镜像于 `contracts/pipeline/`）_ |
-| `agent-contracts`     | `education.cccp:agent-contracts:0.0.1`    | Epic, UserStory, GradleTask, AgentState |
-| `llm-pool-contracts`  | `education.cccp:llm-pool-contracts:0.0.1` | LlmInstancePool, LlmInstance, QuotaConfig |
-
-BOM 通过 `bakery-plugin/build.gradle.kts:29` 中的 `implementation(platform("education.cccp:workspace-bom:0.0.1"))` 接入。
-
-## 关键依赖
-
-- **JBake** `2.7.0` + `jbake-gradle-plugin` `5.5.0` — 静态站点引擎（api）
-- **Thymeleaf** `3.0.14.RELEASE` — 模板渲染（testImplementation + e2e）
-- **JGit** `6.10.0`（core + ssh + archive）+ **xz** `1.10` — gh-pages 部署（api）
-- **AsciidoctorJ Diagram** `3.0.1` + PlantUML `1.2026.2` — AsciiDoc 图表（api，在 jbake bundle 中）
-- **Firebase Auth + Comments** — BKY-JB-4（maquette + site）
-- **Analytics + Newsletter** — BKY-JB-5（Plausible/Matomo）
-- **LangChain4j + Ollama** (`langchain4j-ollama`) — BKY-IA-0 LLM 服务
-- **kotlinx-coroutines** `1.10.2`（core + jdk8）— OllamaLlmService 异步
-- **Arrow-kt**（core + fx-coroutines）— 函数式编程（Either、Validation、Raise DSL）
-- **Rome** `2.1.0` — RSS 解析（CS-8，替换脆弱的 DocumentBuilderFactory DOM）
-- **commons-io** `2.13.0` — 文件工具（api）
-- **Node Gradle plugin** `7.1.0` — Pagefind + Playwright（NpxTask）
-- **Playwright** — E2E 浏览器测试
-- **Jackson**（kotlin + yaml）— YAML 配置、JSON 序列化
-- **Graphify plugin** `0.0.2` — 知识图谱集成（LENtille）
-- **codebase-plugin** `0.0.2` + **codebase-contracts** `0.0.1` — RAG / 增强上下文消费者
+- `test.yml` 运行 `ci/run.sh test`（unit）+ **8 个 BDD 分片** + **6 个 functional 分片**
+  + POS fixture 作业 + Node + E2E + 合并的 Kover 覆盖率作业；分片覆盖率与 lint 守卫
+  从构建脚本派生（`BakeryCucumberShardCoverageTest`）。
+- Lint：`ktlintCheck` 使用**空** baseline；任何违规都是真实失败。
+- 本地规则：**本地编译/烘焙，测试在 CI**；红色 CI 是唯一证明。
 
 ## Ollama 实例（全局约束）
 
-端口 `11434–11436` 被禁用。在 `11437–11465` 上轮换（29 个端口）。
-授权模型：`gpt-oss:120b-cloud`、`gemma4:31b-cloud`。
-Bakery 默认：`http://localhost:11464` + `gpt-oss:120b-cloud`（见 `IaConfig.kt`）。
+- `11435–11436`：禁用。`11434`：保留（仅明确 dogfooding）。
+- 轮换：`11437–11465`。CI 集成测试：`11466–11467` + `qwen3:0.6b`
+  （`OLLAMA_TEST_PORT` / `OLLAMA_TEST_MODEL`）。
+- 允许的模型：`gpt-oss:120b-cloud`、`gemma4:31b-cloud`、`deepseek-v4.1-flash:cloud`。
+  Bakery 默认：`http://localhost:11464`。
 
-## 测试矩阵
+## 部署目标（Pages + Netlify）
 
-| 任务 | SourceSet | 范围 | 超时 | 并行度 |
-|------|-----------|-------|---------|-------------|
-| `test`           | test          | JUnit5 单元（排除 Cucumber 引擎 + `bakery.scenarios.*`） | 5 min | maxParallelForks=2 |
-| `functionalTest` | functionalTest | GradleTestKit 功能 | — | = availableProcessors |
-| `cucumberTest`   | test          | Cucumber BDD（129/129 PASS） | 5 min | 1 (forkEvery=0, maxHeap 1g) |
-| `e2eTest`         | e2eTest       | Playwright 浏览器（依赖 `installPlaywright`） | 10 min | 1 (forkEvery=1) |
-| `koverThresholdCheck` | —       | 覆盖率 ≥ 85 %（解析 Kover XML） | — | — |
+`deploySite`（git push，由 GitHub Pages 提供）不变。Netlify 是**附加**目标：
+没有 `netlify:` 区段的站点不会看到任何新任务。
 
-验证接线（`build.gradle.kts`）：
-- `tasks.check { dependsOn(functionalTestTask); dependsOn(cucumberTest) }`
-- `tasks.check { dependsOn("koverThresholdCheck") }`
-- `e2eTest` **未**接入 `check` —— 通过 `./gradlew e2eTest` 显式运行。
-- Cucumber 步骤位于 `src/test/scenarios`，features 位于 `src/test/features`。
-- `testImplementation` 继承自 `functionalTest` 的 implementation（而非反向）。
-
-## JVM 调优
-
-- 所有 `Test` 任务：`jvmArgs("-XX:+EnableDynamicAgentLoading")`
-- `cucumberTest`：`maxHeapSize = "1g"`，在 `doLast` 中清理超过 1 小时的过期 `gradle-test-*` 临时目录
-- `e2eTest`：`maxParallelForks = 1`，`forkEvery = 1`（避免浏览器资源冲突）
-- Kover：`includedSourceSets = ["main", "functionalTest"]`，在 `check` 时生成 HTML + XML 报告
-
-## 构建命令
-
-```bash
-./gradlew build                                   # 完整构建（UT + functionalTest + Cucumber）
-./gradlew build -x test                            # 仅编译
-./gradlew test                                     # JUnit5 单元测试
-./gradlew functionalTest                           # GradleTestKit 功能测试
-./gradlew cucumberTest                             # Cucumber BDD（129/129 PASS）
-./gradlew e2eTest                                  # Playwright E2E（自动安装 Chromium）
-./gradlew check                                    # functionalTest + cucumberTest + koverThresholdCheck
-./gradlew koverThresholdCheck                      # 覆盖率 ≥ 85 %
-./gradlew publishToMavenLocal                      # 本地发布
-./gradlew publishAggregationToCentralPortal --no-daemon   # Maven Central（NMCP）
-./gradlew installPlaywright                        # 为 E2E 安装 Chromium
+```yaml
+# site.yml — 可选
+netlify:
+  siteId: "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"   # 永远不是密钥
+  tokenEnv: NETLIFY_AUTH_TOKEN                      # 环境变量名
+  deploy:
+    exclude: ["**/*.bak"]
+    message: "bakery deploy"
+    force: false
+    dryRun: false
+  verifyUrl: "https://example.org/"                 # 可选 live smoke
+  toml:
+    enabled: false                                  # netlify.toml + _headers/_redirects
 ```
 
-> **规则 0 (AGENT.adoc)**：任何源码变更后，`./gradlew -q publishToMavenLocal` 是**强制**的，
-> 先于消费者项目的任何功能测试。
+规则：
+- payload 是**共享**的：`build/<bake.destDirPath>` 在 `deploySite` 后存活（只删除临时
+  Git 仓库），因此两个目标交付同一棵树。
+- `CNAME`、`**/*.bak` 与任何 `.git` 目录绝不属于 Netlify payload。
+- 级联：CLI（`-Pbakery.netlify.*`）> `gradle.properties` > DSL > `site.yml` > 默认值；
+  令牌是环境变量**名**，绝不是值。
 
-## CI 流水线
+## 构建、测试与发布
 
-`.github/workflows/test.yml`（单任务，`ubuntu-latest`，超时 20 min，JDK 24 temurin）：
-1. `./gradlew build`（UT + Cucumber）—— 在 `bakery-plugin/`
-2. `./gradlew installPlaywright` —— 安装 Chromium
-3. `./gradlew e2eTest` —— Playwright E2E
-
-辅助工作流：`website.yml`（站点部署）、`readme_plantuml.yml`（通过 readme-gradle 生成 README）。
-
-## 发布（NMCP）
-
-通过 `bakery-plugin/settings.gradle.kts` 中的 `com.gradleup.nmcp.settings`（`1.5.0`）配置。
-凭据从 `~/.gradle/gradle.properties`（`ossrhUsername`、`ossrhPassword`）读取，
-`publishingType = "AUTOMATIC"`。
-签名使用 `useGpgCmd()`；当 `CI=true` 或版本以 `-SNAPSHOT` 结尾时跳过签名。
-POM（在 `withType<MavenPublication>` 上）声明：
-- Apache 2.0 许可证，开发者 `cccp-education`（cccp.edu@gmail.com）
-- 指向 `github.com/cccp-education/bakery-gradle` 的 SCM
-- 用于 groupId 迁移的可选 `relocationGroup` 注入
-
-`gradlePlugin` 块：`id = education.cccp.bakery`、`implementationClass = bakery.BakeryPlugin`、
-displayName "Bakery Plugin"、标签 `[jbake, static-site-generator, blog, jgit, asciidoc, markdown, thymeleaf]`、
-`website = https://cccp-education.github.io/`、`vcsUrl = https://github.com/cccp-education/bakery-gradle.git`。
-
-发布命令：
 ```bash
-./gradlew publishAggregationToCentralPortal --no-daemon
+./gradlew build                                   # compile + unit + functional + BDD
+./gradlew test                                    # JUnit 5 单元测试
+./gradlew functionalTest                          # Gradle TestKit 功能测试
+./gradlew cucumberTest                            # Cucumber BDD
+./gradlew e2eTest                                 # Playwright E2E（安装 Chromium）
+./gradlew check                                   # functional + cucumber + kover（≥ 85 %）
+./gradlew publishToMavenLocal -Pchannel=central   # 本地发布
+./gradlew publishAggregationToCentralPortal -Pchannel=central   # Maven Central
+./gradlew publishPlugins -Pchannel=central        # Gradle Plugin Portal
 ```
-
-## EPIC 状态
-
-所有 EPIC 已关闭（见 `bakery-plugin/.agents/INDEX.adoc`）：
-- EPICs 1–13（治理、Supabase→Firebase、构建、联系表单、Cucumber 超时、publishProfile、
-  YAML 容错、0.1.4 发布、脚手架 TDD、测试时长、KG、覆盖率）—— ✅
-- **BKY-JB-0→9**（JBake 专家：脚手架、Thymeleaf、Google Forms、Firebase Auth、Analytics、
-  主题、布局、AI 文章、E2E）—— ✅
-- **BKY-LENS-1→6**（LENtille：隔离、富化、预算、BDD 重写、N3 连接、增强模板）—— ✅
-- **BKY-IA-2**（参数化 IA 主题）—— ✅
-- **BKY-KOV-1**（Kover 78 % → 85.88 %）—— ✅
-- **BKY-PUB-1**（Maven Central 0.0.1，session 109）—— ✅
-- **BKY-PUB-2**（Maven Central + Portal 0.0.2，session 143）—— ✅
-- **BKY-COV-2**（微裂纹 DeployProfileTask/ProfilePublisher/BakeryPlugin/ToolsKt）—— ✅
-- **BKY-I18N**（10 种语言，23/23 pts）—— ✅
-- **BKY-I18N-MIG**（`migrateToI18n`，16/16 pts）—— ✅
-- **BKY-I18N-PROD-MIG / -VAL / -GEN**（真实迁移 magic-stick、cccp.education、cccp.education）—— ✅
-- **BKY-I18N-DELTA**（墨水经济法则，3/3 pts）—— ✅
-- **BKY-CR-V5**（60 处代码异味）—— ✅
-- **BKY-CR-V6**（3 处结构重复，8/8 pts）—— ✅
-- **BKY-A11Y-1**（WCAG/RGAA 无障碍，13/13 pts）—— ✅
-- **BKY-FIX-1**（无 site.yml 下的 deployProfile）—— ✅
-
-## 架构文档
-
-- [AGENT.adoc](../bakery-plugin/AGENT.adoc) — 绝对规则与治理
-- [INDEX.adoc](../bakery-plugin/.agents/INDEX.adoc) — 会话、EPIC、路线图
-- [BACKLOG.adoc](../bakery-plugin/BACKLOG.adoc) — 剩余工作
-- [PROMPT_REPRISE.adoc](../bakery-plugin/PROMPT_REPRISE.adoc) — 当前会话任务
-- [BAKERY_ROADMAP_JBake.adoc](../bakery-plugin/.agents/BAKERY_ROADMAP_JBake.adoc) — JBake 专家路线图
-- [CODE_REVIEW.adoc](../bakery-plugin/.agents/CODE_REVIEW.adoc) — 代码审查 V2→V6
-- [TEST_COVERAGE_ANALYSIS.adoc](../bakery-plugin/.agents/TEST_COVERAGE_ANALYSIS.adoc) — 覆盖率分析
-- [LAZY_EAGER_ESSENTIALS.adoc](../bakery-plugin/LAZY_EAGER_ESSENTIALS.adoc) — Lazy/Eager 模式
-- [README.adoc](../README.adoc) — 项目级 README（AsciiDoc）
-- [LICENCE](../bakery-plugin/LICENCE) — Apache 2.0
-
-## 贡献
-
-1. 构建可编译：`./gradlew build -x test`
-2. 本地重新发布：`./gradlew -q publishToMavenLocal`（规则 0，强制）
-3. 单元测试通过：`./gradlew test`
-4. Cucumber 通过：`./gradlew cucumberTest`（129/129）
-5. 覆盖率达标：`./gradlew koverThresholdCheck`（≥ 85 %）
-6. 遵循 DDD 约定（值对象、端口/适配器、Arrow `Either`/`Raise`、无泄漏）
-7. 未经备份切勿覆盖 `site.yml`（AGENT.adoc §1b —— 安全规则）
-8. 会话结束时运行 6 步收尾流程（AGENT.adoc §3）
 
 ## 许可证
 
-Apache License 2.0 —— 见 [LICENCE](../bakery-plugin/LICENCE)。
+Apache License 2.0 —— 见 [`LICENCE`](../LICENCE)。
 
 ---
 
-_CCCP Education 生态系统的一部分 —— `groupId: education.cccp`。_
+_CCCP Education 生态系统的一部分 —— `groupId: education.cccp`._
