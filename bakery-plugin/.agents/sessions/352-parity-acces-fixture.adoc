@@ -1,0 +1,30 @@
+= Session 352 — parité : fixture du nouveau gabarit `acces` (T-FULFILLMENT US-2)
+
+:date: 2026-12-21
+:epic: T-FULFILLMENT US-2 (consommateur talaria S-101)
+:statut: ✅ fixture de parité alignée ; `posTest` complet **533/0** ; aucun bump
+
+== Contexte
+
+`MaquetteParityGuardTest` construit un projet jetable puis appelle la garde, qui
+charge le **modèle réel** (`site.projectDir`). Le site a ajouté
+`pos.maquette.mirroredPages.acces.html` : la fixture ne créait pas la paire
+`maquette/acces.html` ↔ `jbake/templates/acces.thyme`, donc la garde signalait
+`missing-page, acces.html` dans **tous** les tests du fichier.
+
+== Livré
+
+* `MaquetteParityGuardTest.baseProject()` : `"acces" to "acces.title"` ajouté à la
+  liste des paires générées (maquette + gabarit).
+
+== Preuves
+
+* `posTest` complet (`-PsiteProjectDir=…talaria.school`) → **533 tests, 0 échec**
+  (parité, `FulfillmentGuard`, `CheckoutFunctionGuard`, `PosSpec`, design system).
+* `node --test` (site) → **234/234**.
+
+== Décisions
+
+* La fixture suit le **modèle du site**, pas l'inverse : aucune page n'est
+  exemptée de la parité parce qu'elle est absente d'un test.
+* Aucun changement de la mécanique POS ; aucun bump.

@@ -1,14 +1,19 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin
-:session: 352
+:session: 353
 :date: 2026-12-21
-:etat: ✅ S-351 — garde `FulfillmentGuard` (T-FULFILLMENT US-3) : promesses de livraison non tenues refusées dans `fr`/`en` + gabarits ; `posTest` ciblé 43/43, node 228/228 ; **aucun bump**.
-:rapport: .agents/sessions/351-fulfillment-guard.adoc
+:etat: ✅ S-352 — fixture de parité alignée sur le gabarit `acces` (T-FULFILLMENT US-2) ; `posTest` complet **533/0**, node **234/234** ; **aucun bump**.
+:rapport: .agents/sessions/352-parity-acces-fixture.adoc
 :epic_actif: `BKY-SITE-STRUCTURES` — SS-7 (cheroliv data-only ✅) / SS-8c (talaria data-only ✅)
-:epic_suivant: T-PAYMENT (US-7 E2E, activation), T-FULFILLMENT (US-2 page, lot i18n), T-LEGAL.
+:epic_suivant: T-FULFILLMENT (lot i18n `acces.*`, activation), T-PAYMENT US-7 E2E, T-LEGAL.
 
-== Mission S-352
+== Mission S-353
 
-. **Backlog produit talaria** : US-2 page `acces.html`, régénération i18n des
+. **Backlog produit talaria** : lot i18n (clés `acces.*` en 22 langues),
+   activation staging→prod, T-LEGAL + `LegalPagesGuard`.
+. **Maintenance** : gardes `FulfillmentGuard`/`CheckoutFunctionGuard`/parité
+   alignées sur le modèle réel ; `pos-fixture` bloquant ; `@Tag("site")`.
+. **Aucun bump par session**.
+
    FAQ (20 langues), activation staging→prod, T-LEGAL + `LegalPagesGuard`.
 . **Maintenance** : gardes `FulfillmentGuard`/`CheckoutFunctionGuard` alignées sur
    l'invariant ; `pos-fixture` bloquant ; `@Tag("site")` sur toute assertion

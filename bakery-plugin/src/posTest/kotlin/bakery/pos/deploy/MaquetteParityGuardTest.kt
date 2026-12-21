@@ -333,6 +333,7 @@ class MaquetteParityGuardTest {
                 "panier" to "panier.title",
                 "suivi" to "suivi.title",
                 "confirmation" to "confirmation.title",
+                "acces" to "acces.title",
             )
         pages.forEach { (name, key) ->
             File(dir, "maquette/$name.html")
