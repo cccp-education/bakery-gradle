@@ -1,5 +1,7 @@
 = Index des Sessions — Bakery Gradle Plugin
 
+_Derniere mise a jour_ : 2026-12-21 — Session 351 — **garde `FulfillmentGuard`** (T-FULFILLMENT US-3) : promesses de livraison non tenues (`simulation`, `SMS`, `24 heures`, `Drive`, `paiement sécurisé`) refusées dans les locales de référence `fr`/`en` et les gabarits ; 5 tests, `posTest` ciblé **43/43**, node **228/228** ; **aucun bump**. Rapport `.agents/sessions/351-fulfillment-guard.adoc`._
+
 _Derniere mise a jour_ : 2026-12-21 — Session 350 — **garde `CheckoutFunctionGuard` alignée sur T-PAYMENT US-8 BS-2** (talaria S-097) : vérification acceptée **inline** (BS-1) **ou** via `handlePaymentEvent` (BS-2) ; **`applyPayment` interdit dans le callable** (kind `payment-applied-in-callable`) ; fixture réalignée + 1 test. `posTest` ciblé **45/45** (Checkout 16, Parity 22, Gateway 7), node **204/204** ; **aucun bump**. Rapport `.agents/sessions/350-us8-bs2-checkout-guard.adoc`._
 
 _Derniere mise a jour_ : 2026-12-19 — Session 349 — **GBL-025 ✅** : preuve CI POS sans `office` — tâche `posFixtureTest` (fixture = `site-pos`, `excludeTags("site")`), job CI `pos-fixture`, runner BDD `PosFixtureCucumberRunner` (`@forms`/`@orders`/tunnel), guards d'instance talaria taggés `site` et conservés dans `posTest` ; tests métier découplés du site (`TestCatalog`). **CI verte `50519356071`**. Rapport `.agents/sessions/349-gbl-025-ci-pos-fixture.adoc`._

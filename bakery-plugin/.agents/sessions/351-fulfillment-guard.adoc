@@ -1,0 +1,42 @@
+= Session 351 — garde `FulfillmentGuard` : aucune promesse de livraison non tenue (T-FULFILLMENT US-3)
+
+:date: 2026-12-21
+:epic: T-FULFILLMENT US-3 (côté consommateur talaria S-100)
+:statut: ✅ garde livrée + copie fr/en alignée ; **aucun bump**
+
+== Contexte
+
+La copie héritée promettait un **SMS** avec un lien de téléchargement valable
+**24 heures** (et un dossier **Drive** dans l'ancien CADRAGE), alors que le
+produit envoie désormais un **e-mail** avec un lien d'accès **7 jours**, qui ouvre
+des URL signées de quelques minutes. « Paiement sécurisé » n'est vrai qu'après
+activation du prestataire.
+
+== Livré
+
+* `bakery.pos.deploy.FulfillmentGuard` : refuse dans les **locales de référence**
+  (`fr`, `en`) de `maquette/js/i18n.js` les jetons `(simulation)`, `SMS`,
+  `24 heures`, `24 hours`, `Drive`, `paiement sécurisé`, `secure payment`, et dans
+  les gabarits (`panier`, `confirmation`, `index`) `(simulation)`.
+  Les 20 autres dictionnaires ne sont **pas** inspectés (lot de traduction tracé) :
+  une promesse fausse en français ne peut pas être juste en ourdou.
+* `FulfillmentGuardTest` : 5 tests (projet réel, promesse fr, promesse dans une
+  autre locale non bloquante, `(simulation)`, fichier manquant).
+
+== Preuves
+
+[cols="2,3"]
+|===
+| Suite | Résultat
+
+| `posTest --tests FulfillmentGuardTest` | 5/5 (projet réel inclus)
+| `MaquetteParityGuardTest` | 22/22
+| `CheckoutFunctionGuardTest` | 16/16
+| `node --test` (site) | 228/228
+|===
+
+== Décisions
+
+* La garde porte sur la **référence** de la copie, pas sur les traductions
+  générées : celles-ci se régénèrent par lot (`translateI18nClient`).
+* Aucun changement de la mécanique POS ; aucun bump.
