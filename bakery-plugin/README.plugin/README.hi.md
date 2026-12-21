@@ -42,6 +42,38 @@ bakery {
 कमांड लाइन: `./gradlew <task>` — प्रत्येक section में सूचीबद्ध properties के लिए
 `-P<property>=<value>` जोड़ें। `gradle.properties` में `bakery.config.path=site.yml` मान्य है।
 
+## runner-gradle (N3) के माध्यम से उपभोग
+
+[`runner-gradle`](../../../runner-gradle) workspace का पतला ऑर्केस्ट्रेटर (N3) है जो प्रकाशित
+प्लगइन लागू करता है और उसे एक समय में एक साइट की ओर इंगित करता है। साइट रिपॉज़िटरी
+**data-only** होती है (`site.yml`, `site.model.yml`, `jbake/`, `maquette/`) — उसका अपना
+कोई Gradle build नहीं होता। runner प्रकाशित workspace कैटलॉग (`ws.plugins.bakery`) से
+प्लगइन resolve करता है और `-PsiteName` से नामित साइट की कॉन्फ़िगरेशन वायर करता है:
+
+- `-PsiteName=<domain>` (आवश्यक) — साइट चुनता है; कॉन्फ़िग पथ
+  `$OFFICE_PATH/sites/<domain>/site.yml` बन जाता है (`OFFICE_PATH` डिफ़ॉल्ट `~/workspace/office`)।
+- `-Pchannel=central|jitpack` — कैटलॉग/प्लगइन resolution के लिए प्रकाशन चैनल (डिफ़ॉल्ट `central`)।
+- हर bakery `-P` property ज्यों की त्यों पास होती है (`-Pstructure=…`,
+  `-PsiteStructureRoot=…`, `-PvariantLanguages=…`, `-PvariantTocTitleLabels=…`, …)।
+- Opt-in LLM forwarding: `-PllmSingleEndpoint=<url>` (साथ में `-PllmModel=<name>`) स्पष्ट
+  `ia { }` endpoint सेट करता है, `-PllmPlantumlModel=<name>` diagrams मॉडल रूट करता है, और
+  `-PiaParseRepairEnabled=true` assisted parse repair सक्षम करता है।
+
+`runner-gradle/` से चलाएँ:
+
+```bash
+./gradlew -PsiteName=talaria verifySiteStructure
+./gradlew -PsiteName=talaria bake
+./gradlew -PsiteName=talaria serve
+./gradlew -PsiteName=talaria publishSite
+./gradlew -PsiteName=talaria scanVariantDefects
+```
+
+runner workspace कैटलॉग/BOM पिन करता है ताकि N3 से बेक हुई हर साइट वही प्रकाशित प्लगइन
+और वही निर्भरताएँ resolve करे। सीधा उपभोक्ता build ([रूट README](../../README.md) उदाहरण)
+प्लगइन स्वयं लागू करता है; दोनों पथ वही कार्य और वही `site.yml` / `site.model.yml`
+अनुबंध चलाते हैं।
+
 ## कार्य कैटलॉग
 
 ### जीवनचक्र और डिलीवरी

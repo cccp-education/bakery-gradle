@@ -44,6 +44,39 @@ Command line: `./gradlew <task>` — add `-P<property>=<value>` for the properti
 listed in each section. `gradle.properties` is honoured for
 `bakery.config.path=site.yml`.
 
+## Consuming through runner-gradle (N3)
+
+[`runner-gradle`](../../runner-gradle) is the thin workspace orchestrator (N3) that applies
+the published plugin and points it at one site at a time. A site repository is
+**data-only** (`site.yml`, `site.model.yml`, `jbake/`, `maquette/`) — it carries no Gradle
+build of its own. The runner resolves the plugin through the published workspace catalog
+(`ws.plugins.bakery`) and wires the configuration for the site named by `-PsiteName`:
+
+- `-PsiteName=<domain>` (required) — selects the site; the config path becomes
+  `$OFFICE_PATH/sites/<domain>/site.yml` (`OFFICE_PATH` defaults to `~/workspace/office`).
+- `-Pchannel=central|jitpack` — publication channel used for catalog/plugin resolution
+  (default `central`).
+- Every bakery `-P` property passes through untouched (`-Pstructure=…`,
+  `-PsiteStructureRoot=…`, `-PvariantLanguages=…`, `-PvariantTocTitleLabels=…`, …).
+- Opt-in LLM forwarding: `-PllmSingleEndpoint=<url>` (with `-PllmModel=<name>`) sets an
+  explicit `ia { }` endpoint, `-PllmPlantumlModel=<name>` routes the diagram model, and
+  `-PiaParseRepairEnabled=true` enables assisted parse repair.
+
+Run from `runner-gradle/`:
+
+```bash
+./gradlew -PsiteName=talaria verifySiteStructure
+./gradlew -PsiteName=talaria bake
+./gradlew -PsiteName=talaria serve
+./gradlew -PsiteName=talaria publishSite
+./gradlew -PsiteName=talaria scanVariantDefects
+```
+
+The runner pins the workspace catalog/BOM so every site baked through N3 resolves the same
+published plugin and dependency set. A direct consumer build (the [root README](../README.md)
+example) applies the plugin itself; both paths exercise the same tasks and the same
+`site.yml` / `site.model.yml` contract.
+
 ## Task catalog
 
 ### Lifecycle and delivery

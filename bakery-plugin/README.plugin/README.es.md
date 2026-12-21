@@ -44,6 +44,39 @@ Línea de comandos: `./gradlew <tarea>` — añadir `-P<propiedad>=<valor>` para
 propiedades listadas en cada sección. Se respeta `gradle.properties` para
 `bakery.config.path=site.yml`.
 
+## Consumo mediante runner-gradle (N3)
+
+[`runner-gradle`](../../../runner-gradle) es el orquestador ligero del workspace (N3) que
+aplica el plugin publicado y lo apunta a un sitio cada vez. Un repositorio de sitio es
+**data-only** (`site.yml`, `site.model.yml`, `jbake/`, `maquette/`) — no lleva build Gradle
+propio. El runner resuelve el plugin mediante el catálogo workspace publicado
+(`ws.plugins.bakery`) y cablea la configuración del sitio indicado por `-PsiteName`:
+
+- `-PsiteName=<domain>` (obligatorio) — selecciona el sitio; la ruta de config pasa a ser
+  `$OFFICE_PATH/sites/<domain>/site.yml` (`OFFICE_PATH` por defecto `~/workspace/office`).
+- `-Pchannel=central|jitpack` — canal de publicación usado para la resolución
+  catálogo/plugin (por defecto `central`).
+- Toda propiedad bakery `-P` pasa tal cual (`-Pstructure=…`, `-PsiteStructureRoot=…`,
+  `-PvariantLanguages=…`, `-PvariantTocTitleLabels=…`, …).
+- Reenvío LLM opt-in: `-PllmSingleEndpoint=<url>` (con `-PllmModel=<name>`) fija un
+  endpoint `ia { }` explícito, `-PllmPlantumlModel=<name>` enruta el modelo de diagramas y
+  `-PiaParseRepairEnabled=true` activa la reparación de parseo asistida.
+
+Desde `runner-gradle/`:
+
+```bash
+./gradlew -PsiteName=talaria verifySiteStructure
+./gradlew -PsiteName=talaria bake
+./gradlew -PsiteName=talaria serve
+./gradlew -PsiteName=talaria publishSite
+./gradlew -PsiteName=talaria scanVariantDefects
+```
+
+El runner fija el catálogo/BOM workspace para que cada sitio horneado mediante N3 resuelva
+el mismo plugin publicado y el mismo conjunto de dependencias. Un build consumidor directo
+(el ejemplo del [README raíz](../../README.md)) aplica el plugin por sí mismo; ambos caminos
+ejercen las mismas tareas y el mismo contrato `site.yml` / `site.model.yml`.
+
 ## Catálogo de tareas
 
 ### Ciclo de vida y entrega

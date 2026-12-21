@@ -41,6 +41,36 @@ bakery {
 命令行：`./gradlew <任务>` —— 使用 `-P<属性>=<值>` 传入各节列出的属性。
 `gradle.properties` 支持 `bakery.config.path=site.yml`。
 
+## 通过 runner-gradle（N3）消费
+
+[`runner-gradle`](../../../runner-gradle) 是 workspace 的轻量编排器（N3），它应用已发布
+插件并每次指向一个站点。站点仓库是 **data-only**（`site.yml`、`site.model.yml`、
+`jbake/`、`maquette/`）——它自身没有 Gradle 构建。runner 通过已发布的 workspace 目录
+（`ws.plugins.bakery`）解析插件，并为 `-PsiteName` 指定的站点接入配置：
+
+- `-PsiteName=<domain>`（必填）——选择站点；配置路径变为
+  `$OFFICE_PATH/sites/<domain>/site.yml`（`OFFICE_PATH` 默认 `~/workspace/office`）。
+- `-Pchannel=central|jitpack` —— 用于目录/插件解析的发布通道（默认 `central`）。
+- 所有 bakery `-P` 属性原样透传（`-Pstructure=…`、`-PsiteStructureRoot=…`、
+  `-PvariantLanguages=…`、`-PvariantTocTitleLabels=…` 等）。
+- 可选 LLM 转发：`-PllmSingleEndpoint=<url>`（配合 `-PllmModel=<name>`）设置显式
+  `ia { }` 端点，`-PllmPlantumlModel=<name>` 指定图表模型，
+  `-PiaParseRepairEnabled=true` 启用辅助解析修复。
+
+在 `runner-gradle/` 中运行：
+
+```bash
+./gradlew -PsiteName=talaria verifySiteStructure
+./gradlew -PsiteName=talaria bake
+./gradlew -PsiteName=talaria serve
+./gradlew -PsiteName=talaria publishSite
+./gradlew -PsiteName=talaria scanVariantDefects
+```
+
+runner 固定 workspace 目录/BOM，使每个经 N3 烘焙的站点解析到同一个已发布插件和同一组
+依赖。直接消费者构建（[根 README](../../README.md) 示例）自行应用插件；两条路径执行
+相同的任务，遵循相同的 `site.yml` / `site.model.yml` 契约。
+
 ## 任务目录
 
 ### 生命周期与交付

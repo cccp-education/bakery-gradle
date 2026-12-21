@@ -42,6 +42,37 @@ bakery {
 سطر الأوامر: `./gradlew <task>` — أضف `-P<property>=<value>` للخصائص المذكورة في كل قسم.
 يُحترم `gradle.properties` في `bakery.config.path=site.yml`.
 
+## الاستهلاك عبر runner-gradle ‏(N3)
+
+[`runner-gradle`](../../../runner-gradle) هو منسّق الـ workspace الخفيف (N3) الذي يطبّق
+الإضافة المنشورة ويوجّهها إلى موقع واحد في كل مرة. مستودع الموقع **data-only**
+(`site.yml`، `site.model.yml`، `jbake/`، `maquette/`) — لا يحمل build ‏Gradle خاصًا به.
+يحلّ runner الإضافة عبر catalogue الـ workspace المنشور (`ws.plugins.bakery`) ويوصل إعداد
+الموقع المسمّى في `-PsiteName`:
+
+- `-PsiteName=<domain>` (مطلوب) — يختار الموقع؛ يصبح مسار الإعداد
+  `$OFFICE_PATH/sites/<domain>/site.yml` (`OFFICE_PATH` افتراضي `~/workspace/office`).
+- `-Pchannel=central|jitpack` — قناة النشر المستخدمة لحلّ catalogue/الإضافة (افتراضي `central`).
+- كل خاصية bakery ‏`-P` تمرّ كما هي (`-Pstructure=…`، `-PsiteStructureRoot=…`،
+  `-PvariantLanguages=…`، `-PvariantTocTitleLabels=…`، …).
+- تمرير LLM اختياري: `-PllmSingleEndpoint=<url>` (مع `-PllmModel=<name>`) يضبط endpoint
+  ‏`ia { }` صريحًا، `-PllmPlantumlModel=<name>` يوجّه نموذج الرسوم، و
+  `-PiaParseRepairEnabled=true` يفعّل إصلاح التحليل بمساعدة.
+
+من `runner-gradle/`:
+
+```bash
+./gradlew -PsiteName=talaria verifySiteStructure
+./gradlew -PsiteName=talaria bake
+./gradlew -PsiteName=talaria serve
+./gradlew -PsiteName=talaria publishSite
+./gradlew -PsiteName=talaria scanVariantDefects
+```
+
+يثبّت runner catalogue/BOM الـ workspace حتى يحلّ كل موقع يُخبز عبر N3 نفس الإضافة المنشورة
+ونفس مجموعة التبعيات. build المستهلك المباشر (مثال [README الجذر](../../README.md)) يطبّق
+الإضافة بنفسه؛ كلا المسارين يشغّلان المهام نفسها وعقد `site.yml` / `site.model.yml` نفسه.
+
 ## catalogue المهام
 
 ### دورة الحياة والتسليم

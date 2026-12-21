@@ -45,6 +45,39 @@ Ligne de commande : `./gradlew <tâche>` — ajouter `-P<propriété>=<valeur>` 
 propriétés listées dans chaque section. `gradle.properties` est honoré pour
 `bakery.config.path=site.yml`.
 
+## Consommation via runner-gradle (N3)
+
+[`runner-gradle`](../../../runner-gradle) est l'orchestrateur mince du workspace (N3) qui
+applique le plugin publié et le pointe vers un site à la fois. Un dépôt de site est
+**data-only** (`site.yml`, `site.model.yml`, `jbake/`, `maquette/`) — il ne porte pas de
+build Gradle propre. Le runner résout le plugin via le catalogue workspace publié
+(`ws.plugins.bakery`) et câble la configuration du site désigné par `-PsiteName` :
+
+- `-PsiteName=<domain>` (requis) — sélectionne le site ; le chemin de config devient
+  `$OFFICE_PATH/sites/<domain>/site.yml` (`OFFICE_PATH` vaut `~/workspace/office` par défaut).
+- `-Pchannel=central|jitpack` — canal de publication utilisé pour la résolution
+  catalogue/plugin (défaut `central`).
+- Toute propriété bakery `-P` passe telle quelle (`-Pstructure=…`,
+  `-PsiteStructureRoot=…`, `-PvariantLanguages=…`, `-PvariantTocTitleLabels=…`, …).
+- Forwarding LLM opt-in : `-PllmSingleEndpoint=<url>` (avec `-PllmModel=<name>`) fixe un
+  endpoint `ia { }` explicite, `-PllmPlantumlModel=<name>` route le modèle des diagrammes,
+  et `-PiaParseRepairEnabled=true` active la réparation de parsing assistée.
+
+Depuis `runner-gradle/` :
+
+```bash
+./gradlew -PsiteName=talaria verifySiteStructure
+./gradlew -PsiteName=talaria bake
+./gradlew -PsiteName=talaria serve
+./gradlew -PsiteName=talaria publishSite
+./gradlew -PsiteName=talaria scanVariantDefects
+```
+
+Le runner épingle le catalogue/BOM workspace afin que chaque site baké via N3 résolve le
+même plugin publié et le même jeu de dépendances. Un build consommateur direct (l'exemple
+du [README racine](../../README.md)) applique le plugin lui-même ; les deux chemins
+exercent les mêmes tâches et le même contrat `site.yml` / `site.model.yml`.
+
 ## Catalogue des tâches
 
 ### Cycle de vie et livraison

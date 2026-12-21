@@ -43,6 +43,39 @@ bakery {
 Командная строка: `./gradlew <задача>` — добавляйте `-P<свойство>=<значение>` для свойств,
 перечисленных в разделах. `gradle.properties` учитывается для `bakery.config.path=site.yml`.
 
+## Использование через runner-gradle (N3)
+
+[`runner-gradle`](../../../runner-gradle) — тонкий оркестратор workspace (N3), который
+применяет опубликованный плагин и нацеливает его на один сайт за раз. Репозиторий сайта
+— **data-only** (`site.yml`, `site.model.yml`, `jbake/`, `maquette/`): собственной
+Gradle-сборки у него нет. Runner разрешает плагин через опубликованный workspace-каталог
+(`ws.plugins.bakery`) и подключает конфигурацию сайта, указанного в `-PsiteName`:
+
+- `-PsiteName=<domain>` (обязательно) — выбор сайта; путь конфигурации становится
+  `$OFFICE_PATH/sites/<domain>/site.yml` (`OFFICE_PATH` по умолчанию `~/workspace/office`).
+- `-Pchannel=central|jitpack` — канал публикации для разрешения каталога/плагина
+  (по умолчанию `central`).
+- Любое свойство bakery `-P` проходит без изменений (`-Pstructure=…`,
+  `-PsiteStructureRoot=…`, `-PvariantLanguages=…`, `-PvariantTocTitleLabels=…`, …).
+- Опциональный проброс LLM: `-PllmSingleEndpoint=<url>` (с `-PllmModel=<name>`) задаёт
+  явный endpoint `ia { }`, `-PllmPlantumlModel=<name>` направляет модель диаграмм, а
+  `-PiaParseRepairEnabled=true` включает ассистированный ремонт парсинга.
+
+Из `runner-gradle/`:
+
+```bash
+./gradlew -PsiteName=talaria verifySiteStructure
+./gradlew -PsiteName=talaria bake
+./gradlew -PsiteName=talaria serve
+./gradlew -PsiteName=talaria publishSite
+./gradlew -PsiteName=talaria scanVariantDefects
+```
+
+Runner фиксирует workspace-каталог/BOM, чтобы каждый сайт, собранный через N3, разрешал
+тот же опубликованный плагин и тот же набор зависимостей. Прямой build потребителя (пример
+в [корневом README](../../README.md)) применяет плагин самостоятельно; оба пути используют
+одни и те же задачи и один контракт `site.yml` / `site.model.yml`.
+
 ## Каталог задач
 
 ### Жизненный цикл и доставка
