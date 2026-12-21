@@ -62,6 +62,30 @@ class LegalPagesGuardTest {
             .contains(LegalPagesGuard.FALSE_CERTIFICATION)
     }
 
+    @Test
+    fun `a placeholder without a closed-shop notice or gate is refused`() {
+        val noNotice = baseProject(withPlaceholder = true)
+        File(noNotice, "maquette/panier.html").writeText("<html><body>Payer</body></html>")
+
+        assertThat(LegalPagesGuard().verify(noNotice).violations.map { it.kind })
+            .contains(LegalPagesGuard.MISSING_SALES_CLOSED_NOTICE)
+
+        val noGate = baseProject(withPlaceholder = true)
+        File(noGate, "maquette/js/checkout.js").writeText("// no gate")
+
+        assertThat(LegalPagesGuard().verify(noGate).violations.map { it.kind })
+            .contains(LegalPagesGuard.MISSING_SALES_GATE)
+    }
+
+    @Test
+    fun `a closed-shop notice left after the facts are filled is stale`() {
+        val project = baseProject(withPlaceholder = false)
+        File(project, "maquette/panier.html").writeText("""<p id="sales-closed"></p>""")
+
+        assertThat(LegalPagesGuard().verify(project).violations.map { it.kind })
+            .contains(LegalPagesGuard.STALE_SALES_CLOSED_NOTICE)
+    }
+
     // --- fixtures ---------------------------------------------------------
 
     private fun baseProject(withPlaceholder: Boolean): File {
@@ -72,7 +96,20 @@ class LegalPagesGuardTest {
         File(dir, "jbake/content/cgv.adoc").writeText(cgv())
         File(dir, "jbake/content/confidentialite.adoc").writeText(privacy())
         File(dir, LegalPagesGuard.FOOTER_MODULE).writeText(footer())
+        if (withPlaceholder) {
+            val notice = """<p class="notice" id="sales-closed"></p>"""
+            notice.writeTo(dir, "maquette/panier.html")
+            notice.writeTo(dir, "jbake/templates/panier.thyme")
+            "const salesClosed = true;".writeTo(dir, "maquette/js/checkout.js")
+        }
         return dir
+    }
+
+    private fun String.writeTo(
+        root: File,
+        path: String,
+    ) {
+        File(root, path).also { it.parentFile.mkdirs() }.writeText(this)
     }
 
     private fun legal(withPlaceholder: Boolean = false): String =

@@ -24,6 +24,7 @@ class LegalPagesGuard {
         }
 
         val violations = mutableListOf<LegalViolation>()
+        var placeholderFound = false
         PAGES.forEach { page ->
             val file = projectDir.resolve(page.path)
             if (!file.isFile) {
@@ -34,6 +35,7 @@ class LegalPagesGuard {
                     .filterNot { text.contains(it, ignoreCase = true) }
                     .forEach { section -> violations += LegalViolation(MISSING_SECTION, "${page.path} → $section") }
                 if (PLACEHOLDER_PATTERN.containsMatchIn(text)) {
+                    placeholderFound = true
                     violations += LegalViolation(PLACEHOLDER, page.path)
                 }
                 FORBIDDEN_CLAIMS
@@ -53,7 +55,31 @@ class LegalPagesGuard {
                 .forEach { link -> violations += LegalViolation(MISSING_FOOTER_LINK, "$FOOTER_MODULE → $link") }
         }
 
+        // The publisher is not registered yet: the shop must be visibly closed and
+        // the checkout must refuse to start. Symmetric rule: once the facts are
+        // filled, a leftover "sales closed" notice is itself a violation.
+        SALES_PAGES.forEach { path ->
+            val file = projectDir.resolve(path)
+            when {
+                placeholderFound && !file.isFile ->
+                    violations += LegalViolation(MISSING_PAGE, path)
+                placeholderFound && !file.readText().contains(SALES_CLOSED_MARKER) ->
+                    violations += LegalViolation(MISSING_SALES_CLOSED_NOTICE, path)
+                !placeholderFound && file.isFile && file.readText().contains(SALES_CLOSED_MARKER) ->
+                    violations += LegalViolation(STALE_SALES_CLOSED_NOTICE, path)
+            }
+        }
+        val checkout = projectDir.resolve(CHECKOUT_MODULE)
+        if (placeholderFound) {
+            if (!checkout.isFile) {
+                violations += LegalViolation(MISSING_PAGE, CHECKOUT_MODULE)
+            } else if (!checkout.readText().contains(SALES_GATE_TOKEN)) {
+                violations += LegalViolation(MISSING_SALES_GATE, CHECKOUT_MODULE)
+            }
+        }
+
         return LegalPagesReport(violations)
+
     }
 
     private data class Page(val path: String, val link: String, val sections: List<String>)
@@ -67,6 +93,15 @@ class LegalPagesGuard {
         const val MISSING_FOOTER_LINK = "missing-legal-footer-link"
         const val PLACEHOLDER = "legal-placeholder"
         const val FALSE_CERTIFICATION = "false-certification-claim"
+        const val MISSING_SALES_CLOSED_NOTICE = "missing-sales-closed-notice"
+        const val STALE_SALES_CLOSED_NOTICE = "stale-sales-closed-notice"
+        const val MISSING_SALES_GATE = "missing-sales-gate"
+
+        /** The visible closure of the shop while the publisher is not registered. */
+        const val SALES_CLOSED_MARKER = "sales-closed"
+        private const val SALES_GATE_TOKEN = "salesClosed"
+        private const val CHECKOUT_MODULE = "maquette/js/checkout.js"
+        private val SALES_PAGES = listOf("maquette/panier.html", "jbake/templates/panier.thyme")
 
         private val PAGES =
             listOf(

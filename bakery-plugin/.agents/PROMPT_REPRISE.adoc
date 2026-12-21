@@ -1,14 +1,19 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin
-:session: 354
+:session: 355
 :date: 2026-12-21
-:etat: ✅ S-353 — garde `LegalPagesGuard` (T-LEGAL US-3) + `FulfillmentGuard` étendu au footer ; `posTest` complet **538/0**, node **234/234** ; **aucun bump**.
-:rapport: .agents/sessions/353-legal-guard.adoc
+:etat: ✅ S-354 — garde de **boutique fermée** (T-LEGAL) : notice `sales-closed` + gate `salesClosed` requis tant que des placeholders subsistent, notice périmée refusée ; `posTest` **540/0**, node **234/234** ; **aucun bump**.
+:rapport: .agents/sessions/354-closed-shop-gate.adoc
 :epic_actif: `BKY-SITE-STRUCTURES` — SS-7 (cheroliv data-only ✅) / SS-8c (talaria data-only ✅)
-:epic_suivant: T-LEGAL (validation juridique des textes), T-FULFILLMENT (lot i18n, activation), T-PAYMENT US-7 E2E.
+:epic_suivant: T-LEGAL (acte pilote : immatriculation, placeholders, validation), T-FULFILLMENT (i18n), T-PAYMENT (US-7 E2E).
 
-== Mission S-354
+== Mission S-355
 
-. **Acte pilote** : compléter l'identité éditeur/DPO/médiateur (la garde le
+. **Acte pilote** : immatriculation + faits juridiques ; la garde signale la notice
+   périmée dès que les placeholders disparaissent.
+. **Lot i18n** (`acces.*`), case d'acceptation de la renonciation au checkout.
+. **Activation** (runbook talaria) et **US-7 E2E**.
+. **Aucun bump par session**.
+
    rapporte), validation juridique des textes.
 . **Lot i18n** : clés `acces.*` en 22 langues, puis `data-i18n` sur la page.
 . **Activation** (runbook talaria) et **US-7 E2E**.

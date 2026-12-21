@@ -1,0 +1,29 @@
+= Session 354 — garde : boutique fermée tant que l'éditeur n'est pas immatriculé (T-LEGAL)
+
+:date: 2026-12-21
+:epic: T-LEGAL (consommateur talaria S-103)
+:statut: ✅ garde étendue ; `posTest` complet **540/0** ; aucun bump
+
+== Livré
+
+* `LegalPagesGuard` :
+  * tant qu'un placeholder `[À COMPLÉTER …]` subsiste, les pages du panier
+    (`maquette/panier.html`, `jbake/templates/panier.thyme`) doivent porter la
+    notice `sales-closed` et `checkout.js` doit porter le gate `salesClosed`
+    (kinds `missing-sales-closed-notice`, `missing-sales-gate`) ;
+  * une fois les faits remplis, une notice `sales-closed` **résiduelle** est une
+    violation (`stale-sales-closed-notice`) : l'ouverture ne peut pas être oubliée
+    dans l'autre sens.
+* `LegalPagesGuardTest` : 7 tests (+2 : notice/gate manquants, notice périmée).
+
+== Preuves
+
+* `posTest` complet → **540/540**.
+* `node --test` (site) → **234/234**.
+
+== Décisions
+
+* La **fermeture** est un état gardé, pas une consigne : elle se retire par un
+  acte (supprimer la notice), et la garde refuse ensuite toute notice oubliée.
+* Le fail-closed serveur reste la seconde barrière (aucun secret → aucun
+  encaissement possible).
