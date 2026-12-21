@@ -563,3 +563,16 @@ Rapport `.agents/sessions/344-ss7-7-gate-mechanics.adoc`.
 `bakery.pos` lit `site.model.yml` `pos.*` (commerce, workflows, brand, favicon,
 content, editorial, design.fixedHeader). `posTest` 527/0. Reste : design,
 firebase/firestore/phone/contact, maquette.
+
+== S-350 → S-354 — Talaria (T-PAYMENT US-8 BS-2, T-FULFILLMENT, T-LEGAL)
+
+* **S-350** `CheckoutFunctionGuard` alignée sur BS-2 : vérification inline **ou**
+  webhook ; `applyPayment` interdit dans le callable (`payment-applied-in-callable`).
+* **S-351** `FulfillmentGuard` : refus des promesses de livraison non tenues dans
+  `fr`/`en` + gabarits.
+* **S-352** fixture de parité alignée sur le gabarit `acces`.
+* **S-353** `LegalPagesGuard` : pages, sections, liens footer, refus `Qualiopi` ;
+  placeholders rapportés ; `FulfillmentGuard` étendu au footer.
+* **S-354** garde de **boutique fermée** : notice `sales-closed` + gate
+  `salesClosed` requis tant que des placeholders subsistent ; notice périmée refusée.
+* Rapports `.agents/sessions/350-…` → `354-…`.
