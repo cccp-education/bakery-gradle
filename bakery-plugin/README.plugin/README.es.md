@@ -28,7 +28,7 @@ plugins {
 bakery {
     configPath = file("site.yml").absolutePath
     ia {
-        baseUrl = "http://localhost:11464"
+        baseUrl = "http://localhost:11434"
         modelName = "gpt-oss:120b-cloud"
     }
 }
@@ -93,7 +93,7 @@ propiedades listadas en cada sección. Se respeta `gradle.properties` para
 
 Guarda de calidad de respuestas LLM: un rechazo o una fuga de razonamiento es un fallo
 de traducción, nunca un archivo escrito (`LlmResponseQuality`). Opciones `ia {}`:
-`baseUrl`, `modelName`, `timeout`, `enabled`, `portRange`, `plantumlModelName`
+`baseUrl`, `modelName`, `timeout`, `enabled`, `plantumlModelName`
 (modelo dedicado a diagramas), `parseRepairEnabled` (reparación de parseo asistida opt-in).
 
 ### Mantenimiento y reapertura de variantes (determinista, sin LLM)
@@ -137,7 +137,7 @@ bakery {
     language = "fr"
     supportedLanguages = listOf("fr", "en", "ar")
 
-    ia { baseUrl = "http://localhost:11464"; modelName = "gpt-oss:120b-cloud"; timeout = java.time.Duration.ofSeconds(120); enabled = true }
+    ia { baseUrl = "http://localhost:11434"; modelName = "gpt-oss:120b-cloud"; timeout = java.time.Duration.ofSeconds(120); enabled = true }
     googleForms { /* formId, width, height, allowMultiple */ }
     firebaseAuth { /* apiKey, authDomain, projectId */ }
     commentsConfig { /* enabled, collection */ }
@@ -265,7 +265,7 @@ bakery-plugin/
 │   ├── image/                       # cadena de providers (Cloudflare FLUX, HuggingFace, Gemini, Qwen-Image, Pollinations)
 │   ├── netlify/                     # objetivo de despliegue aditivo (planner, cliente API, toml)
 │   ├── a11y/                        # auditoría WCAG/RGAA (reglas, contraste, DSL)
-│   ├── llm/                         # LlmService / pool Ollama, IaConfig (rotación)
+│   ├── llm/                         # LlmService / pool Ollama, IaConfig
 │   ├── article/ theme/ scaffold/    # DSL de intención
 │   ├── contact/ dns/ tree/ pivot/ serve/ # endurecimiento contacto, cliente OVH, árbol de sitio, pivote, servidor estático
 │   └── util/                        # Slugify, JsonEscape, DSL analytics/firebase/forms
@@ -284,13 +284,12 @@ bakery-plugin/
 - Lint: `ktlintCheck` con baseline **vacía**; una violación es un fallo real.
 - Regla local: **compilar/hornear en local, tests en CI**; una CI roja es la única prueba.
 
-## Instancias Ollama (restricción global)
+## Endpoint LLM
 
-- `11435–11436`: prohibidos. `11434`: reservado (dogfooding explícito únicamente).
-- Rotación: `11437–11465`. Tests de integración CI: `11466–11467` + `qwen3:0.6b`
-  (`OLLAMA_TEST_PORT` / `OLLAMA_TEST_MODEL`).
-- Modelos permitidos: `gpt-oss:120b-cloud`, `gemma4:31b-cloud`,
-  `deepseek-v4.1-flash:cloud`. Defecto bakery: `http://localhost:11464`.
+Las tareas de traducción y autoría usan un endpoint compatible con Ollama configurado
+mediante `bakery { ia { baseUrl, modelName, timeout, enabled } }` (endpoint por defecto de
+Ollama: `http://localhost:11434`). La elección del modelo y las credenciales son
+configuración de instancia y quedan fuera del repositorio.
 
 ## Objetivos de despliegue (Pages + Netlify)
 

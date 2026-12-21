@@ -82,7 +82,7 @@ bakery {
     configPath = file("site.yml").absolutePath
     language = "fr"
     ia {
-        baseUrl = "http://localhost:11464"
+        baseUrl = "http://localhost:11434"
         modelName = "gpt-oss:120b-cloud"
     }
 }
@@ -345,10 +345,9 @@ guards:
 - **Java** 25 (toolchain)
 - **Gradle** 9.9.4+ (हर उपभोक्ता में wrapper शामिल)
 - **Node.js** 26 (Pagefind, Playwright, Gradle Node plugin `7.1.0` के माध्यम से)
-- **Ollama** अनुवाद और लेखन कार्यों के लिए — रोटेशन `11437–11465`; `11435–11436`
-  निषिद्ध; `11434` आरक्षित (केवल स्पष्ट dogfooding)। अनुमत मॉडल:
-  `gpt-oss:120b-cloud`, `gemma4:31b-cloud`, `deepseek-v4.1-flash:cloud`। CI समर्पित
-  पोर्ट `11466–11467` और `qwen3:0.6b` का उपयोग करता है।
+- **Ollama** (वैकल्पिक) — अनुवाद और लेखन कार्यों के लिए; `bakery { ia { … } }` के माध्यम से
+  endpoint और मॉडल कॉन्फ़िगर करें (Ollama का डिफ़ॉल्ट endpoint:
+  `http://localhost:11434`)।
 
 ## समस्या निवारण
 

@@ -28,7 +28,7 @@ plugins {
 bakery {
     configPath = file("site.yml").absolutePath
     ia {
-        baseUrl = "http://localhost:11464"
+        baseUrl = "http://localhost:11434"
         modelName = "gpt-oss:120b-cloud"
     }
 }
@@ -91,7 +91,7 @@ bakery {
 
 LLM প্রতিক্রিয়া মান guard: refusal বা reasoning leak অনুবাদ ব্যর্থতা, কখনো লেখা ফাইল নয়
 (`LlmResponseQuality`)। `ia {}` বিকল্প: `baseUrl`, `modelName`, `timeout`, `enabled`,
-`portRange`, `plantumlModelName` (diagrams-এর ডেডিকেটেড মডেল), `parseRepairEnabled`
+`plantumlModelName` (diagrams-এর ডেডিকেটেড মডেল), `parseRepairEnabled`
 (opt-in assisted parse repair)।
 
 ### ভ্যারিয়েন্ট রক্ষণাবেক্ষণ ও পুনরায় খোলা (নির্ধারক, কোনো LLM নয়)
@@ -135,7 +135,7 @@ bakery {
     language = "fr"
     supportedLanguages = listOf("fr", "en", "ar")
 
-    ia { baseUrl = "http://localhost:11464"; modelName = "gpt-oss:120b-cloud"; timeout = java.time.Duration.ofSeconds(120); enabled = true }
+    ia { baseUrl = "http://localhost:11434"; modelName = "gpt-oss:120b-cloud"; timeout = java.time.Duration.ofSeconds(120); enabled = true }
     googleForms { /* formId, width, height, allowMultiple */ }
     firebaseAuth { /* apiKey, authDomain, projectId */ }
     commentsConfig { /* enabled, collection */ }
@@ -262,7 +262,7 @@ bakery-plugin/
 │   ├── image/                       # provider চেইন (Cloudflare FLUX, HuggingFace, Gemini, Qwen-Image, Pollinations)
 │   ├── netlify/                     # অতিরিক্ত deploy টার্গেট (planner, API client, toml)
 │   ├── a11y/                        # WCAG/RGAA অডিট (rules, contrast, DSL)
-│   ├── llm/                         # LlmService / Ollama pool, IaConfig (rotation)
+│   ├── llm/                         # LlmService / Ollama pool, IaConfig
 │   ├── article/ theme/ scaffold/    # intention DSLs
 │   ├── contact/ dns/ tree/ pivot/ serve/ # contact hardening, OVH client, site tree, pivot, static server
 │   └── util/                        # Slugify, JsonEscape, analytics/firebase/forms DSLs
@@ -280,13 +280,12 @@ bakery-plugin/
 - Lint: `ktlintCheck` **খালি** baseline-সহ; লঙ্ঘন প্রকৃত ব্যর্থতা।
 - স্থানীয় নিয়ম: **স্থানীয়ভাবে compile/bake, পরীক্ষা CI-তে**; লাল CI-ই একমাত্র প্রমাণ।
 
-## Ollama instances (বৈশ্বিক নিষেধাজ্ঞা)
+## LLM endpoint
 
-- `11435–11436`: নিষিদ্ধ। `11434`: সংরক্ষিত (শুধু স্পষ্ট dogfooding)।
-- রোটেশন: `11437–11465`। CI integration tests: `11466–11467` + `qwen3:0.6b`
-  (`OLLAMA_TEST_PORT` / `OLLAMA_TEST_MODEL`)।
-- অনুমোদিত মডেল: `gpt-oss:120b-cloud`, `gemma4:31b-cloud`,
-  `deepseek-v4.1-flash:cloud`। Bakery ডিফল্ট: `http://localhost:11464`।
+অনুবাদ ও লেখার কাজগুলো Ollama-সামঞ্জস্যপূর্ণ endpoint ব্যবহার করে, যা
+`bakery { ia { baseUrl, modelName, timeout, enabled } }`-এর মাধ্যমে কনফিগার করা হয়
+(Ollama-র ডিফল্ট endpoint: `http://localhost:11434`)। মডেলের পছন্দ ও credentials
+instance-স্তরের কনফিগারেশন এবং রিপোজিটরির বাইরে থাকে।
 
 ## ডিপ্লয়মেন্ট টার্গেট (Pages + Netlify)
 

@@ -28,7 +28,7 @@ plugins {
 bakery {
     configPath = file("site.yml").absolutePath
     ia {
-        baseUrl = "http://localhost:11464"
+        baseUrl = "http://localhost:11434"
         modelName = "gpt-oss:120b-cloud"
     }
 }
@@ -91,7 +91,7 @@ bakery {
 
 حارس جودة استجابات LLM: الرفض أو تسرّب الاستدلال فشل ترجمة، لا ملفًا مكتوبًا أبدًا
 (`LlmResponseQuality`). خيارات `ia {}`: `baseUrl`، `modelName`، `timeout`، `enabled`،
-`portRange`، `plantumlModelName` (نموذج مخصص للرسوم)، `parseRepairEnabled` (إصلاح تحليل
+`plantumlModelName` (نموذج مخصص للرسوم)، `parseRepairEnabled` (إصلاح تحليل
 بمساعدة opt-in).
 
 ### صيانة المتغيرات وإعادة فتحها (حتمي، بلا LLM)
@@ -135,7 +135,7 @@ bakery {
     language = "fr"
     supportedLanguages = listOf("fr", "en", "ar")
 
-    ia { baseUrl = "http://localhost:11464"; modelName = "gpt-oss:120b-cloud"; timeout = java.time.Duration.ofSeconds(120); enabled = true }
+    ia { baseUrl = "http://localhost:11434"; modelName = "gpt-oss:120b-cloud"; timeout = java.time.Duration.ofSeconds(120); enabled = true }
     googleForms { /* formId, width, height, allowMultiple */ }
     firebaseAuth { /* apiKey, authDomain, projectId */ }
     commentsConfig { /* enabled, collection */ }
@@ -261,7 +261,7 @@ bakery-plugin/
 │   ├── image/                       # سلسلة المزوّدين (Cloudflare FLUX, HuggingFace, Gemini, Qwen-Image, Pollinations)
 │   ├── netlify/                     # هدف نشر إضافي (planner، عميل API، toml)
 │   ├── a11y/                        # تدقيق WCAG/RGAA (قواعد، تباين، DSL)
-│   ├── llm/                         # LlmService / مجمّع Ollama، IaConfig (التدوير)
+│   ├── llm/                         # LlmService / مجمّع Ollama، IaConfig
 │   ├── article/ theme/ scaffold/    # DSL النوايا
 │   ├── contact/ dns/ tree/ pivot/ serve/ # تحصين الاتصال، عميل OVH، شجرة الموقع، pivot، خادم ثابت
 │   └── util/                        # Slugify, JsonEscape, analytics/firebase/forms DSLs
@@ -279,13 +279,12 @@ bakery-plugin/
 - Lint: `ktlintCheck` بbaseline **فارغ**؛ أي انتهاك فشل حقيقي.
 - القاعدة المحلية: **ترجمة/خبز محليًا، والاختبارات في CI**؛ CI الأحمر هو الدليل الوحيد.
 
-## مثيلات Ollama (قيد عالمي)
+## LLM endpoint
 
-- `11435–11436`: محظورة. `11434`: محجوز (dogfooding صريح فقط).
-- التدوير: `11437–11465`. اختبارات تكامل CI: `11466–11467` + `qwen3:0.6b`
-  (`OLLAMA_TEST_PORT` / `OLLAMA_TEST_MODEL`).
-- النماذج المسموحة: `gpt-oss:120b-cloud`، `gemma4:31b-cloud`،
-  `deepseek-v4.1-flash:cloud`. افتراضي bakery: `http://localhost:11464`.
+تستخدم مهام الترجمة والتأليف endpoint متوافقًا مع Ollama يُضبط عبر
+`bakery { ia { baseUrl, modelName, timeout, enabled } }` (endpoint ‏Ollama الافتراضي:
+`http://localhost:11434`). اختيار النموذج وبيانات الاعتماد إعداد على مستوى المثيل ويبقيان
+خارج المستودع.
 
 ## أهداف النشر (Pages + Netlify)
 

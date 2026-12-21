@@ -28,7 +28,7 @@ plugins {
 bakery {
     configPath = file("site.yml").absolutePath
     ia {
-        baseUrl = "http://localhost:11464"
+        baseUrl = "http://localhost:11434"
         modelName = "gpt-oss:120b-cloud"
     }
 }
@@ -92,7 +92,7 @@ bakery {
 
 Guard качества LLM-ответов: отказ или утечка рассуждений — это ошибка перевода, а не
 записанный файл (`LlmResponseQuality`). Опции `ia {}`: `baseUrl`, `modelName`, `timeout`,
-`enabled`, `portRange`, `plantumlModelName` (отдельная модель для диаграмм),
+`enabled`, `plantumlModelName` (отдельная модель для диаграмм),
 `parseRepairEnabled` (opt-in ассистированный ремонт парсинга).
 
 ### Обслуживание и повторное открытие вариантов (детерминированно, без LLM)
@@ -136,7 +136,7 @@ bakery {
     language = "fr"
     supportedLanguages = listOf("fr", "en", "ar")
 
-    ia { baseUrl = "http://localhost:11464"; modelName = "gpt-oss:120b-cloud"; timeout = java.time.Duration.ofSeconds(120); enabled = true }
+    ia { baseUrl = "http://localhost:11434"; modelName = "gpt-oss:120b-cloud"; timeout = java.time.Duration.ofSeconds(120); enabled = true }
     googleForms { /* formId, width, height, allowMultiple */ }
     firebaseAuth { /* apiKey, authDomain, projectId */ }
     commentsConfig { /* enabled, collection */ }
@@ -263,7 +263,7 @@ bakery-plugin/
 │   ├── image/                       # цепочка провайдеров (Cloudflare FLUX, HuggingFace, Gemini, Qwen-Image, Pollinations)
 │   ├── netlify/                     # дополнительная цель деплоя (planner, API-клиент, toml)
 │   ├── a11y/                        # аудит WCAG/RGAA (правила, контраст, DSL)
-│   ├── llm/                         # LlmService / пул Ollama, IaConfig (ротация)
+│   ├── llm/                         # LlmService / пул Ollama, IaConfig
 │   ├── article/ theme/ scaffold/    # DSL намерений
 │   ├── contact/ dns/ tree/ pivot/ serve/ # усиление контакта, клиент OVH, дерево сайта, пивот, статический сервер
 │   └── util/                        # Slugify, JsonEscape, DSL analytics/firebase/forms
@@ -281,13 +281,12 @@ bakery-plugin/
 - Lint: `ktlintCheck` с **пустым** baseline; нарушение — реальная ошибка.
 - Локальное правило: **компилировать/собирать локально, тесты в CI**; красный CI — единственное доказательство.
 
-## Инстансы Ollama (глобальное ограничение)
+## LLM endpoint
 
-- `11435–11436`: запрещены. `11434`: зарезервирован (только явный dogfooding).
-- Ротация: `11437–11465`. Интеграционные тесты CI: `11466–11467` + `qwen3:0.6b`
-  (`OLLAMA_TEST_PORT` / `OLLAMA_TEST_MODEL`).
-- Разрешённые модели: `gpt-oss:120b-cloud`, `gemma4:31b-cloud`,
-  `deepseek-v4.1-flash:cloud`. По умолчанию bakery: `http://localhost:11464`.
+Задачи перевода и авторинга используют Ollama-совместимый endpoint, настроенный через
+`bakery { ia { baseUrl, modelName, timeout, enabled } }` (endpoint Ollama по умолчанию:
+`http://localhost:11434`). Выбор модели и учётные данные — конфигурация экземпляра и не
+попадают в репозиторий.
 
 ## Цели деплоя (Pages + Netlify)
 

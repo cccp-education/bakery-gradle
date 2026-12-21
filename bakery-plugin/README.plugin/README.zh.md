@@ -28,7 +28,7 @@ plugins {
 bakery {
     configPath = file("site.yml").absolutePath
     ia {
-        baseUrl = "http://localhost:11464"
+        baseUrl = "http://localhost:11434"
         modelName = "gpt-oss:120b-cloud"
     }
 }
@@ -89,7 +89,7 @@ bakery {
 | `generatePivotYaml` | transform | 将 AsciiDoc 文件转为 YAML pivot（结构/内容分离） |
 
 LLM 响应质量守卫：拒绝或推理泄露视为翻译失败，绝不写入文件（`LlmResponseQuality`）。
-`ia {}` 选项：`baseUrl`、`modelName`、`timeout`、`enabled`、`portRange`、
+`ia {}` 选项：`baseUrl`、`modelName`、`timeout`、`enabled`、
 `plantumlModelName`（图表专用模型）、`parseRepairEnabled`（opt-in 解析修复辅助）。
 
 ### 变体维护与重开（确定性，无 LLM）
@@ -132,7 +132,7 @@ bakery {
     language = "fr"
     supportedLanguages = listOf("fr", "en", "ar")
 
-    ia { baseUrl = "http://localhost:11464"; modelName = "gpt-oss:120b-cloud"; timeout = java.time.Duration.ofSeconds(120); enabled = true }
+    ia { baseUrl = "http://localhost:11434"; modelName = "gpt-oss:120b-cloud"; timeout = java.time.Duration.ofSeconds(120); enabled = true }
     googleForms { /* formId, width, height, allowMultiple */ }
     firebaseAuth { /* apiKey, authDomain, projectId */ }
     commentsConfig { /* enabled, collection */ }
@@ -254,7 +254,7 @@ bakery-plugin/
 │   ├── image/                       # provider 链（Cloudflare FLUX, HuggingFace, Gemini, Qwen-Image, Pollinations）
 │   ├── netlify/                     # 附加部署目标（planner、API 客户端、toml）
 │   ├── a11y/                        # WCAG/RGAA 审计（规则、对比度、DSL）
-│   ├── llm/                         # LlmService / Ollama 池，IaConfig（轮换）
+│   ├── llm/                         # LlmService / Ollama 池，IaConfig
 │   ├── article/ theme/ scaffold/    # 意图 DSL
 │   ├── contact/ dns/ tree/ pivot/ serve/ # 联系加固、OVH 客户端、站点树、pivot、静态服务器
 │   └── util/                        # Slugify, JsonEscape, analytics/firebase/forms DSL
@@ -272,13 +272,11 @@ bakery-plugin/
 - Lint：`ktlintCheck` 使用**空** baseline；任何违规都是真实失败。
 - 本地规则：**本地编译/烘焙，测试在 CI**；红色 CI 是唯一证明。
 
-## Ollama 实例（全局约束）
+## LLM endpoint
 
-- `11435–11436`：禁用。`11434`：保留（仅明确 dogfooding）。
-- 轮换：`11437–11465`。CI 集成测试：`11466–11467` + `qwen3:0.6b`
-  （`OLLAMA_TEST_PORT` / `OLLAMA_TEST_MODEL`）。
-- 允许的模型：`gpt-oss:120b-cloud`、`gemma4:31b-cloud`、`deepseek-v4.1-flash:cloud`。
-  Bakery 默认：`http://localhost:11464`。
+翻译与写作任务使用 Ollama 兼容端点，通过 `bakery { ia { baseUrl, modelName, timeout, enabled } }`
+配置（Ollama 默认端点为 `http://localhost:11434`）。模型选择与凭证属于实例级配置，
+不进入仓库。
 
 ## 部署目标（Pages + Netlify）
 

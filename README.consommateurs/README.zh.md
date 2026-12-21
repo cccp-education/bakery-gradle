@@ -80,7 +80,7 @@ bakery {
     configPath = file("site.yml").absolutePath
     language = "fr"
     ia {
-        baseUrl = "http://localhost:11464"
+        baseUrl = "http://localhost:11434"
         modelName = "gpt-oss:120b-cloud"
     }
 }
@@ -335,10 +335,8 @@ guards:
 - **Java** 25（toolchain）
 - **Gradle** 9.9.4+（每个消费者自带 wrapper）
 - **Node.js** 26（Pagefind、Playwright，经 Gradle Node 插件 `7.1.0`）
-- **Ollama** 用于翻译与写作任务 —— 轮换 `11437–11465`；`11435–11436` 禁用；
-  `11434` 保留（仅明确 dogfooding）。允许的模型：`gpt-oss:120b-cloud`、
-  `gemma4:31b-cloud`、`deepseek-v4.1-flash:cloud`。CI 使用专用端口 `11466–11467`
-  和 `qwen3:0.6b`。
+- **Ollama**（可选）—— 用于翻译与写作任务；通过 `bakery { ia { … } }` 配置端点与模型
+  （Ollama 默认端点为 `http://localhost:11434`）。
 
 ## 故障排查
 

@@ -28,7 +28,7 @@ plugins {
 bakery {
     configPath = file("site.yml").absolutePath
     ia {
-        baseUrl = "http://localhost:11464"
+        baseUrl = "http://localhost:11434"
         modelName = "gpt-oss:120b-cloud"
     }
 }
@@ -91,7 +91,7 @@ bakery {
 
 LLM جواب کے معیار کا guard: refusal یا reasoning leak ترجمہ کی ناکامی ہے، کبھی لکھی گئی
 فائل نہیں (`LlmResponseQuality`)۔ `ia {}` آپشنز: `baseUrl`، `modelName`، `timeout`،
-`enabled`، `portRange`، `plantumlModelName` (diagrams کے لیے مخصوص ماڈل)،
+`enabled`، `plantumlModelName` (diagrams کے لیے مخصوص ماڈل)،
 `parseRepairEnabled` (opt-in assisted parse repair)۔
 
 ### ویریئنٹ دیکھ بھال اور دوبارہ کھولنا (deterministic، کوئی LLM نہیں)
@@ -135,7 +135,7 @@ bakery {
     language = "fr"
     supportedLanguages = listOf("fr", "en", "ar")
 
-    ia { baseUrl = "http://localhost:11464"; modelName = "gpt-oss:120b-cloud"; timeout = java.time.Duration.ofSeconds(120); enabled = true }
+    ia { baseUrl = "http://localhost:11434"; modelName = "gpt-oss:120b-cloud"; timeout = java.time.Duration.ofSeconds(120); enabled = true }
     googleForms { /* formId, width, height, allowMultiple */ }
     firebaseAuth { /* apiKey, authDomain, projectId */ }
     commentsConfig { /* enabled, collection */ }
@@ -262,7 +262,7 @@ bakery-plugin/
 │   ├── image/                       # provider زنجیر (Cloudflare FLUX, HuggingFace, Gemini, Qwen-Image, Pollinations)
 │   ├── netlify/                     # اضافی deploy ہدف (planner, API client, toml)
 │   ├── a11y/                        # WCAG/RGAA آڈٹ (rules, contrast, DSL)
-│   ├── llm/                         # LlmService / Ollama pool, IaConfig (rotation)
+│   ├── llm/                         # LlmService / Ollama pool, IaConfig
 │   ├── article/ theme/ scaffold/    # intention DSLs
 │   ├── contact/ dns/ tree/ pivot/ serve/ # contact hardening, OVH client, site tree, pivot, static server
 │   └── util/                        # Slugify, JsonEscape, analytics/firebase/forms DSLs
@@ -280,13 +280,12 @@ bakery-plugin/
 - Lint: `ktlintCheck` **خالی** baseline کے ساتھ؛ خلاف ورزی حقیقی ناکامی ہے۔
 - مقامی اصول: **مقامی طور پر compile/bake، ٹیسٹ CI میں**؛ سرخ CI واحد ثبوت ہے۔
 
-## Ollama instances (عالمی پابندی)
+## LLM endpoint
 
-- `11435–11436`: ممنوع۔ `11434`: مخصوص (صرف واضح dogfooding)۔
-- روٹیشن: `11437–11465`۔ CI integration tests: `11466–11467` + `qwen3:0.6b`
-  (`OLLAMA_TEST_PORT` / `OLLAMA_TEST_MODEL`)۔
-- مجاز ماڈل: `gpt-oss:120b-cloud`، `gemma4:31b-cloud`،
-  `deepseek-v4.1-flash:cloud`۔ Bakery ڈیفالٹ: `http://localhost:11464`۔
+ترجمہ اور تحریر کے کام Ollama-مطابق endpoint استعمال کرتے ہیں جو
+`bakery { ia { baseUrl, modelName, timeout, enabled } }` کے ذریعے کنفیگر ہوتا ہے
+(Ollama کا ڈیفالٹ endpoint: `http://localhost:11434`)۔ ماڈل کا انتخاب اور credentials
+instance سطح کی کنفیگریشن ہیں اور ریپوزٹری سے باہر رہتے ہیں۔
 
 ## ڈیپلائے ہدف (Pages + Netlify)
 

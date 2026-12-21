@@ -82,7 +82,7 @@ bakery {
     configPath = file("site.yml").absolutePath
     language = "fr"
     ia {
-        baseUrl = "http://localhost:11464"
+        baseUrl = "http://localhost:11434"
         modelName = "gpt-oss:120b-cloud"
     }
 }
@@ -348,10 +348,9 @@ auditorias, imagens, Netlify, DNS) e todas as propriedades `-P` estão documenta
 - **Java** 25 (toolchain)
 - **Gradle** 9.9.4+ (wrapper incluído em cada consumidor)
 - **Node.js** 26 (Pagefind, Playwright, via o plugin Gradle Node `7.1.0`)
-- **Ollama** para tradução e autoria — rotação `11437–11465`; `11435–11436` proibidos;
-  `11434` reservado (dogfooding explícito apenas). Modelos permitidos:
-  `gpt-oss:120b-cloud`, `gemma4:31b-cloud`, `deepseek-v4.1-flash:cloud`. A CI usa
-  portas dedicadas `11466–11467` com `qwen3:0.6b`.
+- **Ollama** (opcional) — para tarefas de tradução e autoria; configurar o endpoint e o
+  modelo via `bakery { ia { … } }` (endpoint padrão do Ollama:
+  `http://localhost:11434`).
 
 ## Solução de problemas
 
