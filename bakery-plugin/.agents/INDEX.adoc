@@ -1,5 +1,7 @@
 = Index des Sessions — Bakery Gradle Plugin
 
+_Derniere mise a jour_ : 2026-12-21 — Session 353 — garde `LegalPagesGuard` (T-LEGAL US-3) + `FulfillmentGuard` etendu au footer ; `posTest` complet **538/538**, node **234/234** ; **aucun bump**. Rapport `.agents/sessions/353-legal-guard.adoc`._
+
 _Derniere mise a jour_ : 2026-12-21 — Session 352 — fixture de parite alignee sur le gabarit `acces` (T-FULFILLMENT US-2) ; `posTest` complet **533/533**, node **234/234** ; **aucun bump**. Rapport `.agents/sessions/352-parity-acces-fixture.adoc`._
 
 _Derniere mise a jour_ : 2026-12-21 — Session 351 — **garde `FulfillmentGuard`** (T-FULFILLMENT US-3) : promesses de livraison non tenues (`simulation`, `SMS`, `24 heures`, `Drive`, `paiement sécurisé`) refusées dans les locales de référence `fr`/`en` et les gabarits ; 5 tests, `posTest` ciblé **43/43**, node **228/228** ; **aucun bump**. Rapport `.agents/sessions/351-fulfillment-guard.adoc`._

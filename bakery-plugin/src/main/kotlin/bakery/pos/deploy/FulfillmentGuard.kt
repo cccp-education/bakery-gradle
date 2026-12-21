@@ -43,7 +43,7 @@ class FulfillmentGuard {
                 violations += FulfillmentViolation(MISSING_FILE, path)
             } else {
                 val text = file.readText()
-                FORBIDDEN_TEMPLATE.forEach { token ->
+                FORBIDDEN.forEach { token ->
                     if (text.contains(token, ignoreCase = true)) {
                         violations += FulfillmentViolation(FALSE_PROMISE, "$path → '$token'")
                     }
@@ -82,12 +82,14 @@ class FulfillmentGuard {
                 "paiement sécurisé",
                 "secure payment",
             )
-        private val FORBIDDEN_TEMPLATE = listOf("(simulation)")
         private val TEMPLATES =
             listOf(
                 "maquette/panier.html",
                 "maquette/confirmation.html",
                 "maquette/index.html",
+                // The footer is injected by the shared header module: its fallback copy
+                // is served when a translation is missing, so it is reference copy.
+                "maquette/js/header.js",
             )
         private val LOCALE_HEADER = Regex("""^ {4}([a-z]{2}): \{$""")
 

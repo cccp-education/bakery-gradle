@@ -1,0 +1,38 @@
+= Session 353 — garde `LegalPagesGuard` (T-LEGAL US-3)
+
+:date: 2026-12-21
+:epic: T-LEGAL US-3 (consommateur talaria S-102)
+:statut: ✅ garde livrée ; `posTest` complet **538/0** ; aucun bump
+
+== Livré
+
+* `bakery.pos.deploy.LegalPagesGuard` : trois pages (`jbake/content/legal.adoc`,
+  `cgv.adoc`, `confidentialite.adoc`) présentes ; sections obligatoires
+  (Éditeur/Hébergeur/Directeur ; Prix/rétractation/Droit applicable ;
+  Responsable/Données/Vos droits) ; liens du footer (`maquette/js/header.js`) ;
+  **refus de `Qualiopi`** ; placeholders `[À COMPLÉTER …]` **rapportés** comme
+  dette (`placeholders`), hors échec structurel — la structure est bloquante, les
+  faits juridiques restent un acte pilote.
+* `LegalPagesGuardTest` : 5 tests (site réel, fixture complète, page/section/lien
+  manquants, placeholder non bloquant, claim de certification refusé).
+* `FulfillmentGuard` étendu au **footer** : la copie de secours du footer est de
+  la copie de référence (elle affichait encore « Paiement sécurisé »).
+
+== Preuves
+
+[cols="2,3"]
+|===
+| Suite | Résultat
+
+| `posTest` complet | **538/538** (0 échec)
+| `LegalPagesGuardTest` | 5/5
+| `FulfillmentGuardTest` | 5/5
+| `node --test` (site) | 234/234
+|===
+
+== Décisions
+
+* La garde encode la **structure**, pas la véracité juridique : les placeholders
+  sont comptés et affichés, jamais masqués ; la validation par un professionnel
+  reste la porte pilote avant la première vente.
+* Aucun changement de la mécanique POS ; aucun bump.

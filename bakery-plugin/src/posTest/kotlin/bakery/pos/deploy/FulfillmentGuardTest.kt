@@ -76,6 +76,7 @@ class FulfillmentGuardTest {
         val dir = File(System.getProperty("java.io.tmpdir"), "talaria-fulfillment-${System.nanoTime()}")
         File(dir, "maquette/js").mkdirs()
         File(dir, FulfillmentGuard.I18N_DICTIONARY).writeText(dictionary())
+        File(dir, "maquette/js/header.js").writeText("Boutique en ligne sans compte · Paiement en ligne")
         listOf("maquette/panier.html", "maquette/confirmation.html", "maquette/index.html").forEach { path ->
             File(dir, path).writeText("<html><body>Payer</body></html>")
         }
