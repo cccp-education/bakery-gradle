@@ -256,7 +256,9 @@ baseline, aucune nouvelle). Rapport `.agents/sessions/294-*.adoc`.
 * Alternatives (`gemma4:31b-cloud`, `deepseek-v4.1-flash:cloud`) uniquement sur
   décision pilote explicite.
 
-== 🟡 DETTE S-292 — CI `0.0.46` rouge (5 UT + 1 BDD)
+== ✅ DETTE S-292 — CI `0.0.46` rouge — **SOLDÉE S-296**
+
+*La CI de t00eate est verte (`Test` `48488410046`, `Publish website` `48488410139`) : les 6 00e9checs de `0.0.46` ont disparu avec la s00e9rie `0.0.47 2192 0.0.53`. Section conserv00e9e pour tra00e7abilit00e9 2014 **plus rien 00e0 faire**.*
 
 * Release `bakery-plugin 0.0.46` (catalogue `0.0.153`, `plantuml-plugin 0.0.19`)
   publiée **Central** (repo1 200) ; **Portal 404** (marker non servi).
