@@ -1037,13 +1037,13 @@ class PosSiteBakesFunctionalTest {
     }
 
     @Test
-    fun `the validate workflow runs the full suite on every site-scoped push`() {
+    fun `the validate workflow is explicit-only and runs the full suite`() {
         assertThat(sourceDir).exists()
 
         val result = CiContractGuard().verify(projectDir)
 
         assertThat(result.isSuccess)
-            .withFailMessage("The validate workflow would not run the suite on push (S-084): ${result.violations}")
+            .withFailMessage("The validate workflow must be manual-only and still run the full suite: ${result.violations}")
             .isTrue
     }
 

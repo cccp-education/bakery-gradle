@@ -6,18 +6,12 @@ import org.junit.jupiter.api.Test
 import java.io.File
 
 /**
- * Unit contract of the CI guard (EPIC T-CI-TRIGGER, S-085).
+ * Unit contract of the CI guard.
  *
- * S-084 surfaced a latent test failure (`BrandBookGuardTest` wrote `BRAND.adoc`
- * before `mkdirs()`) that had been dead for two sessions because
- * `validate-talaria.yml` was `workflow_dispatch`-only: the suite never ran unless
- * someone launched it by hand. The lesson (family S-080/S-269) is that a CI that
- * does not run on push **masks the whole downstream test debt**.
- *
- * This guard locks the validate workflow as a push-triggered, path-scoped job
- * that runs the full `check` (unit + functional + cucumber + node). It is the
- * systematic closure of the S-084 class: no future session can quietly revert
- * the workflow to manual-only and hide a failing test again.
+ * Pilot decision (2026-12-25): `office` is a private repository with a very low
+ * GitHub Actions quota, so validation is explicit only (`workflow_dispatch`) and
+ * must never run automatically after a push or on a pull request. The guard also
+ * locks the full suite (`check` / `posTest`) in the validate workflow.
  */
 class CiContractGuardTest {
     @Test
@@ -55,30 +49,41 @@ class CiContractGuardTest {
     }
 
     @Test
-    fun `verify reports a workflow that only runs on dispatch`() {
-        val project = officeTree(workflow = workflow(push = null))
+    fun `verify reports a workflow without manual dispatch`() {
+        val project = officeTree(workflow = workflow(dispatch = false, push = true))
 
         val result = CiContractGuard().verify(project)
 
         assertThat(result.isSuccess).isFalse
         assertThat(result.violations.map { it.kind })
-            .contains(CiContractGuard.MISSING_PUSH_TRIGGER)
+            .contains(CiContractGuard.MISSING_MANUAL_TRIGGER)
     }
 
     @Test
-    fun `verify reports a push trigger without a site path filter`() {
-        val project = officeTree(workflow = workflow(push = pushBlock(paths = listOf("'engine/**'"))))
+    fun `verify reports a forbidden push trigger`() {
+        val project = officeTree(workflow = workflow(push = true))
 
         val result = CiContractGuard().verify(project)
 
         assertThat(result.isSuccess).isFalse
         assertThat(result.violations.map { it.kind })
-            .contains(CiContractGuard.MISSING_PUSH_PATHS)
+            .contains(CiContractGuard.PUSH_TRIGGER_FORBIDDEN)
+    }
+
+    @Test
+    fun `verify reports a forbidden pull request trigger`() {
+        val project = officeTree(workflow = workflow(pullRequest = true))
+
+        val result = CiContractGuard().verify(project)
+
+        assertThat(result.isSuccess).isFalse
+        assertThat(result.violations.map { it.kind })
+            .contains(CiContractGuard.PULL_REQUEST_TRIGGER_FORBIDDEN)
     }
 
     @Test
     fun `verify reports a workflow that never runs the full check`() {
-        val project = officeTree(workflow = workflow(push = pushBlock(), checkStep = false))
+        val project = officeTree(workflow = workflow(checkStep = false))
 
         val result = CiContractGuard().verify(project)
 
@@ -88,8 +93,8 @@ class CiContractGuardTest {
     }
 
     @Test
-    fun `verify accepts a compliant push-triggered workflow`() {
-        val project = officeTree(workflow = workflow(push = pushBlock()))
+    fun `verify accepts a compliant manual-only workflow`() {
+        val project = officeTree(workflow = workflow())
 
         val result = CiContractGuard().verify(project)
 
@@ -98,13 +103,6 @@ class CiContractGuardTest {
             .isTrue
     }
 
-    // --- fixtures ---------------------------------------------------------
-
-    /**
-     * A minimal office tree: `<root>/sites/talaria.school` is the project dir the
-     * guard is given, and `<root>/.github/workflows/validate-talaria.yml` is the
-     * workflow it audits.
-     */
     private fun officeTree(workflow: String?): File {
         val root = File(System.getProperty("java.io.tmpdir"), "talaria-ci-test-${System.nanoTime()}")
         val project = File(root, "sites/talaria.school")
@@ -118,17 +116,18 @@ class CiContractGuardTest {
     }
 
     private fun workflow(
-        push: String?,
+        dispatch: Boolean = true,
+        push: Boolean = false,
+        pullRequest: Boolean = false,
         checkStep: Boolean = true,
     ): String =
         buildString {
             appendLine("name: Valider talaria (dry-run)")
             appendLine()
             appendLine("on:")
-            if (push != null) {
-                appendLine(push)
-            }
-            appendLine("  workflow_dispatch:")
+            if (dispatch) appendLine("  workflow_dispatch:")
+            if (push) appendLine("  push:")
+            if (pullRequest) appendLine("  pull_request:")
             appendLine()
             appendLine("jobs:")
             appendLine("  validate:")
@@ -138,15 +137,7 @@ class CiContractGuardTest {
             if (checkStep) {
                 appendLine("      - name: Check talaria build")
                 appendLine("        working-directory: sites/talaria.school")
-                appendLine("        run: ./gradlew --no-daemon check")
+                appendLine("        run: ./gradlew --no-daemon posTest")
             }
         }
-
-    private fun pushBlock(paths: List<String> = listOf("'sites/talaria.school/**'")): String =
-        buildString {
-            appendLine("  push:")
-            appendLine("    branches: [main]")
-            appendLine("    paths:")
-            paths.forEach { appendLine("      - $it") }
-        }.trimEnd()
 }

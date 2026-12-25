@@ -278,9 +278,9 @@ Feature: Site deployment contract
     When I bake the site
     Then the brand book describes the identity the product ships
 
-  Scenario: The validate workflow runs the full suite on every push
+  Scenario: The validate workflow is explicit-only and runs the full suite
     Given the talaria JBake source exists
-    Then the validate workflow triggers on a site-scoped push and runs the full check
+    Then the validate workflow is manual-only, has no push trigger and runs the full check
 
   Scenario: The deploy workflow smokes the live domain after publishing
     Given the talaria JBake source exists

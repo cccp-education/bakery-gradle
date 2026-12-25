@@ -16,27 +16,19 @@ data class CiContractReport(
 }
 
 /**
- * Guards the validate workflow of the site against the S-084 failure mode.
+ * Guards the validate workflow of the site.
  *
- * S-084 (2026-09-30) opened `BrandBookGuardTest` and found it had been failing
- * since S-083: the fixture wrote `BRAND.adoc` *before* creating its parent
- * directory (`File.writeText` does not create parents). The failure had been
- * **invisible for two sessions** because `the validate workflow (site data)` is
- * `workflow_dispatch`-only — the full suite only ran when someone launched it by
- * hand. This is the same class as bakery S-243 ("a CI dead in configuration masks
- * all downstream test debt") and the S-080 discovery.
+ * Pilot decision (2026-12-25): `office` is a private repository with a very low
+ * GitHub Actions quota, so validation is **explicit only** (`workflow_dispatch`)
+ * and must **never** run automatically after a push or on a pull request.
  *
- * A guard that locks the workflow is the systematic fix: the S-084 lesson can no
- * longer be quietly reverted, and every push re-runs `check` (unit + functional +
- * cucumber + node) so a latent failure is caught at the commit that introduces it.
- *
- * The workflow lives at the office root (`.github/workflows/the validate workflow (site data)`),
- * two levels above the site project dir (`the site project dir`). The
- * contract, on the committed text:
+ * The workflow lives at the office root (`.github/workflows/<validate>`), found by
+ * walking up from the site project dir (hermetic Cercle 1). The contract:
  *
  *   - the workflow exists;
- *   - it triggers on `push` (not only `workflow_dispatch`);
- *   - that `push` is **path-scoped** to the site, so unrelated pushes stay cheap;
+ *   - it exposes `workflow_dispatch` (manual launch);
+ *   - it has no `push` trigger;
+ *   - it has no `pull_request` trigger;
  *   - a job step runs the full suite (`posTest` in bakery, since SS-8c).
  */
 class CiContractGuard(
@@ -57,14 +49,17 @@ class CiContractGuard(
         val text = workflow.readText()
         val onBlock = section(text, "on:")
         val jobsBlock = section(text, "jobs:")
-        val sitePath = Regex(Regex.escape(projectDir.name))
 
         val violations =
             buildList {
-                if (!PUSH_TRIGGER.containsMatchIn(onBlock)) {
-                    add(CiViolation(MISSING_PUSH_TRIGGER, "$spec.workflows.validate → on.push"))
-                } else if (!PUSH_PATHS.containsMatchIn(onBlock) || !sitePath.containsMatchIn(onBlock)) {
-                    add(CiViolation(MISSING_PUSH_PATHS, "$spec.workflows.validate → on.push.paths (scope to the site)"))
+                if (!MANUAL_TRIGGER.containsMatchIn(onBlock)) {
+                    add(CiViolation(MISSING_MANUAL_TRIGGER, "$spec.workflows.validate → on.workflow_dispatch"))
+                }
+                if (PUSH_TRIGGER.containsMatchIn(onBlock)) {
+                    add(CiViolation(PUSH_TRIGGER_FORBIDDEN, "$spec.workflows.validate → on.push (explicit-only policy)"))
+                }
+                if (PULL_REQUEST_TRIGGER.containsMatchIn(onBlock)) {
+                    add(CiViolation(PULL_REQUEST_TRIGGER_FORBIDDEN, "$spec.workflows.validate → on.pull_request (explicit-only policy)"))
                 }
                 if (!CHECK_STEP.containsMatchIn(jobsBlock)) {
                     add(CiViolation(MISSING_CHECK_STEP, "$spec.workflows.validate → ./gradlew posTest"))
@@ -114,15 +109,19 @@ class CiContractGuard(
     companion object {
         const val MISSING_PROJECT_DIRECTORY = "<project-directory-missing>"
         const val MISSING_WORKFLOW = "missing-validate-workflow"
-        const val MISSING_PUSH_TRIGGER = "missing-push-trigger"
-        const val MISSING_PUSH_PATHS = "missing-push-paths"
+        const val MISSING_MANUAL_TRIGGER = "missing-manual-trigger"
+        const val PUSH_TRIGGER_FORBIDDEN = "push-trigger-forbidden"
+        const val PULL_REQUEST_TRIGGER_FORBIDDEN = "pull-request-trigger-forbidden"
         const val MISSING_CHECK_STEP = "missing-check-step"
 
-        /** A `push:` trigger nested under `on:` (indented one level). */
+        /** A `workflow_dispatch:` trigger nested under `on:` (indented one level). */
+        private val MANUAL_TRIGGER = Regex("""(?m)^\s{2}workflow_dispatch\s*:""")
+
+        /** A `push:` trigger nested under `on:` (indented one level) — forbidden. */
         private val PUSH_TRIGGER = Regex("""(?m)^\s{2}push\s*:""")
 
-        /** A `paths:` key inside the push trigger. */
-        private val PUSH_PATHS = Regex("""(?m)^\s{4,}paths\s*:""")
+        /** A `pull_request:` trigger nested under `on:` — forbidden. */
+        private val PULL_REQUEST_TRIGGER = Regex("""(?m)^\s{2}pull_request\s*:""")
 
         /**
          * The full verification command the workflow must run. Since the site is

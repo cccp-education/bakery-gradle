@@ -216,11 +216,11 @@ class SiteDeploymentSteps : En {
             }
         }
 
-        Then("the validate workflow triggers on a site-scoped push and runs the full check") {
+        Then("the validate workflow is manual-only, has no push trigger and runs the full check") {
             val projectDir = File(System.getProperty("site.projectDir", ".")).absoluteFile
             val result = CiContractGuard().verify(projectDir)
             assert(result.isSuccess) {
-                "The validate workflow would not run the suite on push (S-084): ${result.violations}"
+                "The validate workflow must be explicit-only and still run the full suite: ${result.violations}"
             }
         }
 
