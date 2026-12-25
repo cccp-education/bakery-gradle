@@ -9,6 +9,7 @@ import org.junit.jupiter.api.io.TempDir
 import java.io.File
 import java.net.InetSocketAddress
 import java.util.concurrent.atomic.AtomicInteger
+import java.util.concurrent.atomic.AtomicReference
 
 /**
  * BKY-NETLIFY (US-5/US-6) — the task is conditional, the token is required,
@@ -199,6 +200,56 @@ class NetlifyFunctionalTest {
             val record = projectDir.resolve("build/bakery/netlify/last-deploy.json").readText()
             assertThat(record).contains("dep-1")
             assertThat(record).doesNotContain("test-token")
+        } finally {
+            server.stop(0)
+        }
+    }
+
+    @Test
+    fun `a yaml token is ignored and the env token never leaks into output or reports`() {
+        createProject(
+            """
+            netlify:
+              siteId: "site-123"
+              tokenEnv: NETLIFY_TEST_TOKEN
+              token: "synthetic-yaml-secret"
+            """.trimIndent(),
+        )
+        val receivedAuthorization = AtomicReference<String>()
+        val server = HttpServer.create(InetSocketAddress("127.0.0.1", 0), 0)
+        server.createContext("/v1/sites/site-123/deploys") { exchange ->
+            receivedAuthorization.set(exchange.requestHeaders.getFirst("Authorization"))
+            val body = exchange.requestBody.readBytes()
+            val response =
+                if (body.isEmpty()) {
+                    """{"error":"empty"}"""
+                } else {
+                    """{"id":"dep-9","state":"ready","deploy_ssl_url":"https://dep-9--site.netlify.app"}"""
+                }
+            val bytes = response.toByteArray()
+            exchange.sendResponseHeaders(201, bytes.size.toLong())
+            exchange.responseBody.use { it.write(bytes) }
+        }
+        server.start()
+        try {
+            val baseUrl = "http://127.0.0.1:${server.address.port}/v1"
+            val envToken = "synthetic-env-secret"
+            val result =
+                runner(*skipBakeArgs("-Pnetlify.apiBaseUrl=$baseUrl"))
+                    .withEnvironment(System.getenv() + mapOf("NETLIFY_TEST_TOKEN" to envToken))
+                    .build()
+
+            assertThat(result.output).contains("deployed https://dep-9--site.netlify.app")
+            assertThat(result.output).doesNotContain(envToken)
+            assertThat(result.output).doesNotContain("synthetic-yaml-secret")
+            assertThat(receivedAuthorization.get()).isEqualTo("Bearer $envToken")
+            val report = projectDir.resolve("build/bakery/netlify/deploy.json").readText()
+            val record = projectDir.resolve("build/bakery/netlify/last-deploy.json").readText()
+            assertThat(report).contains("site-123")
+            assertThat(report).doesNotContain(envToken)
+            assertThat(report).doesNotContain("synthetic-yaml-secret")
+            assertThat(record).doesNotContain(envToken)
+            assertThat(record).doesNotContain("synthetic-yaml-secret")
         } finally {
             server.stop(0)
         }

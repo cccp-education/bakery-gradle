@@ -72,4 +72,31 @@ class VerifyConfigurationMappingNetlifyTest {
         assertThat(summary).contains("netlify.siteId=site-123")
         assertThat(summary).contains("netlify.tokenEnv=NETLIFY_AUTH_TOKEN")
     }
+
+    @Test
+    @DisplayName("a synthetic token misplaced in YAML is ignored and never appears in the masked summary")
+    fun yamlSecretIsNotSummarized() {
+        val withSecret =
+            """
+            bake:
+              srcPath: site
+              destDirPath: build/site
+            pushMaquette:
+              from: maquette
+              to: cvs
+            netlify:
+              siteId: "site-123"
+              tokenEnv: NETLIFY_AUTH_TOKEN
+              token: "synthetic-yaml-secret"
+              authToken: "synthetic-yaml-secret"
+            """.trimIndent()
+
+        val parsed = config(withSecret)
+        val summary = task().buildMaskedSummary(parsed)
+
+        assertThat(summary).contains("netlify.siteId=site-123")
+        assertThat(summary).contains("netlify.tokenEnv=NETLIFY_AUTH_TOKEN")
+        assertThat(summary).doesNotContain("synthetic-yaml-secret")
+        assertThat(parsed.netlify?.toString()).doesNotContain("synthetic-yaml-secret")
+    }
 }
