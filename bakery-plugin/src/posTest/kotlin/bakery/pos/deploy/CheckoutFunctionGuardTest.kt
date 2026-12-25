@@ -255,6 +255,5 @@ class CheckoutFunctionGuardTest {
         });
         """.trimIndent()
 
-
     private fun packageManifest(): String = """{ "name": "talaria-functions", "main": "index.js", "engines": { "node": "20" } }"""
 }

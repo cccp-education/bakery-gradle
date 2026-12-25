@@ -1,0 +1,60 @@
+= Session 355 — Netlify config consumption tests (OSS-safe) + ktlint posTest
+
+:date: 2026-12-25
+:epic: BKY-NETLIFY (tests de consommation de la configuration Netlify sans secret dans l'OSS)
+:statut: ✅ 3 fichiers de test / 5 tests ajoutés ; lint `posTest` réparé ; CI à re-vérifier
+
+== Fait
+
+* `NetlifyConfigConsumptionTest` (unitaire, 3 tests) : le YAML Netlify documenté est
+  consommé dans la configuration pure ; un jeton synthétique placé par erreur dans
+  le YAML est ignoré et n'atteint jamais la config ; seul le **nom** de variable
+  d'environnement (`tokenEnv`) est configuré.
+* `VerifyConfigurationMappingNetlifyTest` (+1) : un faux jeton YAML n'apparaît jamais
+  dans le résumé masqué ni dans le `NetlifyConfig` parsé.
+* `NetlifyFunctionalTest` (+1, TestKit + faux serveur loopback) : le YAML contient un
+  faux jeton, seul le jeton d'environnement est envoyé en `Authorization: Bearer` ;
+  aucun des deux n'apparaît dans la sortie Gradle, `deploy.json` ou `last-deploy.json`.
+  Aucune valeur réelle (siteId/token) n'est présente dans le dépôt OSS.
+* Dette préexistante révélée par la CI `Test` (run `51787521001`, rouge sur
+  `ktlintPosTestSourceSetCheck`, pas sur les nouveaux tests) : 7 violations de style
+  dans `CheckoutFunctionGuardTest`/`FulfillmentGuardTest` corrigées pour débloquer la
+  CI (aucune logique modifiée).
+
+== Preuves (Local = Build, Tests = CI)
+
+* `compileKotlin compileTestKotlin compileFunctionalTestKotlin` : **BUILD SUCCESSFUL**.
+* `compilePosTestKotlin` : **BUILD SUCCESSFUL** ; `ktlintPosTestSourceSetCheck` :
+  **BUILD SUCCESSFUL**.
+* `NetlifyConfigConsumptionTest`, `VerifyConfigurationMappingNetlifyTest`,
+  `NetlifyFunctionalTest` ne sont pas exécutés en local (règle Local = Build,
+  Tests = CI). CI `Test` du commit `29e6859c` : run `51787521001` rouge uniquement
+  sur le lint `posTest` préexistant, corrigé dans le commit de clôture.
+
+== Fichiers
+
+* `bakery-plugin/src/test/kotlin/bakery/netlify/NetlifyConfigConsumptionTest.kt` (créé)
+* `bakery-plugin/src/test/kotlin/bakery/VerifyConfigurationMappingNetlifyTest.kt`
+* `bakery-plugin/src/functionalTest/kotlin/bakery/NetlifyFunctionalTest.kt`
+* `bakery-plugin/src/posTest/kotlin/bakery/pos/deploy/CheckoutFunctionGuardTest.kt`
+* `bakery-plugin/src/posTest/kotlin/bakery/pos/deploy/FulfillmentGuardTest.kt`
+* `.agents/INDEX.adoc`, `SESSIONS_HISTORY.adoc`, `PROMPT_REPRISE.adoc`,
+  `TEST_COVERAGE_ANALYSIS.adoc`, `archives/COMPLETED_TASKS_ARCHIVE_2026-12.adoc`,
+  `BACKLOG.adoc`, `TODO.adoc`
+
+== Backlog
+
+* `BKY-NETLIFY-8` : dogfooding réel exécuté côté talaria (S-109) — site Netlify
+  `talaria-school`, deploy `6b2e63666793e796f5027968`/`6b2e8959ad495af8423d0456`,
+  smoke `https://talaria.school/` **200** ; **aucun bump** (surface consommateur
+  inchangée, `0.0.85` déjà publié). **EPIC BKY-NETLIFY 9/9 TERMINÉ**.
+* Reste ouvert : `BKY-PLT-4`, `GBL-010` G-4/G-5, `MASS-6`, CI `office` (facturation).
+
+== Leçons
+
+* La configuration Netlify ne porte que des données publiques + le nom de la variable
+  de jeton ; le jeton reste `@Internal`/env et le test le prouve sur la boucle
+  complète (sortie Gradle + rapports JSON).
+* Un run CI rouge peut révéler une dette de lint préexistante (posTest) sans rapport
+  avec le delta ; la corriger dans le commit de clôture est nécessaire pour obtenir
+  un vert honnête.

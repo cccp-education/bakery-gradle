@@ -38,11 +38,12 @@ class FulfillmentGuardTest {
             .writeText(
                 dictionary(
                     """      "faq.answer3": "riceverai un link SMS valido 24 ore",""",
-                    extraLocale = """
-                    it: {
-                      "faq.answer3": "riceverai un link SMS valido 24 ore",
-                    },
-                    """.trimIndent(),
+                    extraLocale =
+                        """
+                        it: {
+                          "faq.answer3": "riceverai un link SMS valido 24 ore",
+                        },
+                        """.trimIndent(),
                 ),
             )
 
@@ -90,7 +91,7 @@ class FulfillmentGuardTest {
         """
         var DICT = {
             fr: {
-        ${french}
+        $french
               "nav.home": "Accueil",
             },
             en: {

@@ -576,3 +576,22 @@ firebase/firestore/phone/contact, maquette.
 * **S-354** garde de **boutique fermée** : notice `sales-closed` + gate
   `salesClosed` requis tant que des placeholders subsistent ; notice périmée refusée.
 * Rapports `.agents/sessions/350-…` → `354-…`.
+
+== Session 355 — 2026-12-25 — tests consommation config Netlify (OSS-safe) + lint posTest
+
+* `NetlifyConfigConsumptionTest` (3), `VerifyConfigurationMappingNetlifyTest` (+1),
+  `NetlifyFunctionalTest` (+1 loopback) : YAML Netlify consommé, jetons synthétiques
+  YAML ignorés, seul le jeton d'env transite en `Authorization`, jamais dans la
+  sortie/`deploy.json`/`last-deploy.json` ; aucune donnée réelle dans l'OSS.
+* `BKY-NETLIFY-8` dogfooding réel talaria S-109 (`talaria.school` Netlify, smoke 200)
+  → **EPIC BKY-NETLIFY 9/9 TERMINÉ** ; aucun bump (dernière publiée `0.0.85`).
+* Dette lint `posTest` préexistante corrigée (7 violations) ; `compilePosTestKotlin`
+  + `ktlintPosTestSourceSetCheck` VERT ; CI `51787521001` rouge sur ce lint avant
+  correctif (à re-vérifier).
+* Rapport `.agents/sessions/355-netlify-config-consumption-tests.adoc`.
+
+== Prochaine session (356)
+
+* Acte pilote légal talaria (14 `[À COMPLÉTER]`, validation CGV/confidentialité),
+  activation Stripe test → US-7 E2E → prod ; preuve CI `T-CONFIG-SECRETS`.
+* Aucun bump sans surface consommateur.

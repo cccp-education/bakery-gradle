@@ -299,7 +299,7 @@ La CI de tête est verte (`Test` `48488410046`, `Publish website` `48488410139`)
   `.agents/sessions/288-default-templates-bake-and-jar-scaffold.adoc` +
   `.agents/sessions/289-release-0.0.43.adoc`.
 
-== 🟡 EPIC BKY-NETLIFY — Cible de déploiement Netlify (CADRÉ S-281 — 7/9 US S-282)
+== ✅ EPIC BKY-NETLIFY — Cible de déploiement Netlify (CADRÉ S-281 — 9/9 US, TERMINÉ S-355)
 
 *Source* : demande pilote S-281 — « ajouter une autre cible de déploiement qui
 est netlify pour le site statique ». Cadrage complet :
@@ -392,12 +392,11 @@ frontière stricte (pas de création de site / DNS / HTTPS). Patrons réutilisé
 | Dogfooding réel (accord pilote) : déploiement d'un site, smoke HTTP 200,
   adoption, tag de release selon `-Pchannel`.
 | 3
-| 🟡 BLOQUÉ — jeton Netlify + `siteId` réel + accord pilote
+| ✅ S-355 — dogfooding réel talaria S-109 (`talaria.school` Netlify, deploy `6b2e8959ad495af8423d0456`, smoke 200) ; aucun bump (`0.0.85` déjà publié, surface inchangée)
 |===
 
 *Total* : 9 US ~25 pts. *DAG* : `0 → 1 → {2, 3} → 4 → 5 → 6 → 7 → 8`.
-*Avancement S-282* : **7/9 livrées** (US-1→7) ; US-8 attend un préalable
-externe. Implémentation : `bakery.deploy` (`DeployPayload`, `DeployTarget`,
+*Avancement S-355* : **9/9 livrées** — **EPIC TERMINÉ**. Implémentation : `bakery.deploy` (`DeployPayload`, `DeployTarget`,
 `DeployOutcome`), `bakery.netlify` (`NetlifyConfig`, `NetlifyConfigResolver`,
 `NetlifyDsl`, `NetlifyDeployPlan`, `NetlifyDeploymentRecordStore`,
 `NetlifyHttp`, `JavaNetlifyHttp`, `NetlifyApiClient`, `NetlifyArchive`,

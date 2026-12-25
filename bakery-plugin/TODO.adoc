@@ -1,6 +1,8 @@
 = TODO — Bakery Plugin
 :description: Pense-bête informel — idées, pas un plan. Voir BACKLOG.adoc pour les priorités.
 
+_Dernière mise à jour : 2026-12-25 — Session 355 (tests consommation config Netlify sans secret OSS ; `BKY-NETLIFY-8` dogfooding talaria S-109 → EPIC BKY-NETLIFY 9/9 TERMINÉ ; lint `posTest` préexistant corrigé ; aucun bump)._
+
 _Dernière mise à jour : 2026-12-19 — Session 349 (GBL-025 : preuve CI POS sur la fixture `site-pos`, job `pos-fixture` ; GBL-024 et GBL-025 terminés ; aucun bump)._
 
 _Dernière mise à jour : 2026-12-18 — Session 345 (dataification `bakery.pos` terminée ; reste train `0.0.85+`)._
@@ -40,7 +42,7 @@ _Dernière mise à jour : 2026-12-10 — Session 297 (adapter `gemma4` opt-in, C
 * [ ] **CHE-SITE-MODELS US-9f** (pilotage cheroliv.com) — `bakery.seo.HreflangTreeApplier`, `bakery.search` (Pagefind wiring + scope), `LangSwitchOfferedLanguages` (reachability), `DiagramFrenchResidue` → `plantuml.boundary.SourceLanguageResidue`.
 * [ ] **CHE-SITE-MODELS US-9g** — CLI `*Main` → tâches bakery (ou wrappers 10 l.), scaffold `generateSite`, `DeploymentContract` mince (~200 l.).
 * [x] **CHE-SITE-MODELS US-9d-2 + US-9e** ✅ S-309 — audits bakés (`bakery.i18n.audit`) + `bakery.i18n.client` ; cheroliv.com et talaria.school consomment ; releases `0.0.67`/`0.0.68`.
-* [ ] **BKY-NETLIFY US-8** — dogfooding + release Netlify : **BLOQUÉE** (jeton + `siteId` réels + accord pilote). US-1→7 livrées.
+* [x] **BKY-NETLIFY US-8** — dogfooding réel talaria S-109 (`talaria.school` Netlify, smoke 200) ; **EPIC BKY-NETLIFY 9/9 TERMINÉ** ; aucun bump (`0.0.85` déjà publié).
 * [ ] **GBL-010 G-4/G-5** — convergence/rapport de traduction cheroliv.com (gouvernance cross-borough, non-traduction).
 * [ ] **BKY-PLT-4** — reliquat PlantUML listé ouvert mais sous-spécifié (à cadrer ou clore).
 * [x] **F50 cross-borough** ✅ S-243 — `:summary:`/`:description:` traduits par `document-gradle` (scénario V5 réaligné).
