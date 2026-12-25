@@ -1,5 +1,20 @@
 = Archive des tâches complétées — Décembre 2026
 
+== Session 357 — 2026-12-25 — Cadrage EPIC BKY-N8N (interface bakery → n8n)
+
+=== Fait
+* Cadrage complet `.agents/CADRAGE_EPIC_BKY_N8N.adoc` : constats, 14 décisions,
+  architecture, contrat de configuration `automation:`, contrat de rapport
+  JSON (`schemaVersion: 1`), 7 US ~19 pts, alternatives, risques, frontière.
+* Principe : n8n = orchestrateur externe (hors OSS, `office/ops`/runner N3) ;
+  bakery expose un contrat machine (tâches Gradle + rapport JSON + exit code) ;
+  zéro dépendance n8n dans le plugin, zéro secret dans le rapport.
+* BACKLOG § BKY-N8N, INDEX, PROMPT_REPRISE, TODO, SESSIONS_HISTORY mis à jour.
+* Gouvernance pure : zéro code, zéro test, zéro bump, zéro publication.
+
+=== Prochaine session
+* S-358 — BKY-N8N-1 : domaine pur `bakery.automation` (TDD strict).
+
 == Session 349 — 2026-12-19 — GBL-025 : preuve CI POS (fixture `site-pos`)
 
 === Fait

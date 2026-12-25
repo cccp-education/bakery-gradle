@@ -1,26 +1,37 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin
-:session: 357
+:session: 358
 :date: 2026-12-25
-:etat: ✅ S-356 — garde **CI explicite uniquement** alignée sur `office` (`workflow_dispatch` requis, `push`/`pull_request` interdits, suite complète exigée) + tests/BDD ; `compilePosTestKotlin` + `ktlintPosTestSourceSetCheck` VERTS ; **aucun bump**.
-:rapport: .agents/sessions/356-manual-only-validate-workflow-guard.adoc
-:epic_actif: `BKY-NETLIFY` ✅ TERMINÉ (9/9) ; `BKY-SITE-STRUCTURES` — SS-7/SS-8c ✅
-:epic_suivant: consommation talaria (acte pilote légal, activation Stripe/US-7, T-VISIBILITY conditionnée).
+:etat: ✅ S-357 — **EPIC BKY-N8N CADRÉ** 🟡 (interface bakery → n8n : contrat machine tâches + rapport JSON `schemaVersion: 1` + exit code, adaptateur n8n hors OSS, zéro dépendance n8n dans bakery ; 14 décisions, 7 US ~19 pts) ; gouvernance pure, zéro code, zéro bump.
+:rapport: .agents/sessions/357-cadrage-epic-bky-n8n.adoc
+:epic_actif: `BKY-N8N` 🟡 CADRÉ (7 US ~19 pts)
+:epic_suivant: `BKY-N8N-1` (domaine pur `bakery.automation`)
 
-== Mission S-357
+== Mission S-358
 
-. **Acte pilote talaria** : immatriculation + faits juridiques ; retrait de la notice
-   `sales-closed` en un acte, puis activation Stripe test et US-7 E2E.
-. **T-CONFIG-SECRETS talaria** : preuve CI sur **demande explicite** (office ne
-   déclenche plus aucune CI au push).
-. **Aucun bump par session** (surface consommateur inchangée) ; publication = train.
+. **BKY-N8N-1** — domaine pur `bakery.automation` : `AutomationOperation`
+   (`PUBLISH`, `VERIFY`), `AutomationStatus` (`SUCCESS`, `FAILED`, `SKIPPED`,
+   `UNCHANGED`), `AutomationStep`, `AutomationDeploy`, `AutomationFindings`,
+   `AutomationFailure`, `AutomationReport` (`schemaVersion: 1`),
+   `AutomationReportJson` (Jackson déterministe, UTF-8, pretty-print, newline).
+   Tests unitaires : round-trip, ordre de champs, liste blanche (aucun champ
+   secret), compatibilité additive, golden JSON. **Zéro I/O, zéro Gradle.**
+. Baby-step DDD/TDD strict (RED → GREEN → REFACTOR) ; aucun test local
+   (`Local = Build, Tests = CI`) ; `compileKotlin` + `compileTestKotlin` VERTS.
+. **Aucun bump par session** (surface consommateur inchangée) ; publication =
+   train.
 
 == État vérifié (ne pas refaire)
 
+* **BKY-N8N** : cadré S-357 — doc `.agents/CADRAGE_EPIC_BKY_N8N.adoc`,
+  BACKLOG § BKY-N8N, INDEX. Décisions : n8n = consommateur externe (hors OSS,
+  `office/ops` ou runner N3) ; contrat = tâches Gradle + rapport JSON + exit
+  code ; façade mince `automationPublish`/`automationVerify` composant
+  `publishSite*`/`verify*` ; rapport écrit même en échec (`finalizedBy`) ;
+  liste blanche sans secret ; écriture atomique ; `UNCHANGED`/`SKIPPED`
+  idempotent ; config `automation:` en cascade ; gates et `CiContractGuard`
+  intacts ; backward compat ; zéro nouvelle dépendance d'exécution.
 * **BKY-NETLIFY** : **9/9 US ✅** — US-1→7 S-282 ; US-8 dogfooding réel talaria
   S-109 (`talaria.school` Netlify, deploy `6b2e8959ad495af8423d0456`, smoke 200).
-* **Tests S-355** : `NetlifyConfigConsumptionTest` (3), `VerifyConfigurationMappingNetlifyTest`
-  (+1), `NetlifyFunctionalTest` (+1) ; aucun secret réel dans l'OSS ; compiles +
-  `compilePosTestKotlin` + `ktlintPosTestSourceSetCheck` VERTS.
 * **CI** : `office` est **explicite uniquement** (S-356 : `workflow_dispatch`,
   `push`/`pull_request` interdits) ; `CiContractGuard` + tests/BDD alignés
   (commit `f709839b`) ; `compilePosTestKotlin` + `ktlintPosTestSourceSetCheck` VERTS.
@@ -36,11 +47,13 @@
 * **Aucune valeur de site dans le code** ; fixtures synthétiques uniquement.
 * **Zéro package au nom d'un site** ; English only code/tests/features.
 * Ne jamais lire un fichier gitignoré (`site.yml`).
+* Zéro dépendance n8n dans `src/` ; l'adaptateur n8n vit dans `office/ops`.
 
 == Références
 
+* `.agents/CADRAGE_EPIC_BKY_N8N.adoc`
+* `.agents/sessions/357-cadrage-epic-bky-n8n.adoc`
 * `.agents/sessions/356-manual-only-validate-workflow-guard.adoc`
 * `.agents/sessions/355-netlify-config-consumption-tests.adoc`
-* `.agents/sessions/354-closed-shop-gate.adoc`
 * `.agents/CADRAGE_EPIC_BKY_NETLIFY.adoc`
 * `.agents/CADRAGE_EPIC_BKY_SITE_STRUCTURES.adoc`

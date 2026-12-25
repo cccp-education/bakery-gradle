@@ -74,7 +74,7 @@ grep -n "🟡\|⏳\|À FAIRE\|À PLANIFIER\|EN PAUSE\|à planifier\|à faire" BA
 ----
 
 Seuls les marqueurs d'EPICs **réellement ouverts** doivent subsister
-(`BKY-NETLIFY-8`, `BKY-PLT-4`, `GBL-010` G-4/G-5, `MASS-6`).
+(`BKY-N8N`, `BKY-PLT-4`, `GBL-010` G-4/G-5, `MASS-6`).
 
 == Commandes de vérification
 

@@ -1,0 +1,114 @@
+= Session 357 — Cadrage EPIC BKY-N8N : interface bakery → n8n
+:session: 357
+:date: 2026-12-25
+:type: cadrage EPIC (gouvernance pure, zéro code)
+:borough: Bushwick (bakery-gradle)
+:score: 9/10
+
+== Mission
+
+Demande pilote : « ajouter une interface pour bakery vers n8n ». Après échange
+d'architecture (n8n = orchestrateur externe, bakery = plugin N2 OSS), le pilote
+valide le cadrage de l'EPIC dans la littérature agentique de bakery.
+Session de **gouvernance pure** : audit, décisions, contrat machine, découpage
+US, synchronisation backlog. Zéro code, zéro test, zéro publication.
+
+== Audit (S-357)
+
+* Bakery expose déjà les tâches de publication/vérification (`publishSite`,
+  `publishSiteNetlify`, `publishSiteAll`, `verifySiteStructure`,
+  `verifyDeployedSite`, `bake`/`bakeVariants`/`pagefind`) — `DeployTaskRegistrar.kt:162-170`,
+  `NetlifyTaskRegistrar.kt:58-71`, `VerifyDeployedSiteTask.kt`,
+  `VerifySiteStructureTask.kt`.
+* **Aucun rapport machine unifié** : seul Netlify écrit `deploy.json` et
+  `last-deploy.json` ; les gates écrivent des logs et lèvent une
+  `GradleException` (aucun compteur par type exploitable).
+* **Exit Gradle binaire** (0/non-zéro) ; pas de statut commun
+  `SUCCESS`/`FAILED`/`SKIPPED`/`UNCHANGED`.
+* Les agrégats existants sont des `dependsOn` sans action : une façade doit
+  **composer**, pas dupliquer.
+* La cascade `ConfigResolver` (5 couches) est le canal naturel d'une section
+  `automation:` optionnelle.
+* La discipline secrets est en place (`tokenEnv` nommé, `@Internal`,
+  `toString()` masqué, S-355 sans secret dans `deploy.json`).
+* CI `office` explicite uniquement (S-356, `CiContractGuard` : `workflow_dispatch`
+  seul, `push`/`pull_request` interdits) → n8n ne déclenche jamais par push.
+* `grep -ri n8n src/` = 0 ; aucune dépendance n8n, aucun webhook.
+* Vision : n8n = repoussoir produit (`WORKSPACE_AS_PRODUCT.adoc:1175-1177`,
+  `WORKSPACE_VISION.adoc:151`) ; l'utiliser comme **consommateur** valide l'open
+  core (utilité libre / orchestration privée / transaction).
+* Patrons réutilisables : port/adapter HTTP JDK (`dns/OvhHttp` + `JavaOvhHttp`),
+  Jackson déterministe (`NetlifyDeploymentRecordStore`), `DeployOutcome` sealed,
+  registrars conditionnels, runner Cucumber dédié (S-082), garde de shards CI.
+
+== Décisions (14)
+
+* **D1** n8n = consommateur externe, zéro dépendance n8n dans bakery.
+* **D2** contrat = tâches Gradle + rapport JSON versionné + code de sortie.
+* **D3** domaine pur `bakery.automation`, `schemaVersion: 1`, Jackson
+  déterministe, additions only.
+* **D4** façade mince : `automationPublish` (`auto`/`pages`/`netlify`/`all`) et
+  `automationVerify`, composition des tâches existantes sans nouvelle règle.
+* **D5** rapport écrit même en échec (`finalizedBy`), jamais de faux vert.
+* **D6** zéro secret, liste blanche de champs (pas de dump config, chemins
+  relatifs, message borné/rédigé).
+* **D7** idempotence/économie d'encre : `UNCHANGED`/`SKIPPED` réutilise le skip
+  digest Netlify et `UP-TO-DATE` Gradle ; zéro appel réseau ajouté.
+* **D8** écriture atomique (temp + `Files.move`), défaut
+  `build/bakery/automation/report.json`, `correlationId` optionnel.
+* **D9** section `automation:` optionnelle via la cascade existante
+  (`reportFile`, `target`, `correlationId`) ; comportement des tâches existantes
+  inchangé.
+* **D10** adaptateur n8n (workflow, webhook auth, retry, notifications) hors
+  OSS : `office/ops` ou runner N3 ; exemple documentaire sans secret seulement.
+* **D11** aucun contournement des gates ni de `CiContractGuard` ; n8n appelle
+  `workflow_dispatch`/runner, jamais `push`.
+* **D12** backward compat totale des tâches et rapports existants ; le rapport
+  agrège, ne remplace pas `deploy.json`/`last-deploy.json`.
+* **D13** bump/release par train uniquement si surface consommateur modifiée.
+* **D14** aucune nouvelle dépendance d'exécution (JDK 25 + Jackson).
+
+== Découpage — 7 US, ~19 pts
+
+|===
+| US | Pts | Statut
+
+| BKY-N8N-0 Cadrage + décisions (ce document) | 1 | ✅ S-357
+| BKY-N8N-1 Domaine pur `bakery.automation` + JSON déterministe + golden | 3 | 🟡 À FAIRE
+| BKY-N8N-2 `AutomationReportWriter` + `AutomationReportTask` + `finalizedBy` | 3 | 🟡 À FAIRE
+| BKY-N8N-3 Façades `automationPublish` / `automationVerify` + agrégation | 4 | 🟡 À FAIRE
+| BKY-N8N-4 Configuration `automation:` + documentation consommateur | 2 | 🟡 À FAIRE
+| BKY-N8N-5 BDD `@automation` + runner + gardes (zéro n8n, zéro secret) | 3 | 🟡 À FAIRE
+| BKY-N8N-6 Adaptateur n8n (`office/ops`) + dogfooding + release | 3 | 🟡 À FAIRE (conditionné)
+|===
+
+DAG : `0 → 1 → 2 → 3 → {4, 5} → 6`.
+
+== Livrables
+
+* `.agents/CADRAGE_EPIC_BKY_N8N.adoc` — cadrage complet (constats, décisions,
+  architecture, contrat de configuration, contrat de rapport JSON, US,
+  alternatives, risques, non-objectifs, références).
+* `BACKLOG.adoc` — section `🟡 EPIC BKY-N8N` (table US + statut).
+* `.agents/INDEX.adoc` — entrée session 357 + EPIC en attente.
+* `.agents/PROMPT_REPRISE.adoc` + `PROMPT_REPRISE.adoc` — mission S-358.
+* `.agents/SESSIONS_HISTORY.adoc` + archive 2026-12.
+* `TODO.adoc` — item BKY-N8N.
+
+== Preuves
+
+* Gouvernance pure : aucun fichier `src/`, aucun test exécuté, aucun build.
+* Audit `grep -ri n8n src/` = 0 ; aucun secret.
+* Documents relus (AsciiDoc / cohérence des statuts) ; `git status` en clôture.
+
+== Point de clôture
+
+* Aucun bump, aucune publication (surface consommateur inchangée).
+* La prochaine session S-358 attaque **BKY-N8N-1** (domaine pur, TDD strict).
+* US-6 (adaptateur n8n) reste **conditionnée** : instance n8n + cible de test +
+  accord pilote.
+
+== Suite
+
+* S-358 — BKY-N8N-1 : `bakery.automation` (`AutomationReport`,
+  `AutomationReportJson`, `schemaVersion`, tests unitaires, zéro I/O).

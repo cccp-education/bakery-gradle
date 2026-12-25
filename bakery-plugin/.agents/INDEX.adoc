@@ -1,5 +1,7 @@
 = Index des Sessions — Bakery Gradle Plugin
 
+_Derniere mise a jour_ : 2026-12-25 — Session 357 — **EPIC BKY-N8N CADRÉ** 🟡 — interface bakery → n8n : n8n = orchestrateur externe (hors OSS, `office/ops`/runner N3), bakery expose un contrat machine (tâches Gradle + rapport JSON `schemaVersion: 1` + exit code), **zéro dépendance n8n dans le plugin** ; 14 décisions (façades `automationPublish`/`automationVerify` composant les tâches existantes, rapport écrit même en échec `finalizedBy`, liste blanche sans secret, écriture atomique, `UNCHANGED`/`SKIPPED` idempotent, `correlationId`, config `automation:` en cascade, gates/`CiContractGuard` intacts, backward compat, train) ; 7 US ~19 pts, DAG `0 → 1 → 2 → 3 → {4,5} → 6`. Gouvernance pure (zéro code, zéro test, zéro bump). Doc `.agents/CADRAGE_EPIC_BKY_N8N.adoc` + rapport `.agents/sessions/357-cadrage-epic-bky-n8n.adoc`._
+
 _Derniere mise a jour_ : 2026-12-25 — Session 356 — **garde CI explicite uniquement** (alignement `office`) : `CiContractGuard` exige `workflow_dispatch`, interdit `push`/`pull_request`, exige la suite complète ; `CiContractGuardTest` réécrit (8 tests), BDD + `PosSiteBakesFunctionalTest` alignés ; `office` 7 workflows en dispatch-only (commit `ac8c50aa`) ; bakery commit `f709839b` ; `compilePosTestKotlin` + `ktlintPosTestSourceSetCheck` VERTS ; **aucun bump**. Rapport `.agents/sessions/356-manual-only-validate-workflow-guard.adoc`._
 
 _Derniere mise a jour_ : 2026-12-25 — Session 355 — **tests consommation config Netlify sans secret OSS** : `NetlifyConfigConsumptionTest` (3), `VerifyConfigurationMappingNetlifyTest` (+1), `NetlifyFunctionalTest` (+1 loopback) ; `BKY-NETLIFY-8` dogfooding talaria S-109 → **EPIC BKY-NETLIFY 9/9 TERMINÉ** ; lint `posTest` préexistant corrigé (7 violations) ; compiles + `compilePosTestKotlin` + `ktlintPosTestSourceSetCheck` VERT ; **aucun bump**. Rapport `.agents/sessions/355-netlify-config-consumption-tests.adoc`._
@@ -592,6 +594,7 @@ Débloque talaria `T-I18N-BAKERY` US-2 (wiring build) + US-3 (retrait du harness
 | *BKY-CONTACT-SEC* | Durcissement formulaire contact (Turnstile, rate limit, token anti-rejeu, PoW) | 26 | *P3 ✅ TERMINÉ — S204 CLOS* | 🔲 cadré S190
 | *BKY-LANG-NAV* | Changement de langue **same-page** (pas de retour accueil) — S2 + hybride (Thymeleaf résolution sur arbre + JS clic/persistance/dict), spec unique + vecteurs partagés, garde parité maquette∪jbake, modèle ex-nihilo, rollout 4 sites | 32 | *P1* | ✅ **TERMINÉ** — NAV-0 ✅ S-228 (cadrage), NAV-1 ✅ S-229, NAV-2 ✅ S-230, NAV-3 ✅ S-231, NAV-4 ✅ S-232, NAV-5 ✅ S-234, NAV-6 ✅ S-235, NAV-7 ✅ S-236, NAV-8 ✅ S-239/S-240 (**release bakery 0.0.20 + CI réelle + tree EN en production**). Doc `.agents/CADRAGE_EPIC_BKY_LANG_NAV.adoc`
 | *BKY-ARTICLE-IMAGES* | Cartes d'article **illustrées par IA** (accueil + blog) + `og:image` — port `ImageGenerationProvider` + **4 adaptateurs** (Cloudflare FLUX.1 schnell, Hugging Face, Gemini `gemini-2.5-flash-image`, Pollinations) ; `provider=auto` chaîne et saute les providers sans credentials ; prompt déterministe ; cache par hash ; fallback placeholder. **Qwen-Image** = option (pas Ollama) | 18 | *P1/P2* | ✅ **US-1→US-5 tests S-285** (CI `46538680252`) ; **reste dogfooding réel + release `0.0.41`** (+3 pts option Qwen). Doc `.agents/CADRAGE_EPIC_BKY_ARTICLE_IMAGES.adoc`, BACKLOG § BKY-ARTICLE-IMAGES. Défaut `enabled=false`, `provider=auto`, `scope=homepage`, `maxPerRun=25`
+| *BKY-N8N* | Interface bakery → n8n : contrat machine (tâches Gradle + rapport JSON `schemaVersion: 1` + exit code) consommé par un orchestrateur externe n8n ; façade `automationPublish`/`automationVerify`, rapport écrit même en échec, zéro secret (liste blanche), idempotence (`UNCHANGED`/`SKIPPED`), config `automation:` en cascade, adaptateur n8n hors OSS (`office/ops`/runner N3) | 19 | *P1* | 🟡 **CADRÉ S-357** — 0 ✅, 1→6 🟡 À FAIRE ; S-358 = BKY-N8N-1 (domaine pur). Doc `.agents/CADRAGE_EPIC_BKY_N8N.adoc`, BACKLOG § BKY-N8N
 |===
 
 === Code Smells — 24/24 ✅ résolus + 60 nouveaux V5
@@ -611,7 +614,7 @@ _Note_ : Cet index est maintenu automatiquement par l'agent en fin de session.
 | Projet | Repertoire | Session en cours | Derniere MAJ
 | magic-stick | `~/workspace/foundry/public/magic-stick` | 014 | 2026-05-11
 | plantuml-gradle | `~/workspace/foundry/public/plantuml-gradle/plantuml-plugin` | 148 | 2026-06-11
-| bakery-gradle | `~/workspace/foundry/public/bakery-gradle/bakery-plugin` | 349 | 2026-12-19
+| bakery-gradle | `~/workspace/foundry/public/bakery-gradle/bakery-plugin` | 357 | 2026-12-25
 | jhipster-gradle-plugins | `~/workspace/foundry/public/jhipster-gradle-plugins` | 9 | 2026-06-11
 | quizz-benchmark-gradle | `~/workspace/foundry/private/quizz-benchmark-gradle/quizz-benchmark-plugin` | Audit 053 | 2026-04-30
 | runner-gradle | `~/workspace/foundry/public/runner-gradle` | 029 | 2026-05-12

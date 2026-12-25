@@ -5,6 +5,102 @@
 :icons: font
 :sectnums:
 
+== 🟡 EPIC BKY-N8N — Interface bakery → n8n (CADRÉ S-357)
+
+*Source* : demande pilote S-357 (« ajouter une interface pour bakery vers
+n8n »). Cadrage complet : `.agents/CADRAGE_EPIC_BKY_N8N.adoc`.
+
+*Principe* : n8n est un **orchestrateur externe** (étage orchestration privé,
+`office/ops` ou runner N3), bakery reste l'utilitaire N2 Apache 2.0. L'interface
+est un **contrat machine** — tâches Gradle + rapport JSON versionné + code de
+sortie — consommé par un adaptateur n8n mince. **Zéro dépendance n8n dans
+bakery** (pas de node, pas de SDK, pas de webhook/serveur HTTP dans le plugin).
+
+*Constat* : bakery expose déjà les tâches (`publishSite`, `publishSiteNetlify`,
+`publishSiteAll`, `verifySiteStructure`, `verifyDeployedSite`,
+`bake`/`bakeVariants`/`pagefind`) mais **aucun rapport machine unifié** — seul
+Netlify écrit `deploy.json`/`last-deploy.json` ; les gates ne produisent que des
+logs + `GradleException` ; l'exit Gradle est binaire ; la discipline secrets
+(`tokenEnv` nommé, `@Internal`, redaction S-355) et `CiContractGuard`
+(`workflow_dispatch` seul, S-356) doivent être préservées.
+
+*Décisions (14)* : n8n = consommateur externe sans dépendance ; triplet
+tâches + rapport JSON (`schemaVersion: 1`) + exit code ; domaine pur
+`bakery.automation` (Jackson déterministe, additions only) ; façade mince
+`automationPublish` (`auto`/`pages`/`netlify`/`all`) + `automationVerify`
+composant les tâches existantes ; rapport écrit même en échec (`finalizedBy`,
+jamais de faux vert) ; liste blanche de champs (zéro secret, chemins relatifs,
+message borné/rédigé) ; idempotence (`UNCHANGED`/`SKIPPED` réutilise le digest
+Netlify et `UP-TO-DATE`) ; écriture atomique
+(`build/bakery/automation/report.json`, `correlationId` optionnel) ;
+configuration `automation:` via la cascade existante ; adaptateur n8n hors OSS
+(`office/ops`/runner) ; aucun contournement des gates/CI ; backward compat
+totale ; release par train seulement si surface modifiée ; zéro nouvelle
+dépendance d'exécution.
+
+[cols="1,4,1,2", options="header"]
+|===
+| US | Description | Pts | Statut
+
+| BKY-N8N-0
+| Cadrage + décisions + contrat de configuration + contrat de rapport +
+  architecture + frontière + risques (doc dédiée).
+| 1
+| ✅ S-357
+
+| BKY-N8N-1
+| Domaine pur `bakery.automation` : opérations/statuts/étapes/déploiement/
+  findings/failure, `AutomationReport` (`schemaVersion: 1`),
+  `AutomationReportJson` déterministe, tests golden + liste blanche.
+| 3
+| 🟡 À FAIRE
+
+| BKY-N8N-2
+| `AutomationReportWriter` (temp + `Files.move` atomique) +
+  `AutomationReportTask` (`@DisableCachingByDefault`, `@OutputFile`), câblage
+  `finalizedBy`, écriture en `SUCCESS` et `FAILED` (best-effort, message
+  borné/rédigé), tests FT TestKit.
+| 3
+| 🟡 À FAIRE
+
+| BKY-N8N-3
+| Façades `automationPublish` (cible `auto`/`pages`/`netlify`/`all`) et
+  `automationVerify` composant les tâches existantes, agrégation
+  `deploy.json`/`last-deploy.json` et compteurs de findings, exit code
+  cohérent, tests FT de non-régression.
+| 4
+| 🟡 À FAIRE
+
+| BKY-N8N-4
+| Configuration `automation:` (`reportFile`, `target`, `correlationId`) via
+  DSL/`gradle.properties`/CLI/site.yml + documentation consommateur (rapport,
+  codes de sortie, exemple de workflow n8n sans secret).
+| 2
+| 🟡 À FAIRE
+
+| BKY-N8N-5
+| Tests complets : feature `@automation` + steps + runner dédié (S-082) +
+  rattachement shard ; gardes zéro dépendance n8n (`grep -ri n8n src/` = 0),
+  schéma JSON golden, zéro secret dans le rapport, backward compat.
+| 3
+| 🟡 À FAIRE
+
+| BKY-N8N-6
+| Adaptateur n8n hors OSS (`office/ops`/runner N3) : workflow de référence
+  (webhook authentifié, dispatch/runner, retry/backoff, lecture rapport,
+  notification), dogfooding E2E sur site de test, release train si surface
+  modifiée.
+| 3
+| 🟡 À FAIRE (conditionné — instance n8n + cible de test + accord pilote)
+|===
+
+*Total* : 7 US ~19 pts. *DAG* : `0 → 1 → 2 → 3 → {4, 5} → 6`.
+
+*Hors périmètre* : workflow n8n dans le dépôt OSS, node/SDK/serveur HTTP n8n
+dans le plugin, provisioning n8n, remplacement de `publishSite*` et des
+rapports Netlify, contournement des gates (`verifySiteStructure`,
+`verifyDeployedSite`, `accessibilityAudit`) ou de `CiContractGuard`.
+
 == ✅ S-340→S-343 — `verifyDeployedSite` (source-only, 2026-12-18)
 
 * `SiteStructureModel.deployment` (`DeploymentSpec`) + `DeployedSiteAudit` :

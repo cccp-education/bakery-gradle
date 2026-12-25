@@ -1,9 +1,21 @@
 = TODO — Bakery Plugin
 :description: Pense-bête informel — idées, pas un plan. Voir BACKLOG.adoc pour les priorités.
 
+_Dernière mise à jour : 2026-12-25 — Session 357 (EPIC BKY-N8N cadré : interface bakery → n8n — contrat machine tâches + rapport JSON `schemaVersion: 1` + exit code, adaptateur n8n hors OSS, zéro dépendance n8n dans bakery ; 7 US ~19 pts ; aucun code, aucun bump)._
+
 _Dernière mise à jour : 2026-12-25 — Session 356 (garde CI explicite uniquement : `workflow_dispatch` requis, `push`/`pull_request` interdits ; BDD/tests alignés ; aucun bump)._
 
 _Dernière mise à jour : 2026-12-25 — Session 355 (tests consommation config Netlify sans secret OSS ; `BKY-NETLIFY-8` dogfooding talaria S-109 → EPIC BKY-NETLIFY 9/9 TERMINÉ ; lint `posTest` préexistant corrigé ; aucun bump)._
+
+== 🟡 EPIC BKY-N8N — Interface bakery → n8n (CADRÉ S-357)
+
+* [x] **BKY-N8N-0** Cadrage + décisions + contrat (`.agents/CADRAGE_EPIC_BKY_N8N.adoc`, S-357)
+* [ ] **BKY-N8N-1** Domaine pur `bakery.automation` + `AutomationReportJson` déterministe + golden
+* [ ] **BKY-N8N-2** `AutomationReportWriter` (écriture atomique) + `AutomationReportTask` + `finalizedBy`
+* [ ] **BKY-N8N-3** Façades `automationPublish` (`auto`/`pages`/`netlify`/`all`) + `automationVerify`
+* [ ] **BKY-N8N-4** Configuration `automation:` (`reportFile`, `target`, `correlationId`) + doc consommateur
+* [ ] **BKY-N8N-5** BDD `@automation` + runner dédié + gardes (zéro n8n dans `src/`, zéro secret)
+* [ ] **BKY-N8N-6** Adaptateur n8n hors OSS (`office/ops`/runner N3) + dogfooding + release (conditionné)
 
 _Dernière mise à jour : 2026-12-19 — Session 349 (GBL-025 : preuve CI POS sur la fixture `site-pos`, job `pos-fixture` ; GBL-024 et GBL-025 terminés ; aucun bump)._
 

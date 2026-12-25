@@ -1,21 +1,24 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin (résumé)
-:session: 357
+:session: 358
 :date: 2026-12-25
-:etat: ✅ S-356 — garde CI explicite uniquement (`workflow_dispatch` requis, `push`/`pull_request` interdits) + tests/BDD alignés sur `office` ; `compilePosTestKotlin` + `ktlintPosTestSourceSetCheck` VERTS ; aucun bump.
+:etat: ✅ S-357 — **EPIC BKY-N8N CADRÉ** 🟡 (interface bakery → n8n : contrat machine tâches + rapport JSON `schemaVersion: 1` + exit code, adaptateur n8n hors OSS, zéro dépendance n8n dans bakery ; 14 décisions, 7 US ~19 pts) ; gouvernance pure, zéro code, zéro bump.
 
 Ce fichier est un **pointeur**. Document opératoire :
-**`.agents/PROMPT_REPRISE.adoc`** (session 357, mis à jour à chaque clôture).
+**`.agents/PROMPT_REPRISE.adoc`** (session 358, mis à jour à chaque clôture).
 
-== Résumé S-356
+== Résumé S-357
 
-* `CiContractGuard` : exige `workflow_dispatch`, interdit `push` et `pull_request`,
-  exige toujours la suite complète (`check`/`posTest`).
-* `CiContractGuardTest` réécrit (8 tests), BDD + `PosSiteBakesFunctionalTest` alignés.
-* `office` : 7 workflows passés en `workflow_dispatch` uniquement (commit `ac8c50aa`) ;
-  bakery : commit `f709839b`.
-* Aucun bump, aucune publication ; rapport `.agents/sessions/356-manual-only-validate-workflow-guard.adoc`.
+* EPIC **BKY-N8N** cadré : `.agents/CADRAGE_EPIC_BKY_N8N.adoc` (constats,
+  14 décisions, architecture, contrat de configuration, contrat de rapport
+  JSON, 7 US ~19 pts, alternatives, risques, non-objectifs).
+* n8n = orchestrateur externe (étage privé `office/ops` ou runner N3) ;
+  bakery reste OSS N2 et n'expose que le contrat machine — **zéro dépendance
+  n8n dans le plugin** (pas de node, pas de SDK, pas de webhook/serveur HTTP).
+* BACKLOG § BKY-N8N, INDEX, TODO, SESSIONS_HISTORY, archive 2026-12 mis à jour.
+* Aucun code, aucun test, aucun bump, aucune publication.
 
-== Prochaine session (357)
+== Prochaine session (358)
 
-Acte pilote légal talaria, activation Stripe/US-7 ; toute CI `office` lancée
-manuellement (`gh workflow run`). Détail : `.agents/PROMPT_REPRISE.adoc`.
+**BKY-N8N-1** — domaine pur `bakery.automation` (`AutomationReport`,
+`AutomationReportJson`, `schemaVersion: 1`, tests unitaires, zéro I/O).
+Détail : `.agents/PROMPT_REPRISE.adoc` + `.agents/CADRAGE_EPIC_BKY_N8N.adoc`.
