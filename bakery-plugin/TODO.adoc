@@ -1,6 +1,8 @@
 = TODO — Bakery Plugin
 :description: Pense-bête informel — idées, pas un plan. Voir BACKLOG.adoc pour les priorités.
 
+_Dernière mise à jour : 2026-12-25 — Session 356 (garde CI explicite uniquement : `workflow_dispatch` requis, `push`/`pull_request` interdits ; BDD/tests alignés ; aucun bump)._
+
 _Dernière mise à jour : 2026-12-25 — Session 355 (tests consommation config Netlify sans secret OSS ; `BKY-NETLIFY-8` dogfooding talaria S-109 → EPIC BKY-NETLIFY 9/9 TERMINÉ ; lint `posTest` préexistant corrigé ; aucun bump)._
 
 _Dernière mise à jour : 2026-12-19 — Session 349 (GBL-025 : preuve CI POS sur la fixture `site-pos`, job `pos-fixture` ; GBL-024 et GBL-025 terminés ; aucun bump)._

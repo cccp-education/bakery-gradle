@@ -590,8 +590,22 @@ firebase/firestore/phone/contact, maquette.
   correctif (à re-vérifier).
 * Rapport `.agents/sessions/355-netlify-config-consumption-tests.adoc`.
 
-== Prochaine session (356)
+== Session 356 — 2026-12-25 — garde CI explicite uniquement (alignement office)
+
+* `CiContractGuard` : `workflow_dispatch` requis, `push`/`pull_request` interdits,
+  suite complète exigée ; nouveaux kinds `missing-manual-trigger`,
+  `push-trigger-forbidden`, `pull-request-trigger-forbidden`.
+* `CiContractGuardTest` réécrit (8 tests) ; BDD `site_deployment.feature` +
+  `SiteDeploymentSteps` + `PosSiteBakesFunctionalTest` alignés.
+* `office` : 7 workflows en `workflow_dispatch` seul (commit `ac8c50aa`) ;
+  `workflow_call` conservé ; bakery commit `f709839b`.
+* Preuves : `compilePosTestKotlin` + `ktlintPosTestSourceSetCheck` VERTS ; YAML
+  valides ; 0 push/pull_request ; aucun test local, aucune CI déclenchée ; aucun bump.
+* Rapport `.agents/sessions/356-manual-only-validate-workflow-guard.adoc`.
+
+== Prochaine session (357)
 
 * Acte pilote légal talaria (14 `[À COMPLÉTER]`, validation CGV/confidentialité),
-  activation Stripe test → US-7 E2E → prod ; preuve CI `T-CONFIG-SECRETS`.
+  activation Stripe test → US-7 E2E → prod ; preuve CI `T-CONFIG-SECRETS` sur
+  demande explicite.
 * Aucun bump sans surface consommateur.

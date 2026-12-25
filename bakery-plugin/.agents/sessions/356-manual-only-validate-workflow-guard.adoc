@@ -1,0 +1,55 @@
+= Session 356 — garde CI explicite uniquement (alignement office)
+
+:date: 2026-12-25
+:epic: politique CI pilote du 2026-12-25 (office privé, quota Actions très faible)
+:statut: ✅ `CiContractGuard` alignée + tests/BDD ; compiles et lint `posTest` VERTS ; aucun bump
+
+== Fait
+
+* Décision pilote : `office` est privé avec un quota Actions très faible → la CI
+  s'exécute **uniquement sur demande explicite** (`workflow_dispatch`), jamais sur
+  `push` ni `pull_request`.
+* `CiContractGuard` (bakery `posTest`) : le contrat exige désormais
+  `workflow_dispatch`, **interdit** `push` et `pull_request`, et exige toujours la
+  suite complète (`check`/`posTest`) dans le workflow de validation.
+  Nouveaux kinds : `missing-manual-trigger`, `push-trigger-forbidden`,
+  `pull-request-trigger-forbidden`.
+* `CiContractGuardTest` réécrit (8 tests : workflow réel, dossier manquant,
+  workflow manquant, dispatch manquant, push interdit, pull_request interdit,
+  check manquant, conforme).
+* `SiteDeploymentSteps` + scénario BDD `site_deployment.feature` + test
+  `PosSiteBakesFunctionalTest` renommés/alignés sur « manual-only, no push
+  trigger, full check ».
+* Côté `office` (commit `ac8c50aa`) : 7 workflows nettoyés (`deploy-cccp-education`,
+  `deploy-cheroliv-com`, `deploy-magic-stick`, `deploy-talaria`, `test-cheroliv-com`,
+  `translate-i18n-content`, `validate-talaria`) ; `workflow_call` conservé pour les
+  workflows réutilisables.
+* Aucun code de production bakery modifié ; aucun bump, aucune publication.
+
+== Preuves (Local = Build, Tests = CI)
+
+* `compilePosTestKotlin` : **BUILD SUCCESSFUL**.
+* `ktlintPosTestSourceSetCheck` : **BUILD SUCCESSFUL**.
+* YAML des workflows `office` valides (`ruby -ryaml`), grep des triggers : seuls
+  `workflow_dispatch` / `workflow_call` subsistent, zéro `push`/`pull_request`.
+* Aucun test local (Local = Build, Tests = CI) ; aucune CI déclenchée par le push
+  (politique explicite).
+
+== Fichiers
+
+* `bakery-plugin/src/main/kotlin/bakery/pos/deploy/CiContractGuard.kt`
+* `bakery-plugin/src/posTest/kotlin/bakery/pos/deploy/CiContractGuardTest.kt`
+* `bakery-plugin/src/posTest/kotlin/bakery/pos/deploy/SiteDeploymentSteps.kt`
+* `bakery-plugin/src/posTest/kotlin/bakery/pos/deploy/PosSiteBakesFunctionalTest.kt`
+* `bakery-plugin/src/posTest/resources/features/site_deployment.feature`
+* `.agents/INDEX.adoc`, `SESSIONS_HISTORY.adoc`, `PROMPT_REPRISE.adoc`,
+  `TEST_COVERAGE_ANALYSIS.adoc`, `archives/COMPLETED_TASKS_ARCHIVE_2026-12.adoc`,
+  `TODO.adoc` ; `PROMPT_REPRISE.adoc` racine (pointeur)
+* Commits : bakery `f709839b`, office `ac8c50aa`
+
+== Reste (S-357)
+
+* Acte pilote légal talaria (14 `[À COMPLÉTER]`, validation CGV/confidentialité),
+  activation Stripe test → US-7 E2E → prod.
+* Toute CI `office` est lancée manuellement (`gh workflow run <workflow>.yml`).
+* Aucun bump sans surface consommateur ; publication = train.

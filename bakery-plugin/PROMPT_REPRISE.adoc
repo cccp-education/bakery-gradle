@@ -1,24 +1,21 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin (résumé)
-:session: 356
+:session: 357
 :date: 2026-12-25
-:etat: ✅ S-355 — tests de consommation config Netlify sans secret dans l'OSS ; `BKY-NETLIFY-8` dogfooding talaria S-109 → EPIC 9/9 TERMINÉ ; lint `posTest` préexistant corrigé ; aucun bump.
+:etat: ✅ S-356 — garde CI explicite uniquement (`workflow_dispatch` requis, `push`/`pull_request` interdits) + tests/BDD alignés sur `office` ; `compilePosTestKotlin` + `ktlintPosTestSourceSetCheck` VERTS ; aucun bump.
 
 Ce fichier est un **pointeur**. Document opératoire :
-**`.agents/PROMPT_REPRISE.adoc`** (session 356, mis à jour à chaque clôture).
+**`.agents/PROMPT_REPRISE.adoc`** (session 357, mis à jour à chaque clôture).
 
-== Résumé S-355
+== Résumé S-356
 
-* `NetlifyConfigConsumptionTest` (3 UT) : YAML documenté consommé, jeton YAML
-  synthétique ignoré, seul `tokenEnv` (nom) est configuré.
-* `VerifyConfigurationMappingNetlifyTest` (+1) : jeton YAML jamais dans le résumé masqué.
-* `NetlifyFunctionalTest` (+1, TestKit loopback) : seul le jeton d'env part en
-  `Authorization`, jamais dans la sortie/`deploy.json`/`last-deploy.json`.
-* `BKY-NETLIFY-8` : dogfooding réel talaria S-109 (`talaria.school` Netlify, smoke 200) ;
-  **EPIC BKY-NETLIFY 9/9 TERMINÉ**.
-* Lint `posTest` préexistant corrigé (7 violations) pour débloquer la CI.
-* Rapport `.agents/sessions/355-netlify-config-consumption-tests.adoc`.
+* `CiContractGuard` : exige `workflow_dispatch`, interdit `push` et `pull_request`,
+  exige toujours la suite complète (`check`/`posTest`).
+* `CiContractGuardTest` réécrit (8 tests), BDD + `PosSiteBakesFunctionalTest` alignés.
+* `office` : 7 workflows passés en `workflow_dispatch` uniquement (commit `ac8c50aa`) ;
+  bakery : commit `f709839b`.
+* Aucun bump, aucune publication ; rapport `.agents/sessions/356-manual-only-validate-workflow-guard.adoc`.
 
-== Prochaine session (356)
+== Prochaine session (357)
 
-Acte pilote légal talaria, activation Stripe/US-7, preuve CI `T-CONFIG-SECRETS` ;
-aucun bump (surface consommateur inchangée). Détail : `.agents/PROMPT_REPRISE.adoc`.
+Acte pilote légal talaria, activation Stripe/US-7 ; toute CI `office` lancée
+manuellement (`gh workflow run`). Détail : `.agents/PROMPT_REPRISE.adoc`.

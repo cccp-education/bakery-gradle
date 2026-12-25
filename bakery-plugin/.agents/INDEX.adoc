@@ -1,5 +1,7 @@
 = Index des Sessions — Bakery Gradle Plugin
 
+_Derniere mise a jour_ : 2026-12-25 — Session 356 — **garde CI explicite uniquement** (alignement `office`) : `CiContractGuard` exige `workflow_dispatch`, interdit `push`/`pull_request`, exige la suite complète ; `CiContractGuardTest` réécrit (8 tests), BDD + `PosSiteBakesFunctionalTest` alignés ; `office` 7 workflows en dispatch-only (commit `ac8c50aa`) ; bakery commit `f709839b` ; `compilePosTestKotlin` + `ktlintPosTestSourceSetCheck` VERTS ; **aucun bump**. Rapport `.agents/sessions/356-manual-only-validate-workflow-guard.adoc`._
+
 _Derniere mise a jour_ : 2026-12-25 — Session 355 — **tests consommation config Netlify sans secret OSS** : `NetlifyConfigConsumptionTest` (3), `VerifyConfigurationMappingNetlifyTest` (+1), `NetlifyFunctionalTest` (+1 loopback) ; `BKY-NETLIFY-8` dogfooding talaria S-109 → **EPIC BKY-NETLIFY 9/9 TERMINÉ** ; lint `posTest` préexistant corrigé (7 violations) ; compiles + `compilePosTestKotlin` + `ktlintPosTestSourceSetCheck` VERT ; **aucun bump**. Rapport `.agents/sessions/355-netlify-config-consumption-tests.adoc`._
 
 _Derniere mise a jour_ : 2026-12-21 — Session 354 — garde de **boutique fermee** : notice `sales-closed` + gate `salesClosed` requis tant que des placeholders subsistent, notice perimee refusee ; `posTest` **540/540**, node **234/234** ; **aucun bump**. Rapport `.agents/sessions/354-closed-shop-gate.adoc`._

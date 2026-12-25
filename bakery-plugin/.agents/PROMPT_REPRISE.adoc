@@ -1,16 +1,17 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin
-:session: 356
+:session: 357
 :date: 2026-12-25
-:etat: ✅ S-355 — tests de **consommation de la config Netlify sans secret dans l'OSS** (unitaire + résumé masqué + TestKit loopback) ; `BKY-NETLIFY-8` dogfooding talaria S-109 → **EPIC 9/9 TERMINÉ** ; lint `posTest` préexistant corrigé ; **aucun bump**.
-:rapport: .agents/sessions/355-netlify-config-consumption-tests.adoc
+:etat: ✅ S-356 — garde **CI explicite uniquement** alignée sur `office` (`workflow_dispatch` requis, `push`/`pull_request` interdits, suite complète exigée) + tests/BDD ; `compilePosTestKotlin` + `ktlintPosTestSourceSetCheck` VERTS ; **aucun bump**.
+:rapport: .agents/sessions/356-manual-only-validate-workflow-guard.adoc
 :epic_actif: `BKY-NETLIFY` ✅ TERMINÉ (9/9) ; `BKY-SITE-STRUCTURES` — SS-7/SS-8c ✅
 :epic_suivant: consommation talaria (acte pilote légal, activation Stripe/US-7, T-VISIBILITY conditionnée).
 
-== Mission S-356
+== Mission S-357
 
 . **Acte pilote talaria** : immatriculation + faits juridiques ; retrait de la notice
    `sales-closed` en un acte, puis activation Stripe test et US-7 E2E.
-. **T-CONFIG-SECRETS talaria** : preuve CI dès rétablissement du runner `office`.
+. **T-CONFIG-SECRETS talaria** : preuve CI sur **demande explicite** (office ne
+   déclenche plus aucune CI au push).
 . **Aucun bump par session** (surface consommateur inchangée) ; publication = train.
 
 == État vérifié (ne pas refaire)
@@ -20,8 +21,9 @@
 * **Tests S-355** : `NetlifyConfigConsumptionTest` (3), `VerifyConfigurationMappingNetlifyTest`
   (+1), `NetlifyFunctionalTest` (+1) ; aucun secret réel dans l'OSS ; compiles +
   `compilePosTestKotlin` + `ktlintPosTestSourceSetCheck` VERTS.
-* **CI** : run `51787521001` rouge sur `ktlintPosTestSourceSetCheck` préexistant
-  (7 violations, corrigées S-355) ; tests nouveaux à re-prouver par CI après push.
+* **CI** : `office` est **explicite uniquement** (S-356 : `workflow_dispatch`,
+  `push`/`pull_request` interdits) ; `CiContractGuard` + tests/BDD alignés
+  (commit `f709839b`) ; `compilePosTestKotlin` + `ktlintPosTestSourceSetCheck` VERTS.
 * **Versions publiées** : bakery **`0.0.85`** (Central + Portal), catalogue
   MEMPHIS **`0.0.251`** ; conventions `0.0.49`.
 * **`posTest`** (talaria) : source set séparé, hors `check` ; workflow site
@@ -37,6 +39,7 @@
 
 == Références
 
+* `.agents/sessions/356-manual-only-validate-workflow-guard.adoc`
 * `.agents/sessions/355-netlify-config-consumption-tests.adoc`
 * `.agents/sessions/354-closed-shop-gate.adoc`
 * `.agents/CADRAGE_EPIC_BKY_NETLIFY.adoc`
