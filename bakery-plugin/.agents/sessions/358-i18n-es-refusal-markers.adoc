@@ -1,0 +1,40 @@
+= Session 358 — Marqueurs de refus espagnols mesurés (catalog + guard)
+
+:session: 358
+:date: 2026-12-26
+:origine: cheroliv.com S-146 (chevauchement)
+
+== Contexte
+
+Lors de la remédiation i18n de cheroliv.com (S-146), la retraduction `es`
+(`deepseek-v4.1-flash:1214-cloud`) a inséré des phrases de refus localisées
+dans le texte traduit. `LlmResponseQuality` (garde) et `RefusalCatalog`
+(audit) ne connaissaient que `proporcione el texto` → le refus était accepté
+comme `TRANSLATED` (invisible du gate).
+
+== Mesuré
+
+* « No se proporcionó texto para traducir. »
+* « No se ha proporcionado ningún texto para traducir. »
+* « No hay texto para traducir. »
+* « ¿Cuál es el texto en francés que deseas traducir? »
+
+== Changement
+
+* `LlmResponseQuality` : regex `es` élargie (variantes ci-dessus).
+* `RefusalCatalog` : même regex pour la famille `es`.
+* `RefusalCatalogTest` : 4 cas mesurés ajoutés (`es-alt` → `es-alt4`).
+* `LlmServiceTranslationAdapterLeakGuardTest` : test des 4 variantes rejetées
+  en `Failure`.
+* Compiles VERTES (`compileKotlin`, `compileTestKotlin`), `publishToMavenLocal`
+  (même `0.0.85`, boucle locale consommateur site), commit `bef99268` poussé
+  sur `cccp-education/bakery-gradle` `main`.
+
+== Reste (cross-borough)
+
+* `document` : `AsciiDocParser` ne gère pas les blocs citation `[quote]` +
+  `____` (le `____` devient texte inline traduisible → le modèle répond
+  « no text provided ») ; `parseJbakeHeader` avale le corps jusqu'à la ligne
+  vide ; fence ` ``` ` après `[source,*]` avale la fin du document.
+* Élargir les familles localisées au fil des langues (mesures réelles).
+* Release bakery (train) pour figer ces marqueurs.

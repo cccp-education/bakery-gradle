@@ -5,6 +5,23 @@
 :icons: font
 :sectnums:
 
+== ✅ S-358 — Marqueurs de refus espagnols mesurés (chevauchement S-146 cheroliv.com)
+
+*Constat* : la retraduction `es` de cheroliv.com (S-146, `deepseek-v4.1-flash`)
+insère des refus localisés que `RefusalCatalog`/`LlmResponseQuality` ne voient
+pas (« No se proporcionó texto para traducir. », « No se ha proporcionado
+ningún texto para traducir. », « No hay texto para traducir. », « ¿Cuál es el
+texto en francés que deseas traducir? ») → bloc accepté `TRANSLATED` (gate
+aveugle). Regex `es` élargie dans les deux objets + tests (mesurés dynamiques
+`RefusalCatalogTest` + guard `LlmServiceTranslationAdapterLeakGuardTest`).
+Compiles VERTES ; publié en **local** (`publishToMavenLocal`, même `0.0.85`)
+pour le consommateur site ; aucun bump / release (train ultérieur).
+Rapport `.agents/sessions/358-i18n-es-refusal-markers.adoc`.
+
+*Suite cross-borough* : `document` (blocs `[quote]`/`____` non gérés par
+`AsciiDocParser` → `____` traduit comme texte → refus ; `parseJbakeHeader`
+avale le corps jusqu'à la ligne vide ; fence ` ``` ` après `[source,*]`).
+
 == 🟡 EPIC BKY-N8N — Interface bakery → n8n (CADRÉ S-357)
 
 *Source* : demande pilote S-357 (« ajouter une interface pour bakery vers
