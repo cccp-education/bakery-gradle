@@ -65,7 +65,9 @@ object RefusalCatalog {
         mapOf(
             "de" to Regex("""(?i)(zu übersetzenden text|bitte (senden|stellen|geben) sie [^.\n]{0,40}text)"""),
             "el" to Regex("""([Ππ]αρακαλ[ώω] [^.\n]{0,50}κε[ίι]μενο)"""),
-            "es" to Regex("""(?i)proporcione el texto"""),
+            "es" to Regex(
+                """(?i)(proporcione el texto|no se (?:ha )?proporcion(?:[oó]|ado|ada) (?:ning[uú]n )?texto|no hay texto para traducir|cu[aá]l es el texto[^?\n]{0,60}\btraducir\b)""",
+            ),
             "pt" to Regex("""(?i)forne[çc]a o texto"""),
             "vi" to Regex("""(?i)h[ãa]y cung c[ấa]p v[ăa]n b[ảa]n"""),
             "tr" to Regex("""(?i)l[üu]tfen [^.\n]{0,40}metni"""),

@@ -259,6 +259,26 @@ class LlmServiceTranslationAdapterLeakGuardTest {
         assertTrue(result is TranslationResult.Success, "A quoted refusal in the source must pass: $result")
     }
 
+    @Test
+    fun `localized spanish refusal variants are rejected`() {
+        // Measured on the es retranslation (S-146): the model inserted
+        // "No se proporcionó texto para traducir." in otherwise translated text.
+        val source = "La promesse du supercalculateur se heurte à une réalité comptable."
+        val variants =
+            listOf(
+                "No se proporcionó texto para traducir. La promesa choca con una realidad contable.",
+                "No se ha proporcionado ningún texto para traducir. La promesa choca con una realidad contable.",
+                "No hay texto para traducir. La promesa choca con una realidad contable.",
+                "¿Cuál es el texto en francés que deseas traducir? La promesa choca con una realidad contable.",
+            )
+
+        variants.forEach { response ->
+            val adapter = LlmServiceTranslationAdapter(StubLlmService(response))
+            val result = adapter.translate(TranslationRequest(source, "fr", "es"))
+            assertTrue(result is TranslationResult.Failure, "Spanish refusal must be rejected, got: $result for: $response")
+        }
+    }
+
     private class StubLlmService(
         private val response: String,
     ) : bakery.llm.LlmService {

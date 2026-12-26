@@ -44,7 +44,9 @@ internal object LlmResponseQuality {
             // Localised families measured in the corpus (one per language).
             Regex("""(?i)(zu übersetzenden text|bitte (?:senden|stellen|geben) sie [^.\n]{0,40}text)"""),
             Regex("""([Ππ]αρακαλ[ώω] [^.\n]{0,50}κε[ίι]μενο)"""),
-            Regex("""(?i)proporcione el texto"""),
+            Regex(
+                """(?i)(proporcione el texto|no se (?:ha )?proporcion(?:[oó]|ado|ada) (?:ning[uú]n )?texto|no hay texto para traducir|cu[aá]l es el texto[^?\n]{0,60}\btraducir\b)""",
+            ),
             Regex("""(?i)forne[çc]a o texto"""),
             Regex("""(?i)h[ãa]y cung c[ấa]p v[ăa]n b[ảa]n"""),
             Regex("""(?i)l[üu]tfen [^.\n]{0,40}metni"""),
