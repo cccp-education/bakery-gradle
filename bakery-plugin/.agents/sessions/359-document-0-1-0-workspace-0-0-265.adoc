@@ -1,0 +1,36 @@
+= Session 359 — Alignement document `0.1.0` + workspace `0.0.265`
+
+*Date* : 2026-12-28
+*Borough* : Bushwick — bakery-gradle (N2)
+*Type* : maintenance cross-borough (dépendance document/workspace) — zéro bump
+
+== Contexte
+
+Bakery était resté sur `workspaceCatalogVersion=v0.0.251` / `workspaceBomVersion=0.0.251`
+(document `0.0.47`, codebase `0.0.18`), donc il ne consommait ni la release
+breaking `document 0.1.0` (`education.cccp.document`) ni les lots suivants.
+Le train MEMPHIS `0.0.265` (`codebase-plugin 0.0.20`, `CB-I18N-SAFETY`) a été
+l'occasion de réaligner.
+
+== Livré
+
+* `gradle.properties` : `workspaceCatalogVersion=v0.0.264` +
+  `workspaceBomVersion=0.0.264` → migration des imports `document.*` →
+  `education.cccp.document.*` (37 fichiers, 112 imports) + références qualifiées
+  (`MigrateContentI18nTask`, `BlockStateSynthesizer`, tests) ; commit `760161dd`.
+* Re-pin `workspaceCatalogVersion=v0.0.265` / `workspaceBomVersion=0.0.265`
+  (document `0.1.0`, codebase `0.0.20`) ; commit `1c1d0830`.
+* Compiles locaux VERTS : `compileKotlin`, `compileTestKotlin`,
+  `compileSharedTestKotlin`, `compileFunctionalTestKotlin`,
+  `compileE2eTestKotlin` (aucun test local — Local = Build, Tests = CI).
+* `ktlintCheck` : violations préexistantes hors périmètre (RefusalCatalog,
+  FulfillmentGuard, LegalPagesGuard) — aucun finding sur les fichiers migrés.
+
+== Preuve CI
+
+* `test.yml` (`workflow_dispatch`) : déclenché sur `1c1d0830` (run à consigner).
+
+== Suivi
+
+* Aucun bump (surface consommateur inchangée) ; prochaine mission planifiée :
+  `BKY-N8N-1`.
