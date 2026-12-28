@@ -17,7 +17,6 @@ import java.io.File
  * sale (pilot gate, `CADRAGE` T-LEGAL).
  */
 class LegalPagesGuard {
-
     fun verify(projectDir: File): LegalPagesReport {
         if (!projectDir.exists() || !projectDir.isDirectory) {
             return LegalPagesReport(listOf(LegalViolation(MISSING_PROJECT_DIRECTORY, MISSING_PROJECT_DIRECTORY)))
@@ -79,10 +78,13 @@ class LegalPagesGuard {
         }
 
         return LegalPagesReport(violations)
-
     }
 
-    private data class Page(val path: String, val link: String, val sections: List<String>)
+    private data class Page(
+        val path: String,
+        val link: String,
+        val sections: List<String>,
+    )
 
     companion object {
         const val FOOTER_MODULE = "maquette/js/header.js"
@@ -129,9 +131,14 @@ class LegalPagesGuard {
     }
 }
 
-data class LegalViolation(val kind: String, val detail: String)
+data class LegalViolation(
+    val kind: String,
+    val detail: String,
+)
 
-data class LegalPagesReport(val violations: List<LegalViolation>) {
+data class LegalPagesReport(
+    val violations: List<LegalViolation>,
+) {
     /** Placeholders are a tracked legal debt, not a structural failure. */
     val structureViolations: List<LegalViolation> get() = violations.filterNot { it.kind == LegalPagesGuard.PLACEHOLDER }
 

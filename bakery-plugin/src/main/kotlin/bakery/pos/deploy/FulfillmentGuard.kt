@@ -18,7 +18,6 @@ import java.io.File
  * Urdu.
  */
 class FulfillmentGuard {
-
     fun verify(projectDir: File): FulfillmentReport {
         if (!projectDir.exists() || !projectDir.isDirectory) {
             return FulfillmentReport(listOf(FulfillmentViolation(MISSING_PROJECT_DIRECTORY, MISSING_PROJECT_DIRECTORY)))
@@ -100,8 +99,13 @@ class FulfillmentGuard {
     }
 }
 
-data class FulfillmentViolation(val kind: String, val detail: String)
+data class FulfillmentViolation(
+    val kind: String,
+    val detail: String,
+)
 
-data class FulfillmentReport(val violations: List<FulfillmentViolation>) {
+data class FulfillmentReport(
+    val violations: List<FulfillmentViolation>,
+) {
     val isSuccess: Boolean get() = violations.isEmpty()
 }
