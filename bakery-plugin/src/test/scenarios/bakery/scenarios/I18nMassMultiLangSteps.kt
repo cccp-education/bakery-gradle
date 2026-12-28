@@ -4,9 +4,9 @@ import bakery.i18n.rtl.RtlDirectionInjector
 import contracts.i18n.TranslationRequest
 import contracts.i18n.TranslationResult
 import contracts.i18n.TranslationService
-import document.translation.AsciiDocParser
-import document.translation.ContentTranslationService
-import document.translation.JbakeNativeRenderer
+import education.cccp.document.translation.AsciiDocParser
+import education.cccp.document.translation.ContentTranslationService
+import education.cccp.document.translation.JbakeNativeRenderer
 import io.cucumber.java.en.Given
 import io.cucumber.java.en.Then
 import io.cucumber.java.en.When

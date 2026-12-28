@@ -205,7 +205,7 @@ class MigrateContentI18nDeltaFunctionalTest {
         @Test
         fun `debug direct DocumentTranslator in bakery classpath`() {
             val fake = FakeTranslationService(" [EN]")
-            val translator = document.translation.DocumentTranslator(fake)
+            val translator = education.cccp.document.translation.DocumentTranslator(fake)
             val result =
                 translator.translate(
                     """= Intro
@@ -228,7 +228,7 @@ Second paragraph.
         @Test
         fun `debug direct ContentTranslationService in bakery`() {
             val fake = FakeTranslationService(" [EN]")
-            val service = document.translation.ContentTranslationService(fake)
+            val service = education.cccp.document.translation.ContentTranslationService(fake)
             val src = testDir.resolve("src.adoc")
             val tgt = testDir.resolve("tgt.adoc")
 
@@ -269,7 +269,7 @@ Second paragraph.
         fun `debug with plantuml adapter and parsed blocks`() {
             val fake = FakeTranslationService(" [EN]")
             val plantUmlPort = plantuml.boundary.PlantumlTranslationPortAdapter(fake, validator = plantuml.boundary.PlantumlSyntaxValidatorAdapter())
-            val service = document.translation.ContentTranslationService(fake, plantUmlPort = plantUmlPort)
+            val service = education.cccp.document.translation.ContentTranslationService(fake, plantUmlPort = plantUmlPort)
             val src = testDir.resolve("src.adoc")
             val tgt = testDir.resolve("tgt.adoc")
 
@@ -328,7 +328,7 @@ Second paragraph.
             targetFile.parentFile.mkdirs()
 
             val plantUmlPort = plantuml.boundary.PlantumlTranslationPortAdapter(fake, validator = plantuml.boundary.PlantumlSyntaxValidatorAdapter())
-            val contentService = document.translation.ContentTranslationService(fake, plantUmlPort = plantUmlPort)
+            val contentService = education.cccp.document.translation.ContentTranslationService(fake, plantUmlPort = plantUmlPort)
 
             val first = contentService.translateSingleFileWithBlockDelta(sourceFile, targetFile, emptyMap(), "fr", "en")
 
@@ -356,7 +356,7 @@ Second paragraph.
                     .associate { line ->
                         val (idx, raw) = line.split("=", limit = 2)
                         idx to
-                            document.translation.delta.BlockChecksumEntry
+                            education.cccp.document.translation.delta.BlockChecksumEntry
                                 .parse(raw)
                     }
 

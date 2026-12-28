@@ -1,7 +1,7 @@
 package bakery.i18n.rtl
 
 import contracts.i18n.LanguageCatalog
-import document.translation.PivotFrontmatter
+import education.cccp.document.translation.PivotFrontmatter
 
 /**
  * EPIC BKY-I18N-DEPLOY — US DEPLOY-3.

@@ -4,7 +4,7 @@ import bakery.i18n.audit.RefusalCatalog
 import bakery.i18n.variant.PivotBlockText
 import bakery.i18n.variant.VariantLayout
 import bakery.i18n.variant.VariantWorkState
-import document.translation.AsciiDocParser
+import education.cccp.document.translation.AsciiDocParser
 
 /**
  * CHE-REFUSAL-REPAIR (S-080) — evicts the variant articles that carry an LLM

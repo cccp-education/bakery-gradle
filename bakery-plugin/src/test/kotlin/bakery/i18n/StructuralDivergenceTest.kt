@@ -1,13 +1,13 @@
 package bakery.i18n
 
-import document.translation.AsciiDocParser
+import education.cccp.document.translation.AsciiDocParser
 import org.junit.jupiter.api.Test
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 /**
  * GBL-010 P3 — pins the structural-alignment vectors shared with
- * `document.translation.DocumentTranslator.isStructurallyAligned`.
+ * `education.cccp.document.translation.DocumentTranslator.isStructurallyAligned`.
  *
  * The parser is the real one: a drift in the block model is caught here, not at
  * the metered rebuild.

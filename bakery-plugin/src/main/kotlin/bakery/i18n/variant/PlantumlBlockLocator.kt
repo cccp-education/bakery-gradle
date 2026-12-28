@@ -1,8 +1,8 @@
 package bakery.i18n.variant
 
-import document.translation.AsciiDocParser
-import document.translation.PivotArticle
-import document.translation.PivotBlock
+import education.cccp.document.translation.AsciiDocParser
+import education.cccp.document.translation.PivotArticle
+import education.cccp.document.translation.PivotBlock
 
 /**
  * CHE-BAKERY-EXTRACT US-7b — locates the `[plantuml]` block indices of a

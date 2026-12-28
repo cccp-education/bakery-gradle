@@ -6,10 +6,10 @@ import bakery.tree.SiteNode.Article
 import bakery.tree.SiteNode.Section
 import bakery.tree.SiteNode.Site
 import bakery.tree.SiteTreeYaml
-import document.translation.PivotArticle
-import document.translation.PivotBlock
-import document.translation.PivotFrontmatter
-import document.translation.PivotInline
+import education.cccp.document.translation.PivotArticle
+import education.cccp.document.translation.PivotBlock
+import education.cccp.document.translation.PivotFrontmatter
+import education.cccp.document.translation.PivotInline
 import io.cucumber.java.en.Given
 import io.cucumber.java.en.Then
 import io.cucumber.java.en.When

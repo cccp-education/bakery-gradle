@@ -1,7 +1,7 @@
 package bakery.i18n
 
-import document.translation.PivotArticle
-import document.translation.PivotBlock
+import education.cccp.document.translation.PivotArticle
+import education.cccp.document.translation.PivotBlock
 
 /**
  * GBL-010 P3 — structural alignment of a variant against its reference article.
@@ -11,7 +11,7 @@ import document.translation.PivotBlock
  * aligned by index (a duplicated diagram can mask a lost paragraph, and the
  * preserved block would be written at the wrong position).
  *
- * This rule mirrors `document.translation.DocumentTranslator.isStructurallyAligned`
+ * This rule mirrors `education.cccp.document.translation.DocumentTranslator.isStructurallyAligned`
  * (same block count **and** same kind sequence). The vectors pinned by
  * `StructuralDivergenceTest` are the contract between the two layers: changing the
  * alignment rule in document-gradle must update them in the same release cycle.

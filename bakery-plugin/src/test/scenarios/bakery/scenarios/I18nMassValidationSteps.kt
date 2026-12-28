@@ -3,10 +3,10 @@ package bakery.scenarios
 import contracts.i18n.TranslationRequest
 import contracts.i18n.TranslationResult
 import contracts.i18n.TranslationService
-import document.translation.AsciiDocParser
-import document.translation.ContentTranslationService
-import document.translation.JbakeNativeRenderer
-import document.translation.validation.ValidationMode
+import education.cccp.document.translation.AsciiDocParser
+import education.cccp.document.translation.ContentTranslationService
+import education.cccp.document.translation.JbakeNativeRenderer
+import education.cccp.document.translation.validation.ValidationMode
 import io.cucumber.java.en.Then
 import io.cucumber.java.en.When
 import org.assertj.core.api.Assertions.assertThat
@@ -99,10 +99,10 @@ class I18nMassValidationSteps {
         val plantUmlResults = contentService.drainPlantUmlValidationResults()
 
         val tableReport =
-            document.translation.validation.TableValidationReport
+            education.cccp.document.translation.validation.TableValidationReport
                 .fromResults(tableResults)
         val plantUmlReport =
-            document.translation.validation.PlantUmlValidationReport
+            education.cccp.document.translation.validation.PlantUmlValidationReport
                 .fromResults(plantUmlResults)
 
         val consolidated =

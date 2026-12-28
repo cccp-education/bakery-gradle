@@ -2,10 +2,10 @@ package bakery.scenarios
 
 import bakery.tree.Content
 import bakery.tree.SiteNode.Article
-import document.translation.PivotArticle
-import document.translation.PivotBlock
-import document.translation.PivotFrontmatter
-import document.translation.PivotInline
+import education.cccp.document.translation.PivotArticle
+import education.cccp.document.translation.PivotBlock
+import education.cccp.document.translation.PivotFrontmatter
+import education.cccp.document.translation.PivotInline
 import io.cucumber.java.en.Given
 import io.cucumber.java.en.Then
 import org.assertj.core.api.Assertions.assertThat

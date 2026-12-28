@@ -2,9 +2,9 @@ package bakery.i18n.variant.reopen
 
 import bakery.i18n.variant.VariantLayout
 import bakery.i18n.variant.VariantWorkState
-import document.translation.AsciiDocParser
-import document.translation.PivotArticle
-import document.translation.PivotBlock
+import education.cccp.document.translation.AsciiDocParser
+import education.cccp.document.translation.PivotArticle
+import education.cccp.document.translation.PivotBlock
 
 /**
  * CHE-I18N-TREE / PLT-TERM-PROTECTION — evicts the variant `[plantuml]` blocks

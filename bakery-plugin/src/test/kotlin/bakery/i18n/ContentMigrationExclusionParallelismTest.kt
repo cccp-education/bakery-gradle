@@ -16,7 +16,7 @@ import kotlin.test.assertTrue
  *     contained the 72 draft articles (39% of the metered budget) — the exclusion
  *     was silently ignored for the files that cost tokens.
  *  2. `parallelism` was accepted by the intention and forwarded to
- *     [document.translation.ContentTranslationService], but the task drove the
+ *     [education.cccp.document.translation.ContentTranslationService], but the task drove the
  *     translation file-by-file itself in a sequential loop — the option had no
  *     effect at all.
  */

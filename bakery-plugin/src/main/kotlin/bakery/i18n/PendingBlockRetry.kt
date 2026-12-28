@@ -1,7 +1,7 @@
 package bakery.i18n
 
-import document.translation.delta.BlockChecksumEntry
-import document.translation.delta.BlockTranslationStatus
+import education.cccp.document.translation.delta.BlockChecksumEntry
+import education.cccp.document.translation.delta.BlockTranslationStatus
 
 /**
  * DOC-TRANSLATE-RESILIENCE (cross-borough, bakery side) — a file whose block

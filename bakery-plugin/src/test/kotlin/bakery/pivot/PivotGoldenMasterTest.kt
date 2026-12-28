@@ -1,7 +1,7 @@
 package bakery.pivot
 
-import document.translation.AsciiDocParser
-import document.translation.PivotYamlRenderer
+import education.cccp.document.translation.AsciiDocParser
+import education.cccp.document.translation.PivotYamlRenderer
 import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals
 

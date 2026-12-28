@@ -4,7 +4,7 @@ import contracts.i18n.TranslationRequest
 import contracts.i18n.TranslationResult
 import contracts.i18n.TranslationService
 import contracts.plantuml.SyntaxValidationResult
-import document.translation.ContentTranslationService
+import education.cccp.document.translation.ContentTranslationService
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir

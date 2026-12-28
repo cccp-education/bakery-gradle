@@ -3,8 +3,8 @@ package bakery.scenarios
 import bakery.ThemeConfig
 import bakery.tree.ResolvedTheme
 import bakery.tree.ThemeResolver
-import document.translation.delta.I18nDelta
-import document.translation.plan.SubtreeI18nPlanner
+import education.cccp.document.translation.delta.I18nDelta
+import education.cccp.document.translation.plan.SubtreeI18nPlanner
 import io.cucumber.java.en.Given
 import io.cucumber.java.en.Then
 import io.cucumber.java.en.When
@@ -12,8 +12,8 @@ import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.assertThrows
 import bakery.tree.SiteNode as BakerySiteNode
 import bakery.tree.SiteTree as BakerySiteTree
-import document.translation.tree.SiteNode as DocSiteNode
-import document.translation.tree.SiteTree as DocSiteTree
+import education.cccp.document.translation.tree.SiteNode as DocSiteNode
+import education.cccp.document.translation.tree.SiteTree as DocSiteTree
 
 class ThemeResolverSteps {
     private var tree: BakerySiteTree? = null

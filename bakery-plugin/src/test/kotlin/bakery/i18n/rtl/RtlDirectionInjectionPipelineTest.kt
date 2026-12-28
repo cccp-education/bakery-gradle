@@ -1,7 +1,7 @@
 package bakery.i18n.rtl
 
-import document.translation.AsciiDocParser
-import document.translation.JbakeNativeRenderer
+import education.cccp.document.translation.AsciiDocParser
+import education.cccp.document.translation.JbakeNativeRenderer
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.Test
 

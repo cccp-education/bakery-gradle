@@ -1,10 +1,10 @@
 package bakery.i18n
 
 import bakery.llm.LlmService
-import document.translation.ParseDiagnostic
-import document.translation.ParseRepairPort
-import document.translation.ParseRepairPrompt
-import document.translation.ParseRepairResult
+import education.cccp.document.translation.ParseDiagnostic
+import education.cccp.document.translation.ParseRepairPort
+import education.cccp.document.translation.ParseRepairPrompt
+import education.cccp.document.translation.ParseRepairResult
 import kotlinx.coroutines.runBlocking
 
 /**

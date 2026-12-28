@@ -1,7 +1,7 @@
 package bakery.i18n.variant
 
-import document.translation.PivotBlock
-import document.translation.PivotInline
+import education.cccp.document.translation.PivotBlock
+import education.cccp.document.translation.PivotInline
 
 /**
  * CHE-BAKERY-EXTRACT US-7b — the plain text of a pivot block, used to locate a defect inside an

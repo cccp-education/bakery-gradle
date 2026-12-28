@@ -1,7 +1,7 @@
 package bakery.i18n.variant
 
-import document.translation.AsciiDocParser
-import document.translation.delta.BlockChecksum
+import education.cccp.document.translation.AsciiDocParser
+import education.cccp.document.translation.delta.BlockChecksum
 
 /**
  * CHE-BAKERY-EXTRACT US-7b — synthesizes the block-checksum work state of
@@ -52,7 +52,7 @@ object BlockStateSynthesizer {
     ): String = synthesize(AsciiDocParser().parse(asciiDoc), pendingIndices, restrictToDiagrams = false)
 
     private fun synthesize(
-        article: document.translation.PivotArticle,
+        article: education.cccp.document.translation.PivotArticle,
         pendingIndices: Set<Int>,
         restrictToDiagrams: Boolean = true,
     ): String {

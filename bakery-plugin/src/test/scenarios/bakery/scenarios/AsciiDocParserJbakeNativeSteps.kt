@@ -1,9 +1,9 @@
 package bakery.scenarios
 
-import document.translation.AsciiDocParser
-import document.translation.AsciiDocRenderer
-import document.translation.PivotArticle
-import document.translation.PivotBlock
+import education.cccp.document.translation.AsciiDocParser
+import education.cccp.document.translation.AsciiDocRenderer
+import education.cccp.document.translation.PivotArticle
+import education.cccp.document.translation.PivotBlock
 import io.cucumber.java.en.Given
 import io.cucumber.java.en.Then
 import io.cucumber.java.en.When

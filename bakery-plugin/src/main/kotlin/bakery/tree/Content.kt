@@ -1,9 +1,9 @@
 package bakery.tree
 
-import document.translation.PivotArticle
-import document.translation.PivotBlock
-import document.translation.PivotInline
-import document.translation.TextTranslatableClassifier
+import education.cccp.document.translation.PivotArticle
+import education.cccp.document.translation.PivotBlock
+import education.cccp.document.translation.PivotInline
+import education.cccp.document.translation.TextTranslatableClassifier
 
 data class Content(
     val pivot: PivotArticle,

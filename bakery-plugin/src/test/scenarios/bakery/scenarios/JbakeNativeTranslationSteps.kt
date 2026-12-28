@@ -3,9 +3,9 @@ package bakery.scenarios
 import contracts.i18n.TranslationRequest
 import contracts.i18n.TranslationResult
 import contracts.i18n.TranslationService
-import document.translation.AsciiDocRenderer
-import document.translation.ContentTranslationService
-import document.translation.JbakeNativeRenderer
+import education.cccp.document.translation.AsciiDocRenderer
+import education.cccp.document.translation.ContentTranslationService
+import education.cccp.document.translation.JbakeNativeRenderer
 import io.cucumber.java.en.Given
 import io.cucumber.java.en.Then
 import io.cucumber.java.en.When

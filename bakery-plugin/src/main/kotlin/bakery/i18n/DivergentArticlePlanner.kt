@@ -1,6 +1,6 @@
 package bakery.i18n
 
-import document.translation.AsciiDocParser
+import education.cccp.document.translation.AsciiDocParser
 import java.io.File
 
 /**

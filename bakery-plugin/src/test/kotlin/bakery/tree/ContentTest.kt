@@ -1,10 +1,10 @@
 package bakery.tree
 
 import bakery.tree.SiteNode.Article
-import document.translation.PivotArticle
-import document.translation.PivotBlock
-import document.translation.PivotFrontmatter
-import document.translation.PivotInline
+import education.cccp.document.translation.PivotArticle
+import education.cccp.document.translation.PivotBlock
+import education.cccp.document.translation.PivotFrontmatter
+import education.cccp.document.translation.PivotInline
 import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull

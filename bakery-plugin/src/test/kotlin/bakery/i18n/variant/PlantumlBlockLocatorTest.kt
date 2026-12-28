@@ -8,7 +8,7 @@ import kotlin.test.assertEquals
  *
  * The block-checksum work state is keyed by the block index in the pivot block
  * list. The surgical eviction relies on this locator matching the pipeline's own
- * segmentation (same `document.translation.AsciiDocParser`).
+ * segmentation (same `education.cccp.document.translation.AsciiDocParser`).
  */
 class PlantumlBlockLocatorTest {
     @Test

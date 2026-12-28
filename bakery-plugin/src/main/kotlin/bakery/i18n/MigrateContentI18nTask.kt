@@ -5,16 +5,16 @@ import bakery.i18n.path.ContentSourcePathResolver
 import bakery.intention.ResolveIntention
 import bakery.intention.ResolveIntentionError
 import contracts.i18n.TranslationService
-import document.translation.ContentTranslationService
-import document.translation.delta.BlockChecksumEntry
-import document.translation.delta.I18nDeltaApplier
-import document.translation.plan.SubtreeI18nPlanner
-import document.translation.tree.SiteNode
-import document.translation.validation.PlantUmlValidationReport
-import document.translation.validation.PlantUmlValidationResult
-import document.translation.validation.TableValidationReport
-import document.translation.validation.TableValidationResult
-import document.translation.validation.ValidationMode
+import education.cccp.document.translation.ContentTranslationService
+import education.cccp.document.translation.delta.BlockChecksumEntry
+import education.cccp.document.translation.delta.I18nDeltaApplier
+import education.cccp.document.translation.plan.SubtreeI18nPlanner
+import education.cccp.document.translation.tree.SiteNode
+import education.cccp.document.translation.validation.PlantUmlValidationReport
+import education.cccp.document.translation.validation.PlantUmlValidationResult
+import education.cccp.document.translation.validation.TableValidationReport
+import education.cccp.document.translation.validation.TableValidationResult
+import education.cccp.document.translation.validation.ValidationMode
 import org.gradle.api.DefaultTask
 import org.gradle.api.provider.Property
 import org.gradle.api.tasks.Input
@@ -39,7 +39,7 @@ abstract class MigrateContentI18nTask : DefaultTask() {
      * the assistant and re-validated by `document`, then fed to the translator.
      */
     @get:Internal
-    var parseRepairPort: document.translation.ParseRepairPort? = null
+    var parseRepairPort: education.cccp.document.translation.ParseRepairPort? = null
 
     /**
      * CHE-DIAGRAM D2 / GBL-010 branche B — optional dedicated provider for the

@@ -1,8 +1,8 @@
 package bakery.scenarios
 
 import bakery.i18n.rtl.RtlDirectionInjector
-import document.translation.AsciiDocParser
-import document.translation.JbakeNativeRenderer
+import education.cccp.document.translation.AsciiDocParser
+import education.cccp.document.translation.JbakeNativeRenderer
 import io.cucumber.java.en.Given
 import io.cucumber.java.en.Then
 import io.cucumber.java.en.When

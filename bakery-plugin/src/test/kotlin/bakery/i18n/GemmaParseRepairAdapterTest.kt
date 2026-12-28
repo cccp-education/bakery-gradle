@@ -2,9 +2,9 @@ package bakery.i18n
 
 import bakery.llm.FakeLlmService
 import bakery.llm.LlmService
-import document.translation.ParseDiagnostic
-import document.translation.ParseRepairResult
-import document.translation.ParseSeverity
+import education.cccp.document.translation.ParseDiagnostic
+import education.cccp.document.translation.ParseRepairResult
+import education.cccp.document.translation.ParseSeverity
 import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
