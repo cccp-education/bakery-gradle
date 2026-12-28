@@ -28,7 +28,13 @@ l'occasion de réaligner.
 
 == Preuve CI
 
-* `test.yml` (`workflow_dispatch`) : déclenché sur `1c1d0830` (run à consigner).
+* `test.yml` (`workflow_dispatch`) run **`52405423750`** (commit `5ef2524b`) :
+  **conclusion `success`** (après re-run ciblé `--failed` du shard `Functional · C`
+  — flake Maven Central 429, sans rapport avec le delta).
+* `ktlintCheck` préexistant (3 fichiers `RefusalCatalog`, `FulfillmentGuard`,
+  `LegalPagesGuard`) corrigé par `ktlintFormat` (commit `5ef2524b`) pour
+  débloquer le job `Unit Tests` ; `Unit Tests` désormais vert.
+* Compiles des 5 source sets VERTS (aucun test local).
 
 == Suivi
 
