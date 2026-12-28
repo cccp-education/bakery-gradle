@@ -1,10 +1,22 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin
-:session: 358
-:date: 2026-12-25
-:etat: ✅ S-357 — **EPIC BKY-N8N CADRÉ** 🟡 (interface bakery → n8n : contrat machine tâches + rapport JSON `schemaVersion: 1` + exit code, adaptateur n8n hors OSS, zéro dépendance n8n dans bakery ; 14 décisions, 7 US ~19 pts) ; gouvernance pure, zéro code, zéro bump.
-:rapport: .agents/sessions/357-cadrage-epic-bky-n8n.adoc
+:session: 359
+:date: 2026-12-28
+:etat: ✅ S-359 — **Alignement document `0.1.0` + workspace `0.0.265`** : imports `education.cccp.document.*` (37 fichiers, 112 imports), pins `0.0.265`, ktlint préexistant corrigé ; CI `52405423750` verte ; zéro bump.
+:rapport: .agents/sessions/359-document-0-1-0-workspace-0-0-265.adoc
 :epic_actif: `BKY-N8N` 🟡 CADRÉ (7 US ~19 pts)
 :epic_suivant: `BKY-N8N-1` (domaine pur `bakery.automation`)
+
+== Session 359 (CLÔTURÉE) — Alignement document 0.1.0 + workspace 0.0.265
+
+* `gradle.properties` : `workspaceCatalogVersion`/`workspaceBomVersion`
+  `0.0.251 → 0.0.264 → 0.0.265` ; migration breaking des imports
+  `document.*` → `education.cccp.document.*` (37 fichiers, 112 imports +
+  références qualifiées) ; commits `760161dd`, `1c1d0830`.
+* ktlint préexistant (`RefusalCatalog`, `FulfillmentGuard`, `LegalPagesGuard`)
+  + wrap du test migré corrigés (`5ef2524b`) pour débloquer `Unit Tests`.
+* Preuve CI : `test.yml` run `52405423750` **verte** (re-run ciblé flake 429
+  `Functional · C`). Aucun test local exécuté.
+* Rapport : `.agents/sessions/359-document-0-1-0-workspace-0-0-265.adoc`.
 
 == Mission S-358
 

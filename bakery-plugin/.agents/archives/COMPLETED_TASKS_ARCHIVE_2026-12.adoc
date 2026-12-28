@@ -1,5 +1,16 @@
 = Archive des tâches complétées — Décembre 2026
 
+== Session 359 — 2026-12-28 — Alignement document `0.1.0` + workspace `0.0.265`
+
+=== Fait
+* Migration imports `document.*` → `education.cccp.document.*` (37 fichiers,
+  112 imports) ; pins workspace `0.0.265` (document `0.1.0`, codebase `0.0.20`).
+* ktlint préexistant corrigé (3 fichiers) ; compiles des 5 source sets VERTS.
+* CI `test.yml` run `52405423750` verte (re-run ciblé flake 429).
+
+=== Prochaine session
+* `BKY-N8N-1` (domaine pur `bakery.automation`).
+
 == Session 357 — 2026-12-25 — Cadrage EPIC BKY-N8N (interface bakery → n8n)
 
 === Fait
