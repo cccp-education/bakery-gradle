@@ -9,9 +9,9 @@ package bakery.theme
  *
  * BKY-IA-2 — Theme IA parametrique.
  */
-enum class ThemeVariant(
-    val label: String,
-    val description: String,
+public enum class ThemeVariant(
+    public val label: String,
+    public val description: String,
 ) {
     MINIMAL("minimal", "Theme epuré, monochrome, pour Portfolio personnel ou CV"),
     MAGAZINE("magazine", "Theme editorial riche, typographie serif, pour blog magazine"),
@@ -20,12 +20,12 @@ enum class ThemeVariant(
     FORMATION("formation", "Theme pedagogique, structure claire, pour site de formation"),
     ;
 
-    companion object {
+    public companion object {
         /**
          * Resout une variante depuis une chaine, avec fallback sur BLOG (MINIMAL).
          * Insensible a la casse.
          */
-        fun fromStringOrDefault(value: String?): ThemeVariant =
+        public fun fromStringOrDefault(value: String?): ThemeVariant =
             if (value.isNullOrBlank()) {
                 MINIMAL
             } else {

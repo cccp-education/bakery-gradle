@@ -4,12 +4,12 @@ import bakery.pos.PosSpec
 import bakery.pos.loadPosSpec
 import java.io.File
 
-data class FaviconViolation(
+public data class FaviconViolation(
     val kind: String,
     val detail: String,
 )
 
-data class FaviconReport(
+public data class FaviconReport(
     val violations: List<FaviconViolation>,
 ) {
     val isSuccess: Boolean get() = violations.isEmpty()
@@ -32,12 +32,12 @@ data class FaviconReport(
  *     the SVG + PNG + apple-touch icons — the facts a stale template drop would
  *     silently break.
  */
-class FaviconGuard(
+public class FaviconGuard(
     private val spec: PosSpec = loadPosSpec(File(System.getProperty("site.projectDir", "."))),
 ) {
     private val favicon = spec.favicon
 
-    fun verify(projectDir: File): FaviconReport {
+    public fun verify(projectDir: File): FaviconReport {
         val maquette = projectDir.resolve("maquette")
         val jbake = projectDir.resolve("jbake")
         if (!maquette.exists() || !maquette.isDirectory || !jbake.exists() || !jbake.isDirectory) {
@@ -54,7 +54,7 @@ class FaviconGuard(
         return FaviconReport(violations)
     }
 
-    fun verifyBaked(outputDir: File): FaviconReport {
+    public fun verifyBaked(outputDir: File): FaviconReport {
         if (!outputDir.exists() || !outputDir.isDirectory) {
             return FaviconReport(listOf(violation(MISSING_DIRECTORY, "baked output")))
         }
@@ -223,21 +223,21 @@ class FaviconGuard(
         return duplicates
     }
 
-    companion object {
-        const val MISSING_DIRECTORY = "<maquette-or-jbake-directory-missing>"
-        const val FAVICON_ASSET_MISSING = "favicon-asset-missing"
-        const val FAVICON_BYTE_DRIFT = "favicon-byte-drift"
-        const val FAVICON_HEAD_ICON_MISSING = "favicon-head-icon-missing"
-        const val C2PA_METADATA_BANNED = "c2pa-metadata-banned"
-        const val MARINE_SOURCE_MISSING = "marine-source-missing"
-        const val BAKED_FAVICON_ASSET_MISSING = "baked-favicon-asset-missing"
-        const val BAKED_HEAD_ICON_MISSING = "baked-head-icon-missing"
-        const val RAW_SOURCE_EXPOSED = "raw-source-exposed"
-        const val OBSOLETE_BRAND_TOOL = "obsolete-brand-tool"
-        const val DUPLICATE_BRAND_SOURCE = "duplicate-brand-source"
-        const val BAKED_RAW_SOURCE_PRESENT = "baked-raw-source-present"
+    public companion object {
+        public const val MISSING_DIRECTORY: String = "<maquette-or-jbake-directory-missing>"
+        public const val FAVICON_ASSET_MISSING: String = "favicon-asset-missing"
+        public const val FAVICON_BYTE_DRIFT: String = "favicon-byte-drift"
+        public const val FAVICON_HEAD_ICON_MISSING: String = "favicon-head-icon-missing"
+        public const val C2PA_METADATA_BANNED: String = "c2pa-metadata-banned"
+        public const val MARINE_SOURCE_MISSING: String = "marine-source-missing"
+        public const val BAKED_FAVICON_ASSET_MISSING: String = "baked-favicon-asset-missing"
+        public const val BAKED_HEAD_ICON_MISSING: String = "baked-head-icon-missing"
+        public const val RAW_SOURCE_EXPOSED: String = "raw-source-exposed"
+        public const val OBSOLETE_BRAND_TOOL: String = "obsolete-brand-tool"
+        public const val DUPLICATE_BRAND_SOURCE: String = "duplicate-brand-source"
+        public const val BAKED_RAW_SOURCE_PRESENT: String = "baked-raw-source-present"
 
         /** The C2PA manifest marker banned from shipped assets. */
-        const val C2PA_MARKER = "c2pa"
+        public const val C2PA_MARKER: String = "c2pa"
     }
 }

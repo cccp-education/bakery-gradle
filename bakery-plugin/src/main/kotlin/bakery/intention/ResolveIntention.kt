@@ -4,13 +4,13 @@ import arrow.core.Either
 import arrow.core.left
 import arrow.core.right
 
-sealed class ResolveIntentionError {
-    abstract val cliFlag: String
-    abstract val dslPath: String
+public sealed class ResolveIntentionError {
+    public abstract val cliFlag: String
+    public abstract val dslPath: String
 
-    abstract fun toException(): IllegalArgumentException
+    public abstract fun toException(): IllegalArgumentException
 
-    data class MissingRequiredField(
+    public data class MissingRequiredField(
         override val cliFlag: String,
         override val dslPath: String,
     ) : ResolveIntentionError() {
@@ -21,19 +21,19 @@ sealed class ResolveIntentionError {
     }
 }
 
-object ResolveIntention {
-    fun fromCli(
+public object ResolveIntention {
+    public fun fromCli(
         cli: String?,
         dsl: String?,
         default: String,
     ): String = cli.firstNotBlank() ?: dsl.firstNotBlank() ?: default
 
-    fun fromCliNullable(
+    public fun fromCliNullable(
         cli: String?,
         dsl: String?,
     ): String? = cli.firstNotBlank() ?: dsl.firstNotBlank()
 
-    fun fromCliRequired(
+    public fun fromCliRequired(
         cli: String?,
         dsl: String?,
         error: ResolveIntentionError,
@@ -42,7 +42,7 @@ object ResolveIntention {
         return resolved?.right() ?: error.left()
     }
 
-    fun fromCliList(
+    public fun fromCliList(
         cli: String?,
         dsl: List<String>?,
         default: List<String>,
@@ -57,7 +57,7 @@ object ResolveIntention {
         return parsed ?: dsl ?: default
     }
 
-    fun fromCliBoolean(
+    public fun fromCliBoolean(
         cli: String?,
         dsl: Boolean?,
         default: Boolean,

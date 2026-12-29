@@ -11,7 +11,7 @@ import kotlin.text.Charsets.UTF_8
  * exclusion list differs. Hashing the content (not the mtime) makes the digest
  * stable across a re-bake that produces identical bytes (Ink Economy).
  */
-data class PayloadFile(
+public data class PayloadFile(
     val relativePath: String,
     val size: Long,
     val sha256: String,
@@ -24,22 +24,22 @@ data class PayloadFile(
  * already carries the `{lang}/` variants and the `pagefind/` index. Targets
  * never re-bake their own tree; they only filter what they must not ship.
  */
-object DeployPayload {
+public object DeployPayload {
     /** Git metadata (any depth) is never part of a site payload. */
-    val BASE_EXCLUDES: List<String> = listOf("**/.git/**")
+    public val BASE_EXCLUDES: List<String> = listOf("**/.git/**")
 
     /**
      * Netlify owns the domain binding: `CNAME` is a GitHub Pages artifact and
      * must not travel. Editor backups are noise.
      */
-    val NETLIFY_EXCLUDES: List<String> = listOf("CNAME", "**/*.bak")
+    public val NETLIFY_EXCLUDES: List<String> = listOf("CNAME", "**/*.bak")
 
     /**
      * Lists the payload files under [root], sorted by relative path.
      *
      * @throws IllegalArgumentException when [root] is not a directory.
      */
-    fun collect(
+    public fun collect(
         root: File,
         excludes: List<String> = BASE_EXCLUDES,
     ): List<PayloadFile> {
@@ -62,7 +62,7 @@ object DeployPayload {
      * renamed/added/removed file) changes the digest. Two different trees that
      * would ship the same bytes produce the same digest — that is the point.
      */
-    fun digest(files: List<PayloadFile>): String {
+    public fun digest(files: List<PayloadFile>): String {
         val digest = MessageDigest.getInstance("SHA-256")
         files.sortedBy { it.relativePath }.forEach { file ->
             digest.update(file.relativePath.toByteArray(UTF_8))
@@ -74,7 +74,7 @@ object DeployPayload {
     }
 
     /** Total payload size in bytes. */
-    fun size(files: List<PayloadFile>): Long = files.sumOf { it.size }
+    public fun size(files: List<PayloadFile>): Long = files.sumOf { it.size }
 
     private fun sha256(file: File): String {
         val digest = MessageDigest.getInstance("SHA-256")

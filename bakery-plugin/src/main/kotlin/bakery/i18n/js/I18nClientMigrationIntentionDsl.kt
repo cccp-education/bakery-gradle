@@ -8,14 +8,14 @@ package bakery.i18n.js
  * (Ink Economy Law) and `propagate = true` so the published site copy stays
  * byte-identical to the development source (decision S-039).
  */
-open class I18nClientMigrationIntentionDsl {
-    var sourceDirs: List<String> = emptyList()
-    var referenceLanguage: String = "fr"
-    var targetLanguages: List<String> = listOf("en")
-    var dryRun: Boolean = true
-    var propagate: Boolean = true
+public open class I18nClientMigrationIntentionDsl {
+    public var sourceDirs: List<String> = emptyList()
+    public var referenceLanguage: String = "fr"
+    public var targetLanguages: List<String> = listOf("en")
+    public var dryRun: Boolean = true
+    public var propagate: Boolean = true
 
-    fun toIntention(): I18nClientMigrationIntention =
+    public fun toIntention(): I18nClientMigrationIntention =
         I18nClientMigrationIntention(
             sourceDirs = sourceDirs,
             referenceLanguage = referenceLanguage,

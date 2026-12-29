@@ -7,7 +7,7 @@ package bakery.seo
  * from the page URI (`.html` → `.png` under `og-images/{lang}/`), while
  * PAGE pages fall back to [SeoConfig.defaultOgImage].
  */
-enum class SeoPageType {
+public enum class SeoPageType {
     POST,
     PAGE,
 }
@@ -25,7 +25,7 @@ enum class SeoPageType {
  * @param canonOverride Optional canonical override (e.g. archive URL). When
  *   non-null, [canonicalUrl] returns it verbatim instead of deriving from uri.
  */
-data class SeoPageMeta(
+public data class SeoPageMeta(
     val uri: String,
     val title: String,
     val description: String,
@@ -38,7 +38,7 @@ data class SeoPageMeta(
      * If [canonOverride] is set, it takes priority. Otherwise the canonical
      * is `siteHost + "/" + uri` (with a trailing slash for empty uri = home).
      */
-    fun canonicalUrl(siteHost: String): String {
+    public fun canonicalUrl(siteHost: String): String {
         if (canonOverride != null) return canonOverride
         val base = siteHost.trimEnd('/')
         return if (uri.isBlank()) "$base/" else "$base/$uri"
@@ -54,7 +54,7 @@ data class SeoPageMeta(
      * @param defaultLanguage The default language code (e.g. "fr").
      * @param languages Full list of supported languages including the default.
      */
-    fun hreflangAlternates(
+    public fun hreflangAlternates(
         siteHost: String,
         defaultLanguage: String,
         languages: List<String>,
@@ -81,7 +81,7 @@ data class SeoPageMeta(
      *
      * Non-POST or uri without `.html`: falls back to [defaultOgImage].
      */
-    fun ogImage(
+    public fun ogImage(
         siteHost: String,
         defaultOgImage: String,
         lang: String = "fr",
@@ -100,7 +100,7 @@ data class SeoPageMeta(
  * @property language Language code (e.g. "fr", "en", "x-default").
  * @property href Absolute URL of the alternate page.
  */
-data class HreflangAlternate(
+public data class HreflangAlternate(
     val language: String,
     val href: String,
 )

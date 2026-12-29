@@ -22,7 +22,7 @@ package bakery.i18n.repair
  *
  * Pure function: text in, text out. No I/O, no Gradle, no LLM.
  */
-class HeaderChromeRepair(
+public class HeaderChromeRepair(
     private val markers: HeaderChromeMarkers,
 ) {
     private val brandPrefix = Regex("""^${Regex.escape(markers.brand)}\s*[-–—]\s*""")
@@ -38,7 +38,7 @@ class HeaderChromeRepair(
     private val frenchInLanguage = "\"inLanguage\": \"${markers.frenchLanguageCode}\""
     private val frenchBreadcrumb = "\"name\": \"${markers.frenchHomeLabel}\""
 
-    fun repair(
+    public fun repair(
         template: String,
         language: String,
         description: String,
@@ -112,7 +112,7 @@ class HeaderChromeRepair(
  * [frenchHints] are the unmistakable reference-language words used to spot a
  * residual parenthetical or a hero `alt`.
  */
-data class HeaderChromeMarkers(
+public data class HeaderChromeMarkers(
     val brand: String,
     val frenchBrand: String,
     val frenchJobTitle: String,
@@ -126,7 +126,7 @@ data class HeaderChromeMarkers(
  * The outcome of one head-chrome repair: the rewritten template and the slots
  * that actually changed. An empty [changedSlots] is the idempotent no-op.
  */
-data class HeaderChromeRepairResult(
+public data class HeaderChromeRepairResult(
     val output: String,
     val changedSlots: List<String>,
 )

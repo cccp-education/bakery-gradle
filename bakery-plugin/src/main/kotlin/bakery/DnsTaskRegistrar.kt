@@ -11,7 +11,7 @@ import org.gradle.api.Project
  * The task is chained before `deploySite` so a deployment never ships
  * before the zone matches the desired state.
  */
-object DnsTaskRegistrar {
+public object DnsTaskRegistrar {
     internal fun Project.registerProvisionDnsTask(site: SiteConfiguration) {
         val dns = site.dns ?: return
 

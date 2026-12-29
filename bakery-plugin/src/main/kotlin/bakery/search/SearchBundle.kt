@@ -20,30 +20,30 @@ package bakery.search
  *
  * Pure rule: string composition only, no I/O, no Gradle, no template engine.
  */
-object SearchBundle {
+public object SearchBundle {
     /** Directory Pagefind writes, relative to the bake root. */
-    const val DIRECTORY: String = "pagefind"
+    public const val DIRECTORY: String = "pagefind"
 
     /** Headless JS API entry point, loaded lazily by the runtime adapter. */
-    const val SCRIPT: String = "pagefind.js"
+    public const val SCRIPT: String = "pagefind.js"
 
     /** Entry file listing the per-language indexes and their page counts. */
-    const val ENTRY: String = "pagefind-entry.json"
+    public const val ENTRY: String = "pagefind-entry.json"
 
     /** DOM id of the result container the adapter fills. */
-    const val RESULTS_ID: String = "pagefind-results"
+    public const val RESULTS_ID: String = "pagefind-results"
 
     /** DOM id of the search form the chrome contract keeps translating. */
-    const val FORM_ID: String = "pagefind-search-form"
+    public const val FORM_ID: String = "pagefind-search-form"
 
     /** `pagefind/` from the given page root. */
-    fun directoryPath(rootpath: String = ""): String = "${rootBase(rootpath)}$DIRECTORY/"
+    public fun directoryPath(rootpath: String = ""): String = "${rootBase(rootpath)}$DIRECTORY/"
 
     /** `pagefind/pagefind.js` from the given page root. */
-    fun scriptPath(rootpath: String = ""): String = "${rootBase(rootpath)}$DIRECTORY/$SCRIPT"
+    public fun scriptPath(rootpath: String = ""): String = "${rootBase(rootpath)}$DIRECTORY/$SCRIPT"
 
     /** `pagefind/pagefind-entry.json` from the given page root. */
-    fun entryPath(rootpath: String = ""): String = "${rootBase(rootpath)}$DIRECTORY/$ENTRY"
+    public fun entryPath(rootpath: String = ""): String = "${rootBase(rootpath)}$DIRECTORY/$ENTRY"
 
     private fun rootBase(rootpath: String): String = if (rootpath.isBlank()) "" else rootpath.trimEnd('/') + "/"
 }

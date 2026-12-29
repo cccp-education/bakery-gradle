@@ -5,8 +5,8 @@ package bakery.i18n
  * full reconstruction. The operator reads it before paying the metered rebuild
  * (`reportTranslationTree` on the site side names the same leaves).
  */
-object DivergentRebuildReport {
-    fun render(byLanguage: Map<String, List<String>>): String {
+public object DivergentRebuildReport {
+    public fun render(byLanguage: Map<String, List<String>>): String {
         val sorted = byLanguage.toSortedMap().mapValues { (_, paths) -> paths.sorted() }
         val body =
             if (sorted.isEmpty()) {

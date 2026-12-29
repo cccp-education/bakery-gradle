@@ -6,7 +6,7 @@ import org.gradle.api.Project
 import java.io.File
 import java.io.File.separator
 
-object DeployTaskRegistrar {
+public object DeployTaskRegistrar {
     internal fun Project.registerGitPushTask(
         taskName: String,
         taskDescription: String,

@@ -8,12 +8,12 @@ import java.util.concurrent.ThreadLocalRandom
  * The checkout result — a sealed verdict, never an exception across the
  * function boundary (EPIC T-PAYMENT, US-3).
  */
-sealed interface CheckoutResult {
-    data class Succeeded(
+public sealed interface CheckoutResult {
+    public data class Succeeded(
         val order: CheckoutOrder,
     ) : CheckoutResult
 
-    data class Rejected(
+    public data class Rejected(
         val reason: String,
     ) : CheckoutResult
 }
@@ -30,12 +30,12 @@ sealed interface CheckoutResult {
  * The id factory and the clock are injected so the domain stays deterministic
  * in Cercle 1 — the Cloud Function supplies the real ones.
  */
-class CheckoutService(
+public class CheckoutService(
     private val catalog: PriceCatalog,
     private val orderIdFactory: (Instant) -> String = ::defaultOrderId,
     private val clock: () -> Instant = Instant::now,
 ) {
-    fun checkout(request: CheckoutRequest): CheckoutResult {
+    public fun checkout(request: CheckoutRequest): CheckoutResult {
         val contact = request.contact
         val email = contact.email.trim()
         val phone = contact.phone.trim()
@@ -98,14 +98,14 @@ class CheckoutService(
             "${item.moduleIds.size} modules ${training.id.uppercase()}"
         }
 
-    companion object {
-        const val STATUS_PAID = "PAYE"
+    public companion object {
+        public const val STATUS_PAID: String = "PAYE"
 
-        const val EMPTY_CART = "empty cart"
-        const val MISSING_CONTACT = "missing contact (email or phone)"
-        const val UNKNOWN_TRAINING = "unknown training"
-        const val UNKNOWN_TYPE = "unknown type"
-        const val INVALID_SELECTION = "invalid selection"
+        public const val EMPTY_CART: String = "empty cart"
+        public const val MISSING_CONTACT: String = "missing contact (email or phone)"
+        public const val UNKNOWN_TRAINING: String = "unknown training"
+        public const val UNKNOWN_TYPE: String = "unknown type"
+        public const val INVALID_SELECTION: String = "invalid selection"
     }
 }
 

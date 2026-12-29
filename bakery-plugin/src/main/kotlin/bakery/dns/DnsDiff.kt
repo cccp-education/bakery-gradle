@@ -20,7 +20,7 @@ package bakery.dns
  *
  * Pure DDD object — no I/O, no Gradle coupling, fully unit-testable.
  */
-object DnsDiff {
+public object DnsDiff {
     private data class Slot(
         val type: String,
         val name: String,
@@ -30,7 +30,7 @@ object DnsDiff {
      * Returns the ordered plan of [DnsChange] actions. Order: all
      * creates/updates grouped by desired slot, then all deletes.
      */
-    fun compute(
+    public fun compute(
         desired: List<DnsRecord>,
         actual: List<ExistingDnsRecord>,
     ): List<DnsChange> {

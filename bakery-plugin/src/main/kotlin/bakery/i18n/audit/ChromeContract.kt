@@ -9,7 +9,7 @@ import java.io.File
  * [path] is report-root relative (`jbake/i18n/es/templates/menu.thyme`), [slot]
  * is the slot name the anchor targeted.
  */
-data class ChromeSlotViolation(
+public data class ChromeSlotViolation(
     val path: String,
     val slot: String,
 )
@@ -31,8 +31,8 @@ data class ChromeSlotViolation(
  *
  * Pure domain: reads the tree, no Gradle, no LLM.
  */
-object ChromeContract {
-    fun verify(
+public object ChromeContract {
+    public fun verify(
         layout: VariantLayout,
         languages: List<String>,
         referenceLanguage: String,

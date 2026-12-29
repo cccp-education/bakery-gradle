@@ -31,16 +31,16 @@ import java.io.File
  * [bakery.ContentTaskRegistrar] after `registerMigrateContentI18nTask`.
  */
 @DisableCachingByDefault(because = "RTL injection — file I/O on translated content, non-cacheable")
-abstract class RtlDirectionInjectionTask : DefaultTask() {
+public abstract class RtlDirectionInjectionTask : DefaultTask() {
     @get:Input
     @get:Optional
     @get:Option(option = "contentI18nOutput", description = "Répertoire de sortie i18n (ex: content-i18n) — persistant, hors build/")
-    abstract val contentI18nOutput: Property<String>
+    public abstract val contentI18nOutput: Property<String>
 
     @get:Input
     @get:Optional
     @get:Option(option = "contentI18nTargetLangs", description = "Langues cibles séparées par virgules (ex: en,ar,ur)")
-    abstract val contentI18nTargetLangs: Property<String>
+    public abstract val contentI18nTargetLangs: Property<String>
 
     private val injector = RtlDirectionInjector()
     private val parser = AsciiDocParser()
@@ -55,7 +55,7 @@ abstract class RtlDirectionInjectionTask : DefaultTask() {
     }
 
     @TaskAction
-    fun executeRtlInjection() {
+    public fun executeRtlInjection() {
         val outputDir = resolveOutputDir()
         if (!outputDir.exists()) {
             logger.warn("[injectRtlDirection] Le répertoire de sortie n'existe pas : {}", outputDir.absolutePath)

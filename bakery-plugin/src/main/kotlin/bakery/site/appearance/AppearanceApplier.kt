@@ -24,8 +24,8 @@ import java.io.File
 /**
  * CHE-SITE-DATA-ONLY SS-7-4 — the appearance passes one site run can enable.
  */
-enum class AppearanceStep(
-    val wire: String,
+public enum class AppearanceStep(
+    public val wire: String,
 ) {
     CONTACT_LEGEND("contactLegend"),
     PAGEFIND_SCOPE("pagefindScope"),
@@ -42,7 +42,7 @@ enum class AppearanceStep(
  * date, and languages skipped (a variant directory or a template that does not
  * exist — a partial corpus is never filled in).
  */
-data class AppearanceStepReport(
+public data class AppearanceStepReport(
     val step: AppearanceStep,
     val changed: List<String>,
     val unchanged: List<String>,
@@ -58,10 +58,10 @@ data class AppearanceStepReport(
  * The outcome of a full appearance run, one [AppearanceStepReport] per declared
  * pass.
  */
-data class AppearanceReport(
+public data class AppearanceReport(
     val steps: List<AppearanceStepReport>,
 ) {
-    fun step(step: AppearanceStep): AppearanceStepReport? = steps.firstOrNull { it.step == step }
+    public fun step(step: AppearanceStep): AppearanceStepReport? = steps.firstOrNull { it.step == step }
 
     val changed: Int get() = steps.sumOf { it.changed.size }
     val unchanged: Int get() = steps.sumOf { it.unchanged.size }
@@ -86,7 +86,7 @@ data class AppearanceReport(
  * This is the DDD application layer: pure orchestration over the shared mechanics,
  * with a thin filesystem boundary (writes happen inside the shared appliers).
  */
-class AppearanceApplier(
+public class AppearanceApplier(
     private val layout: VariantLayout,
     /** Root the report paths are relative to. */
     private val siteRoot: File,
@@ -103,7 +103,7 @@ class AppearanceApplier(
         }
     }
 
-    fun apply(spec: AppearanceSpec): AppearanceReport {
+    public fun apply(spec: AppearanceSpec): AppearanceReport {
         val steps =
             buildList {
                 spec.contactLegend?.let { add(contactLegend(it)) }

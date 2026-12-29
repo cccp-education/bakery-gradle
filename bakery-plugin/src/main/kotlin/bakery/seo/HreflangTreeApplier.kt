@@ -11,7 +11,7 @@ import java.io.File
  * text and the language and returns the intended text (a no-op returns it
  * unchanged).
  */
-data class HreflangArtifact(
+public data class HreflangArtifact(
     val path: String,
     val render: (before: String, language: String) -> String,
 )
@@ -22,7 +22,7 @@ data class HreflangArtifact(
  * Paths are report-root relative; [skipped] lists the languages whose variant
  * directory is absent (partial corpus — a language is never created).
  */
-data class HreflangTreeReport(
+public data class HreflangTreeReport(
     val changed: List<String>,
     val unchanged: List<String>,
     val skipped: List<String>,
@@ -44,14 +44,14 @@ data class HreflangTreeReport(
  *
  * Pure orchestration with a thin filesystem boundary: no Gradle, no engine.
  */
-class HreflangTreeApplier(
+public class HreflangTreeApplier(
     private val layout: VariantLayout,
     private val languages: List<String>,
     private val defaultLanguage: String,
     /** Root the report paths are relative to (defaults to the bake root). */
     private val reportRoot: File = layout.bakeRoot,
 ) {
-    fun apply(artifacts: List<HreflangArtifact>): HreflangTreeReport {
+    public fun apply(artifacts: List<HreflangArtifact>): HreflangTreeReport {
         val changed = mutableListOf<String>()
         val unchanged = mutableListOf<String>()
         val skipped = mutableListOf<String>()

@@ -9,15 +9,15 @@ import java.io.File
  * External URLs, anchors, `mailto:`/`tel:` and static assets are ignored. The
  * audited pages are site data: bakery never assumes a navigation.
  */
-object LinkIntegrityAudit {
-    data class DeadLink(
+public object LinkIntegrityAudit {
+    public data class DeadLink(
         val sourcePage: String,
         val target: String,
     )
 
     private val HREF = Regex("""href="([^"]*)"""")
 
-    fun internalLinks(html: String): List<String> =
+    public fun internalLinks(html: String): List<String> =
         HREF
             .findAll(html)
             .map { it.groupValues[1] }
@@ -27,7 +27,7 @@ object LinkIntegrityAudit {
             .distinct()
             .toList()
 
-    fun audit(
+    public fun audit(
         outputDir: File,
         pages: List<String>,
     ): List<DeadLink> {

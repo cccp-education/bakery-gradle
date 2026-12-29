@@ -3,7 +3,7 @@ package bakery.pos.orders
 /**
  * Mock implementation of OrderStore that keeps orders in memory.
  */
-class MockOrderStore : OrderStore {
+public class MockOrderStore : OrderStore {
     private val orders = mutableListOf<Order>()
 
     override fun save(order: Order) {

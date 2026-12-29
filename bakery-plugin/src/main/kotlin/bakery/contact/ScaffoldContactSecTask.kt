@@ -8,18 +8,18 @@ import org.gradle.work.DisableCachingByDefault
 import java.io.File
 
 @DisableCachingByDefault(because = "Scaffold injection — file I/O, non-cacheable")
-abstract class ScaffoldContactSecTask : DefaultTask() {
+public abstract class ScaffoldContactSecTask : DefaultTask() {
     @get:Internal
-    var siteDir: File? = null
+    public var siteDir: File? = null
 
     @get:Internal
-    var contactConfig: ContactSecConfig? = null
+    public var contactConfig: ContactSecConfig? = null
 
     @get:Internal
-    var defaultLanguage: String = "fr"
+    public var defaultLanguage: String = "fr"
 
     @get:Internal
-    var languages: List<String> = listOf("fr")
+    public var languages: List<String> = listOf("fr")
 
     init {
         group = BakeryConstants.TRANSFORM_GROUP
@@ -27,7 +27,7 @@ abstract class ScaffoldContactSecTask : DefaultTask() {
     }
 
     @TaskAction
-    fun executeScaffold() {
+    public fun executeScaffold() {
         val site =
             siteDir ?: run {
                 logger.warn("[scaffoldContactSec] siteDir not configured — skipping")

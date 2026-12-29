@@ -10,8 +10,8 @@ import org.gradle.api.Project
  * (défaut `fr`), `convergenceSiteName` (défaut `siteName`, puis `site`). Never reads
  * `project.name` (null on a mocked `Project` in the plugin-application tests).
  */
-object VariantConvergenceReportTaskRegistrar {
-    fun Project.registerVariantConvergenceReportTask() {
+public object VariantConvergenceReportTaskRegistrar {
+    public fun Project.registerVariantConvergenceReportTask() {
         val bakeRoot = providers.gradleProperty("variantBakeRoot").orNull ?: "jbake"
         val reference = providers.gradleProperty("referenceLanguage").orNull ?: "fr"
         val siteName =

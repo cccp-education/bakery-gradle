@@ -29,10 +29,10 @@ import org.gradle.work.DisableCachingByDefault
  * ```
  */
 @DisableCachingByDefault(because = "Validation YAML — résultat dépendant du fichier de configuration")
-abstract class VerifyConfigurationMappingTask : DefaultTask() {
+public abstract class VerifyConfigurationMappingTask : DefaultTask() {
     /** Chemin vers le fichier de configuration YAML (input requis). */
     @get:Input
-    abstract val configPath: Property<String>
+    public abstract val configPath: Property<String>
 
     init {
         group = "verification"
@@ -40,7 +40,7 @@ abstract class VerifyConfigurationMappingTask : DefaultTask() {
     }
 
     @TaskAction
-    fun verify() {
+    public fun verify() {
         val path = configPath.get()
         val configFile = project.projectDir.resolve(path)
 

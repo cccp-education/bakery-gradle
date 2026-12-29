@@ -16,11 +16,11 @@ package bakery.search
  *
  * Pure domain: no I/O, no Gradle, no LLM.
  */
-object PagefindIndexContract {
-    const val MISSING_LANGUAGE: String = "missing-language"
-    const val EMPTY_LANGUAGE: String = "empty-language"
+public object PagefindIndexContract {
+    public const val MISSING_LANGUAGE: String = "missing-language"
+    public const val EMPTY_LANGUAGE: String = "empty-language"
 
-    fun verify(
+    public fun verify(
         index: SearchIndex,
         expectedLanguages: Collection<String>,
         minimumPages: Int = 1,
@@ -46,7 +46,7 @@ object PagefindIndexContract {
     }
 }
 
-data class SearchIndexViolation(
+public data class SearchIndexViolation(
     val code: String,
     val detail: String,
 ) {

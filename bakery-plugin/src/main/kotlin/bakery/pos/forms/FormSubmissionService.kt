@@ -5,12 +5,12 @@ package bakery.pos.forms
  * honey-pot guard and resilient dual-channel delivery (email + store).
  * Real backend behaviors are faked by in-memory [FormChannel] mocks.
  */
-class FormSubmissionService(
+public class FormSubmissionService(
     private val validator: FormValidator = FormValidator,
     private val emailSender: FormChannel<FormSubmission>,
     private val contactStore: FormChannel<FormSubmission>,
 ) {
-    fun submit(submission: FormSubmission): SubmissionResult {
+    public fun submit(submission: FormSubmission): SubmissionResult {
         if (submission.honeypot.isNotBlank()) {
             return SubmissionResult.HoneypotFake
         }

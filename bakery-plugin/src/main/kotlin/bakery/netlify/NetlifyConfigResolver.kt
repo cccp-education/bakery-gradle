@@ -10,10 +10,10 @@ import bakery.ConfigResolver
  * The token is out of scope by design (D6): only the *name* of its environment
  * variable is configuration.
  */
-object NetlifyConfigResolver {
+public object NetlifyConfigResolver {
     private const val PREFIX = "bakery.netlify"
 
-    fun resolve(
+    public fun resolve(
         props: Map<String, String>,
         dsl: NetlifyDsl,
         yaml: NetlifyConfig?,

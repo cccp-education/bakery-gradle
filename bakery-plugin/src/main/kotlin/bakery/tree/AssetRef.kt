@@ -1,6 +1,6 @@
 package bakery.tree
 
-data class AssetRef(
+public data class AssetRef(
     val path: String,
     val integrity: String? = null,
     val async: Boolean? = null,

@@ -26,12 +26,12 @@ import java.util.concurrent.CountDownLatch
  * Gradle lifecycle (validation, blocking latch, logging).
  */
 @DisableCachingByDefault(because = "Long-running local HTTP server — no outputs")
-abstract class ServeTask : DefaultTask() {
+public abstract class ServeTask : DefaultTask() {
     @get:Internal
-    abstract val root: DirectoryProperty
+    public abstract val root: DirectoryProperty
 
     @get:Input
-    abstract val port: Property<Int>
+    public abstract val port: Property<Int>
 
     init {
         group = BakeryConstants.INFO_GROUP
@@ -40,7 +40,7 @@ abstract class ServeTask : DefaultTask() {
     }
 
     @TaskAction
-    fun serve() {
+    public fun serve() {
         val dir = root.orNull?.asFile ?: throw GradleException("[serve] Répertoire de bake non configuré.")
         if (!dir.isDirectory) {
             throw GradleException("[serve] Répertoire de bake introuvable : ${dir.absolutePath}")

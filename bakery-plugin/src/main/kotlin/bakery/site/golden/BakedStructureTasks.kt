@@ -17,16 +17,16 @@ import org.gradle.work.DisableCachingByDefault
  * (relative path → digest) as a deterministic, diffable golden file.
  */
 @DisableCachingByDefault(because = "Reads a baked tree and writes a structural manifest")
-abstract class CaptureBakedStructureTask : DefaultTask() {
+public abstract class CaptureBakedStructureTask : DefaultTask() {
     @get:InputDirectory
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val bakeDir: DirectoryProperty
+    public abstract val bakeDir: DirectoryProperty
 
     @get:OutputFile
-    abstract val outputFile: RegularFileProperty
+    public abstract val outputFile: RegularFileProperty
 
     @TaskAction
-    fun capture() {
+    public fun capture() {
         val manifest = BakedStructure.manifest(bakeDir.get().asFile)
         val output = outputFile.get().asFile
         output.parentFile.mkdirs()
@@ -41,17 +41,17 @@ abstract class CaptureBakedStructureTask : DefaultTask() {
  * drifted page fails the build.
  */
 @DisableCachingByDefault(because = "Reads two baked trees and reports structural drift")
-abstract class CompareBakedSiteTask : DefaultTask() {
+public abstract class CompareBakedSiteTask : DefaultTask() {
     @get:InputFile
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val goldenFile: RegularFileProperty
+    public abstract val goldenFile: RegularFileProperty
 
     @get:InputDirectory
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val bakeDir: DirectoryProperty
+    public abstract val bakeDir: DirectoryProperty
 
     @TaskAction
-    fun compare() {
+    public fun compare() {
         val golden = BakedStructure.parse(goldenFile.get().asFile.readText())
         val current = BakedStructure.manifest(bakeDir.get().asFile)
         val findings = BakedStructure.compare(golden, current)

@@ -16,27 +16,27 @@ import org.gradle.work.DisableCachingByDefault
  * "Netlify builds from Git" mode. Disabled by default (`toml.enabled = false`).
  */
 @DisableCachingByDefault(because = "Platform files generation — output-only, trivial")
-abstract class GenerateNetlifyTomlTask : DefaultTask() {
+public abstract class GenerateNetlifyTomlTask : DefaultTask() {
     @get:Input
-    abstract val platformFilesEnabled: Property<Boolean>
+    public abstract val platformFilesEnabled: Property<Boolean>
 
     @get:Input
-    abstract val publishDir: Property<String>
+    public abstract val publishDir: Property<String>
 
     @get:Input
-    abstract val notFound: Property<String>
+    public abstract val notFound: Property<String>
 
     @get:Input
-    abstract val securityHeaders: Property<Boolean>
+    public abstract val securityHeaders: Property<Boolean>
 
     @get:Input
-    abstract val redirects: Property<Boolean>
+    public abstract val redirects: Property<Boolean>
 
     @get:OutputDirectory
-    abstract val outputDir: DirectoryProperty
+    public abstract val outputDir: DirectoryProperty
 
     @TaskAction
-    fun generate() {
+    public fun generate() {
         val dir = outputDir.get().asFile
         dir.mkdirs()
         if (!platformFilesEnabled.get()) {

@@ -4,7 +4,7 @@ package bakery.search
  * CHE-SITE-MODELS US-9f — one Pagefind scope rule: a structural anchor and the
  * attribute it must carry.
  */
-data class PagefindScopeRule(
+public data class PagefindScopeRule(
     val name: String,
     val anchor: Regex,
     val attribute: String,
@@ -25,8 +25,8 @@ data class PagefindScopeRule(
  *
  * Pure function: text in, text out. No I/O, no Gradle, no LLM.
  */
-object PagefindScope {
-    fun apply(
+public object PagefindScope {
+    public fun apply(
         template: String,
         rules: List<PagefindScopeRule>,
     ): PagefindScopeResult {
@@ -47,7 +47,7 @@ object PagefindScope {
 }
 
 /** The result of one Pagefind scope pass. */
-data class PagefindScopeResult(
+public data class PagefindScopeResult(
     val output: String,
     val changed: List<String>,
 )

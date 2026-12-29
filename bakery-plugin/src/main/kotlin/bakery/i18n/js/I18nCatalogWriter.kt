@@ -21,13 +21,13 @@ package bakery.i18n.js
  *
  * No I/O, no Gradle, no LLM.
  */
-object I18nCatalogWriter {
+public object I18nCatalogWriter {
     /**
      * Substitutes the quoted literals [language] already owns with
      * [translations] (path → value). Paths absent from the block are ignored;
      * the reference language and all other entries are left byte-identical.
      */
-    fun translate(
+    public fun translate(
         source: String,
         language: String,
         translations: Map<String, String>,
@@ -55,7 +55,7 @@ object I18nCatalogWriter {
      * created as a clone of the reference block. The reference language is
      * never rewritten.
      */
-    fun complete(
+    public fun complete(
         source: String,
         referenceSource: String,
         referenceLanguage: String,

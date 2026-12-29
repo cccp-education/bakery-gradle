@@ -3,20 +3,20 @@ package bakery.pos.orders
 /**
  * Store for persisting orders.
  */
-interface OrderStore {
+public interface OrderStore {
     /**
      * Saves the given order.
      */
-    fun save(order: Order)
+    public fun save(order: Order)
 
     /**
      * Finds an order by its id.
      * @return the order if found, null otherwise
      */
-    fun findById(id: String): Order?
+    public fun findById(id: String): Order?
 
     /**
      * Returns all orders.
      */
-    fun findAll(): List<Order>
+    public fun findAll(): List<Order>
 }

@@ -36,31 +36,31 @@ import org.gradle.api.Action
  * }
  * ```
  */
-open class AugmentedContextDsl {
+public open class AugmentedContextDsl {
     /** Active/désactive le contexte augmenté (Pattern LENTILLE). */
-    var enabled: Boolean = false
+    public var enabled: Boolean = false
 
     /** Chemin vers le fichier composite-context.json (sortie de runner-gradle N3). */
-    var contextPath: String = "build/bakery/composite-context.json"
+    public var contextPath: String = "build/bakery/composite-context.json"
 
     /** Configuration du budget LENS (maxArticlesPerPage + minSimilarity) — BKY-LENS-3 */
-    val budget: LensBudget = LensBudget()
+    public val budget: LensBudget = LensBudget()
 
     /** Configuration de la lentille (ségrégation + enrichissement). */
-    val lens: LensConfig = LensConfig()
+    public val lens: LensConfig = LensConfig()
 
     /** Nombre maximum d'augmented entries à injecter dans metadata.json (BKY-LENS-5).
      *  Défaut = budget.maxArticlesPerPage. 0 = pas de limite.
      */
-    var maxArticles: Int = budget.maxArticlesPerPage
+    public var maxArticles: Int = budget.maxArticlesPerPage
 
     /** DSL : bakery { augmentedContext { lens { ... } } } */
-    fun lens(action: Action<LensConfig>) {
+    public fun lens(action: Action<LensConfig>) {
         action.execute(lens)
     }
 
     /** DSL : bakery { augmentedContext { budget { ... } } } — BKY-LENS-3 */
-    fun budget(action: Action<LensBudget>) {
+    public fun budget(action: Action<LensBudget>) {
         action.execute(budget)
     }
 }

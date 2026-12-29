@@ -16,7 +16,7 @@ package bakery.langswitch
  * Pure function: the caller supplies the options and the current language; the
  * output is deterministic HTML. No I/O, no Gradle, no network.
  */
-class LangSwitchDropdownRenderer(
+public class LangSwitchDropdownRenderer(
     private val options: List<LangSwitchOption>,
     private val defaultLanguage: String,
 ) {
@@ -27,7 +27,7 @@ class LangSwitchDropdownRenderer(
         }
     }
 
-    fun render(currentLanguage: String): String {
+    public fun render(currentLanguage: String): String {
         val current =
             options.firstOrNull { it.code == currentLanguage }
                 ?: error("currentLanguage '$currentLanguage' is not among the options")

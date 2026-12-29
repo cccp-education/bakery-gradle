@@ -17,7 +17,7 @@ import bakery.tree.SiteNode
  * Backward compat : `tree` null → `templates` liste plate (legacy).
  * `tree` present → `templates` est derive via [bakery.tree.flattenTemplates].
  */
-data class ScaffoldOutput(
+public data class ScaffoldOutput(
     val siteType: ScaffoldSiteType,
     val projectName: String,
     val description: String,
@@ -32,7 +32,7 @@ data class ScaffoldOutput(
  * Inclut les proprietes que le LLM peut deviner (titre, tags, layout)
  * et qui seront injectees dans `jbake.properties` et `site.yml`.
  */
-data class ScaffoldMetadata(
+public data class ScaffoldMetadata(
     val title: String = "",
     val description: String = "",
     val tags: List<String> = emptyList(),

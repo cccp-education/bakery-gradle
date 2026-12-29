@@ -12,7 +12,7 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties
  * Absent section (null) means: no provisioning at all (backward compat).
  */
 @JsonIgnoreProperties(ignoreUnknown = true)
-data class DnsConfig(
+public data class DnsConfig(
     /** DNS provider handle, e.g. `ovh`. */
     val provider: String = "ovh",
     /** Zone to manage, e.g. `talaria.school`. */

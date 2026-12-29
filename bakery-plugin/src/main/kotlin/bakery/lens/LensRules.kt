@@ -24,7 +24,7 @@ package bakery.lens
  * }
  * ```
  */
-data class LensRules(
+public data class LensRules(
     /** Tags éditoriaux à exclure du scoring (ex: ["wip", "draft"]). */
     var excludeTags: List<String> = listOf("wip", "draft"),
     /** Prioriser les articles qui ont des cross-references AsciiDoc (xref) vers la page courante. */

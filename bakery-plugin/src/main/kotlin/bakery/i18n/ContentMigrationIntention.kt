@@ -2,7 +2,7 @@ package bakery.i18n
 
 import bakery.BakeryConstants
 
-data class ContentMigrationIntention(
+public data class ContentMigrationIntention(
     val sourceDir: String,
     val outputDir: String,
     val sourceLanguage: String = "fr",
@@ -41,7 +41,7 @@ data class ContentMigrationIntention(
         }
     }
 
-    companion object {
+    public companion object {
         /**
          * CHE-I18N-22 US-8 — pilot decision S-044: the translation may run on up
          * to **twenty-five** Ollama providers at once, the number of ports the
@@ -53,6 +53,6 @@ data class ContentMigrationIntention(
          * (per-article work stays sequential); the concurrency is across
          * articles. Default remains 1 for an unconfigured consumer.
          */
-        const val MAX_PARALLELISM = 25
+        public const val MAX_PARALLELISM: Int = 25
     }
 }

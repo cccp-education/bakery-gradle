@@ -17,15 +17,15 @@ package bakery.i18n
  *
  * Domain-pure: strings in, strings out. No I/O, no Gradle, no LLM.
  */
-object MessageBundleResolver {
-    data class Result(
+public object MessageBundleResolver {
+    public data class Result(
         val content: String,
         val unresolvedKeys: List<String>,
     )
 
     private val KEY_PATTERN = Regex("""#\{([^}]+)}""")
 
-    fun resolve(
+    public fun resolve(
         template: String,
         bundle: Map<String, String>,
     ): Result {

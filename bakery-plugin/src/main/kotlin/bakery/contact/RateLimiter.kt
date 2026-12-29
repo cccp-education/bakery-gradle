@@ -7,7 +7,7 @@ package bakery.contact
  * global daily cap. Storage is in-memory (mutable Map) — the real adapter
  * (Apps Script CacheService) lives outside the domain.
  */
-class RateLimiter(
+public class RateLimiter(
     private val perHour: Int,
     private val perDay: Int,
     private val globalCap: Int,
@@ -22,7 +22,7 @@ class RateLimiter(
     private var globalDayCount = 0
     private var globalFirstSeen = 0L
 
-    fun allow(
+    public fun allow(
         key: String,
         now: Long,
     ): Boolean {
@@ -46,11 +46,11 @@ class RateLimiter(
         return true
     }
 
-    fun reset(key: String) {
+    public fun reset(key: String) {
         counters.remove(key)
     }
 
-    companion object {
+    public companion object {
         private const val HOUR_MS = 3600000L
         private const val DAY_MS = 86400000L
     }

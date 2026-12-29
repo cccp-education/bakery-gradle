@@ -3,13 +3,13 @@ package bakery.pos.deploy
 import bakery.pos.loadPosSpec
 import java.io.File
 
-data class MissingEditorialSection(
+public data class MissingEditorialSection(
     val page: String,
     val section: String,
     val key: String,
 )
 
-data class EditorialReport(
+public data class EditorialReport(
     val missing: List<MissingEditorialSection>,
 ) {
     val isSuccess: Boolean get() = missing.isEmpty()
@@ -27,17 +27,17 @@ data class EditorialReport(
  * as a `data-i18n` key in the template *source* and in the reference
  * dictionary — so the copy cannot silently disappear from either side.
  */
-class EditorialGuard(
+public class EditorialGuard(
     private val sections: Map<String, List<String>> =
         loadPosSpec(File(System.getProperty("site.projectDir", "."))).editorial.sections,
     private val referenceLanguages: List<String> =
         loadPosSpec(File(System.getProperty("site.projectDir", "."))).editorial.referenceLanguages,
 ) {
-    fun vitrinePages(): List<String> = sections.keys.sorted()
+    public fun vitrinePages(): List<String> = sections.keys.sorted()
 
-    fun requiredKeys(page: String): List<String> = sections[page].orEmpty()
+    public fun requiredKeys(page: String): List<String> = sections[page].orEmpty()
 
-    fun verify(
+    public fun verify(
         templatesDir: File,
         dictionary: File,
     ): EditorialReport {
@@ -94,8 +94,8 @@ class EditorialGuard(
 
     private fun sectionOf(key: String): String = key.split('.').getOrElse(1) { key }
 
-    companion object {
-        const val MISSING_DIRECTORY = "<templates-directory-missing>"
+    public companion object {
+        public const val MISSING_DIRECTORY: String = "<templates-directory-missing>"
 
         private val KEY_PATTERN = Regex("""^\s*"([a-zA-Z][a-zA-Z0-9._-]*)":""", RegexOption.MULTILINE)
     }

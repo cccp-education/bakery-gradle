@@ -25,8 +25,8 @@ import java.util.Properties
  * Templates are indexed by relative path (`TODO/about.thyme`).
  * Non-`.thyme` files are ignored.
  */
-class PostMigrationSnapshotLoader {
-    fun load(postMigrationDir: File): PostMigrationSnapshot {
+public class PostMigrationSnapshotLoader {
+    public fun load(postMigrationDir: File): PostMigrationSnapshot {
         if (!postMigrationDir.exists()) {
             throw IOException("Post-migration directory not found: ${postMigrationDir.absolutePath}")
         }

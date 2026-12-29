@@ -18,8 +18,8 @@ import com.fasterxml.jackson.annotation.JsonValue
  * This enum is **vocabulary only** (no task, no pipeline): US-9b declares the
  * model, US-9c→9g extract the mechanics behind each mode.
  */
-enum class I18nMode(
-    @get:JsonValue val wire: String,
+public enum class I18nMode(
+    @get:JsonValue public val wire: String,
 ) {
     AUTO("auto"),
     BAKED("baked"),
@@ -27,10 +27,10 @@ enum class I18nMode(
     NONE("none"),
     ;
 
-    companion object {
+    public companion object {
         @JsonCreator
         @JvmStatic
-        fun from(value: String): I18nMode {
+        public fun from(value: String): I18nMode {
             val normalised = value.trim().lowercase()
             return entries.firstOrNull { it.wire == normalised }
                 ?: throw IllegalArgumentException(

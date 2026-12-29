@@ -2,7 +2,7 @@ package bakery.a11y
 
 import kotlin.math.pow
 
-data class ContrastResult(
+public data class ContrastResult(
     val ratio: Double,
     val passAa: Boolean,
     val passAaa: Boolean,
@@ -11,7 +11,7 @@ data class ContrastResult(
 private const val AA_THRESHOLD = 4.5
 private const val AAA_THRESHOLD = 7.0
 
-fun evaluateContrast(
+public fun evaluateContrast(
     foregroundHex: String,
     backgroundHex: String,
 ): ContrastResult {

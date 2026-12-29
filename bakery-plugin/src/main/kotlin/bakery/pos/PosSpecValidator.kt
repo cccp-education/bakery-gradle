@@ -7,8 +7,8 @@ package bakery.pos
  * disables the guard that consumes it. This validator makes that class of bug
  * a hard failure at load time, before any guard can pass vacuously.
  */
-object PosSpecValidator {
-    fun validate(spec: PosSpec): List<PosSpecViolation> =
+public object PosSpecValidator {
+    public fun validate(spec: PosSpec): List<PosSpecViolation> =
         buildList {
             if (spec.schemaVersion != PosSpec.SCHEMA_VERSION) {
                 add(
@@ -78,7 +78,7 @@ object PosSpecValidator {
     }
 
     /** Validates one regex field; public so tests can exercise the diagnostic directly. */
-    fun regexViolation(
+    public fun regexViolation(
         path: String,
         value: String,
     ): PosSpecViolation? {
@@ -86,7 +86,7 @@ object PosSpecValidator {
             return PosSpecViolation("missing", path, "must be a non-blank regex")
         }
         return try {
-            Regex(value)
+            Regex(value).let { }
             null
         } catch (e: IllegalArgumentException) {
             PosSpecViolation("invalid-regex", path, e.message ?: "invalid regex")
@@ -286,7 +286,7 @@ object PosSpecValidator {
 }
 
 /** One fail-closed finding of the POS data contract. */
-data class PosSpecViolation(
+public data class PosSpecViolation(
     val code: String,
     val path: String,
     val message: String,

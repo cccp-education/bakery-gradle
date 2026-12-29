@@ -14,8 +14,8 @@ import education.cccp.document.translation.PivotInline
  *
  * Pure domain: no I/O, no Gradle, no LLM.
  */
-object PivotBlockText {
-    fun of(block: PivotBlock): String =
+public object PivotBlockText {
+    public fun of(block: PivotBlock): String =
         when (block) {
             is PivotBlock.Heading -> block.text
             is PivotBlock.Paragraph -> inline(block.inline)

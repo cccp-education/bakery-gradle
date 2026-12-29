@@ -7,7 +7,7 @@ package bakery.pos.orders
  * id from the confirmation e-mail, or by the e-mail/phone they typed at
  * checkout. All fields are optional; at least one must carry a real value.
  */
-data class TrackQuery(
+public data class TrackQuery(
     val orderId: String = "",
     val email: String = "",
     val phone: String = "",
@@ -21,12 +21,12 @@ data class TrackQuery(
  * empty list (the site renders "no result"). Only a query that carries no
  * identifier at all is [Rejected].
  */
-sealed interface TrackResult {
-    data class Found(
+public sealed interface TrackResult {
+    public data class Found(
         val orders: List<CheckoutOrder>,
     ) : TrackResult
 
-    data class Rejected(
+    public data class Rejected(
         val reason: String,
     ) : TrackResult
 }
@@ -39,10 +39,10 @@ sealed interface TrackResult {
  * is pure: it receives the already-fetched orders and resolves them against the
  * client query, so it stays deterministic in Cercle 1 (no Firestore, no SDK).
  */
-object OrderTracker {
-    const val MISSING_IDENTIFIER = "missing identifier (id, email or phone)"
+public object OrderTracker {
+    public const val MISSING_IDENTIFIER: String = "missing identifier (id, email or phone)"
 
-    fun find(
+    public fun find(
         orders: List<CheckoutOrder>,
         query: TrackQuery,
     ): TrackResult {
@@ -80,7 +80,7 @@ object OrderTracker {
      * preserving the first-seen order (an order reachable by both keys appears
      * once).
      */
-    fun mergeUnique(groups: List<List<CheckoutOrder>>): List<CheckoutOrder> {
+    public fun mergeUnique(groups: List<List<CheckoutOrder>>): List<CheckoutOrder> {
         val seen = mutableSetOf<String>()
         val merged = mutableListOf<CheckoutOrder>()
         for (group in groups) {

@@ -11,7 +11,7 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties
 import contracts.i18n.OllamaConfig
 
 @JsonIgnoreProperties(ignoreUnknown = true)
-data class GitPushConfiguration(
+public data class GitPushConfiguration(
     val from: String = "",
     val to: String = "",
     val repo: RepositoryConfiguration = RepositoryConfiguration(),
@@ -19,19 +19,19 @@ data class GitPushConfiguration(
     val message: String = "",
 )
 
-data class RepositoryConfiguration(
+public data class RepositoryConfiguration(
     val name: String = "",
     val repository: String = "",
     val credentials: RepositoryCredentials = RepositoryCredentials(),
 ) {
-    companion object {
-        const val ORIGIN = "origin"
-        const val CNAME = "CNAME"
-        const val REMOTE = "remote"
+    public companion object {
+        public const val ORIGIN: String = "origin"
+        public const val CNAME: String = "CNAME"
+        public const val REMOTE: String = "remote"
     }
 }
 
-data class RepositoryCredentials(
+public data class RepositoryCredentials(
     val username: String = "",
     val password: String = "",
 ) {
@@ -40,7 +40,7 @@ data class RepositoryCredentials(
 }
 
 @JsonIgnoreProperties(ignoreUnknown = true)
-data class SiteConfiguration(
+public data class SiteConfiguration(
     val bake: BakeConfiguration = BakeConfiguration(),
     val pushPage: GitPushConfiguration = GitPushConfiguration(),
     val pushMaquette: GitPushConfiguration = GitPushConfiguration(),
@@ -80,80 +80,80 @@ data class SiteConfiguration(
     val images: ImagesConfig? = null,
 )
 
-data class BakeConfiguration(
+public data class BakeConfiguration(
     val srcPath: String = "",
     val destDirPath: String = "",
     val cname: String = "",
 )
 
-data class FirebaseContactFormConfig(
+public data class FirebaseContactFormConfig(
     val project: FirebaseProjectInfo = FirebaseProjectInfo(),
     val firestore: FirebaseFirestoreSchema = FirebaseFirestoreSchema(),
     val callable: FirebaseCallableFunction = FirebaseCallableFunction(),
 )
 
-data class FirebaseProjectInfo(
+public data class FirebaseProjectInfo(
     val projectId: String = "",
     val apiKey: String = "",
 )
 
-data class FirebaseFirestoreSchema(
+public data class FirebaseFirestoreSchema(
     val contacts: FirebaseCollection = FirebaseCollection(),
     val messages: FirebaseCollection = FirebaseCollection(),
 )
 
-data class FirebaseCollection(
+public data class FirebaseCollection(
     val name: String = "",
     val fields: List<FirebaseField> = emptyList(),
     val rulesEnabled: Boolean = false,
 )
 
-data class FirebaseField(
+public data class FirebaseField(
     val name: String = "",
     val type: String = "",
 )
 
-data class FirebaseCallableFunction(
+public data class FirebaseCallableFunction(
     val name: String = "",
     val params: List<FirebaseCallableParam> = emptyList(),
 )
 
-data class FirebaseCallableParam(
+public data class FirebaseCallableParam(
     val name: String = "",
     val type: String = "",
 )
 
-data class GoogleFormsConfig(
+public data class GoogleFormsConfig(
     val formId: String = "",
     val width: String = "640",
     val height: String = "800",
     val allowMultiple: Boolean = false,
 )
 
-data class FirebaseAuthConfig(
+public data class FirebaseAuthConfig(
     val apiKey: String = "",
     val authDomain: String = "",
     val projectId: String = "",
 )
 
-data class CommentsConfig(
+public data class CommentsConfig(
     val enabled: Boolean = false,
     val collection: String = "comments",
 )
 
-data class AnalyticsConfig(
+public data class AnalyticsConfig(
     val provider: String = "",
     val domain: String = "",
     val scriptSrc: String = "",
 )
 
-data class NewsletterConfig(
+public data class NewsletterConfig(
     val enabled: Boolean = false,
     val provider: String = "",
     val endpoint: String = "",
 )
 
-data class ThemeConfig(
+public data class ThemeConfig(
     val mode: String = "auto",
     val primaryColor: String = "#0d6efd",
     val secondaryColor: String = "#6c757d",
@@ -172,6 +172,6 @@ data class ThemeConfig(
     val headingFont: String = "",
 )
 
-data class LayoutConfig(
+public data class LayoutConfig(
     val layoutType: LayoutType = LayoutType.FULL_WIDTH,
 )

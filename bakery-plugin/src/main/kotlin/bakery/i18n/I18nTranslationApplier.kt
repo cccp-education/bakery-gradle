@@ -9,8 +9,8 @@ import java.util.Properties
  * Utilisé pour remplir manuellement `messages_en.properties` à partir
  * d'un map de traductions validées, après migration automatique.
  */
-object I18nTranslationApplier {
-    fun applyTranslations(
+public object I18nTranslationApplier {
+    public fun applyTranslations(
         targetFile: File,
         translations: Map<String, String>,
     ): Boolean {

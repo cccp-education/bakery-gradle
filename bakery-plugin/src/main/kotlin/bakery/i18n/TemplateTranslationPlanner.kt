@@ -19,8 +19,8 @@ import bakery.tree.TemplateTree
  *
  * Pure domain: no I/O, no LLM, no Gradle.
  */
-object TemplateTranslationPlanner {
-    fun plan(
+public object TemplateTranslationPlanner {
+    public fun plan(
         reference: Map<String, String>,
         target: Map<String, String>,
         force: Boolean = false,
@@ -43,7 +43,7 @@ object TemplateTranslationPlanner {
      * `translateTemplates` task owns `.thyme` files only) without duplicating the
      * status rule.
      */
-    fun plan(
+    public fun plan(
         tree: TemplateTree,
         language: String,
         force: Boolean = false,
@@ -64,12 +64,12 @@ object TemplateTranslationPlanner {
      * healthy ports of the pool (pilot decision S-044), exactly like the article
      * task: at most one provider per healthy port.
      */
-    fun requireParallelism(value: Int): Int {
+    public fun requireParallelism(value: Int): Int {
         require(value in 1..MAX_PARALLELISM) {
             "Parallélisme templates '$value' invalide. Utilisez une valeur entre 1 et $MAX_PARALLELISM (port sain du pool)."
         }
         return value
     }
 
-    const val MAX_PARALLELISM = 25
+    public const val MAX_PARALLELISM: Int = 25
 }

@@ -6,7 +6,7 @@ import contracts.i18n.TranslationResult
 import contracts.i18n.TranslationService
 import kotlinx.coroutines.runBlocking
 
-class LlmServiceTranslationAdapter(
+public class LlmServiceTranslationAdapter(
     private val llm: LlmService,
 ) : TranslationService {
     override fun translate(request: TranslationRequest): TranslationResult {

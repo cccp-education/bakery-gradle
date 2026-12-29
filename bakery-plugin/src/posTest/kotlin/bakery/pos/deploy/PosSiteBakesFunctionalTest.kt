@@ -14,6 +14,7 @@ import org.junit.jupiter.api.Tag
 import org.junit.jupiter.api.Test
 import java.io.File
 
+@Suppress("DEPRECATION")
 @Tag("site")
 class PosSiteBakesFunctionalTest {
     private val projectDir: File = File(System.getProperty("site.projectDir", ".")).absoluteFile

@@ -1,6 +1,6 @@
 package bakery.a11y
 
-fun scanInlineColors(html: String): List<AccessibilityFinding> {
+public fun scanInlineColors(html: String): List<AccessibilityFinding> {
     val tagRegex = Regex("""<(\w+)[^>]*style\s*=\s*"([^"]*)"[^>]*>""")
     return tagRegex
         .findAll(html)
@@ -37,12 +37,12 @@ private fun extractColor(
  * (`single-h1`, `skip-link`) and the form-control label rule. A site opts in with
  * its own data, so an existing consumer never sees a new finding silently.
  */
-object AccessibilityRules {
-    val DEFAULT = setOf("img-alt", "link-aria-label", "heading-order")
-    val EXTENDED = DEFAULT + setOf("single-h1", "skip-link", "form-control-label")
+public object AccessibilityRules {
+    public val DEFAULT: Set<String> = setOf("img-alt", "link-aria-label", "heading-order")
+    public val EXTENDED: Set<String> = DEFAULT + setOf("single-h1", "skip-link", "form-control-label")
 }
 
-fun scanStructural(
+public fun scanStructural(
     html: String,
     rules: Set<String> = AccessibilityRules.DEFAULT,
 ): List<AccessibilityFinding> {

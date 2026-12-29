@@ -18,15 +18,15 @@ package bakery.lens
  *     └── proximityFor(nodeId): Double              (O(1) après calcul)
  * ```
  */
-class BfsProximityCache(
+public class BfsProximityCache(
     subgraph: SiteSubgraph,
 ) {
-    companion object {
-        const val PROXIMITY_SELF = 1.0
-        const val PROXIMITY_DIRECT_NEIGHBOR = 0.7
-        const val PROXIMITY_DISTANCE_2 = 0.4
-        const val PROXIMITY_DISTANCE_3_PLUS = 0.1
-        const val PROXIMITY_UNREACHABLE = 0.0
+    public companion object {
+        public const val PROXIMITY_SELF: Double = 1.0
+        public const val PROXIMITY_DIRECT_NEIGHBOR: Double = 0.7
+        public const val PROXIMITY_DISTANCE_2: Double = 0.4
+        public const val PROXIMITY_DISTANCE_3_PLUS: Double = 0.1
+        public const val PROXIMITY_UNREACHABLE: Double = 0.0
     }
 
     private val adjacency: Map<String, List<String>> = buildAdjacency(subgraph)
@@ -35,7 +35,7 @@ class BfsProximityCache(
     private val proximityCache: MutableMap<String, Double> = mutableMapOf()
 
     /** IDs des nœuds dans le cache. */
-    val nodeIds: Set<String> = subgraph.nodeIds
+    public val nodeIds: Set<String> = subgraph.nodeIds
 
     /**
      * Retourne la proximité graphique normalisée [0.0–1.0] pour un nœud.
@@ -47,7 +47,7 @@ class BfsProximityCache(
      * - distance 3+ = [PROXIMITY_DISTANCE_3_PLUS]
      * - impossible d'atteindre = [PROXIMITY_UNREACHABLE]
      */
-    fun proximityFor(nodeId: String): Double {
+    public fun proximityFor(nodeId: String): Double {
         if (nodeId !in nodeIds) return PROXIMITY_UNREACHABLE
         return proximityCache.getOrPut(nodeId) {
             computeProximity(nodeId)

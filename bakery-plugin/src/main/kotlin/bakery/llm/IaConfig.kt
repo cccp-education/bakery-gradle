@@ -23,12 +23,12 @@ import java.time.Duration
  * bakery { ia { modelName = "nemotron-3-super:cloud"; plantumlModelName = "deepseek-v4-flash:cloud" } }
  * ```
  */
-open class IaConfig(
-    var baseUrl: String = "http://localhost:11464",
-    var modelName: String = "gpt-oss:120b-cloud",
-    var timeout: Duration = Duration.ofSeconds(120),
-    var enabled: Boolean = false,
-    var portRange: IntRange? = null,
+public open class IaConfig(
+    public var baseUrl: String = "http://localhost:11464",
+    public var modelName: String = "gpt-oss:120b-cloud",
+    public var timeout: Duration = Duration.ofSeconds(120),
+    public var enabled: Boolean = false,
+    public var portRange: IntRange? = null,
     /**
      * CHE-DIAGRAM D2 / GBL-010 branche B — dedicated model for the PlantUML
      * `[plantuml]` leaf translation (the diagram's *labels*), distinct from the
@@ -38,7 +38,7 @@ open class IaConfig(
      * prose and the diagrams can be routed to different models (e.g. prose
      * `nemotron-3-super:cloud`, diagrams `deepseek-v4-flash:cloud`).
      */
-    var plantumlModelName: String? = null,
+    public var plantumlModelName: String? = null,
     /**
      * US-5 (suite) DOC-TRANSLATION-PIPELINE — opt-in assisted parsing repair.
      *
@@ -47,5 +47,5 @@ open class IaConfig(
      * source that fails `parseStrict` gets a minimal, code-validated patch before
      * translation. Default `false` = legacy lenient parse, **no** extra LLM call.
      */
-    var parseRepairEnabled: Boolean = false,
+    public var parseRepairEnabled: Boolean = false,
 )

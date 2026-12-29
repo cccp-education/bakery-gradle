@@ -3,7 +3,7 @@ package bakery.tree
 import bakery.LayoutType
 import bakery.ThemeConfig
 
-data class OutputConfig(
+public data class OutputConfig(
     val template: String? = null,
     val layout: LayoutType? = null,
     val cssFiles: List<String>? = null,

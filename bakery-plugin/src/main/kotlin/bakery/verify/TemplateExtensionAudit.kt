@@ -9,16 +9,16 @@ import java.io.File
  * pages the bake produces. The expected extension and the audited directory are
  * site data; hidden dotfiles and non-template artifacts are ignored.
  */
-object TemplateExtensionAudit {
-    const val DEFAULT_EXTENSION = ".thyme"
-    const val MISSING_DIRECTORY = "<templates-directory-missing>"
+public object TemplateExtensionAudit {
+    public const val DEFAULT_EXTENSION: String = ".thyme"
+    public const val MISSING_DIRECTORY: String = "<templates-directory-missing>"
 
-    data class WrongExtension(
+    public data class WrongExtension(
         val file: String,
         val extension: String,
     )
 
-    fun audit(
+    public fun audit(
         templatesDir: File,
         expected: String = DEFAULT_EXTENSION,
     ): List<WrongExtension> {

@@ -19,8 +19,8 @@ import org.gradle.api.Project
  *  - `variantTocTitleLabels` (default `i18n/toc-title-labels.properties`, next to
  *    the bake root) — the `toc-title` label dataset, **site data**.
  */
-object VariantMaintenanceTaskRegistrar {
-    fun Project.registerVariantMaintenanceTasks() {
+public object VariantMaintenanceTaskRegistrar {
+    public fun Project.registerVariantMaintenanceTasks() {
         val bakeRootProperty = providers.gradleProperty("variantBakeRoot").orNull ?: "jbake"
         val languages = providers.gradleProperty("variantLanguages").orNull ?: ""
         val reference = providers.gradleProperty("referenceLanguage").orNull ?: "fr"

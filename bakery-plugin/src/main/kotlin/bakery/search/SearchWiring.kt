@@ -23,7 +23,7 @@ package bakery.search
  *
  * Pure function: text in, text out. No I/O, no Gradle, no LLM.
  */
-object SearchWiring {
+public object SearchWiring {
     private val SEARCH_FORM = Regex("""(?s)<form\b[^>]*>.*?</form>""")
     private val RESULTS = Regex("""(?s)<div\s+id="pagefind-results".*?</div>""")
     private val SCRIPT_ATTRIBUTE = Regex("""th:attr="data-pagefind-script=@\{.*?\}"""")
@@ -31,12 +31,12 @@ object SearchWiring {
     private val CONTACT_SCRIPT =
         Regex("""<script\s+th:src="@\{\$\{content\.rootpath\} \+ 'js/contact\.js'\}"></script>""")
 
-    const val SEARCH_SCRIPT =
+    public const val SEARCH_SCRIPT: String =
         "<script th:src=\"@{${'$'}{content.rootpath} + 'js/search-pagefind.js'}\"></script>"
 
     private const val FORM_ID = " id=\"pagefind-search-form\""
 
-    fun apply(
+    public fun apply(
         template: String,
         bundlePrefix: String = "",
         resultsContainer: String,
@@ -79,7 +79,7 @@ object SearchWiring {
      * already carrying it is a no-op; a footer is wired after the shared
      * `contact.js` script, idempotently.
      */
-    fun applyFooter(
+    public fun applyFooter(
         template: String,
         searchScript: String = SEARCH_SCRIPT,
     ): SearchWiringResult {
@@ -136,7 +136,7 @@ object SearchWiring {
 }
 
 /** The result of one Pagefind wiring pass. */
-data class SearchWiringResult(
+public data class SearchWiringResult(
     val output: String,
     val changed: List<String>,
 )

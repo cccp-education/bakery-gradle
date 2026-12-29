@@ -20,16 +20,16 @@ import org.gradle.work.DisableCachingByDefault
  * unconditionally is safe.
  */
 @DisableCachingByDefault(because = "Verification gate over an external bake tree")
-abstract class VerifyBakedVariantsTask : DefaultTask() {
+public abstract class VerifyBakedVariantsTask : DefaultTask() {
     @get:Internal
-    abstract val bakeRoot: DirectoryProperty
+    public abstract val bakeRoot: DirectoryProperty
 
     @get:Internal
-    abstract val referenceContent: DirectoryProperty
+    public abstract val referenceContent: DirectoryProperty
 
     /** Languages to check; empty = every language directory present in the bake. */
     @get:Input
-    abstract val languages: ListProperty<String>
+    public abstract val languages: ListProperty<String>
 
     init {
         group = BakeryConstants.VALIDATE_GROUP
@@ -37,7 +37,7 @@ abstract class VerifyBakedVariantsTask : DefaultTask() {
     }
 
     @TaskAction
-    fun verify() {
+    public fun verify() {
         val bake = bakeRoot.orNull?.asFile
         val reference = referenceContent.orNull?.asFile
         if (bake == null || !bake.isDirectory || reference == null || !reference.isDirectory) {

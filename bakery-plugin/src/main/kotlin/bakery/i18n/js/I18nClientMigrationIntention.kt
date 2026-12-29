@@ -15,7 +15,7 @@ import bakery.BakeryConstants
  * [propagate] mirrors the development source (`maquette/js/`) to the site
  * publication copy (`jbake/assets/js/`) byte-identically — decision S-039.
  */
-data class I18nClientMigrationIntention(
+public data class I18nClientMigrationIntention(
     val sourceDirs: List<String>,
     val referenceLanguage: String = "fr",
     val targetLanguages: List<String> = listOf("en"),

@@ -35,8 +35,8 @@ import org.gradle.work.DisableCachingByDefault
  * La tâche est indépendante du pipeline JBake et n'exige pas de site.yml.
  */
 @DisableCachingByDefault(because = "Transformation AsciiDoc → YAML pivot — résultat dépendant du fichier d'entrée")
-abstract class GeneratePivotYamlTask : DefaultTask {
-    constructor() {
+public abstract class GeneratePivotYamlTask : DefaultTask {
+    public constructor() {
         group = BakeryConstants.GENERATE_GROUP
         description = "Transforme un fichier AsciiDoc en YAML pivot (séparation structure/contenu éditorial)"
         inputPath.convention("")
@@ -50,7 +50,7 @@ abstract class GeneratePivotYamlTask : DefaultTask {
     @get:Input
     @get:Optional
     @get:Option(option = "input", description = "Chemin du fichier AsciiDoc source à transformer")
-    abstract val inputPath: Property<String>
+    public abstract val inputPath: Property<String>
 
     /**
      * Chemin du fichier YAML pivot destination (relatif au projet ou absolu).
@@ -60,10 +60,10 @@ abstract class GeneratePivotYamlTask : DefaultTask {
     @get:Input
     @get:Optional
     @get:Option(option = "output", description = "Chemin du fichier YAML pivot destination")
-    abstract val outputPath: Property<String>
+    public abstract val outputPath: Property<String>
 
     @TaskAction
-    fun generate() {
+    public fun generate() {
         val inputRaw = inputPath.get().trim()
         if (inputRaw.isEmpty()) {
             throw GradleException(

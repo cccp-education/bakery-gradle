@@ -1,9 +1,9 @@
 package bakery.pos.forms
 
 /** Outcome of a form submission through [FormSubmissionService]. */
-sealed interface SubmissionResult {
+public sealed interface SubmissionResult {
     /** Message delivered; at least one channel succeeded (resilient). */
-    data class Delivered(
+    public data class Delivered(
         val emailSent: Boolean,
         val stored: Boolean,
     ) : SubmissionResult {
@@ -11,10 +11,10 @@ sealed interface SubmissionResult {
     }
 
     /** Honey-pot filled — fake success to fool bots, nothing recorded. */
-    data object HoneypotFake : SubmissionResult
+    public data object HoneypotFake : SubmissionResult
 
     /** Invalid payload rejected before any channel was touched. */
-    data class Rejected(
+    public data class Rejected(
         val errors: List<FormError>,
     ) : SubmissionResult
 }

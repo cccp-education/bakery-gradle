@@ -20,7 +20,7 @@ import com.fasterxml.jackson.annotation.JsonInclude
  * the model so bakery never hardcodes one site's HTML.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
-data class AppearanceSpec(
+public data class AppearanceSpec(
     /** Project-relative directory holding the quoted-TSV label catalogs. */
     val labelsRoot: String = "i18n",
     val contactLegend: ContactLegendSpec? = null,
@@ -40,7 +40,7 @@ data class AppearanceSpec(
  * own SEO applier entirely. [host] is site data (`https://host/`); the optional
  * [recordFilterExpression] excludes non-indexable mirrors from the sitemap.
  */
-data class SeoSpec(
+public data class SeoSpec(
     val sitemapTemplate: String = "templates/sitemap.thyme",
     val robotsPath: String = "content/robots.txt",
     val host: String,
@@ -56,7 +56,7 @@ data class SeoSpec(
  * historical traversal policies (header-like = variants only; mono-template =
  * missing template is a skipped language).
  */
-data class ChromeSurfaceSpec(
+public data class ChromeSurfaceSpec(
     val name: String,
     val templates: List<String>,
     val slots: String,
@@ -69,7 +69,7 @@ data class ChromeSurfaceSpec(
  * Adds a semantic `<legend>` to the contact form (accessibility, no JavaScript
  * required). One template, one catalog slot.
  */
-data class ContactLegendSpec(
+public data class ContactLegendSpec(
     val template: String = "contact.thyme",
     val catalog: String = "contact-legend-labels.tsv",
     val slot: String = "title",
@@ -79,12 +79,12 @@ data class ContactLegendSpec(
  * Scopes what Pagefind indexes on a page: a structural anchor and the attribute
  * it must carry. Anchor patterns are regexes kept as site data.
  */
-data class PagefindScopeSpec(
+public data class PagefindScopeSpec(
     val templates: List<String> = emptyList(),
     val rules: List<PagefindAnchorSpec> = emptyList(),
 )
 
-data class PagefindAnchorSpec(
+public data class PagefindAnchorSpec(
     val name: String,
     val anchor: String,
     val attribute: String,
@@ -95,7 +95,7 @@ data class PagefindAnchorSpec(
  * footer script. A variant is mounted under `{lang}/`, so its bundle prefix
  * reaches the single shared `pagefind/` bundle.
  */
-data class SearchWiringSpec(
+public data class SearchWiringSpec(
     val templates: List<String> = emptyList(),
     val footerTemplates: List<String> = emptyList(),
     val resultsContainer: String,
@@ -108,7 +108,7 @@ data class SearchWiringSpec(
  * resolved against the bake root (reference) and `i18n/{lang}/` (variant). The
  * guard expression (e.g. a `noindex` mirror) is optional site data.
  */
-data class HreflangSpec(
+public data class HreflangSpec(
     val template: String = "templates/header.thyme",
     val guardExpression: String? = null,
 )
@@ -118,7 +118,7 @@ data class HreflangSpec(
  * quoted-TSV catalog (`nativeName`, `flag`, `switcherLabel`); the markers are the
  * site's historical namespace.
  */
-data class LangSwitchSpec(
+public data class LangSwitchSpec(
     val catalog: String = "language-menu-labels.tsv",
     val startMarker: String,
     val endMarker: String,
@@ -129,7 +129,7 @@ data class LangSwitchSpec(
  * breadcrumb, hero alt). The reference-language markers and the three catalog
  * slots are site data; the repair rule is bakery's.
  */
-data class HeaderChromeSpec(
+public data class HeaderChromeSpec(
     val templates: List<String> = emptyList(),
     val markers: HeaderChromeMarkers,
     val descriptionCatalog: String = "home-chrome-labels.tsv",

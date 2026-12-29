@@ -5,7 +5,7 @@ package bakery.pos.forms
  * never leaves the JVM. Mirrors the future SMTP order confirmation
  * (T-FIREBASE Cloud Function) without any network or secret.
  */
-class MockOrderEmailSender(
+public class MockOrderEmailSender(
     shouldFail: Boolean = false,
 ) : FormChannel<OrderSubmission> {
     private var failing = shouldFail
@@ -13,10 +13,10 @@ class MockOrderEmailSender(
     private val sentOrders = mutableListOf<OrderSubmission>()
 
     /** Orders the channel attempted to deliver, in insertion order. */
-    val sent: List<OrderSubmission> get() = sentOrders.toList()
+    public val sent: List<OrderSubmission> get() = sentOrders.toList()
 
     /** Forces the next deliveries to fail. */
-    fun failNext() {
+    public fun failNext() {
         failing = true
     }
 

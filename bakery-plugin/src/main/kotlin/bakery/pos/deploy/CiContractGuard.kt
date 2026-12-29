@@ -4,12 +4,12 @@ import bakery.pos.PosSpec
 import bakery.pos.loadPosSpec
 import java.io.File
 
-data class CiViolation(
+public data class CiViolation(
     val kind: String,
     val detail: String,
 )
 
-data class CiContractReport(
+public data class CiContractReport(
     val violations: List<CiViolation>,
 ) {
     val isSuccess: Boolean get() = violations.isEmpty()
@@ -31,10 +31,10 @@ data class CiContractReport(
  *   - it has no `pull_request` trigger;
  *   - a job step runs the full suite (`posTest` in bakery, since SS-8c).
  */
-class CiContractGuard(
+public class CiContractGuard(
     private val spec: PosSpec = loadPosSpec(File(System.getProperty("site.projectDir", "."))),
 ) {
-    fun verify(projectDir: File): CiContractReport {
+    public fun verify(projectDir: File): CiContractReport {
         if (!projectDir.exists() || !projectDir.isDirectory) {
             return CiContractReport(
                 listOf(CiViolation(MISSING_PROJECT_DIRECTORY, MISSING_PROJECT_DIRECTORY)),
@@ -106,13 +106,13 @@ class CiContractGuard(
         return body.toString()
     }
 
-    companion object {
-        const val MISSING_PROJECT_DIRECTORY = "<project-directory-missing>"
-        const val MISSING_WORKFLOW = "missing-validate-workflow"
-        const val MISSING_MANUAL_TRIGGER = "missing-manual-trigger"
-        const val PUSH_TRIGGER_FORBIDDEN = "push-trigger-forbidden"
-        const val PULL_REQUEST_TRIGGER_FORBIDDEN = "pull-request-trigger-forbidden"
-        const val MISSING_CHECK_STEP = "missing-check-step"
+    public companion object {
+        public const val MISSING_PROJECT_DIRECTORY: String = "<project-directory-missing>"
+        public const val MISSING_WORKFLOW: String = "missing-validate-workflow"
+        public const val MISSING_MANUAL_TRIGGER: String = "missing-manual-trigger"
+        public const val PUSH_TRIGGER_FORBIDDEN: String = "push-trigger-forbidden"
+        public const val PULL_REQUEST_TRIGGER_FORBIDDEN: String = "pull-request-trigger-forbidden"
+        public const val MISSING_CHECK_STEP: String = "missing-check-step"
 
         /** A `workflow_dispatch:` trigger nested under `on:` (indented one level). */
         private val MANUAL_TRIGGER = Regex("""(?m)^\s{2}workflow_dispatch\s*:""")

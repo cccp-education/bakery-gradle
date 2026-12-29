@@ -15,7 +15,7 @@ import java.io.File
  * bake (reference at `/`, variants under `{lang}/`), the port only changes the
  * local URL.
  */
-fun main(args: Array<String>) {
+public fun main(args: Array<String>) {
     val options =
         args
             .mapNotNull { it.substringAfter("--", "").takeIf { it.isNotEmpty() } }

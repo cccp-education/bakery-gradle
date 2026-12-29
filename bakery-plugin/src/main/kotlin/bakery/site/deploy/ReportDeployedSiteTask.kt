@@ -27,20 +27,20 @@ import org.gradle.work.DisableCachingByDefault
  * [VerifyDeployedSiteTask]; this task is the instrument a reprise reads.
  */
 @DisableCachingByDefault(because = "Reports over an external site tree")
-abstract class ReportDeployedSiteTask : DefaultTask() {
+public abstract class ReportDeployedSiteTask : DefaultTask() {
     @get:InputDirectory
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val siteRoot: DirectoryProperty
+    public abstract val siteRoot: DirectoryProperty
 
     @get:InputFile
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val modelFile: RegularFileProperty
+    public abstract val modelFile: RegularFileProperty
 
     @get:OutputDirectory
-    abstract val outputDir: DirectoryProperty
+    public abstract val outputDir: DirectoryProperty
 
     @get:Input
-    abstract val writeBaseline: Property<Boolean>
+    public abstract val writeBaseline: Property<Boolean>
 
     init {
         group = BakeryConstants.VALIDATE_GROUP
@@ -48,7 +48,7 @@ abstract class ReportDeployedSiteTask : DefaultTask() {
     }
 
     @TaskAction
-    fun report() {
+    public fun report() {
         val modelPath = modelFile.get().asFile
         if (!modelPath.isFile) throw GradleException("Site model not found: ${modelPath.path}")
         val model =

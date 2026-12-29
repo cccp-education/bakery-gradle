@@ -4,11 +4,11 @@ import bakery.tree.SiteNode.Article
 import bakery.tree.SiteNode.Section
 import bakery.tree.SiteNode.Site
 
-class OutputConfigResolver(
+public class OutputConfigResolver(
     private val tree: SiteTree,
     private val themeResolver: ThemeResolver? = null,
 ) {
-    fun effectiveConfig(node: SiteNode): OutputConfig {
+    public fun effectiveConfig(node: SiteNode): OutputConfig {
         val chain = ancestorChain(node)
         var resolved = OutputConfig()
         for (path in chain.reversed()) {
@@ -22,7 +22,7 @@ class OutputConfigResolver(
         return resolved
     }
 
-    fun resolveAll(): Map<String, OutputConfig> = tree.walk().associateBy({ it.path }, { effectiveConfig(it) })
+    public fun resolveAll(): Map<String, OutputConfig> = tree.walk().associateBy({ it.path }, { effectiveConfig(it) })
 
     private fun ancestorChain(node: SiteNode): List<String> {
         if (node is Site) return listOf(node.path)

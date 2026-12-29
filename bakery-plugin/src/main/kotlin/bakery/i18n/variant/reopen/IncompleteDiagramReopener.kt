@@ -28,7 +28,7 @@ import education.cccp.document.translation.PivotBlock
  * Pure-ish domain: I/O limited to reading the corpus and writing the work state;
  * no Gradle, no LLM.
  */
-class IncompleteDiagramReopener(
+public class IncompleteDiagramReopener(
     private val layout: VariantLayout,
     private val referenceLanguage: String = "fr",
 ) {
@@ -36,7 +36,7 @@ class IncompleteDiagramReopener(
      * The result of one language scan: the incomplete diagrams to reopen and the
      * structurally divergent articles that must be rebuilt before any delta.
      */
-    fun scan(language: String): DiagramReopenScan {
+    public fun scan(language: String): DiagramReopenScan {
         val referenceDir = layout.referenceContent
         val variantDir = layout.content(language)
         if (!referenceDir.isDirectory || !variantDir.isDirectory) {
@@ -99,19 +99,19 @@ class IncompleteDiagramReopener(
      * Relative paths of [language] with at least one incomplete diagram, mapped to
      * the **source** block indices to reopen.
      */
-    fun scanDetailed(language: String): Map<String, Set<Int>> = scan(language).incomplete
+    public fun scanDetailed(language: String): Map<String, Set<Int>> = scan(language).incomplete
 
     /** Relative paths of [language] with at least one incomplete diagram, sorted. */
-    fun scanIncomplete(language: String): List<String> = scan(language).incomplete.keys.sorted()
+    public fun scanIncomplete(language: String): List<String> = scan(language).incomplete.keys.sorted()
 
     /** Relative paths of [language] whose block structure diverges from the source. */
-    fun divergent(language: String): List<String> = scan(language).divergent
+    public fun divergent(language: String): List<String> = scan(language).divergent
 
     /**
      * Reopens the incomplete diagram blocks of [language] and returns the changed
      * relative paths, sorted.
      */
-    fun reopen(language: String): List<String> {
+    public fun reopen(language: String): List<String> {
         val detailed = scanDetailed(language)
         val variantDir = layout.variant(language)
         detailed.forEach { (relative, pending) ->
@@ -128,7 +128,7 @@ class IncompleteDiagramReopener(
      * delta that would write a translated block at the wrong index. The article is
      * left untouched until a full re-translation (delete the variant + its store).
      */
-    fun neutralizeDivergent(language: String): List<String> {
+    public fun neutralizeDivergent(language: String): List<String> {
         val divergent = scan(language).divergent
         val variantDir = layout.variant(language)
         divergent.forEach { relative ->
@@ -191,7 +191,7 @@ class IncompleteDiagramReopener(
  * @property incomplete relative path → source block indices to mark `PENDING`
  * @property divergent relative paths whose block count differs from the source
  */
-data class DiagramReopenScan(
+public data class DiagramReopenScan(
     val incomplete: Map<String, Set<Int>>,
     val divergent: List<String>,
 )

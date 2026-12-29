@@ -3,7 +3,7 @@ package bakery.a11y
 import bakery.BakeryExtension
 import org.gradle.api.Project
 
-object AccessibilityTaskRegistrar {
+public object AccessibilityTaskRegistrar {
     internal fun Project.registerAccessibilityAuditTask(
         extension: BakeryExtension,
         site: bakery.SiteConfiguration,

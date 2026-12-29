@@ -19,8 +19,8 @@ package bakery.i18n.repair
  *
  * Pure function: text in, text out. No I/O, no Gradle, no LLM.
  */
-class LlmSentinelStripper {
-    fun strip(
+public class LlmSentinelStripper {
+    public fun strip(
         text: String,
         source: String,
     ): String {

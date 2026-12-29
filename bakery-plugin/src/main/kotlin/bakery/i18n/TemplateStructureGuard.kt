@@ -24,10 +24,10 @@ package bakery.i18n
  *
  * Pure domain: no regex on the whole document, no Gradle, no LLM.
  */
-object TemplateStructureGuard {
+public object TemplateStructureGuard {
     private val RAW_TAGS = listOf("script", "style")
 
-    fun isWellFormed(template: String): Boolean {
+    public fun isWellFormed(template: String): Boolean {
         var inTag = false
         var inQuotes = false
         var inComment = false

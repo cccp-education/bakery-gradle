@@ -17,11 +17,11 @@ import java.io.File
  *
  * I/O is limited to reading the corpus; no Gradle, no LLM.
  */
-class CorruptedTranslationScanner(
+public class CorruptedTranslationScanner(
     private val layout: VariantLayout,
 ) {
     /** Corrupted article paths of [language], relative to the variant content, sorted. */
-    fun scan(language: String): List<String> {
+    public fun scan(language: String): List<String> {
         val contentDir: File = layout.content(language)
         if (!contentDir.isDirectory) return emptyList()
 
@@ -32,7 +32,7 @@ class CorruptedTranslationScanner(
     }
 
     /** Corrupted template paths of [language], relative to the variant templates, sorted. */
-    fun scanTemplates(language: String): List<String> {
+    public fun scanTemplates(language: String): List<String> {
         val templatesDir: File = layout.templates(language)
         if (!templatesDir.isDirectory) return emptyList()
 

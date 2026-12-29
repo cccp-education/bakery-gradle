@@ -16,7 +16,7 @@ package bakery.i18n.repair
  *
  * Pure function: texts in, verdict out. No I/O, no Gradle, no LLM.
  */
-object CorruptedTranslationDetector {
+public object CorruptedTranslationDetector {
     /**
      * Fragments that only the injected reference or the model's own machinery
      * can introduce. Every marker is tested source-aware.
@@ -32,7 +32,7 @@ object CorruptedTranslationDetector {
             "jbake configuration properties",
         )
 
-    fun isCorrupted(
+    public fun isCorrupted(
         source: String,
         target: String,
     ): Boolean {
@@ -41,7 +41,7 @@ object CorruptedTranslationDetector {
         return LEAK_MARKERS.any { targetLower.contains(it) && !sourceLower.contains(it) }
     }
 
-    fun corruptedPaths(
+    public fun corruptedPaths(
         sources: Map<String, String>,
         targets: Map<String, String>,
     ): List<String> =

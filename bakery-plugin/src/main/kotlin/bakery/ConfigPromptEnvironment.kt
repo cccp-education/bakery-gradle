@@ -6,15 +6,15 @@ import java.io.BufferedReader
 import java.io.InputStreamReader
 import java.lang.System.console
 
-data class ConfigPromptEnvironment(
+public data class ConfigPromptEnvironment(
     val readInput: () -> String?,
     val readPassword: () -> CharArray?,
     val writeOutput: (String) -> Unit,
     val logger: Logger,
     val project: Project,
 ) {
-    companion object {
-        fun defaultFor(
+    public companion object {
+        public fun defaultFor(
             logger: Logger,
             project: Project,
         ): ConfigPromptEnvironment {

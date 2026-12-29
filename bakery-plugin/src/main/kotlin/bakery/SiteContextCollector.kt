@@ -13,11 +13,11 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import javax.xml.parsers.DocumentBuilderFactory
 
-object SiteContextCollector {
+public object SiteContextCollector {
     private val logger = LoggerFactory.getLogger(SiteContextCollector::class.java)
     private val isoDate = DateTimeFormatter.ISO_LOCAL_DATE
 
-    fun collect(
+    public fun collect(
         bakedDir: File,
         outputDir: File,
     ) {
@@ -54,7 +54,7 @@ object SiteContextCollector {
      * @param outputDir Répertoire de sortie pour metadata.json
      * @param augmentedContext Configuration du contexte augmenté (enabled, contextPath, maxArticles)
      */
-    fun collectWithAugmentedContext(
+    public fun collectWithAugmentedContext(
         bakedDir: File,
         outputDir: File,
         augmentedContext: AugmentedContextDsl,

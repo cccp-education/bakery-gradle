@@ -20,10 +20,10 @@ import bakery.i18n.variant.VariantLayout
  *
  * Pure domain: no I/O beyond reading the reference templates, no Gradle, no LLM.
  */
-object ReferenceLanguageAudit {
-    const val FOREIGN_LABEL = "reference-foreign-label"
+public object ReferenceLanguageAudit {
+    public const val FOREIGN_LABEL: String = "reference-foreign-label"
 
-    fun audit(
+    public fun audit(
         layout: VariantLayout,
         labels: Set<String> = emptySet(),
     ): List<AuditViolation> {

@@ -12,7 +12,7 @@ import java.io.File
  * `skipWhenTemplateMissing` is set, the languages missing one of the surface's
  * templates.
  */
-data class ChromeTreeReport(
+public data class ChromeTreeReport(
     val changed: List<String>,
     val unchanged: List<String>,
     val skipped: List<String>,
@@ -44,7 +44,7 @@ data class ChromeTreeReport(
  *
  * Pure orchestration with a thin filesystem boundary: no Gradle, no LLM.
  */
-class ChromeTreeApplier(
+public class ChromeTreeApplier(
     private val layout: VariantLayout,
     private val defaultLanguage: String,
     private val write: Boolean = true,
@@ -55,7 +55,7 @@ class ChromeTreeApplier(
     /** Report a language missing one of the surface templates as skipped. */
     private val skipWhenTemplateMissing: Boolean = false,
 ) {
-    fun apply(
+    public fun apply(
         languages: List<String>,
         templates: List<String>,
         rewrite: (template: String, language: String) -> String,

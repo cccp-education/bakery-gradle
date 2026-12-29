@@ -13,7 +13,7 @@ import java.time.Duration
  * already used by the OVH DNS adapter. The token travels in the Authorization
  * header and is never logged by this class.
  */
-class JavaNetlifyHttp(
+public class JavaNetlifyHttp(
     private val client: HttpClient =
         HttpClient
             .newBuilder()

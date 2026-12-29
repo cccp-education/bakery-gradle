@@ -1,10 +1,10 @@
 package bakery.image
 
-object ImagePromptBuilder {
-    const val TEMPLATE_VERSION: Int = 1
+public object ImagePromptBuilder {
+    public const val TEMPLATE_VERSION: Int = 1
     private const val MAX_PROMPT = 1800
 
-    fun build(
+    public fun build(
         article: ArticleImage,
         style: String,
     ): String {

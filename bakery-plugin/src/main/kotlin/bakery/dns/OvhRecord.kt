@@ -11,7 +11,7 @@ import com.fasterxml.jackson.annotation.JsonInclude
  * back. An empty [subDomain] means the apex (`@`).
  */
 @JsonIgnoreProperties(ignoreUnknown = true)
-data class OvhRecord(
+public data class OvhRecord(
     /** Record type, e.g. `A`, `CNAME`, `TXT`. */
     val fieldType: String = "",
     /** Record name; empty string means the apex (`@`). */
@@ -25,7 +25,7 @@ data class OvhRecord(
     val id: Long? = null,
 ) {
     /** Maps back to the domain [DnsRecord] (apex `@` for empty subDomain). */
-    fun toDnsRecord(): DnsRecord =
+    public fun toDnsRecord(): DnsRecord =
         DnsRecord(
             type = fieldType,
             name = if (subDomain.isBlank()) "@" else subDomain,
@@ -33,9 +33,9 @@ data class OvhRecord(
             ttl = ttl,
         )
 
-    companion object {
+    public companion object {
         /** Maps a domain [DnsRecord] to the OVH wire representation. */
-        fun fromDnsRecord(record: DnsRecord): OvhRecord =
+        public fun fromDnsRecord(record: DnsRecord): OvhRecord =
             OvhRecord(
                 fieldType = record.type,
                 subDomain = if (record.name == "@") "" else record.name,

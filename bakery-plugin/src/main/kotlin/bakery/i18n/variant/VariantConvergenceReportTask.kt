@@ -20,23 +20,23 @@ import org.gradle.work.DisableCachingByDefault
  * metered convergence batch (Ink Economy: read-only, deterministic).
  */
 @DisableCachingByDefault(because = "Reads the site work state and writes a diagnostic report")
-abstract class VariantConvergenceReportTask : DefaultTask() {
+public abstract class VariantConvergenceReportTask : DefaultTask() {
     @get:InputDirectory
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val bakeRoot: DirectoryProperty
+    public abstract val bakeRoot: DirectoryProperty
 
     @get:Input
     @get:Optional
-    abstract val referenceLanguage: Property<String>
+    public abstract val referenceLanguage: Property<String>
 
     @get:Input
-    abstract val siteName: Property<String>
+    public abstract val siteName: Property<String>
 
     @get:OutputFile
-    abstract val reportFile: RegularFileProperty
+    public abstract val reportFile: RegularFileProperty
 
     @TaskAction
-    fun run() {
+    public fun run() {
         val layout = VariantLayout(bakeRoot.get().asFile)
         val report = ConvergenceReport.of(layout, referenceLanguage.orNull ?: "fr")
         val rendered = ConvergenceReport.render(report, siteName.get())

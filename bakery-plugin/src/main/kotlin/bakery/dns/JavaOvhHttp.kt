@@ -13,7 +13,7 @@ import java.time.Duration
  * sets the X-Ovh-Application / X-Ovh-Consumer / X-Ovh-Timestamp /
  * X-Ovh-Signature headers. Uses [java.net.http.HttpClient].
  */
-class JavaOvhHttp(
+public class JavaOvhHttp(
     private val credentials: OvhCredentials,
     private val client: HttpClient =
         HttpClient

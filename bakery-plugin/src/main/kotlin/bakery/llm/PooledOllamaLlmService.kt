@@ -33,11 +33,11 @@ import java.time.Duration
  * [Either] inside the service; the boundary ([complete]) is the only place that
  * throws.
  */
-class PooledOllamaLlmService internal constructor(
+public class PooledOllamaLlmService internal constructor(
     private val pool: ApiKeyPool,
     private val modelFor: (String) -> ChatModel,
 ) : LlmService {
-    constructor(
+    public constructor(
         pool: ApiKeyPool,
         modelName: String,
         timeout: Duration,
@@ -84,8 +84,8 @@ class PooledOllamaLlmService internal constructor(
             LlmAttempt.Failure(endpoint = endpoint, cause = e.describe())
         }
 
-    companion object {
-        fun create(
+    public companion object {
+        public fun create(
             portRange: IntRange,
             modelName: String,
             timeout: Duration = Duration.ofSeconds(120),

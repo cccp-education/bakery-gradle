@@ -28,8 +28,8 @@ package bakery.i18n
  *
  * Pure domain: no I/O, no LLM, no Gradle.
  */
-object TemplateTextRepair {
-    fun pending(
+public object TemplateTextRepair {
+    public fun pending(
         reference: String,
         target: String,
     ): List<String> {
@@ -54,7 +54,7 @@ object TemplateTextRepair {
         }
     }
 
-    fun repair(
+    public fun repair(
         target: String,
         replacements: Map<String, String>,
     ): String {

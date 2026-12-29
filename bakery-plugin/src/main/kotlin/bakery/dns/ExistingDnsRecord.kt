@@ -6,7 +6,7 @@ package bakery.dns
  * Pairs the OVH record id (needed to update/delete) with the domain
  * [DnsRecord] it maps to. Returned by [DnsProvider.listRecords].
  */
-data class ExistingDnsRecord(
+public data class ExistingDnsRecord(
     val id: Long,
     val record: DnsRecord,
 )

@@ -17,12 +17,12 @@ import java.util.Properties
  * template bodies. The produced model is validated and scanned by
  * [SiteStructurePrivacyGuard] before being returned.
  */
-object SiteStructureCapturer {
+public object SiteStructureCapturer {
     private val CONTENT_EXTENSIONS = setOf("adoc", "asciidoc", "html", "md")
     private val TEMPLATE_EXTENSIONS = setOf("ftl", "html", "peb", "thyme")
     private val FRAGMENT = Regex(""".*_section$|^hero$|^highlights$""")
 
-    fun capture(request: SiteStructureCaptureRequest): SiteStructureCaptureResult {
+    public fun capture(request: SiteStructureCaptureRequest): SiteStructureCaptureResult {
         require(request.siteRoot.isDirectory) { "Site root is not a directory: ${request.siteRoot.path}" }
 
         val bakeRoot = resolveBakeRoot(request.siteRoot)

@@ -1,6 +1,6 @@
 package contracts.pipeline
 
-data class ReleaseNotesConfig(
+public data class ReleaseNotesConfig(
     val fromTag: String? = null,
     val toTag: String = "HEAD",
     val categories: Map<String, String> =

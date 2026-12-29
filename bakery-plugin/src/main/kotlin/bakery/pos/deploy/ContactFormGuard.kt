@@ -4,12 +4,12 @@ import bakery.pos.PosSpec
 import bakery.pos.loadPosSpec
 import java.io.File
 
-data class ContactFormViolation(
+public data class ContactFormViolation(
     val kind: String,
     val detail: String,
 )
 
-data class ContactFormReport(
+public data class ContactFormReport(
     val violations: List<ContactFormViolation>,
 ) {
     val isSuccess: Boolean get() = violations.isEmpty()
@@ -30,12 +30,12 @@ data class ContactFormReport(
  * `contact.js` only flips `style.display` — it never toggles the class. A copy
  * that ships `class="toast"` therefore shows nothing when a message is sent.
  */
-class ContactFormGuard(
+public class ContactFormGuard(
     private val spec: PosSpec = loadPosSpec(File(System.getProperty("site.projectDir", "."))),
 ) {
     private val contact = spec.contact
 
-    fun verify(projectDir: File): ContactFormReport {
+    public fun verify(projectDir: File): ContactFormReport {
         if (!projectDir.exists() || !projectDir.isDirectory) {
             return ContactFormReport(
                 listOf(ContactFormViolation(MISSING_PROJECT_DIRECTORY, MISSING_PROJECT_DIRECTORY)),
@@ -154,14 +154,14 @@ class ContactFormGuard(
         }
     }
 
-    companion object {
-        const val MISSING_PROJECT_DIRECTORY = "<project-directory-missing>"
-        const val INVISIBLE_SUCCESS_TOAST = "invisible-success-toast"
-        const val MISSING_TURNSTILE_MOUNT = "missing-turnstile-mount"
-        const val MISSING_TURNSTILE_TOKEN_FIELD = "missing-turnstile-token-field"
-        const val MISSING_TURNSTILE_WIRING = "missing-turnstile-wiring"
-        const val MISSING_TURNSTILE_MODULE = "missing-turnstile-module"
-        const val LEAKED_TURNSTILE_SECRET = "leaked-turnstile-secret"
+    public companion object {
+        public const val MISSING_PROJECT_DIRECTORY: String = "<project-directory-missing>"
+        public const val INVISIBLE_SUCCESS_TOAST: String = "invisible-success-toast"
+        public const val MISSING_TURNSTILE_MOUNT: String = "missing-turnstile-mount"
+        public const val MISSING_TURNSTILE_TOKEN_FIELD: String = "missing-turnstile-token-field"
+        public const val MISSING_TURNSTILE_WIRING: String = "missing-turnstile-wiring"
+        public const val MISSING_TURNSTILE_MODULE: String = "missing-turnstile-module"
+        public const val LEAKED_TURNSTILE_SECRET: String = "leaked-turnstile-secret"
 
         private val TAG_PATTERN = Regex("""<[a-zA-Z][^>]*>""")
     }

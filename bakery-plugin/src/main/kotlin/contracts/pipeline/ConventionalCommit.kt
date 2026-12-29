@@ -1,6 +1,6 @@
 package contracts.pipeline
 
-data class ConventionalCommit(
+public data class ConventionalCommit(
     val type: String,
     val scope: String?,
     val message: String,

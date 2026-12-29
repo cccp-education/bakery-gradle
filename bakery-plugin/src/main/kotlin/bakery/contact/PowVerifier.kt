@@ -8,8 +8,8 @@ import java.security.MessageDigest
  * Verifies that `sha256(challenge + nonce)` starts with N zero chars.
  * Difficulty 0 = no PoW required (any nonce accepted).
  */
-object PowVerifier {
-    fun verify(
+public object PowVerifier {
+    public fun verify(
         challenge: String,
         nonce: String,
         difficulty: Int,
@@ -19,7 +19,7 @@ object PowVerifier {
         return hash.startsWith("0".repeat(difficulty))
     }
 
-    fun sha256(input: String): String {
+    public fun sha256(input: String): String {
         val md = MessageDigest.getInstance("SHA-256")
         val bytes = md.digest(input.toByteArray())
         return bytes.joinToString("") { "%02x".format(it) }
@@ -31,7 +31,7 @@ object PowVerifier {
  *
  * Pure functions — no I/O, no external services.
  */
-object ContentHeuristics {
+public object ContentHeuristics {
     private val URL_REGEX = Regex("https?://[^\\s]+")
 
     private val DISPOSABLE_DOMAINS =
@@ -44,19 +44,19 @@ object ContentHeuristics {
             "yopmail.com",
         )
 
-    fun countUrls(text: String): Int = URL_REGEX.findAll(text).count()
+    public fun countUrls(text: String): Int = URL_REGEX.findAll(text).count()
 
-    fun isDuplicateSubject(
+    public fun isDuplicateSubject(
         subject: String,
         message: String,
     ): Boolean = subject == message
 
-    fun isDisposableDomain(email: String): Boolean {
+    public fun isDisposableDomain(email: String): Boolean {
         val domain = email.substringAfter("@", "").lowercase()
         return DISPOSABLE_DOMAINS.contains(domain)
     }
 
-    fun isGibberish(text: String): Boolean {
+    public fun isGibberish(text: String): Boolean {
         if (text.isBlank()) return false
         val nonLatin = text.count { it.code > 0x2E7F }
         val ratio = nonLatin.toDouble() / text.length

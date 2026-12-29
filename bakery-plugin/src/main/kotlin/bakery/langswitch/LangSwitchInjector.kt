@@ -1,7 +1,7 @@
 package bakery.langswitch
 
-class LangSwitchInjector {
-    fun inject(
+public class LangSwitchInjector {
+    public fun inject(
         menuThyme: String,
         renderedFragment: String,
     ): String {

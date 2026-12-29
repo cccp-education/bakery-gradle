@@ -9,19 +9,19 @@ import java.security.SecureRandom
  * consumed exactly once (anti-replay). Storage is in-memory — the real
  * adapter (Apps Script CacheService) lives outside the domain.
  */
-data class SessionToken(
+public data class SessionToken(
     val value: String,
     val issuedAt: Long,
 )
 
-class SessionTokenManager(
+public class SessionTokenManager(
     private val ttlMs: Long = 600000L,
 ) {
     private val issued = mutableSetOf<String>()
     private val consumed = mutableSetOf<String>()
     private val random = SecureRandom()
 
-    fun issue(now: Long): SessionToken {
+    public fun issue(now: Long): SessionToken {
         val bytes = ByteArray(32)
         random.nextBytes(bytes)
         val value = bytes.joinToString("") { "%02x".format(it) }
@@ -29,7 +29,7 @@ class SessionTokenManager(
         return SessionToken(value, issuedAt = now)
     }
 
-    fun validate(
+    public fun validate(
         token: SessionToken,
         now: Long,
     ): Boolean {
@@ -40,7 +40,7 @@ class SessionTokenManager(
         return true
     }
 
-    fun consume(token: SessionToken): Boolean {
+    public fun consume(token: SessionToken): Boolean {
         if (!validate(token, now = token.issuedAt + 1)) return false
         consumed.add(token.value)
         return true

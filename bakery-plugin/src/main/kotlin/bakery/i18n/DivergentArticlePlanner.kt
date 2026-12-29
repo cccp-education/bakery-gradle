@@ -16,12 +16,12 @@ import java.io.File
  * Read-only in [divergent]; the destructive [resetStores] is a separate, explicit
  * step so the dry-run and the report can share the same plan.
  */
-object DivergentArticlePlanner {
+public object DivergentArticlePlanner {
     /**
      * Relative paths of the [existingTargetFiles] whose block structure differs
      * from the reference. Excluded subtrees are never considered.
      */
-    fun divergent(
+    public fun divergent(
         sourceDir: File,
         variantDir: File,
         existingTargetFiles: Set<String>,
@@ -52,7 +52,7 @@ object DivergentArticlePlanner {
      * translation path even if the stale variant file is still on disk. Returns
      * the paths whose store was actually removed, sorted.
      */
-    fun resetStores(
+    public fun resetStores(
         blockStoreDir: File,
         relativePaths: List<String>,
     ): List<String> =

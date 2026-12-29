@@ -24,12 +24,12 @@ import java.net.URLClassLoader
  * plugin) while JBake 2.7.0 is compiled against 2.5.x. Isolation keeps both
  * worlds apart and is the reason the reference `bake` works.
  */
-class FaithfulJbakeBake(
+public class FaithfulJbakeBake(
     private val classpath: Collection<File>,
 ) : AutoCloseable {
     private var loader: URLClassLoader? = null
 
-    fun bake(
+    public fun bake(
         sourceRoot: File,
         outputDir: File,
     ) {

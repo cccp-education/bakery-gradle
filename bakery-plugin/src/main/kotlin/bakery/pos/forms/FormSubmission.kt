@@ -1,7 +1,7 @@
 package bakery.pos.forms
 
 /** A contact form submission captured from the support/contact form. */
-data class FormSubmission(
+public data class FormSubmission(
     val name: String,
     val email: String,
     val phone: String = "",

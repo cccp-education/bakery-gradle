@@ -8,8 +8,8 @@ package bakery.dns
  * than throwing. The OVH adapter is only returned when a real
  * [OvhDnsClient] is supplied (i.e. OVH credentials configured).
  */
-object DnsProviderFactory {
-    fun resolve(
+public object DnsProviderFactory {
+    public fun resolve(
         name: String,
         ovhClient: OvhDnsClient? = null,
     ): DnsProvider =

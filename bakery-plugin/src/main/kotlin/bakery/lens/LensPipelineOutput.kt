@@ -6,7 +6,7 @@ package bakery.lens
  * @property maxArticlesPerPage Nombre maximum d'articles suggérés par page
  * @property minSimilarity Seuil de similarité minimal pour qu'un article soit retenu
  */
-data class BudgetSummary(
+public data class BudgetSummary(
     val maxArticlesPerPage: Int,
     val minSimilarity: Double,
 )
@@ -25,7 +25,7 @@ data class BudgetSummary(
  * @property totalAfterRules Nombre de nœuds après application des règles métier
  * @property totalAfterBudget Nombre de nœuds après application du budget
  */
-data class LensPipelineOutput(
+public data class LensPipelineOutput(
     val version: String = "1.0",
     val pipeline: String = "LENS",
     val budget: BudgetSummary,

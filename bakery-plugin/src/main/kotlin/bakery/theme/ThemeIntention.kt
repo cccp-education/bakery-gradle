@@ -26,7 +26,7 @@ package bakery.theme
  * Le LLM recoit [toPromptContext] et retourne une ThemePreset
  * avec des surcharges personnalisees.
  */
-data class ThemeIntention(
+public data class ThemeIntention(
     val description: String,
     val variant: ThemeVariant = ThemeVariant.MINIMAL,
     val overrides: ThemeOverrides = ThemeOverrides(),
@@ -38,7 +38,7 @@ data class ThemeIntention(
     /**
      * Genere un contexte lisible par le LLM a partir de l'intention.
      */
-    fun toPromptContext(): String =
+    public fun toPromptContext(): String =
         buildString {
             appendLine("Description du theme : $description")
             appendLine("Variante de base : ${variant.label}")

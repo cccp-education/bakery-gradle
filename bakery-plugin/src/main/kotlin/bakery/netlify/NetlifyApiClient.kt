@@ -3,19 +3,19 @@ package bakery.netlify
 import com.fasterxml.jackson.module.kotlin.jacksonObjectMapper
 
 /** A Netlify deployment, reduced to what bakery needs. */
-data class NetlifyDeploy(
+public data class NetlifyDeploy(
     val id: String,
     val state: String,
     val url: String,
     val errorMessage: String = "",
 )
 
-sealed interface NetlifyApiResult {
-    data class Success(
+public sealed interface NetlifyApiResult {
+    public data class Success(
         val deploy: NetlifyDeploy,
     ) : NetlifyApiResult
 
-    data class Failure(
+    public data class Failure(
         val message: String,
         val status: Int? = null,
     ) : NetlifyApiResult
@@ -30,7 +30,7 @@ sealed interface NetlifyApiResult {
  *
  * Polling is bounded and injectable (`sleeper`) so tests run instantly.
  */
-class NetlifyApiClient(
+public class NetlifyApiClient(
     private val http: NetlifyHttp,
     private val token: String,
     private val baseUrl: String = DEFAULT_BASE_URL,
@@ -40,7 +40,7 @@ class NetlifyApiClient(
 ) {
     private val mapper = jacksonObjectMapper()
 
-    fun deploy(
+    public fun deploy(
         siteId: String,
         zip: ByteArray,
     ): NetlifyApiResult =
@@ -49,7 +49,7 @@ class NetlifyApiClient(
             is NetlifyApiResult.Success -> awaitReady(created.deploy)
         }
 
-    fun createDeploy(
+    public fun createDeploy(
         siteId: String,
         zip: ByteArray,
     ): NetlifyApiResult {
@@ -59,7 +59,7 @@ class NetlifyApiClient(
         return NetlifyApiResult.Success(deploy)
     }
 
-    fun awaitReady(deploy: NetlifyDeploy): NetlifyApiResult {
+    public fun awaitReady(deploy: NetlifyDeploy): NetlifyApiResult {
         var current = deploy
         repeat(pollAttempts) {
             when (current.state) {
@@ -129,7 +129,7 @@ class NetlifyApiClient(
         )
     }
 
-    companion object {
-        const val DEFAULT_BASE_URL: String = "https://api.netlify.com/api/v1"
+    public companion object {
+        public const val DEFAULT_BASE_URL: String = "https://api.netlify.com/api/v1"
     }
 }

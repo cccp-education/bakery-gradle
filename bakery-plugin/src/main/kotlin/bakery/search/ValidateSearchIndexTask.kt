@@ -27,27 +27,27 @@ import org.gradle.work.DisableCachingByDefault
  * `-x bake -x bakeVariants`).
  */
 @DisableCachingByDefault(because = "Reads the baked Pagefind bundle")
-abstract class ValidateSearchIndexTask : DefaultTask() {
+public abstract class ValidateSearchIndexTask : DefaultTask() {
     @get:InputDirectory
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val bakeDir: DirectoryProperty
+    public abstract val bakeDir: DirectoryProperty
 
     @get:Input
     @get:Optional
-    abstract val referenceLanguage: Property<String>
+    public abstract val referenceLanguage: Property<String>
 
     @get:Input
     @get:Optional
-    abstract val expectedLanguages: SetProperty<String>
+    public abstract val expectedLanguages: SetProperty<String>
 
     @get:Input
-    abstract val minimumPages: Property<Int>
+    public abstract val minimumPages: Property<Int>
 
     @get:Input
-    abstract val strict: Property<Boolean>
+    public abstract val strict: Property<Boolean>
 
     @TaskAction
-    fun validate() {
+    public fun validate() {
         val root = bakeDir.get().asFile
         val entry = root.resolve(SearchBundle.DIRECTORY).resolve(SearchBundle.ENTRY)
         val strictMode = if (strict.isPresent) strict.get() else true

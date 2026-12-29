@@ -10,7 +10,7 @@ import bakery.i18n.variant.VariantLayout
  * ship. `ratio` is the fraction of the reference the variant carries (1.0 when
  * complete).
  */
-data class LanguageCoverage(
+public data class LanguageCoverage(
     val language: String,
     val total: Int,
     val present: Int,
@@ -40,8 +40,8 @@ data class LanguageCoverage(
  * Pure domain: the reference set is walked once, then each variant is diffed
  * against it. No Gradle, no LLM, no network.
  */
-object LanguageCoverageAuditor {
-    fun audit(
+public object LanguageCoverageAuditor {
+    public fun audit(
         layout: VariantLayout,
         supportedLanguages: List<String>,
         referenceLanguage: String,

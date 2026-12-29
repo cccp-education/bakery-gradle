@@ -12,35 +12,35 @@ package bakery.dns
  * [NoOpDnsProvider] (degraded/CI fallback). Resolved via
  * [DnsProviderFactory].
  */
-interface DnsProvider {
+public interface DnsProvider {
     /** Lists the records currently present in the zone. */
-    fun listRecords(domain: String): List<ExistingDnsRecord>
+    public fun listRecords(domain: String): List<ExistingDnsRecord>
 
     /** Creates a record and returns its id. */
-    fun createRecord(
+    public fun createRecord(
         domain: String,
         record: DnsRecord,
     ): Long
 
     /** Updates an existing record (by id) to the desired one. */
-    fun updateRecord(
+    public fun updateRecord(
         domain: String,
         id: Long,
         record: DnsRecord,
     )
 
     /** Deletes an existing record (by id). */
-    fun deleteRecord(
+    public fun deleteRecord(
         domain: String,
         id: Long,
     )
 
     /** Triggers a zone refresh so pending changes propagate. */
-    fun refreshZone(domain: String)
+    public fun refreshZone(domain: String)
 
     /** Returns true when the provider is usable. */
-    fun isAvailable(): Boolean
+    public fun isAvailable(): Boolean
 
     /** Provider handle for logging, e.g. `ovh` or `noop`. */
-    fun name(): String
+    public fun name(): String
 }

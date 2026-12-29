@@ -2,15 +2,15 @@ package contracts.pipeline
 
 import java.io.File
 
-interface ReleaseNotesRenderer {
-    val format: String
+public interface ReleaseNotesRenderer {
+    public val format: String
 
-    fun render(
+    public fun render(
         commits: List<ConventionalCommit>,
         config: ReleaseNotesConfig,
     ): String
 
-    fun renderToFile(
+    public fun renderToFile(
         commits: List<ConventionalCommit>,
         config: ReleaseNotesConfig,
         outputFile: File,

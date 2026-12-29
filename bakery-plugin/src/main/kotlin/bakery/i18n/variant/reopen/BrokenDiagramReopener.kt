@@ -23,12 +23,12 @@ import bakery.i18n.variant.VariantWorkState
  * Pure-ish domain: I/O is limited to reading the corpus and deleting the frozen
  * work state; no Gradle, no LLM.
  */
-class BrokenDiagramReopener(
+public class BrokenDiagramReopener(
     private val layout: VariantLayout,
     private val referenceLanguage: String = "fr",
 ) {
     /** Reference-relative paths of [language] whose variant carries a broken label, sorted. */
-    fun scan(language: String): List<String> {
+    public fun scan(language: String): List<String> {
         val referenceDir = layout.referenceContent
         val variantDir = layout.content(language)
         if (!referenceDir.isDirectory || !variantDir.isDirectory) return emptyList()
@@ -50,7 +50,7 @@ class BrokenDiagramReopener(
      * Evicts every broken article of [language] from both work-state stores and
      * returns the reopened relative paths, sorted.
      */
-    fun reopen(language: String): List<String> {
+    public fun reopen(language: String): List<String> {
         val broken = scan(language)
         if (broken.isEmpty()) return emptyList()
 
@@ -80,10 +80,10 @@ class BrokenDiagramReopener(
      * blocks `TRANSLATED`, full re-translation deferred) exactly like
      * [IncompleteDiagramReopener.neutralizeDivergent].
      */
-    fun reopenBlocks(language: String): List<String> = reopenBlockState(language).reopened
+    public fun reopenBlocks(language: String): List<String> = reopenBlockState(language).reopened
 
     /** The surgical reopening outcome: reopened diagrams + neutralised divergents. */
-    fun reopenBlockState(language: String): BrokenReopenResult {
+    public fun reopenBlockState(language: String): BrokenReopenResult {
         val divergent = IncompleteDiagramReopener(layout, referenceLanguage).scan(language).divergent.toSet()
         val (neutralised, reopenable) = scan(language).partition { it in divergent }
         val variantDir = layout.variant(language)
@@ -109,7 +109,7 @@ class BrokenDiagramReopener(
  * @property neutralised structurally divergent articles whose state is all
  *   `TRANSLATED` (full re-translation deferred, never a stuck `PENDING`)
  */
-data class BrokenReopenResult(
+public data class BrokenReopenResult(
     val reopened: List<String>,
     val neutralised: List<String>,
 )

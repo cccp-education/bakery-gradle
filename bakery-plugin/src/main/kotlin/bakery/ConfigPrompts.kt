@@ -3,8 +3,8 @@ package bakery
 import org.gradle.api.Project
 import java.io.File
 
-object ConfigPrompts {
-    fun Project.getOrPrompt(
+public object ConfigPrompts {
+    public fun Project.getOrPrompt(
         propertyName: String,
         cliProperty: String,
         sensitive: Boolean = false,
@@ -20,7 +20,7 @@ object ConfigPrompts {
                 default,
             ).run(ConfigPromptEnvironment.defaultFor(logger, this))
 
-    fun File.saveConfiguration(
+    public fun File.saveConfiguration(
         currentConfig: SiteConfiguration,
         siteYmlFile: File,
         username: String,

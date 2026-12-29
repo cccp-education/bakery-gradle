@@ -13,8 +13,8 @@ import java.util.zip.ZipOutputStream
  * sorted) with a fixed timestamp, so the same tree yields the same bytes. That
  * is what makes the digest/archive pair debuggable and the tests stable.
  */
-object NetlifyArchive {
-    fun build(
+public object NetlifyArchive {
+    public fun build(
         root: File,
         files: List<PayloadFile>,
     ): ByteArray {

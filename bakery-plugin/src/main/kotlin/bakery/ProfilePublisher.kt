@@ -3,8 +3,8 @@ package bakery
 import org.slf4j.Logger
 import java.io.File
 
-object ProfilePublisher {
-    fun resolveCredentials(
+public object ProfilePublisher {
+    public fun resolveCredentials(
         git: GitPushConfiguration,
         cliUsername: String,
         cliPassword: String,
@@ -20,7 +20,7 @@ object ProfilePublisher {
         return Pair(username, password)
     }
 
-    fun copyProfileFiles(
+    public fun copyProfileFiles(
         profileFiles: List<String>,
         projectDir: File,
         from: String,
@@ -60,7 +60,7 @@ object ProfilePublisher {
     }
 }
 
-fun GitPushConfiguration.withCredentials(
+public fun GitPushConfiguration.withCredentials(
     username: String,
     password: String,
 ): GitPushConfiguration =

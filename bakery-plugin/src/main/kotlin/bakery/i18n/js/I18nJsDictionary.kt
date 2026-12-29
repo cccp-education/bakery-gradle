@@ -14,7 +14,7 @@ package bakery.i18n.js
  * Round-trip guarantee: parsing never mutates, and inserting only already-present
  * keys returns the input source byte-identically.
  */
-object I18nJsDictionary {
+public object I18nJsDictionary {
     private val LANGUAGE_BLOCK = Regex("^\\s{4}([a-z]{2}):\\s*\\{", RegexOption.MULTILINE)
 
     private val KEY =
@@ -33,7 +33,7 @@ object I18nJsDictionary {
      * Insertion order is preserved (first appearance wins) — deterministic and
      * suitable for iteration when writing back.
      */
-    fun parse(vararg sources: String): Map<String, Map<String, String>> {
+    public fun parse(vararg sources: String): Map<String, Map<String, String>> {
         val dictionaries = LinkedHashMap<String, MutableMap<String, String>>()
         for (source in sources) {
             for (match in LANGUAGE_BLOCK.findAll(source)) {
@@ -49,7 +49,7 @@ object I18nJsDictionary {
     }
 
     /** Returns the language codes owned by [source], in document order. */
-    fun languagesOf(source: String): List<String> = parse(source).keys.toList()
+    public fun languagesOf(source: String): List<String> = parse(source).keys.toList()
 
     /**
      * Returns the language codes whose `code: { ... }` block is not balanced
@@ -77,7 +77,7 @@ object I18nJsDictionary {
      *
      * @throws IllegalArgumentException when [language] owns no block in [source].
      */
-    fun insertTranslations(
+    public fun insertTranslations(
         source: String,
         language: String,
         translations: Map<String, String>,

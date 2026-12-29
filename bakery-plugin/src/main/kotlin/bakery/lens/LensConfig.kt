@@ -41,7 +41,7 @@ import org.gradle.api.Action
  * }
  * ```
  */
-data class LensConfig(
+public data class LensConfig(
     /** Scope de la lentille : SUBGRAPH (filtré), FULL (tout le graphe), SEMANTIC_ONLY (RAG seul) */
     var scope: LensScope = LensScope.SUBGRAPH,
     /** Communautés à inclure dans le sous-graphe (ex: ["bakery-gradle", "codebase-gradle"]) */
@@ -62,12 +62,12 @@ data class LensConfig(
     val rag: LensRagConfig = LensRagConfig(),
 ) {
     /** DSL : bakery { augmentedContext { lens { rules { ... } } } } */
-    fun rules(action: Action<LensRules>) {
+    public fun rules(action: Action<LensRules>) {
         action.execute(rules)
     }
 
     /** DSL : bakery { augmentedContext { lens { rag { ... } } } } */
-    fun rag(action: Action<LensRagConfig>) {
+    public fun rag(action: Action<LensRagConfig>) {
         action.execute(rag)
     }
 }
@@ -77,7 +77,7 @@ data class LensConfig(
  *
  * Contrôle les paramètres de similarité sémantique pour l'enrichissement.
  */
-data class LensRagConfig(
+public data class LensRagConfig(
     /** Active/désactive la recherche RAG (défaut: true). */
     var enabled: Boolean = true,
     /** Seuil de similarité minimale pour les résultats RAG (0.0–1.0, défaut: 0.7). */
@@ -92,7 +92,7 @@ data class LensRagConfig(
  * - FULL : utilise tout le graphe (pour debug ou petits workspaces)
  * - SEMANTIC_ONLY : ignore le graphe, utilise uniquement le RAG (BKY-LENS-2)
  */
-enum class LensScope {
+public enum class LensScope {
     SUBGRAPH,
     FULL,
     SEMANTIC_ONLY,

@@ -15,20 +15,20 @@ package bakery.netlify
  * Every field mirrors [NetlifyConfig]; the cascade is applied by
  * [NetlifyConfigResolver] (CLI > gradle.properties > DSL > site.yml > default).
  */
-open class NetlifyDsl {
-    var siteId: String = ""
-    var tokenEnv: String = "NETLIFY_AUTH_TOKEN"
-    var verifyUrl: String = ""
+public open class NetlifyDsl {
+    public var siteId: String = ""
+    public var tokenEnv: String = "NETLIFY_AUTH_TOKEN"
+    public var verifyUrl: String = ""
 
     /** Comma-separated extra exclusions. */
-    var exclude: String = ""
-    var message: String = "bakery deploy"
-    var force: Boolean = false
-    var dryRun: Boolean = false
+    public var exclude: String = ""
+    public var message: String = "bakery deploy"
+    public var force: Boolean = false
+    public var dryRun: Boolean = false
 
-    var tomlEnabled: Boolean = false
-    var tomlPublishDir: String = ""
-    var tomlNotFound: String = "/404.html"
-    var tomlSecurityHeaders: Boolean = true
-    var tomlRedirects: Boolean = false
+    public var tomlEnabled: Boolean = false
+    public var tomlPublishDir: String = ""
+    public var tomlNotFound: String = "/404.html"
+    public var tomlSecurityHeaders: Boolean = true
+    public var tomlRedirects: Boolean = false
 }

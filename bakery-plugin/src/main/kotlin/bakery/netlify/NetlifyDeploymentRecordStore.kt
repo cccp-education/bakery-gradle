@@ -11,15 +11,15 @@ import java.io.File
  * A missing or unreadable file is not an error: it degrades to "no previous
  * deployment", which simply means the next run uploads.
  */
-object NetlifyDeploymentRecordStore {
+public object NetlifyDeploymentRecordStore {
     private val mapper = jacksonObjectMapper()
 
-    fun read(file: File): NetlifyDeploymentRecord? {
+    public fun read(file: File): NetlifyDeploymentRecord? {
         if (!file.isFile) return null
         return runCatching { mapper.readValue<NetlifyDeploymentRecord>(file) }.getOrNull()
     }
 
-    fun write(
+    public fun write(
         file: File,
         record: NetlifyDeploymentRecord,
     ) {

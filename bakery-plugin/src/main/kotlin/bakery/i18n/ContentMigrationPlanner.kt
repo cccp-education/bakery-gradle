@@ -12,13 +12,13 @@ import java.io.File
  * it lives in an excluded directory (`draft/…`) — the exact rule the non-adoc
  * copy loop already applied.
  */
-object ContentMigrationPlanner {
-    data class Plan(
+public object ContentMigrationPlanner {
+    public data class Plan(
         val filesToTranslate: List<String>,
         val checksums: Map<String, String>,
     )
 
-    fun plan(
+    public fun plan(
         sourceDir: File,
         storedChecksums: Map<String, String>,
         excludePaths: Set<String>,
@@ -32,7 +32,7 @@ object ContentMigrationPlanner {
         return Plan(filesToTranslate = toTranslate, checksums = checksums)
     }
 
-    fun checksumOf(
+    public fun checksumOf(
         sourceDir: File,
         excludePaths: Set<String>,
     ): Map<String, String> {
@@ -45,7 +45,7 @@ object ContentMigrationPlanner {
             .associate { it.relativeTo(sourceDir).path to sha256(it) }
     }
 
-    fun isExcluded(
+    public fun isExcluded(
         relativePath: String,
         excludePaths: Set<String>,
     ): Boolean =

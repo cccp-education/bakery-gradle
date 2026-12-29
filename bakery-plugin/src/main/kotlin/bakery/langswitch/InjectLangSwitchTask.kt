@@ -9,19 +9,19 @@ import org.gradle.work.DisableCachingByDefault
 import java.io.File
 
 @DisableCachingByDefault(because = "Template injection — file I/O, non-cacheable")
-abstract class InjectLangSwitchTask : DefaultTask() {
+public abstract class InjectLangSwitchTask : DefaultTask() {
     @get:Internal
-    var siteDir: File? = null
+    public var siteDir: File? = null
 
     @get:Internal
-    var supportedLanguages: List<String> = listOf("fr")
+    public var supportedLanguages: List<String> = listOf("fr")
 
     @get:Internal
-    var defaultLanguage: String = "fr"
+    public var defaultLanguage: String = "fr"
 
     @get:Internal
     @get:Option(option = "currentLang", description = "Current language to render (defaults to all supported languages)")
-    abstract val currentLang: org.gradle.api.provider.Property<String>
+    public abstract val currentLang: org.gradle.api.provider.Property<String>
 
     private val languageLabels: Map<String, String> = LanguageLabelCatalog.labels()
 
@@ -32,7 +32,7 @@ abstract class InjectLangSwitchTask : DefaultTask() {
     }
 
     @TaskAction
-    fun executeInjection() {
+    public fun executeInjection() {
         val site =
             siteDir ?: run {
                 logger.warn("[injectLangSwitch] siteDir not configured — skipping")

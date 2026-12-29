@@ -21,7 +21,7 @@ import bakery.i18n.variant.VariantLayout
  * Domain with narrow I/O: reads the corpus, deletes the corruption work state.
  * No Gradle, no LLM.
  */
-class CorruptedTranslationPurger(
+public class CorruptedTranslationPurger(
     private val layout: VariantLayout,
 ) {
     private val scanner = CorruptedTranslationScanner(layout)
@@ -30,7 +30,7 @@ class CorruptedTranslationPurger(
      * Removes the block checksums of every corrupted article of [language] and
      * returns the corrupted relative paths, sorted.
      */
-    fun purgeCorrupted(language: String): List<String> {
+    public fun purgeCorrupted(language: String): List<String> {
         val corrupted = scanner.scan(language)
         if (corrupted.isEmpty()) return emptyList()
 
@@ -45,7 +45,7 @@ class CorruptedTranslationPurger(
      * Removes the frozen work state that keeps a corrupted **template** from being
      * re-translated, by rebuilding the target from its reference.
      */
-    fun purgeCorruptedTemplates(language: String): List<String> {
+    public fun purgeCorruptedTemplates(language: String): List<String> {
         val corrupted = scanner.scanTemplates(language)
         if (corrupted.isEmpty()) return emptyList()
 

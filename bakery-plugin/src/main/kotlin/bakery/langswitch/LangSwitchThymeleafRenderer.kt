@@ -1,9 +1,9 @@
 package bakery.langswitch
 
-class LangSwitchThymeleafRenderer(
+public class LangSwitchThymeleafRenderer(
     private val languageLabels: Map<String, String>,
 ) {
-    fun render(links: List<LangSwitchUrl>): String {
+    public fun render(links: List<LangSwitchUrl>): String {
         require(links.isNotEmpty()) { "links must not be empty" }
         val items =
             links.joinToString("\n") { link ->

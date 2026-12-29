@@ -8,23 +8,23 @@ import java.io.File
  * - **blog** (défaut) : site/blog classique avec articles, tags, archives
  * - **basic** : site minimal (index, about, contact)
  */
-enum class SiteType(
-    val alias: String,
+public enum class SiteType(
+    public val alias: String,
 ) {
     BLOG("blog"),
     BASIC("basic"),
     ;
 
-    companion object {
+    public companion object {
         /** Résout un nom de type depuis une string, insensible à la casse. */
-        fun fromString(value: String): SiteType =
+        public fun fromString(value: String): SiteType =
             entries.firstOrNull { it.alias.equals(value, ignoreCase = true) }
                 ?: throw IllegalArgumentException(
                     "Site type inconnu : '$value'. Types supportés : ${entries.joinToString(", ") { it.alias }}",
                 )
 
         /** Résoud un nom de type avec fallback vers BLOG. */
-        fun fromStringOrDefault(value: String?): SiteType =
+        public fun fromStringOrDefault(value: String?): SiteType =
             if (value.isNullOrBlank()) {
                 BLOG
             } else {
@@ -33,8 +33,8 @@ enum class SiteType(
     }
 }
 
-object SiteScaffolder {
-    fun resolveSiteTargetDir(
+public object SiteScaffolder {
+    public fun resolveSiteTargetDir(
         bakeryExtension: BakeryExtension,
         projectDir: File,
     ): File {
@@ -53,13 +53,13 @@ object SiteScaffolder {
         }
     }
 
-    fun validateSiteTargetDoesNotExist(targetDir: File) {
+    public fun validateSiteTargetDoesNotExist(targetDir: File) {
         require(!targetDir.exists()) {
             "Site directory '${targetDir.absolutePath}' already exists"
         }
     }
 
-    fun Project.resolveAndValidateSiteTarget(): File {
+    public fun Project.resolveAndValidateSiteTarget(): File {
         val bakeryExtension = extensions.getByType(BakeryExtension::class.java)
         val targetDir = resolveSiteTargetDir(bakeryExtension, projectDir)
 
@@ -71,7 +71,7 @@ object SiteScaffolder {
     }
 
     /** Résoud le type de site depuis l'extension bakery. */
-    fun resolveSiteType(bakeryExtension: BakeryExtension): SiteType {
+    public fun resolveSiteType(bakeryExtension: BakeryExtension): SiteType {
         val rawType = bakeryExtension.siteType.orNull
         return SiteType.fromStringOrDefault(rawType)
     }

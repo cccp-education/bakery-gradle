@@ -4,7 +4,7 @@ import contracts.i18n.TranslationService
 import java.io.File
 import java.util.Properties
 
-class I18nMigrationService(
+public class I18nMigrationService(
     private val translationService: TranslationService? = null,
 ) {
     /**
@@ -82,7 +82,7 @@ class I18nMigrationService(
             "workspace agent",
         )
 
-    fun migrate(
+    public fun migrate(
         siteDir: File,
         languages: List<String>,
         defaultLanguage: String,
@@ -140,7 +140,7 @@ class I18nMigrationService(
         )
     }
 
-    fun scanTemplates(templatesDir: File): List<File> {
+    public fun scanTemplates(templatesDir: File): List<File> {
         if (!templatesDir.exists()) return emptyList()
         return templatesDir
             .walkTopDown()
@@ -148,14 +148,18 @@ class I18nMigrationService(
             .toList()
     }
 
-    fun extractHardcodedText(templateFile: File): MutableMap<String, String> = extractHardcodedText(templateFile.readText(), templateFile.nameWithoutExtension)
+    public fun extractHardcodedText(templateFile: File): MutableMap<String, String> =
+        extractHardcodedText(
+            templateFile.readText(),
+            templateFile.nameWithoutExtension,
+        )
 
     /**
      * BKY-LANG-NAV-8 — string overload so a caller can key a template whose
      * generated switcher block was stripped first (frozen-bundle
      * materialisation). The key space is unchanged: `{baseName}.{N}`.
      */
-    fun extractHardcodedText(
+    public fun extractHardcodedText(
         content: String,
         baseName: String,
     ): MutableMap<String, String> {
@@ -339,7 +343,7 @@ class I18nMigrationService(
         }
     }
 
-    fun generateMessageFiles(
+    public fun generateMessageFiles(
         allExtractions: Map<String, Map<String, String>>,
         languages: List<String>,
         templatesDir: File,
@@ -402,7 +406,7 @@ class I18nMigrationService(
         return translatedKeys[lang]?.get(key) ?: ""
     }
 
-    fun replaceHardcodedWithMessageKeys(
+    public fun replaceHardcodedWithMessageKeys(
         templateFile: File,
         extractions: Map<String, String>,
     ): File {
@@ -516,7 +520,7 @@ class I18nMigrationService(
         }
     }
 
-    fun writeMessageFiles(
+    public fun writeMessageFiles(
         messageFiles: Map<String, File>,
         allExtractions: Map<String, Map<String, String>>,
         translatedKeys: Map<String, Map<String, String>> = emptyMap(),
@@ -537,7 +541,7 @@ class I18nMigrationService(
         }
     }
 
-    fun injectSiteLanguage(
+    public fun injectSiteLanguage(
         siteDir: File,
         defaultLanguage: String,
     ): Boolean {

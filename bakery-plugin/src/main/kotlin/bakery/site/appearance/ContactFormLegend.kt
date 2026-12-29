@@ -23,8 +23,8 @@ import bakery.i18n.chrome.ChromeRewrite
  *
  * Pure function: text in, text out. No I/O, no Gradle, no LLM.
  */
-object ContactFormLegend {
-    fun apply(
+public object ContactFormLegend {
+    public fun apply(
         template: String,
         title: String,
     ): ContactFormLegendResult {
@@ -119,7 +119,7 @@ object ContactFormLegend {
      * The contact form of the contact section. The `id` is the structural anchor;
      * never the surrounding prose.
      */
-    val FORM_ANCHOR: Regex =
+    public val FORM_ANCHOR: Regex =
         Regex("""<form\b[^>]*\bid\s*=\s*["']contact-form["'][^>]*>""")
 
     private const val CLOSE_TAG = "</form>"
@@ -131,7 +131,7 @@ object ContactFormLegend {
  * titled (Ink Economy Law: a converged form is a byte-identical no-op) or when no
  * live form was found.
  */
-data class ContactFormLegendResult(
+public data class ContactFormLegendResult(
     val output: String,
     val inserted: Boolean,
 )

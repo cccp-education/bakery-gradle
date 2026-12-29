@@ -11,8 +11,8 @@ package bakery.dns
  * native YAML list: CLI cannot express them (YAGNI), YAML wins over
  * props/ENV, empty lists fall through.
  */
-object DnsConfigMerger {
-    fun merge(
+public object DnsConfigMerger {
+    public fun merge(
         env: DnsConfig,
         props: DnsConfig,
         yaml: DnsConfig?,

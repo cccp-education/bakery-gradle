@@ -18,7 +18,7 @@ package bakery.i18n.deploy
  * @property footerTemplatePath the footer template path carrying the structural marker.
  * @property footerMarker the structural marker a variant footer must keep.
  */
-data class DeploymentPolicy(
+public data class DeploymentPolicy(
     val supportedLanguages: List<String>,
     val referenceLanguage: String,
     val excludePrefixes: List<String>,
@@ -43,9 +43,9 @@ data class DeploymentPolicy(
 }
 
 /** A generic deployment defect, projected to a stable site kind by the consumer. */
-enum class DeploymentDefect(
+public enum class DeploymentDefect(
     /** The stable, lower-case kind the site reports and routes in its tree. */
-    val kind: String,
+    public val kind: String,
 ) {
     MISSING_DIRECTORY("missing-directory"),
     MISSING_VARIANT("missing-variant"),
@@ -67,7 +67,7 @@ enum class DeploymentDefect(
  * consumer reports (`"<lang>/<path>"` or `"<lang>/<path> → <value>"`), so the
  * consumer only maps [defect] to its stable kind — behavior stays byte-identical.
  */
-data class DeploymentFinding(
+public data class DeploymentFinding(
     val defect: DeploymentDefect,
     val detail: String,
 )

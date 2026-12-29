@@ -16,23 +16,23 @@ import java.nio.charset.StandardCharsets
  * Domain-pure: a URI path in, a [Resolution] out. No socket, no Gradle, no I/O
  * beyond the file probes the resolution needs.
  */
-object StaticFileHandler {
-    const val INDEX = "index.html"
+public object StaticFileHandler {
+    public const val INDEX: String = "index.html"
 
-    sealed interface Resolution {
+    public sealed interface Resolution {
         /** The request resolves to a readable file under the root. */
-        data class Found(
+        public data class Found(
             val file: File,
             val contentType: String,
         ) : Resolution
 
         /** A `..` segment — the request tries to escape the root. */
-        data class BadRequest(
+        public data class BadRequest(
             val rawPath: String,
         ) : Resolution
 
         /** No readable file at that path (or it escapes the root canonically). */
-        data class NotFound(
+        public data class NotFound(
             val rawPath: String,
         ) : Resolution
     }
@@ -42,7 +42,7 @@ object StaticFileHandler {
      * separators normalised to `/`. Throws on a malformed escape — the HTTP
      * layer maps it to a 400.
      */
-    fun decodePath(rawUriPath: String): String =
+    public fun decodePath(rawUriPath: String): String =
         URLDecoder
             .decode(rawUriPath, StandardCharsets.UTF_8)
             .replace('\\', '/')
@@ -52,7 +52,7 @@ object StaticFileHandler {
      * [Resolution.BadRequest], maps a directory to its `index.html`, and
      * requires the canonical file to stay under the canonical root.
      */
-    fun resolve(
+    public fun resolve(
         root: File,
         rawUriPath: String,
     ): Resolution {
@@ -71,7 +71,7 @@ object StaticFileHandler {
     }
 
     /** The MIME type served for [fileName], derived from its extension. */
-    fun contentTypeOf(fileName: String): String {
+    public fun contentTypeOf(fileName: String): String {
         val extension = fileName.substringAfterLast('.', "").lowercase()
         return when (extension) {
             "html", "htm" -> "text/html; charset=utf-8"

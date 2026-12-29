@@ -10,7 +10,7 @@ import java.io.File
  * The model is generic (a point-of-sale site); the values (trainings, prices,
  * brand book, workflows) are the site's data, never bakery code.
  */
-data class PosSpec(
+public data class PosSpec(
     val schemaVersion: Int = SCHEMA_VERSION,
     val commerce: CommerceSpec = CommerceSpec(),
     val workflows: WorkflowSpec = WorkflowSpec(),
@@ -25,13 +25,13 @@ data class PosSpec(
     val contact: ContactSpec = ContactSpec(),
     val maquette: MaquetteParitySpec = MaquetteParitySpec(),
 ) {
-    companion object {
-        const val SCHEMA_VERSION: Int = 1
+    public companion object {
+        public const val SCHEMA_VERSION: Int = 1
     }
 }
 
 /** The Firebase bootstrap contract (footer wiring, placeholder, anti-secret). */
-data class FirebaseSpec(
+public data class FirebaseSpec(
     val localConfigFile: String = "",
     val configModule: String = "",
     val bootstrapModule: String = "",
@@ -45,7 +45,7 @@ data class FirebaseSpec(
 )
 
 /** The Firestore backend contract (collections, rules, indexes, anti-secret). */
-data class FirestoreSpec(
+public data class FirestoreSpec(
     val firebaseJson: String = "",
     val rulesFile: String = "",
     val indexesFile: String = "",
@@ -60,7 +60,7 @@ data class FirestoreSpec(
 )
 
 /** The international phone input contract (library version + wiring). */
-data class PhoneSpec(
+public data class PhoneSpec(
     val version: String = "",
     val headerStylesheet: String = "",
     val footerLibrary: String = "",
@@ -71,7 +71,7 @@ data class PhoneSpec(
 )
 
 /** The shared contact-form contract (pages, Turnstile wiring, anti-secret). */
-data class ContactSpec(
+public data class ContactSpec(
     val pages: List<String> = emptyList(),
     val contactFormId: String = "",
     val turnstileMount: String = "",
@@ -89,7 +89,7 @@ data class ContactSpec(
 )
 
 /** The prototype/site parity inventory (modules, images, pages, plumbing). */
-data class MaquetteParitySpec(
+public data class MaquetteParitySpec(
     val mainContent: String = "",
     val skipLink: String = "",
     val contactForm: String = "",
@@ -110,18 +110,18 @@ data class MaquetteParitySpec(
 )
 
 /** Words a POS site must never claim (legal positioning). */
-data class ContentSpec(
+public data class ContentSpec(
     val forbiddenPhrases: List<String> = emptyList(),
 )
 
 /** The editorial sections of the storefront pages. */
-data class EditorialSpec(
+public data class EditorialSpec(
     val referenceLanguages: List<String> = emptyList(),
     val sections: Map<String, List<String>> = emptyMap(),
 )
 
 /** The brand data the site ships, locked against the brand book. */
-data class BrandSpec(
+public data class BrandSpec(
     val brandBook: String = "BRAND.adoc",
     val agentFile: String = "AGENT.adoc",
     val derivationTool: String = "",
@@ -137,13 +137,13 @@ data class BrandSpec(
 )
 
 /** The CI workflows that gate a POS site (site data, never bakery code). */
-data class WorkflowSpec(
+public data class WorkflowSpec(
     val validate: String = "",
     val deploy: String = "",
 )
 
 /** The server-side shop catalogue data (the JS runtime mirrors the same values). */
-data class CommerceSpec(
+public data class CommerceSpec(
     val pricePerModule: Int = 0,
     val modulesPerFormation: Int = 0,
     val blocDiscountPct: Int = 0,
@@ -151,12 +151,12 @@ data class CommerceSpec(
 )
 
 /** One sellable training: its identity and its canonical module prefix. */
-data class TrainingSpec(
+public data class TrainingSpec(
     val id: String,
     val name: String,
     val modulePrefix: String,
 ) {
-    fun modules(modulesPerFormation: Int): List<String> = (1..modulesPerFormation).map { "$modulePrefix-m$it" }
+    public fun modules(modulesPerFormation: Int): List<String> = (1..modulesPerFormation).map { "$modulePrefix-m$it" }
 }
 
 /**
@@ -164,7 +164,7 @@ data class TrainingSpec(
  * fast (GBL-024). The guards must never run on a vacuous model: an omitted
  * section would silently disable the check that consumes it.
  */
-fun loadPosSpec(siteRoot: File): PosSpec {
+public fun loadPosSpec(siteRoot: File): PosSpec {
     val modelFile = siteRoot.resolve("site.model.yml")
     require(modelFile.isFile) { "Missing site model: ${modelFile.path}" }
     val model = SiteStructureYaml.parse(modelFile.readText())
@@ -180,7 +180,7 @@ fun loadPosSpec(siteRoot: File): PosSpec {
 }
 
 /** The served icon set and its derivation data. */
-data class FaviconSpec(
+public data class FaviconSpec(
     val headFragments: List<String> = emptyList(),
     val bakedHeadFragments: List<String> = emptyList(),
     val sourceAssets: List<String> = emptyList(),
@@ -196,7 +196,7 @@ data class FaviconSpec(
 )
 
 /** The design-system contracts of the POS storefront. */
-data class DesignSpec(
+public data class DesignSpec(
     val fixedHeader: FixedHeaderSpec = FixedHeaderSpec(),
     val brandScroll: BrandScrollSpec = BrandScrollSpec(),
     val responsive: ResponsiveSpec = ResponsiveSpec(),
@@ -205,7 +205,7 @@ data class DesignSpec(
 )
 
 /** The design system the baked JBake templates and stylesheet must carry. */
-data class JbakeDesignSystemSpec(
+public data class JbakeDesignSystemSpec(
     val designTokens: List<String> = emptyList(),
     val compatSelectors: List<String> = emptyList(),
     val pageSelectors: Map<String, List<String>> = emptyMap(),
@@ -219,7 +219,7 @@ data class JbakeDesignSystemSpec(
 )
 
 /** The design system the prototype (`maquette/`) must carry. */
-data class MaquetteDesignSystemSpec(
+public data class MaquetteDesignSystemSpec(
     val designTokens: List<String> = emptyList(),
     val pageSelectors: Map<String, List<String>> = emptyMap(),
     val pageMarkers: Map<String, List<String>> = emptyMap(),
@@ -231,7 +231,7 @@ data class MaquetteDesignSystemSpec(
 )
 
 /** The fixed-header selectors the stylesheet and the baked DOM must satisfy. */
-data class FixedHeaderSpec(
+public data class FixedHeaderSpec(
     val stickyPattern: String = "",
     val fixedPattern: String = "",
     val bodyOffsetPattern: String = "",
@@ -239,7 +239,7 @@ data class FixedHeaderSpec(
 )
 
 /** The brand-on-scroll contract (nav module, brand image, hero, hide rules). */
-data class BrandScrollSpec(
+public data class BrandScrollSpec(
     val navTitleSwapper: String = "",
     val brandVisibilityManager: String = "",
     val brandTextSelector: String = "",
@@ -258,7 +258,7 @@ data class BrandScrollSpec(
 )
 
 /** The responsive navigation contract (selectors, scale, budgets, reductions). */
-data class ResponsiveSpec(
+public data class ResponsiveSpec(
     val requiredSelectors: List<String> = emptyList(),
     val disclosureSelectors: List<String> = emptyList(),
     val breakpointTokens: List<String> = emptyList(),
@@ -279,7 +279,7 @@ data class ResponsiveSpec(
 )
 
 /** A documented rule: the human detail shown on violation plus its regex. */
-data class PatternSpec(
+public data class PatternSpec(
     val detail: String = "",
     val pattern: String = "",
 )

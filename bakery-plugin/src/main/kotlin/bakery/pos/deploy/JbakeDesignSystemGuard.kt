@@ -4,12 +4,12 @@ import bakery.pos.PosSpec
 import bakery.pos.loadPosSpec
 import java.io.File
 
-data class JbakeDesignSystemViolation(
+public data class JbakeDesignSystemViolation(
     val kind: String,
     val detail: String,
 )
 
-data class JbakeDesignSystemReport(
+public data class JbakeDesignSystemReport(
     val violations: List<JbakeDesignSystemViolation>,
 ) {
     val isSuccess: Boolean get() = violations.isEmpty()
@@ -38,7 +38,7 @@ data class JbakeDesignSystemReport(
  * Site page *existence* is owned by [DeploymentContract]; this guard only audits
  * the templates present, so the two never overlap.
  */
-class JbakeDesignSystemGuard(
+public class JbakeDesignSystemGuard(
     private val spec: PosSpec = loadPosSpec(File(System.getProperty("site.projectDir", "."))),
 ) {
     private val jbakeSpec = spec.design.jbake
@@ -53,7 +53,7 @@ class JbakeDesignSystemGuard(
     private val sharedFragments = jbakeSpec.sharedFragments.toSet()
     private val nonHtmlTemplates = jbakeSpec.nonHtmlTemplates.toSet()
 
-    fun verify(projectDir: File): JbakeDesignSystemReport {
+    public fun verify(projectDir: File): JbakeDesignSystemReport {
         val jbake = projectDir.resolve("jbake")
         if (!jbake.exists() || !jbake.isDirectory) {
             return JbakeDesignSystemReport(
@@ -248,18 +248,18 @@ class JbakeDesignSystemGuard(
             }
         }
 
-    companion object {
-        const val MISSING_DIRECTORY = "<jbake-directory-missing>"
-        const val MISSING_STYLESHEET = "missing-stylesheet"
-        const val DRIFTED_STYLESHEET = "drifted-stylesheet"
-        const val MISSING_DESIGN_TOKEN = "missing-design-token"
-        const val MISSING_COMPAT_SELECTOR = "missing-compat-selector"
-        const val MISSING_PAGE_SELECTOR = "missing-page-selector"
-        const val MISSING_PAGE_MARKER = "missing-page-marker"
-        const val MISSING_RESPONSIVE_VIEWPORT = "missing-responsive-viewport"
-        const val MISSING_MOBILE_DISCLOSURE_MOUNT = "missing-mobile-disclosure-mount"
-        const val ORPHAN_TEMPLATE_BREAKPOINT = "orphan-template-breakpoint"
-        const val UNDEFINED_TEMPLATE_CLASS = "undefined-template-class"
+    public companion object {
+        public const val MISSING_DIRECTORY: String = "<jbake-directory-missing>"
+        public const val MISSING_STYLESHEET: String = "missing-stylesheet"
+        public const val DRIFTED_STYLESHEET: String = "drifted-stylesheet"
+        public const val MISSING_DESIGN_TOKEN: String = "missing-design-token"
+        public const val MISSING_COMPAT_SELECTOR: String = "missing-compat-selector"
+        public const val MISSING_PAGE_SELECTOR: String = "missing-page-selector"
+        public const val MISSING_PAGE_MARKER: String = "missing-page-marker"
+        public const val MISSING_RESPONSIVE_VIEWPORT: String = "missing-responsive-viewport"
+        public const val MISSING_MOBILE_DISCLOSURE_MOUNT: String = "missing-mobile-disclosure-mount"
+        public const val ORPHAN_TEMPLATE_BREAKPOINT: String = "orphan-template-breakpoint"
+        public const val UNDEFINED_TEMPLATE_CLASS: String = "undefined-template-class"
 
         /** Literal `class="…"` values (Thymeleaf expressions filtered afterwards). */
         private val LITERAL_CLASS_PATTERN = Regex("""\bclass="([^"]*)"""")

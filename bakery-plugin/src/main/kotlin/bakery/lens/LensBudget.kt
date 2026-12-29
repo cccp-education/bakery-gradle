@@ -23,7 +23,7 @@ package bakery.lens
  * }
  * ```
  */
-data class LensBudget(
+public data class LensBudget(
     /** Nombre max d'articles connexes par page (défaut: 4) */
     var maxArticlesPerPage: Int = 4,
     /** Seuil de similarité minimum pour les suggestions (défaut: 0.7) */
@@ -38,7 +38,7 @@ data class LensBudget(
      * @param scoredNodes Liste de nœuds scorés (tri décroissant recommandé)
      * @return Nœuds filtrés et tronqués
      */
-    fun apply(scoredNodes: List<ScoredNode>): List<ScoredNode> =
+    public fun apply(scoredNodes: List<ScoredNode>): List<ScoredNode> =
         scoredNodes
             .filter { it.score >= minSimilarity }
             .take(maxArticlesPerPage)

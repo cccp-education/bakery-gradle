@@ -14,7 +14,7 @@ package bakery.i18n.js
  * source→target mapping and the drift between an already-published copy and the
  * development source (Ink Economy Law: a byte-identical copy is never rewritten).
  */
-object I18nClientPropagation {
+public object I18nClientPropagation {
     private const val SOURCE_SEGMENT = "maquette"
     private const val TARGET_SEGMENT = "jbake/assets"
 
@@ -23,7 +23,7 @@ object I18nClientPropagation {
      * source, or `null` when [sourcePath] does not live under a `maquette/`
      * directory. Only the first `maquette` path segment is replaced.
      */
-    fun targetFor(sourcePath: String): String? {
+    public fun targetFor(sourcePath: String): String? {
         val segments = sourcePath.split('/')
         val index = segments.indexOf(SOURCE_SEGMENT)
         if (index < 0 || index == segments.lastIndex) return null
@@ -34,7 +34,7 @@ object I18nClientPropagation {
      * Source→target pairs for every propagable path of [sourcePaths], in input
      * order. Non-propagable paths (outside `maquette/`) are skipped.
      */
-    fun pairs(sourcePaths: List<String>): Map<String, String> {
+    public fun pairs(sourcePaths: List<String>): Map<String, String> {
         val pairs = LinkedHashMap<String, String>()
         for (sourcePath in sourcePaths) {
             val target = targetFor(sourcePath) ?: continue
@@ -49,7 +49,7 @@ object I18nClientPropagation {
      * drift. An empty result means the publication tree is already aligned —
      * propagating it would be a strict no-op (Ink Economy Law).
      */
-    fun drift(
+    public fun drift(
         sources: Map<String, String>,
         targets: Map<String, String>,
     ): List<String> =

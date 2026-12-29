@@ -6,7 +6,7 @@ package bakery.i18n.js
  * One file to rewrite for one language: [file] owns the language block, [keys]
  * are the reference keys that language is missing.
  */
-data class I18nClientFilePlan(
+public data class I18nClientFilePlan(
     val file: String,
     val language: String,
     val keys: List<String>,
@@ -24,11 +24,11 @@ data class I18nClientFilePlan(
  * missing keys are planned (Ink Economy Law) and `.html` variants are never
  * translated. No I/O, no Gradle, no LLM.
  */
-object I18nClientDelta {
+public object I18nClientDelta {
     private const val HTML_SUFFIX = ".html"
 
     /** Reference keys (minus `.html`) that every target language must own, sorted. */
-    fun referenceFloor(
+    public fun referenceFloor(
         dictionaries: Map<String, Map<String, String>>,
         referenceLanguage: String,
     ): List<String> =
@@ -39,7 +39,7 @@ object I18nClientDelta {
             .sorted()
 
     /** Per target language, the reference keys it does not own yet. */
-    fun missingKeys(
+    public fun missingKeys(
         dictionaries: Map<String, Map<String, String>>,
         referenceLanguage: String,
         targetLanguages: List<String>,
@@ -68,7 +68,7 @@ object I18nClientDelta {
      * (`i18n-content.js` first) this is the difference between writing into the
      * chrome dictionary and writing into the catalogue.
      */
-    fun languageOwners(
+    public fun languageOwners(
         files: Map<String, String>,
         languages: List<String>,
     ): Map<String, String> {
@@ -92,7 +92,7 @@ object I18nClientDelta {
      * and a language whose dictionary is already complete produces no entry —
      * a full corpus is a strict no-op.
      */
-    fun plan(
+    public fun plan(
         files: Map<String, String>,
         referenceLanguage: String,
         targetLanguages: List<String>,

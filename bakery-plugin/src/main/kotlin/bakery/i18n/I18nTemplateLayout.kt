@@ -18,9 +18,9 @@ import java.io.File
  * Pure ordering: [relativeCandidates] never touches the disk, [resolve] does the
  * single probe the caller needs.
  */
-object I18nTemplateLayout {
+public object I18nTemplateLayout {
     /** Ordered relative paths to probe for `{fileName}` of [lang], most specific first. */
-    fun relativeCandidates(
+    public fun relativeCandidates(
         fileName: String,
         lang: String,
         defaultLang: String,
@@ -33,7 +33,7 @@ object I18nTemplateLayout {
     }
 
     /** The existing file for [lang], or `null` when no known layout carries it. */
-    fun resolve(
+    public fun resolve(
         siteRoot: File,
         fileName: String,
         lang: String,

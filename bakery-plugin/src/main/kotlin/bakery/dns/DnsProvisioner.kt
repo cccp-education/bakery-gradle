@@ -17,11 +17,11 @@ package bakery.dns
  *
  * Pure domain logic — the [DnsProvider] injects all I/O.
  */
-class DnsProvisioner(
+public class DnsProvisioner(
     private val provider: DnsProvider,
     private val domain: String,
 ) {
-    fun reconcile(
+    public fun reconcile(
         desired: List<DnsRecord>,
         dryRun: Boolean = true,
         allowDelete: Boolean = false,

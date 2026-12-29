@@ -25,12 +25,12 @@ package bakery.i18n.audit
  *
  * Pure function: strings in, defects out. No I/O, no Gradle, no LLM.
  */
-object ArtifactIntegrity {
+public object ArtifactIntegrity {
     /**
      * Compare [variant] to [reference] for the target [language] and return the
      * proven [ArtifactDefect]s.
      */
-    fun inspect(
+    public fun inspect(
         reference: String,
         variant: String,
         language: String,
@@ -87,7 +87,7 @@ object ArtifactIntegrity {
      * Latin too, so presence of the script proves nothing — those languages are
      * covered by the duplication and macro rules, never by a weak guess.
      */
-    fun expectedScript(language: String): Regex? =
+    public fun expectedScript(language: String): Regex? =
         when (language) {
             "ar", "fa", "ur" -> Regex("""\p{IsArabic}""")
             "ru" -> Regex("""\p{IsCyrillic}""")
@@ -108,7 +108,7 @@ object ArtifactIntegrity {
      * must never be a section, and a commented-out `// image::…` must never be a
      * lost image (the translator drops comments — measured 21 false positives).
      */
-    fun maskFenced(text: String): String {
+    public fun maskFenced(text: String): String {
         val masked = StringBuilder(text.length)
         var fenceChar: Char? = null
         var commentBlock = false
@@ -176,8 +176,8 @@ object ArtifactIntegrity {
  * The kind literals are the deployment violation kinds the site baselines and
  * reports use; they are language- and site-neutral.
  */
-enum class ArtifactDefect(
-    val kind: String,
+public enum class ArtifactDefect(
+    public val kind: String,
 ) {
     TOC_MACRO_LOST("toc-macro-lost"),
     TABLE_OPTIONS_LOST("table-options-lost"),
@@ -192,7 +192,7 @@ enum class ArtifactDefect(
 }
 
 /** One measured artifact defect: the language, the article path, the kind. */
-data class ArtifactIntegrityEntry(
+public data class ArtifactIntegrityEntry(
     val language: String,
     val path: String,
     val kind: String,

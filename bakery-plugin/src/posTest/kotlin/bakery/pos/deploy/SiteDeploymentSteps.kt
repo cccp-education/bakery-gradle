@@ -13,6 +13,7 @@ import io.cucumber.java8.En
 import org.jbake.app.Oven
 import java.io.File
 
+@Suppress("DEPRECATION")
 class SiteDeploymentSteps : En {
     private lateinit var sourceDir: File
     private lateinit var outputDir: File

@@ -15,8 +15,8 @@ import org.gradle.api.Project
  * `ProjectBuilder` in unit tests, where a gradle-property provider is not
  * available and an absent property must simply mean "not configured".
  */
-object VerifyBakedTaskRegistrar {
-    fun Project.registerVerifyBakedTasks() {
+public object VerifyBakedTaskRegistrar {
+    public fun Project.registerVerifyBakedTasks() {
         val bakeDir = findProperty("verifyBakeDir") as String?
         val referenceDir = findProperty("verifyReferenceDir") as String?
         val languages =

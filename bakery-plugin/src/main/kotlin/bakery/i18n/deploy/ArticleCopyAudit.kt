@@ -12,14 +12,14 @@ import bakery.i18n.variant.VariantLayout
  * Missing-article detection delegates to the N2 [LanguageCoverageAuditor]. Ported
  * verbatim from the cheroliv.com deployment contract (S-123).
  */
-object ArticleCopyAudit {
+public object ArticleCopyAudit {
     private const val BLOG_DIR = "blog"
 
     /** A violation detail is a signal, not a payload: one paragraph, truncated. */
     private const val MAX_DETAIL_LENGTH = 120
 
     /** The translation floor: an article byte-identical to its French source. */
-    fun byteIdentical(
+    public fun byteIdentical(
         layout: VariantLayout,
         policy: DeploymentPolicy,
     ): List<DeploymentFinding> {
@@ -46,7 +46,7 @@ object ArticleCopyAudit {
     }
 
     /** Completeness: every reference article exists in the variant (delegates to the N2 auditor). */
-    fun missing(
+    public fun missing(
         language: String,
         layout: VariantLayout,
         policy: DeploymentPolicy,
@@ -59,7 +59,7 @@ object ArticleCopyAudit {
     }
 
     /** A variant article still carrying a French paragraph verbatim (prose-aware). */
-    fun text(
+    public fun text(
         language: String,
         layout: VariantLayout,
     ): List<DeploymentFinding> {

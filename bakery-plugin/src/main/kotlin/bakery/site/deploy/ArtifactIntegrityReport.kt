@@ -11,8 +11,8 @@ import bakery.i18n.audit.ArtifactIntegrityEntry
  * work-state store. No timestamp, no absolute path: two runs on the same corpus
  * produce the same document (ink economy, diffable in CI).
  */
-object ArtifactIntegrityReport {
-    fun render(
+public object ArtifactIntegrityReport {
+    public fun render(
         entries: List<ArtifactIntegrityEntry>,
         siteName: String,
     ): String {

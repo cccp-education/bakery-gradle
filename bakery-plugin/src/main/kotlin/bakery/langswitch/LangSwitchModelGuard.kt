@@ -14,24 +14,24 @@ package bakery.langswitch
  *
  * Domain-pure: template text in, violations out. No I/O, no Gradle.
  */
-object LangSwitchModelGuard {
-    const val MISSING_SELECTOR = "missing-selector"
-    const val PAGE_BLIND_HREF = "page-blind-href"
-    const val MISSING_DATA_LANG = "missing-data-lang"
-    const val MISSING_PAGE_AWARENESS = "missing-page-awareness"
+public object LangSwitchModelGuard {
+    public const val MISSING_SELECTOR: String = "missing-selector"
+    public const val PAGE_BLIND_HREF: String = "page-blind-href"
+    public const val MISSING_DATA_LANG: String = "missing-data-lang"
+    public const val MISSING_PAGE_AWARENESS: String = "missing-page-awareness"
 
-    data class Violation(
+    public data class Violation(
         val kind: String,
         val detail: String,
     )
 
-    data class Report(
+    public data class Report(
         val violations: List<Violation>,
     ) {
         val isSuccess: Boolean get() = violations.isEmpty()
     }
 
-    fun verify(menuThyme: String): Report {
+    public fun verify(menuThyme: String): Report {
         if (!menuThyme.contains("language-switcher-container")) {
             return Report(listOf(Violation(MISSING_SELECTOR, "language-switcher-container")))
         }

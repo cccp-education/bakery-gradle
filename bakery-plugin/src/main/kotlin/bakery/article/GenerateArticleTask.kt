@@ -53,14 +53,14 @@ import java.time.YearMonth
  * - Test : [FakeLlmService] (déterministe, zéro réseau)
  */
 @DisableCachingByDefault(because = "Génération IA — résultat non-déterministe, non-cacheable")
-abstract class GenerateArticleTask : DefaultTask() {
+public abstract class GenerateArticleTask : DefaultTask() {
     /**
      * Service LLM injectable.
      * En production : [OllamaLlmService] configuré depuis `bakery { ia { ... } }`.
      * En test : `FakeLlmService`.
      */
     @get:Internal
-    var llmService: LlmService? = null
+    public var llmService: LlmService? = null
 
     /**
      * Répertoire racine du contenu du site JBake.
@@ -68,7 +68,7 @@ abstract class GenerateArticleTask : DefaultTask() {
      * Résolu depuis `bake.srcPath` du site config.
      */
     @get:Internal
-    var contentRootDir: File? = null
+    public var contentRootDir: File? = null
 
     /**
      * Sujet de l'article (obligatoire).
@@ -77,7 +77,7 @@ abstract class GenerateArticleTask : DefaultTask() {
     @get:Input
     @get:Optional
     @get:Option(option = "topic", description = "Sujet de l'article à générer")
-    abstract val topic: Property<String>
+    public abstract val topic: Property<String>
 
     /**
      * Registre stylistique : informatif | technique | pédagogique | convaincre.
@@ -86,7 +86,7 @@ abstract class GenerateArticleTask : DefaultTask() {
     @get:Input
     @get:Optional
     @get:Option(option = "articleTon", description = "Ton de l'article (informatif/technique/pedagogique/convaincre)")
-    abstract val articleTon: Property<String>
+    public abstract val articleTon: Property<String>
 
     /**
      * Public cible : general | developpeur | formateur.
@@ -95,7 +95,7 @@ abstract class GenerateArticleTask : DefaultTask() {
     @get:Input
     @get:Optional
     @get:Option(option = "articleAudience", description = "Public cible (general/developpeur/formateur)")
-    abstract val articleAudience: Property<String>
+    public abstract val articleAudience: Property<String>
 
     /**
      * Mots-clés SEO/RAG (séparés par virgules).
@@ -104,7 +104,7 @@ abstract class GenerateArticleTask : DefaultTask() {
     @get:Input
     @get:Optional
     @get:Option(option = "articleKeywords", description = "Mots-clés séparés par virgules")
-    abstract val articleKeywords: Property<String>
+    public abstract val articleKeywords: Property<String>
 
     /**
      * Langue de l'article.
@@ -113,14 +113,14 @@ abstract class GenerateArticleTask : DefaultTask() {
     @get:Input
     @get:Optional
     @get:Option(option = "articleLang", description = "Langue de l'article (fr/en)")
-    abstract val articleLang: Property<String>
+    public abstract val articleLang: Property<String>
 
     /**
      * Intention DSL injectée depuis [bakery.BakeryExtension.articleIntention].
      * Priorité : CLI > DSL > défauts.
      */
     @get:Internal
-    var dslIntention: ArticleIntention? = null
+    public var dslIntention: ArticleIntention? = null
 
     init {
         group = "generate"
@@ -133,7 +133,7 @@ abstract class GenerateArticleTask : DefaultTask() {
     }
 
     @TaskAction
-    fun executeGenerate() {
+    public fun executeGenerate() {
         val resolvedIntention = resolveIntention()
 
         logger.lifecycle("[generateArticle] Génération article sur : {}", resolvedIntention.topic)

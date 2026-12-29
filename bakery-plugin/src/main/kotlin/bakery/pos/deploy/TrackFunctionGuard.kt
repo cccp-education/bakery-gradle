@@ -2,12 +2,12 @@ package bakery.pos.deploy
 
 import java.io.File
 
-data class TrackFunctionViolation(
+public data class TrackFunctionViolation(
     val kind: String,
     val detail: String,
 )
 
-data class TrackFunctionReport(
+public data class TrackFunctionReport(
     val violations: List<TrackFunctionViolation>,
 ) {
     val isSuccess: Boolean get() = violations.isEmpty()
@@ -32,8 +32,8 @@ data class TrackFunctionReport(
  * The real deployment and the E2E run (US-7) stay pilot actions; Cercle 1 locks
  * the declaration, exactly as `CheckoutFunctionGuard` does for `checkout`.
  */
-class TrackFunctionGuard {
-    fun verify(projectDir: File): TrackFunctionReport {
+public class TrackFunctionGuard {
+    public fun verify(projectDir: File): TrackFunctionReport {
         if (!projectDir.exists() || !projectDir.isDirectory) {
             return TrackFunctionReport(
                 listOf(TrackFunctionViolation(MISSING_PROJECT_DIRECTORY, MISSING_PROJECT_DIRECTORY)),
@@ -134,31 +134,31 @@ class TrackFunctionGuard {
             null
         }
 
-    companion object {
-        const val TRACK_MODULE = "functions/lib/track.js"
-        const val ENTRY_POINT = "functions/index.js"
-        const val FIREBASE_JSON = "firebase.json"
+    public companion object {
+        public const val TRACK_MODULE: String = "functions/lib/track.js"
+        public const val ENTRY_POINT: String = "functions/index.js"
+        public const val FIREBASE_JSON: String = "firebase.json"
 
-        const val FUNCTIONS_SOURCE = "functions"
-        const val RUNTIME = "nodejs20"
-        const val SUIVI_CALLABLE = "suivi"
+        public const val FUNCTIONS_SOURCE: String = "functions"
+        public const val RUNTIME: String = "nodejs20"
+        public const val SUIVI_CALLABLE: String = "suivi"
 
-        const val MISSING_PROJECT_DIRECTORY = "<project-directory-missing>"
-        const val MISSING_TRACK_MODULE = "missing-tracking-module"
-        const val MISSING_ENTRY_POINT = "missing-function-entry-point"
-        const val MISSING_FUNCTIONS_REFERENCE = "missing-functions-reference"
-        const val INVALID_JSON = "invalid-json"
-        const val TRACK_SURFACE_INCOMPLETE = "tracking-surface-incomplete"
-        const val CALLABLE_NOT_REGISTERED = "callable-not-registered"
-        const val ORDERS_NOT_READ = "orders-not-read"
-        const val WRONG_RUNTIME = "wrong-functions-runtime"
-        const val LEAKED_SECRET = "leaked-secret"
+        public const val MISSING_PROJECT_DIRECTORY: String = "<project-directory-missing>"
+        public const val MISSING_TRACK_MODULE: String = "missing-tracking-module"
+        public const val MISSING_ENTRY_POINT: String = "missing-function-entry-point"
+        public const val MISSING_FUNCTIONS_REFERENCE: String = "missing-functions-reference"
+        public const val INVALID_JSON: String = "invalid-json"
+        public const val TRACK_SURFACE_INCOMPLETE: String = "tracking-surface-incomplete"
+        public const val CALLABLE_NOT_REGISTERED: String = "callable-not-registered"
+        public const val ORDERS_NOT_READ: String = "orders-not-read"
+        public const val WRONG_RUNTIME: String = "wrong-functions-runtime"
+        public const val LEAKED_SECRET: String = "leaked-secret"
 
         /**
          * The primitives the tracking module must expose: the pure resolver and
          * the de-duplicating merge the e-mail/phone lookup relies on.
          */
-        val TRACK_SURFACE =
+        public val TRACK_SURFACE: List<String> =
             listOf(
                 "trackOrders",
                 "mergeUnique",

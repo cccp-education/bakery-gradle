@@ -185,8 +185,8 @@ class SalesTunnelSteps(
             val retrieved = world.orderStore!!.findById(world.lastOrder!!.id)
             assert(retrieved != null) { "Order should be found in the store" }
             assert(retrieved!!.id == world.lastOrder!!.id) { "Retrieved order id should match" }
-            assert(retrieved!!.status == world.lastOrder!!.status) {
-                "Retrieved order status should match: expected ${world.lastOrder!!.status}, got ${retrieved!!.status}"
+            assert(retrieved.status == world.lastOrder!!.status) {
+                "Retrieved order status should match: expected ${world.lastOrder!!.status}, got ${retrieved.status}"
             }
         }
 

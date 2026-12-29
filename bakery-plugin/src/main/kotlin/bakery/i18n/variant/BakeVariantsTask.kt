@@ -30,24 +30,24 @@ import java.io.File
  * — `bake` never cleans its output.
  */
 @DisableCachingByDefault(because = "Bake de variantes — I/O fichiers + JBake, non-cacheable")
-abstract class BakeVariantsTask : DefaultTask() {
+public abstract class BakeVariantsTask : DefaultTask() {
     @get:Internal
-    var siteDir: File? = null
+    public var siteDir: File? = null
 
     /** Target language codes, in bake order (reference language excluded). */
     @get:Input
-    abstract val languages: ListProperty<String>
+    public abstract val languages: ListProperty<String>
 
     @get:Input
     @get:Optional
-    abstract val referenceLanguage: org.gradle.api.provider.Property<String>
+    public abstract val referenceLanguage: org.gradle.api.provider.Property<String>
 
     @get:Internal
-    abstract val destDir: DirectoryProperty
+    public abstract val destDir: DirectoryProperty
 
     /** Isolated JBake runtime (jbake-core + asciidoctor-diagram). */
     @get:Internal
-    var jbakeRuntime: org.gradle.api.artifacts.Configuration? = null
+    public var jbakeRuntime: org.gradle.api.artifacts.Configuration? = null
 
     init {
         group = BakeryConstants.TRANSFORM_GROUP
@@ -57,7 +57,7 @@ abstract class BakeVariantsTask : DefaultTask() {
     }
 
     @TaskAction
-    fun execute() {
+    public fun execute() {
         val site =
             siteDir ?: run {
                 logger.warn("[bakeVariants] siteDir non configuré — ignoré")

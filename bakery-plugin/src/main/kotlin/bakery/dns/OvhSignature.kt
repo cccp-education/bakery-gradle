@@ -10,7 +10,7 @@ import java.security.MessageDigest
  * + "+" + body + "+" + timestamp`, prefixed with `$1$` (mirrors the
  * reference `ovh.py` script).
  */
-object OvhSignature {
+public object OvhSignature {
     /**
      * Computes the OVH request signature for the given call parameters.
      *
@@ -22,7 +22,7 @@ object OvhSignature {
      * @param timestamp the request epoch-second timestamp.
      * @return `$1$` + lowercase hex SHA-1 of the signed payload.
      */
-    fun sign(
+    public fun sign(
         applicationSecret: String,
         consumerKey: String,
         method: String,

@@ -18,7 +18,7 @@ import java.nio.charset.StandardCharsets
  * Pure domain: path derivation + existence checks, no Gradle, no I/O beyond the
  * supplied directories. The caller owns the bake root and the language list.
  */
-object BakedVariantOutput {
+public object BakedVariantOutput {
     /** Never-deployed reference subtrees, mirrored from the translation pipeline. */
     private val EXCLUDE_PREFIXES = listOf("draft", ".well-known")
 
@@ -26,7 +26,7 @@ object BakedVariantOutput {
      * The HTML paths expected in a variant, relative to `{lang}/`, derived from
      * the reference `.adoc` tree (one `.html` per `.adoc`, drafts excluded).
      */
-    fun expectedPages(referenceContent: File): List<String> {
+    public fun expectedPages(referenceContent: File): List<String> {
         if (!referenceContent.isDirectory) return emptyList()
         return referenceContent
             .walkTopDown()
@@ -46,7 +46,7 @@ object BakedVariantOutput {
      * The [expected] pages missing under `{bakeRoot}/{language}/`, sorted. An
      * empty list means the baked variant is complete.
      */
-    fun missing(
+    public fun missing(
         bakeRoot: File,
         language: String,
         expected: List<String>,

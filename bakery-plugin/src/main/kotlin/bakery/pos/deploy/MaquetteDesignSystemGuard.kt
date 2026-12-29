@@ -4,12 +4,12 @@ import bakery.pos.PosSpec
 import bakery.pos.loadPosSpec
 import java.io.File
 
-data class MaquetteDesignSystemViolation(
+public data class MaquetteDesignSystemViolation(
     val kind: String,
     val detail: String,
 )
 
-data class MaquetteDesignSystemReport(
+public data class MaquetteDesignSystemReport(
     val violations: List<MaquetteDesignSystemViolation>,
 ) {
     val isSuccess: Boolean get() = violations.isEmpty()
@@ -34,7 +34,7 @@ data class MaquetteDesignSystemReport(
  * Page *existence* is owned by [MaquetteParityGuard]; this guard only audits the
  * pages present, so the two guards never overlap.
  */
-class MaquetteDesignSystemGuard(
+public class MaquetteDesignSystemGuard(
     private val spec: PosSpec = loadPosSpec(File(System.getProperty("site.projectDir", "."))),
 ) {
     private val maquetteSpec = spec.design.maquette
@@ -47,7 +47,7 @@ class MaquetteDesignSystemGuard(
     private val iconButtonResetToken = maquetteSpec.iconButtonResetToken
     private val iconButtonIconSelector = maquetteSpec.iconButtonIconSelector
 
-    fun verify(projectDir: File): MaquetteDesignSystemReport {
+    public fun verify(projectDir: File): MaquetteDesignSystemReport {
         val maquette = projectDir.resolve("maquette")
         if (!maquette.exists() || !maquette.isDirectory) {
             return MaquetteDesignSystemReport(
@@ -175,14 +175,14 @@ class MaquetteDesignSystemGuard(
             }
         }
 
-    companion object {
-        const val MISSING_DIRECTORY = "<maquette-directory-missing>"
-        const val MISSING_STYLESHEET = "missing-stylesheet"
-        const val MISSING_DESIGN_TOKEN = "missing-design-token"
-        const val MISSING_PAGE_SELECTOR = "missing-page-selector"
-        const val MISSING_PAGE_MARKER = "missing-page-marker"
-        const val MISSING_ICON_BUTTON_RESET = "missing-icon-button-reset"
-        const val MISSING_RESPONSIVE_VIEWPORT = "missing-responsive-viewport"
-        const val MISSING_MOBILE_DISCLOSURE = "missing-mobile-disclosure"
+    public companion object {
+        public const val MISSING_DIRECTORY: String = "<maquette-directory-missing>"
+        public const val MISSING_STYLESHEET: String = "missing-stylesheet"
+        public const val MISSING_DESIGN_TOKEN: String = "missing-design-token"
+        public const val MISSING_PAGE_SELECTOR: String = "missing-page-selector"
+        public const val MISSING_PAGE_MARKER: String = "missing-page-marker"
+        public const val MISSING_ICON_BUTTON_RESET: String = "missing-icon-button-reset"
+        public const val MISSING_RESPONSIVE_VIEWPORT: String = "missing-responsive-viewport"
+        public const val MISSING_MOBILE_DISCLOSURE: String = "missing-mobile-disclosure"
     }
 }

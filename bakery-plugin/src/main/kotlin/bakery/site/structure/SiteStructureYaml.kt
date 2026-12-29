@@ -13,7 +13,7 @@ import com.fasterxml.jackson.module.kotlin.registerKotlinModule
  * unknown properties are rejected so a typo in `site.model.yml` fails loudly
  * instead of being silently ignored.
  */
-object SiteStructureYaml {
+public object SiteStructureYaml {
     private val mapper: ObjectMapper by lazy {
         YAMLFactory()
             .disable(YAMLGenerator.Feature.WRITE_DOC_START_MARKER)
@@ -24,9 +24,9 @@ object SiteStructureYaml {
             .enable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES)
     }
 
-    fun parse(text: String): SiteStructureModel = mapper.readValue(text, SiteStructureModel::class.java)
+    public fun parse(text: String): SiteStructureModel = mapper.readValue(text, SiteStructureModel::class.java)
 
-    fun parseOrNull(text: String?): SiteStructureModel? =
+    public fun parseOrNull(text: String?): SiteStructureModel? =
         if (text.isNullOrBlank()) {
             null
         } else {
@@ -37,5 +37,5 @@ object SiteStructureYaml {
             }
         }
 
-    fun serialize(model: SiteStructureModel): String = mapper.writeValueAsString(model)
+    public fun serialize(model: SiteStructureModel): String = mapper.writeValueAsString(model)
 }

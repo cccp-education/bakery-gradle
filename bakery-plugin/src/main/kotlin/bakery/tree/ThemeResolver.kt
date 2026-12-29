@@ -2,12 +2,12 @@ package bakery.tree
 
 import bakery.ThemeConfig
 
-data class ResolvedTheme(
+public data class ResolvedTheme(
     val theme: ThemeConfig,
     val resolvedAtPath: String,
 )
 
-class ThemeResolver(
+public class ThemeResolver(
     private val tree: SiteTree,
     private val overrides: Map<String, ThemeConfig> = emptyMap(),
     private val default: ThemeConfig = ThemeConfig(),
@@ -20,7 +20,7 @@ class ThemeResolver(
         }
     }
 
-    fun effectiveTheme(node: SiteNode): ResolvedTheme {
+    public fun effectiveTheme(node: SiteNode): ResolvedTheme {
         val chain = ancestorChain(node)
         for (path in chain) {
             val override = overrides[path]
@@ -31,7 +31,7 @@ class ThemeResolver(
         return ResolvedTheme(default, "")
     }
 
-    fun resolveAll(): Map<String, ResolvedTheme> = tree.walk().associateBy({ it.path }, { effectiveTheme(it) })
+    public fun resolveAll(): Map<String, ResolvedTheme> = tree.walk().associateBy({ it.path }, { effectiveTheme(it) })
 
     private fun ancestorChain(node: SiteNode): List<String> =
         if (node is SiteNode.Site) {

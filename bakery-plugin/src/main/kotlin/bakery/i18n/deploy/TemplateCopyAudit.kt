@@ -15,8 +15,8 @@ import java.io.File
  * the policy carries the site's neutral values and machine templates. Ported
  * verbatim from the cheroliv.com deployment contract (S-123).
  */
-object TemplateCopyAudit {
-    fun byteIdentical(
+public object TemplateCopyAudit {
+    public fun byteIdentical(
         language: String,
         layout: VariantLayout,
         policy: DeploymentPolicy,
@@ -38,7 +38,7 @@ object TemplateCopyAudit {
             }.toList()
     }
 
-    fun attributes(
+    public fun attributes(
         language: String,
         layout: VariantLayout,
         policy: DeploymentPolicy,
@@ -66,7 +66,7 @@ object TemplateCopyAudit {
             }.toList()
     }
 
-    fun visibleText(
+    public fun visibleText(
         language: String,
         layout: VariantLayout,
         policy: DeploymentPolicy,
@@ -100,7 +100,7 @@ object TemplateCopyAudit {
     }
 
     /** True when a template carries translatable French visible text (strip comments/tags). */
-    fun hasFrenchVisibleText(template: String): Boolean {
+    public fun hasFrenchVisibleText(template: String): Boolean {
         val withoutComments = template.replace(Regex("(?s)<!--.*?-->"), " ")
         val withoutTags = withoutComments.replace(Regex("(?s)<[^>]*>"), " ")
         return VisibleTextExtractor.isFrenchProse(withoutTags)

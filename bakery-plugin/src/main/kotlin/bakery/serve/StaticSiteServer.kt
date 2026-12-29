@@ -19,9 +19,9 @@ import java.nio.charset.StandardCharsets
  * the same tree with two slightly different bodies; this is the single HTTP
  * boundary of the bakery plugin.
  */
-object StaticSiteServer {
+public object StaticSiteServer {
     /** Binds and starts the server; throws when [root] is missing or the port is busy. */
-    fun start(
+    public fun start(
         root: File,
         port: Int,
     ): HttpServer {

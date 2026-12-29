@@ -12,7 +12,7 @@ import org.gradle.api.Project
  * tasks. When the section is present, `deployNetlify` fails loudly on a missing
  * token/site id rather than silently skipping.
  */
-object NetlifyTaskRegistrar {
+public object NetlifyTaskRegistrar {
     internal fun Project.registerNetlifyTasks(
         site: SiteConfiguration,
         config: NetlifyConfig,

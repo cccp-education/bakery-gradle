@@ -10,7 +10,7 @@ package bakery.i18n.snapshot
  * - [messagesFr]: i18n key -> French value (extracted from templates)
  * - [messagesEn]: i18n key -> English value (translation)
  */
-data class PostMigrationSnapshot(
+public data class PostMigrationSnapshot(
     val templatesMigrated: Map<String, String>,
     val messagesFr: Map<String, String>,
     val messagesEn: Map<String, String>,
@@ -18,7 +18,7 @@ data class PostMigrationSnapshot(
     /**
      * Checks that every FR key has a non-blank EN translation.
      */
-    fun hasAllKeysTranslated(): Boolean {
+    public fun hasAllKeysTranslated(): Boolean {
         if (messagesFr.isEmpty()) return false
         return messagesFr.all { (key, _) ->
             messagesEn[key]?.isNotBlank() == true
@@ -32,7 +32,7 @@ data class PostMigrationSnapshot(
      * th:attr="aria-label=#{key}", th:content="#{key}",
      * th:alt="#{key}", th:title="#{key}".
      */
-    fun templateKeys(): Set<String> {
+    public fun templateKeys(): Set<String> {
         val keyRegex = Regex("""#\{([^}]+)}""")
         return templatesMigrated.values
             .flatMap { content ->
@@ -46,7 +46,7 @@ data class PostMigrationSnapshot(
      * - at least one FR message
      * - all FR keys translated to EN
      */
-    fun isComplete(): Boolean =
+    public fun isComplete(): Boolean =
         templatesMigrated.isNotEmpty() &&
             messagesFr.isNotEmpty() &&
             hasAllKeysTranslated()

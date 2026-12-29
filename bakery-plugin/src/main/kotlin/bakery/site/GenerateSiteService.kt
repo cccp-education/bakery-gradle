@@ -12,20 +12,20 @@ import bakery.lens.AugmentedContextDsl
 import java.io.File
 import kotlin.text.Charsets.UTF_8
 
-object GenerateSiteService {
-    fun resourcePathForType(siteType: SiteType): String =
+public object GenerateSiteService {
+    public fun resourcePathForType(siteType: SiteType): String =
         when (siteType) {
             SiteType.BLOG -> "site"
             SiteType.BASIC -> "site-basic"
         }
 
-    fun defaultSiteDescription(siteType: SiteType): String =
+    public fun defaultSiteDescription(siteType: SiteType): String =
         when (siteType) {
             SiteType.BLOG -> "Blog JBake avec articles, tags et archives"
             SiteType.BASIC -> "Site statique minimal"
         }
 
-    fun createAndConfigureSiteYml(
+    public fun createAndConfigureSiteYml(
         siteYmlFile: File,
         siteType: SiteType,
     ) {
@@ -37,7 +37,7 @@ object GenerateSiteService {
      * resource path (`site-personal-brand`, `site-pos`, ...) is the bake root
      * copied under the target directory.
      */
-    fun createAndConfigureStructureSiteYml(
+    public fun createAndConfigureStructureSiteYml(
         siteYmlFile: File,
         resourcePath: String,
     ) {
@@ -57,7 +57,7 @@ object GenerateSiteService {
             .run(siteYmlFile::writeText)
     }
 
-    fun setupGitIgnore(targetDir: File): Boolean {
+    public fun setupGitIgnore(targetDir: File): Boolean {
         val gitignore = targetDir.resolve(".gitignore")
         return if (!gitignore.exists()) {
             gitignore.createNewFile()
@@ -74,7 +74,7 @@ object GenerateSiteService {
         }
     }
 
-    fun setupGitAttributes(targetDir: File): Boolean {
+    public fun setupGitAttributes(targetDir: File): Boolean {
         val gitattributes = targetDir.resolve(".gitattributes")
         return if (!gitattributes.exists()) {
             gitattributes.createNewFile()
@@ -85,7 +85,7 @@ object GenerateSiteService {
         }
     }
 
-    fun injectConfigIntoJbakeProperties(
+    public fun injectConfigIntoJbakeProperties(
         targetDir: File,
         site: SiteConfiguration,
         resolvedConfigs: ResolvedConfigs,

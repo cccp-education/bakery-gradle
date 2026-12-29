@@ -2,12 +2,12 @@ package bakery.pos.deploy
 
 import java.io.File
 
-data class CheckoutFunctionViolation(
+public data class CheckoutFunctionViolation(
     val kind: String,
     val detail: String,
 )
 
-data class CheckoutFunctionReport(
+public data class CheckoutFunctionReport(
     val violations: List<CheckoutFunctionViolation>,
 ) {
     val isSuccess: Boolean get() = violations.isEmpty()
@@ -39,8 +39,8 @@ data class CheckoutFunctionReport(
  * The real deployment and the E2E run (US-7) stay pilot actions; Cercle 1 locks
  * the declaration, exactly as `FirestoreContractGuard` does for the rules.
  */
-class CheckoutFunctionGuard {
-    fun verify(projectDir: File): CheckoutFunctionReport {
+public class CheckoutFunctionGuard {
+    public fun verify(projectDir: File): CheckoutFunctionReport {
         if (!projectDir.exists() || !projectDir.isDirectory) {
             return CheckoutFunctionReport(
                 listOf(CheckoutFunctionViolation(MISSING_PROJECT_DIRECTORY, MISSING_PROJECT_DIRECTORY)),
@@ -179,35 +179,35 @@ class CheckoutFunctionGuard {
             null
         }
 
-    companion object {
-        const val CATALOG_MODULE = "functions/lib/checkout.js"
-        const val PAYMENT_MODULE = "functions/lib/payment.js"
-        const val ENTRY_POINT = "functions/index.js"
-        const val PACKAGE_JSON = "functions/package.json"
-        const val FIREBASE_JSON = "firebase.json"
+    public companion object {
+        public const val CATALOG_MODULE: String = "functions/lib/checkout.js"
+        public const val PAYMENT_MODULE: String = "functions/lib/payment.js"
+        public const val ENTRY_POINT: String = "functions/index.js"
+        public const val PACKAGE_JSON: String = "functions/package.json"
+        public const val FIREBASE_JSON: String = "firebase.json"
 
-        const val FUNCTIONS_SOURCE = "functions"
-        const val RUNTIME = "nodejs20"
+        public const val FUNCTIONS_SOURCE: String = "functions"
+        public const val RUNTIME: String = "nodejs20"
 
-        const val MISSING_PROJECT_DIRECTORY = "<project-directory-missing>"
-        const val MISSING_CATALOG = "missing-canonical-catalogue"
-        const val MISSING_PAYMENT_MODULE = "missing-payment-confirmation"
-        const val MISSING_ENTRY_POINT = "missing-function-entry-point"
-        const val MISSING_PACKAGE = "missing-functions-package"
-        const val MISSING_FUNCTIONS_REFERENCE = "missing-functions-reference"
-        const val INVALID_JSON = "invalid-json"
-        const val PRICE_NOT_AUTHORITATIVE = "price-not-authoritative"
-        const val PAYMENT_NOT_FAIL_CLOSED = "payment-not-fail-closed"
-        const val CALLABLE_NOT_REGISTERED = "callable-not-registered"
-        const val ORDERS_NOT_PERSISTED = "orders-not-persisted"
-        const val WRONG_RUNTIME = "wrong-functions-runtime"
-        const val LEAKED_SECRET = "leaked-secret"
+        public const val MISSING_PROJECT_DIRECTORY: String = "<project-directory-missing>"
+        public const val MISSING_CATALOG: String = "missing-canonical-catalogue"
+        public const val MISSING_PAYMENT_MODULE: String = "missing-payment-confirmation"
+        public const val MISSING_ENTRY_POINT: String = "missing-function-entry-point"
+        public const val MISSING_PACKAGE: String = "missing-functions-package"
+        public const val MISSING_FUNCTIONS_REFERENCE: String = "missing-functions-reference"
+        public const val INVALID_JSON: String = "invalid-json"
+        public const val PRICE_NOT_AUTHORITATIVE: String = "price-not-authoritative"
+        public const val PAYMENT_NOT_FAIL_CLOSED: String = "payment-not-fail-closed"
+        public const val CALLABLE_NOT_REGISTERED: String = "callable-not-registered"
+        public const val ORDERS_NOT_PERSISTED: String = "orders-not-persisted"
+        public const val WRONG_RUNTIME: String = "wrong-functions-runtime"
+        public const val LEAKED_SECRET: String = "leaked-secret"
 
         /**
          * The primitives the canonical catalogue must expose: the two price
          * constants, the PENDING order builder and the only PAID transition.
          */
-        val FUNCTION_SURFACE =
+        public val FUNCTION_SURFACE: List<String> =
             listOf(
                 "PRICE_PER_MODULE",
                 "MODULES_PER_FORMATION",
@@ -220,7 +220,7 @@ class CheckoutFunctionGuard {
          * The payment confirmation contract must expose the server-side verifier
          * and the sanitizer used before any PAID write.
          */
-        val PAYMENT_SURFACE =
+        public val PAYMENT_SURFACE: List<String> =
             listOf(
                 "assertPaymentConfirmed",
                 "verifyPaymentWithProvider",
@@ -230,7 +230,7 @@ class CheckoutFunctionGuard {
         private const val PAYMENT_VERIFICATION = "verifyPaymentWithProvider"
         private const val PAYMENT_HANDLER = "handlePaymentEvent"
         private const val PAYMENT_APPLICATION = "applyPayment"
-        const val PAYMENT_APPLIED_IN_CALLABLE = "payment-applied-in-callable"
+        public const val PAYMENT_APPLIED_IN_CALLABLE: String = "payment-applied-in-callable"
 
         private const val CALLABLE_REGISTRATION_MISSING = "does not register the 'checkout' callable"
         private const val ORDERS_WRITE_MISSING = "does not write the 'orders' collection"

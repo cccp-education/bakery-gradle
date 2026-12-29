@@ -24,7 +24,7 @@ import com.fasterxml.jackson.module.kotlin.readValue
  * the only seam, and it returns [Either] instead of throwing so the caller (a
  * Gradle guard) can report a readable violation.
  */
-data class SearchLanguage(
+public data class SearchLanguage(
     val code: String,
     val hash: String,
     val wasm: String?,
@@ -37,7 +37,7 @@ data class SearchLanguage(
     }
 }
 
-data class SearchIndex(
+public data class SearchIndex(
     val version: String,
     val languages: List<SearchLanguage>,
 ) {
@@ -50,13 +50,13 @@ data class SearchIndex(
     val codes: Set<String> get() = languagesByCode.keys
 }
 
-sealed interface SearchIndexError {
-    data class Malformed(
+public sealed interface SearchIndexError {
+    public data class Malformed(
         val reason: String,
     ) : SearchIndexError
 }
 
-object PagefindEntry {
+public object PagefindEntry {
     // The entry file carries `include_characters` and may gain future fields;
     // the adapter only needs the per-language indexes, so unknown properties
     // are tolerated instead of turning a valid bundle into a parse failure.
@@ -64,7 +64,7 @@ object PagefindEntry {
         jacksonObjectMapper()
             .configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false)
 
-    fun parse(json: String): Either<SearchIndexError, SearchIndex> =
+    public fun parse(json: String): Either<SearchIndexError, SearchIndex> =
         Either
             .catch { mapper.readValue<EntryDto>(json).toDomain() }
             .fold(

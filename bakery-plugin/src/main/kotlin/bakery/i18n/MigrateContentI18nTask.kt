@@ -28,9 +28,9 @@ import plantuml.boundary.PlantumlTranslationPortAdapter
 import java.io.File
 
 @DisableCachingByDefault(because = "Migration contenu i18n — résultat non-déterministe (LLM), non-cacheable")
-abstract class MigrateContentI18nTask : DefaultTask() {
+public abstract class MigrateContentI18nTask : DefaultTask() {
     @get:Internal
-    var translationService: TranslationService? = null
+    public var translationService: TranslationService? = null
 
     /**
      * US-5 (suite) DOC-TRANSLATION-PIPELINE — optional assisted parsing repair.
@@ -39,7 +39,7 @@ abstract class MigrateContentI18nTask : DefaultTask() {
      * the assistant and re-validated by `document`, then fed to the translator.
      */
     @get:Internal
-    var parseRepairPort: education.cccp.document.translation.ParseRepairPort? = null
+    public var parseRepairPort: education.cccp.document.translation.ParseRepairPort? = null
 
     /**
      * CHE-DIAGRAM D2 / GBL-010 branche B — optional dedicated provider for the
@@ -50,10 +50,10 @@ abstract class MigrateContentI18nTask : DefaultTask() {
      * *correction* model) while the prose keeps the content model.
      */
     @get:Internal
-    var plantumlTranslationService: TranslationService? = null
+    public var plantumlTranslationService: TranslationService? = null
 
     @get:Internal
-    var contentRootDir: File? = null
+    public var contentRootDir: File? = null
 
     /**
      * Segments du content root (`bake.srcPath`) relatifs au project dir, tels que
@@ -62,50 +62,50 @@ abstract class MigrateContentI18nTask : DefaultTask() {
      * préfixe quand l'utilisateur passe un `contentI18nSource` déjà préfixé.
      */
     @get:Internal
-    var contentSrcPath: String? = null
+    public var contentSrcPath: String? = null
 
     @get:Internal
-    var dslIntention: ContentMigrationIntention? = null
+    public var dslIntention: ContentMigrationIntention? = null
 
     @get:Input
     @get:Optional
     @get:Option(option = "contentI18nSource", description = "Répertoire source du contenu à traduire")
-    abstract val contentI18nSource: Property<String>
+    public abstract val contentI18nSource: Property<String>
 
     @get:Input
     @get:Optional
     @get:Option(option = "contentI18nOutput", description = "Répertoire de sortie pour le contenu traduit")
-    abstract val contentI18nOutput: Property<String>
+    public abstract val contentI18nOutput: Property<String>
 
     @get:Input
     @get:Optional
     @get:Option(option = "contentI18nTargetLangs", description = "Langues cibles séparées par virgules (ex: en,zh,es)")
-    abstract val contentI18nTargetLangs: Property<String>
+    public abstract val contentI18nTargetLangs: Property<String>
 
     @get:Input
     @get:Optional
     @get:Option(option = "contentI18nSourceLang", description = "Langue source du contenu (ex: fr)")
-    abstract val contentI18nSourceLang: Property<String>
+    public abstract val contentI18nSourceLang: Property<String>
 
     @get:Input
     @get:Optional
     @get:Option(option = "contentI18nDryRun", description = "Mode dry-run (true/false) — prévisualise sans écrire")
-    abstract val contentI18nDryRun: Property<String>
+    public abstract val contentI18nDryRun: Property<String>
 
     @get:Input
     @get:Optional
     @get:Option(option = "contentI18nValidation", description = "Mode de validation plantuml/table (STRICT/LENIENT/OFF)")
-    abstract val contentI18nValidation: Property<String>
+    public abstract val contentI18nValidation: Property<String>
 
     @get:Input
     @get:Optional
     @get:Option(option = "contentI18nParallelism", description = "Traductions parallèles (1 à 25 providers Ollama, max = ports sains du pool)")
-    abstract val contentI18nParallelism: Property<String>
+    public abstract val contentI18nParallelism: Property<String>
 
     @get:Input
     @get:Optional
     @get:Option(option = "contentI18nExcludePaths", description = "Chemins relatifs à exclure de la traduction (ex: draft,.well-known)")
-    abstract val contentI18nExcludePaths: Property<String>
+    public abstract val contentI18nExcludePaths: Property<String>
 
     /**
      * GBL-010 P3 — rebuild the structurally divergent variants (full article,
@@ -115,7 +115,7 @@ abstract class MigrateContentI18nTask : DefaultTask() {
     @get:Input
     @get:Optional
     @get:Option(option = "contentI18nReopenDivergent", description = "Reconstruit les variantes structurellement divergentes (true/false)")
-    abstract val contentI18nReopenDivergent: Property<String>
+    public abstract val contentI18nReopenDivergent: Property<String>
 
     init {
         group = BakeryConstants.TRANSFORM_GROUP
@@ -133,7 +133,7 @@ abstract class MigrateContentI18nTask : DefaultTask() {
     }
 
     @TaskAction
-    fun executeContentMigration() {
+    public fun executeContentMigration() {
         val intention = resolveIntention()
 
         logger.lifecycle("[migrateContentI18n] Source : {}", intention.sourceDir)

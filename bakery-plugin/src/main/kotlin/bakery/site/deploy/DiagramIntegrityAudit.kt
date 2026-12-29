@@ -10,12 +10,12 @@ import java.io.File
  * receive (CHE-DIAGRAM). The site-owned baseline names the known debt; a new
  * blank fails.
  */
-object DiagramIntegrityAudit {
-    data class Violation(
+public object DiagramIntegrityAudit {
+    public data class Violation(
         val path: String,
     )
 
-    fun audit(
+    public fun audit(
         layout: VariantLayout,
         languages: List<String>,
         referenceLanguage: String,
@@ -45,14 +45,14 @@ object DiagramIntegrityAudit {
             }
     }
 
-    fun baselineEntries(text: String): Set<String> =
+    public fun baselineEntries(text: String): Set<String> =
         text
             .lineSequence()
             .map { it.substringBefore('#').trim() }
             .filter { it.isNotEmpty() }
             .toSet()
 
-    fun baselineFile(
+    public fun baselineFile(
         site: File,
         path: String,
     ): Set<String> =

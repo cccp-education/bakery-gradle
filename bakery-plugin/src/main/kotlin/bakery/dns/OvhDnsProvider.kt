@@ -8,7 +8,7 @@ package bakery.dns
  * forwards every mutation. Zero logic here — the diff/reconcile lives in
  * [DnsDiff]/[DnsProvisioner].
  */
-class OvhDnsProvider(
+public class OvhDnsProvider(
     private val client: OvhDnsClient,
 ) : DnsProvider {
     override fun listRecords(domain: String): List<ExistingDnsRecord> =

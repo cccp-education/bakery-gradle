@@ -16,38 +16,38 @@ import org.gradle.work.DisableCachingByDefault
 import java.io.File
 
 @DisableCachingByDefault(because = "Migration i18n — résultat non-déterministe (LLM), non-cacheable")
-abstract class MigrateToI18nTask : DefaultTask() {
+public abstract class MigrateToI18nTask : DefaultTask() {
     @get:Internal
-    var llmService: LlmService? = null
+    public var llmService: LlmService? = null
 
     @get:Internal
-    var translationService: TranslationService? = null
+    public var translationService: TranslationService? = null
 
     @get:Internal
-    var contentRootDir: File? = null
+    public var contentRootDir: File? = null
 
     @get:Internal
-    var dslIntention: I18nMigrationIntention? = null
+    public var dslIntention: I18nMigrationIntention? = null
 
     @get:Input
     @get:Optional
     @get:Option(option = "i18nSite", description = "Répertoire du site à migrer vers i18n")
-    abstract val i18nSite: Property<String>
+    public abstract val i18nSite: Property<String>
 
     @get:Input
     @get:Optional
     @get:Option(option = "i18nLangs", description = "Langues cibles séparées par virgules (ex: en,ar,zh)")
-    abstract val i18nLangs: Property<String>
+    public abstract val i18nLangs: Property<String>
 
     @get:Input
     @get:Optional
     @get:Option(option = "i18nDefaultLang", description = "Langue par défaut (ex: fr)")
-    abstract val i18nDefaultLang: Property<String>
+    public abstract val i18nDefaultLang: Property<String>
 
     @get:Input
     @get:Optional
     @get:Option(option = "i18nDryRun", description = "Mode dry-run (true/false) — prévisualise sans écrire")
-    abstract val i18nDryRun: Property<String>
+    public abstract val i18nDryRun: Property<String>
 
     init {
         group = BakeryConstants.TRANSFORM_GROUP
@@ -59,7 +59,7 @@ abstract class MigrateToI18nTask : DefaultTask() {
     }
 
     @TaskAction
-    fun executeMigration() {
+    public fun executeMigration() {
         val intention = resolveIntention()
 
         logger.lifecycle("[migrateToI18n] Site : {}", intention.siteDir)

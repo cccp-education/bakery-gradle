@@ -1,7 +1,7 @@
 package bakery.contact
 
-class ContactSecRenderer {
-    fun renderFooterFragment(config: ContactSecConfig): String {
+public class ContactSecRenderer {
+    public fun renderFooterFragment(config: ContactSecConfig): String {
         val turnstileDiv =
             if (config.turnstile != null && config.turnstile.siteKey.isNotBlank()) {
                 """    <div class="cf-turnstile" data-sitekey="${config.turnstile.siteKey}"></div>
@@ -33,7 +33,7 @@ $turnstileDiv
 <!-- /CONTACT-SEC: bakery -->"""
     }
 
-    fun renderContactJs(config: ContactSecConfig): String {
+    public fun renderContactJs(config: ContactSecConfig): String {
         val challengeExpr = "document.querySelector('input[name=pow_challenge]').value"
         val nonceExpr = "document.querySelector('input[name=pow_nonce]').value"
         val powDifficulty = 3
@@ -141,7 +141,7 @@ $turnstileDiv
 })();"""
     }
 
-    fun renderFirestoreRules(config: ContactSecConfig): String {
+    public fun renderFirestoreRules(config: ContactSecConfig): String {
         val allowedFields =
             listOf(
                 "name",

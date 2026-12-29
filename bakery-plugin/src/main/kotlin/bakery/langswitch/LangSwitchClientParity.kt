@@ -21,33 +21,33 @@ package bakery.langswitch
  *
  * Domain-pure: strings in, violations out. No I/O, no file system, no Gradle.
  */
-object LangSwitchClientParity {
+public object LangSwitchClientParity {
     /** File name of the client-side switching module, shared by both hosts. */
-    const val MODULE_NAME = "lang-switch.js"
+    public const val MODULE_NAME: String = "lang-switch.js"
 
     /** The pure resolver entry point, sibling of [LangSwitchPath.resolveSamePage]. */
-    const val RESOLVER_FUNCTION = "resolveLangPath"
+    public const val RESOLVER_FUNCTION: String = "resolveLangPath"
 
     /** The DOM adapter entry point (reads `data-lang`, rewrites the link, navigates). */
-    const val ADAPTER_FUNCTION = "attachLangSwitch"
+    public const val ADAPTER_FUNCTION: String = "attachLangSwitch"
 
-    const val MISSING_MODULE = "missing-module"
-    const val DRIFTED_MODULE = "drifted-module"
-    const val MISSING_RESOLVER = "missing-resolver"
-    const val MISSING_ADAPTER = "missing-adapter"
+    public const val MISSING_MODULE: String = "missing-module"
+    public const val DRIFTED_MODULE: String = "drifted-module"
+    public const val MISSING_RESOLVER: String = "missing-resolver"
+    public const val MISSING_ADAPTER: String = "missing-adapter"
 
-    data class Violation(
+    public data class Violation(
         val kind: String,
         val detail: String,
     )
 
-    data class Report(
+    public data class Report(
         val violations: List<Violation>,
     ) {
         val isSuccess: Boolean get() = violations.isEmpty()
     }
 
-    fun verify(
+    public fun verify(
         maquetteModule: String?,
         publicationModule: String?,
     ): Report {

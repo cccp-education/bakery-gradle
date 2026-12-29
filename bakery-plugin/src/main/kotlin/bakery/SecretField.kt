@@ -1,26 +1,26 @@
 package bakery
 
-sealed class SecretField {
-    abstract val value: String
+public sealed class SecretField {
+    public abstract val value: String
 
-    data class Password(
+    public data class Password(
         override val value: String,
     ) : SecretField()
 
-    data class ApiKey(
+    public data class ApiKey(
         override val value: String,
     ) : SecretField()
 
-    data class Token(
+    public data class Token(
         override val value: String,
     ) : SecretField()
 
-    data class DeviceKey(
+    public data class DeviceKey(
         override val value: String,
     ) : SecretField()
 }
 
-fun maskSecret(field: SecretField): String =
+public fun maskSecret(field: SecretField): String =
     if (field.value.isBlank()) {
         "(not set)"
     } else {

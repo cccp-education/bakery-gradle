@@ -1,6 +1,6 @@
 package bakery
 
-data class ResolvedConfigs(
+public data class ResolvedConfigs(
     val firebase: FirebaseProjectInfo,
     val googleForms: GoogleFormsConfig,
     val firebaseAuth: FirebaseAuthConfig,
@@ -48,30 +48,30 @@ data class ResolvedConfigs(
         )
     }
 
-    fun toResolver(): (String, String) -> String =
+    public fun toResolver(): (String, String) -> String =
         { key, defaultValue ->
             propertyMap[key] ?: defaultValue
         }
 }
 
-sealed class ConfigResolutionError {
-    abstract val domain: String
-    abstract val message: String
+public sealed class ConfigResolutionError {
+    public abstract val domain: String
+    public abstract val message: String
 
-    data class MissingRequiredField(
+    public data class MissingRequiredField(
         override val domain: String,
         val field: String,
         override val message: String,
     ) : ConfigResolutionError()
 
-    data class InvalidValue(
+    public data class InvalidValue(
         override val domain: String,
         val field: String,
         val value: String,
         override val message: String,
     ) : ConfigResolutionError()
 
-    data class DomainFailure(
+    public data class DomainFailure(
         override val domain: String,
         override val message: String,
         val cause: Exception? = null,

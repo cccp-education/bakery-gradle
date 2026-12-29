@@ -35,13 +35,13 @@ import java.io.File
  *
  * Contrat DAG : bakery (N2) importe graphify-plugin (N0).
  */
-class SubgraphExtractor {
+public class SubgraphExtractor {
     private val objectMapper = ObjectMapper().registerKotlinModule()
 
     /**
      * Charge un fichier graph.json et retourne le [GraphModel].
      */
-    fun loadGraph(graphFilePath: String): GraphModel {
+    public fun loadGraph(graphFilePath: String): GraphModel {
         val file = File(graphFilePath)
         if (!file.exists()) {
             return GraphModel(nodes = emptyList(), edges = emptyList(), communities = emptyList())
@@ -62,7 +62,7 @@ class SubgraphExtractor {
      * @param lensConfig La configuration de la lentille
      * @return [SiteSubgraph] contenant les nœuds et edges filtrés
      */
-    fun extract(
+    public fun extract(
         graphModel: GraphModel,
         lensConfig: LensConfig,
     ): SiteSubgraph {
@@ -152,7 +152,7 @@ class SubgraphExtractor {
      * Extrait un sous-graphe depuis un fichier graph.json.
      * Convenience method combining [loadGraph] and [extract].
      */
-    fun extractFromPath(
+    public fun extractFromPath(
         graphFilePath: String,
         lensConfig: LensConfig,
     ): SiteSubgraph {
@@ -213,7 +213,7 @@ class SubgraphExtractor {
  * Contient les nœuds, edges et communautés filtrés prêts
  * pour l'enrichissement RAG (BKY-LENS-2).
  */
-data class SiteSubgraph(
+public data class SiteSubgraph(
     /** Nœuds filtrés du sous-graphe */
     val nodes: List<GraphNode>,
     /** Edges filtrés (les deux bouts dans [nodes]) */
@@ -243,13 +243,13 @@ data class SiteSubgraph(
     val edgesByType: Map<String, List<GraphEdge>> get() = edges.groupBy { it.type }
 
     /** Retourne les nœuds correspondant à une communauté donnée */
-    fun nodesInCommunity(communityId: String): List<GraphNode> = nodes.filter { it.community == communityId }
+    public fun nodesInCommunity(communityId: String): List<GraphNode> = nodes.filter { it.community == communityId }
 
     /** Retourne les edges d'un type donné */
-    fun edgesOfType(type: String): List<GraphEdge> = edges.filter { it.type == type }
+    public fun edgesOfType(type: String): List<GraphEdge> = edges.filter { it.type == type }
 
     /** Retourne les voisins d'un nœud */
-    fun neighbors(nodeId: String): List<GraphNode> {
+    public fun neighbors(nodeId: String): List<GraphNode> {
         val neighborIds =
             edges
                 .filter { it.source == nodeId || it.target == nodeId }

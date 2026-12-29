@@ -1,7 +1,7 @@
 package bakery.seo
 
-class SitemapHreflangBuilder {
-    fun build(
+public class SitemapHreflangBuilder {
+    public fun build(
         siteHost: String,
         defaultLanguage: String,
         languages: List<String>,

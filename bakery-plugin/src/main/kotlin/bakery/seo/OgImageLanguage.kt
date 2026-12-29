@@ -13,7 +13,7 @@ package bakery.seo
  * Pure value object: the caller probes the disk once and passes the directory
  * names, the rule itself has no I/O.
  */
-object OgImageLanguage {
+public object OgImageLanguage {
     /**
      * The directory to read for [language]: [language] when it is one of the
      * [available] directories, [defaultLanguage] otherwise. The reference is
@@ -21,7 +21,7 @@ object OgImageLanguage {
      * only set the pipeline guarantees, so a variant never points to a directory
      * that does not exist.
      */
-    fun resolve(
+    public fun resolve(
         language: String,
         defaultLanguage: String,
         available: Set<String>,

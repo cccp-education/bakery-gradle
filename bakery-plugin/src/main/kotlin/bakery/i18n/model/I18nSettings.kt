@@ -12,7 +12,7 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties
  * (see [SiteModelResolver.defaultDictionaryCandidates]).
  */
 @JsonIgnoreProperties(ignoreUnknown = true)
-data class I18nSettings(
+public data class I18nSettings(
     val mode: I18nMode = I18nMode.AUTO,
     val sourceLanguage: String = "fr",
     val languages: List<String> = emptyList(),

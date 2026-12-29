@@ -13,6 +13,6 @@ import contracts.i18n.LanguageCatalog
  * speaker must recognise their language written in their script, never as a
  * raw code.
  */
-object LanguageLabelCatalog {
-    fun labels(): Map<String, String> = LanguageCatalog.ALL.associate { it.code to it.nativeName }
+public object LanguageLabelCatalog {
+    public fun labels(): Map<String, String> = LanguageCatalog.ALL.associate { it.code to it.nativeName }
 }

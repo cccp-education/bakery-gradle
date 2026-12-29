@@ -18,7 +18,7 @@ package bakery.i18n.variant.reopen
  *
  * Pure domain: no I/O, no Gradle, no LLM.
  */
-object BrokenPlantumlBlock {
+public object BrokenPlantumlBlock {
     /** A `[plantuml]` / `[plantuml,name,svg]` block attribute header. */
     private val HEADER = Regex("""^\s*\[plantuml(\s*[,\]].*)?$""")
 
@@ -35,7 +35,7 @@ object BrokenPlantumlBlock {
      * leaves a double-quote open at the end of a line (a real newline inside a
      * quoted label).
      */
-    fun hasBrokenLabel(asciiDoc: String): Boolean {
+    public fun hasBrokenLabel(asciiDoc: String): Boolean {
         var armed = false
         var inBody = false
         for (line in asciiDoc.lineSequence()) {

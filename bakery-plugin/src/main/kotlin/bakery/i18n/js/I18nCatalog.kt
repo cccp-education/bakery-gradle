@@ -8,7 +8,7 @@ package bakery.i18n.js
  * formations it owns no block for; [missingFields] nests language → formation →
  * fields the formation owns no entry for.
  */
-data class I18nCatalogPlan(
+public data class I18nCatalogPlan(
     val languages: List<String>,
     val missingLanguages: List<String>,
     val missingFormations: Map<String, List<String>>,
@@ -23,8 +23,8 @@ data class I18nCatalogPlan(
     val hasGap: Boolean
         get() = missingLanguages.isNotEmpty() || missingFormations.isNotEmpty() || missingFields.isNotEmpty()
 
-    companion object {
-        val EMPTY = I18nCatalogPlan(emptyList(), emptyList(), emptyMap(), emptyMap())
+    public companion object {
+        public val EMPTY: I18nCatalogPlan = I18nCatalogPlan(emptyList(), emptyList(), emptyMap(), emptyMap())
     }
 }
 
@@ -41,7 +41,7 @@ data class I18nCatalogPlan(
  * language must be present. Coverage only — the catalogue translation itself is
  * a separate concern. No I/O, no Gradle, no LLM.
  */
-object I18nCatalog {
+public object I18nCatalog {
     private val MARKER = Regex("TALARIA\\s*\\.\\s*I18N\\s*\\.\\s*CATALOG\\s*=\\s*\\{")
 
     /**
@@ -99,13 +99,13 @@ object I18nCatalog {
     }
 
     /** Language codes owned by the catalogue, in document order. */
-    fun languagesOf(source: String): List<String> {
+    public fun languagesOf(source: String): List<String> {
         val body = catalogueBody(source) ?: return emptyList()
         return blocks(body, LANGUAGE_INDENT).map { it.first }
     }
 
     /** Formation names owned by [language], in document order. */
-    fun formationsOf(
+    public fun formationsOf(
         source: String,
         language: String,
     ): List<String> {
@@ -114,7 +114,7 @@ object I18nCatalog {
     }
 
     /** Top-level field keys of a formation (scalars and lists), in document order. */
-    fun fieldsOf(
+    public fun fieldsOf(
         source: String,
         language: String,
         formation: String,
@@ -137,7 +137,7 @@ object I18nCatalog {
      * owns no catalogue block the plan is [I18nCatalogPlan.EMPTY] — a flat
      * dictionary has no catalogue to reconcile.
      */
-    fun plan(
+    public fun plan(
         source: String,
         referenceLanguage: String,
         targetLanguages: List<String>,

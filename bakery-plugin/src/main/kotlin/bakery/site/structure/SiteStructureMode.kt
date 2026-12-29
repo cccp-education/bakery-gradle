@@ -11,8 +11,8 @@ import com.fasterxml.jackson.annotation.JsonValue
  * (`site.model.yml`), so they are parsed strictly: an unknown mode is a
  * configuration error, never a silent fallback.
  */
-enum class SiteStructureMode(
-    @get:JsonValue val wire: String,
+public enum class SiteStructureMode(
+    @get:JsonValue public val wire: String,
 ) {
     BASIC("basic"),
     BLOG("blog"),
@@ -21,10 +21,10 @@ enum class SiteStructureMode(
     SOFTWARE_LIB("software-lib"),
     ;
 
-    companion object {
+    public companion object {
         @JsonCreator
         @JvmStatic
-        fun from(value: String): SiteStructureMode {
+        public fun from(value: String): SiteStructureMode {
             val normalised = value.trim().lowercase()
             return entries.firstOrNull { it.wire == normalised }
                 ?: throw IllegalArgumentException(

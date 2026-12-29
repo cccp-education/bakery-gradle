@@ -11,9 +11,9 @@ import org.gradle.api.tasks.TaskAction
 import org.gradle.work.DisableCachingByDefault
 
 @DisableCachingByDefault(because = "Push Git — side effect, non-cacheable")
-abstract class DeployProfileTask : DefaultTask() {
+public abstract class DeployProfileTask : DefaultTask() {
     @TaskAction
-    fun deployProfile() {
+    public fun deployProfile() {
         val profileToken: String = project.findProperty("profileToken")?.toString() ?: ""
         val profileUsername: String = project.findProperty("profileUsername")?.toString() ?: ""
 

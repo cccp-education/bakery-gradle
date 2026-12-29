@@ -2,7 +2,7 @@ package bakery.pos.deploy
 
 import java.io.File
 
-data class OrderBackendReport(
+public data class OrderBackendReport(
     val missing: List<String>,
 ) {
     val isSuccess: Boolean get() = missing.isEmpty()
@@ -33,8 +33,8 @@ data class OrderBackendReport(
  * Hermetic: parses the committed modules, never reaches the network, never needs
  * an emulator. Local = Build, the behavioural proof (`db.test.mjs`) runs in CI.
  */
-class OrderBackendGuard {
-    fun verify(projectDir: File): OrderBackendReport {
+public class OrderBackendGuard {
+    public fun verify(projectDir: File): OrderBackendReport {
         if (!projectDir.exists() || !projectDir.isDirectory) {
             return OrderBackendReport(listOf(MISSING_PROJECT_DIRECTORY))
         }
@@ -77,15 +77,15 @@ class OrderBackendGuard {
         return OrderBackendReport(missing)
     }
 
-    companion object {
-        const val DB_MODULE = "db.js"
-        const val BOOTSTRAP_MODULE = "firebase-app.js"
-        const val MISSING_PROJECT_DIRECTORY = "<project-directory-missing>"
-        const val EAGER_SELECTION = "eager order-backend selection"
-        const val FIREBASE_STORE = "FirebaseOrderStore"
+    public companion object {
+        public const val DB_MODULE: String = "db.js"
+        public const val BOOTSTRAP_MODULE: String = "firebase-app.js"
+        public const val MISSING_PROJECT_DIRECTORY: String = "<project-directory-missing>"
+        public const val EAGER_SELECTION: String = "eager order-backend selection"
+        public const val FIREBASE_STORE: String = "FirebaseOrderStore"
 
         /** The `TALARIA.DB` order surface must remain exposed. */
-        val SURFACE =
+        public val SURFACE: List<String> =
             listOf(
                 "loadOrders",
                 "saveOrder",
@@ -97,7 +97,7 @@ class OrderBackendGuard {
          * The swap must be present: the adapter is consulted and the cart stays
          * client-side. A missing branch is the silent regression this guards.
          */
-        val REQUIRED_FRAGMENTS =
+        public val REQUIRED_FRAGMENTS: List<String> =
             listOf(
                 FIREBASE_STORE,
                 "selectOrderBackend",
@@ -107,7 +107,7 @@ class OrderBackendGuard {
             )
 
         /** The bootstrap must expose the read API the adapter consumes. */
-        val FIRESTORE_API =
+        public val FIRESTORE_API: List<String> =
             listOf(
                 "firestore:",
                 "getDocs",
@@ -119,6 +119,6 @@ class OrderBackendGuard {
          * call time (`orderBackend()`), because the Firebase bootstrap runs on
          * `DOMContentLoaded`, after `db.js` is parsed.
          */
-        const val LAZY_ACCESSOR = "orderBackend()"
+        public const val LAZY_ACCESSOR: String = "orderBackend()"
     }
 }

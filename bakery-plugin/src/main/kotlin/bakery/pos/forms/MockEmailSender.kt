@@ -1,7 +1,7 @@
 package bakery.pos.forms
 
 /** In-memory email channel mock: records every attempt, never leaves the JVM. */
-class MockEmailSender(
+public class MockEmailSender(
     shouldFail: Boolean = false,
 ) : FormChannel<FormSubmission> {
     private var failing = shouldFail
@@ -9,10 +9,10 @@ class MockEmailSender(
     private val sentSubmissions = mutableListOf<FormSubmission>()
 
     /** Submissions the mock attempted to deliver, in insertion order. */
-    val sent: List<FormSubmission> get() = sentSubmissions.toList()
+    public val sent: List<FormSubmission> get() = sentSubmissions.toList()
 
     /** Forces the next deliveries to fail. */
-    fun failNext() {
+    public fun failNext() {
         failing = true
     }
 

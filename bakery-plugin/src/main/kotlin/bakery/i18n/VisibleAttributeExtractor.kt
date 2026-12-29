@@ -28,7 +28,7 @@ package bakery.i18n
  *
  * Pure domain: no I/O, no LLM, no Gradle.
  */
-object VisibleAttributeExtractor {
+public object VisibleAttributeExtractor {
     /**
      * The four prose-bearing attributes. The lookbehind keeps `th:placeholder`
      * (an interpolation) and `data-alt` (markup) out — only a *plain* attribute
@@ -41,7 +41,7 @@ object VisibleAttributeExtractor {
     private val INTERPOLATION = Regex("""[#${'$'}]\{""")
     private val URL = Regex("""^(https?:|/|\.\.?/|mailto:|tel:)""")
 
-    fun extract(content: String): List<String> {
+    public fun extract(content: String): List<String> {
         if (content.isEmpty()) return emptyList()
 
         val segments = LinkedHashSet<String>()
@@ -64,7 +64,7 @@ object VisibleAttributeExtractor {
      * translatable attribute, never in another attribute, never in text, never
      * in a `<script>`/`<style>` body or an HTML comment.
      */
-    fun replace(
+    public fun replace(
         content: String,
         replacements: Map<String, String>,
     ): String {

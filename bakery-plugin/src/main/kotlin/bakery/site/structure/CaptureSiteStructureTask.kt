@@ -23,37 +23,37 @@ import org.gradle.work.DisableCachingByDefault
  * accumulated findings.
  */
 @DisableCachingByDefault(because = "Reads the local site tree; output depends on its structure")
-abstract class CaptureSiteStructureTask : DefaultTask() {
+public abstract class CaptureSiteStructureTask : DefaultTask() {
     @get:InputDirectory
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val siteRoot: DirectoryProperty
+    public abstract val siteRoot: DirectoryProperty
 
     @get:Input
     @get:Option(option = "mode", description = "Structure mode: basic|blog|personal-brand|pos|software-lib")
-    abstract val mode: Property<String>
+    public abstract val mode: Property<String>
 
     @get:Input
     @get:Optional
     @get:Option(option = "sourceLanguage", description = "Two-letter source language (default fr)")
-    abstract val sourceLanguage: Property<String>
+    public abstract val sourceLanguage: Property<String>
 
     @get:Input
     @get:Optional
     @get:Option(option = "languages", description = "Comma-separated languages for client/baked modes")
-    abstract val languages: Property<String>
+    public abstract val languages: Property<String>
 
     @get:Input
     @get:Optional
     @get:Option(option = "typeOverrides", description = "Comma-separated path=type overrides")
-    abstract val typeOverrides: Property<String>
+    public abstract val typeOverrides: Property<String>
 
     @get:Input
     @get:Optional
     @get:Option(option = "forbiddenTerms", description = "Comma-separated private terms the model must not contain")
-    abstract val forbiddenTerms: Property<String>
+    public abstract val forbiddenTerms: Property<String>
 
     @get:OutputFile
-    abstract val outputFile: RegularFileProperty
+    public abstract val outputFile: RegularFileProperty
 
     init {
         group = "verification"
@@ -61,7 +61,7 @@ abstract class CaptureSiteStructureTask : DefaultTask() {
     }
 
     @TaskAction
-    fun capture() {
+    public fun capture() {
         val modeValue = mode.orNull?.trim().orEmpty()
         if (modeValue.isEmpty()) {
             throw GradleException("Missing structure mode. Run with --mode=personal-brand (or blog|basic|pos|software-lib).")

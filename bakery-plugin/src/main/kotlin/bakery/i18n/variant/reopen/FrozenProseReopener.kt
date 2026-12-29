@@ -31,11 +31,11 @@ import bakery.i18n.variant.VariantWorkState
  * Pure-ish domain: I/O is limited to reading the corpus and deleting the frozen
  * work state; no Gradle, no LLM.
  */
-class FrozenProseReopener(
+public class FrozenProseReopener(
     private val layout: VariantLayout,
 ) {
     /** Reference-relative paths of [language] still carrying frozen French prose, sorted. */
-    fun scan(language: String): List<String> {
+    public fun scan(language: String): List<String> {
         val referenceDir = layout.referenceContent
         val variantDir = layout.content(language)
         if (!referenceDir.isDirectory || !variantDir.isDirectory) return emptyList()
@@ -57,7 +57,7 @@ class FrozenProseReopener(
      * Evicts every frozen article of [language] from both work-state stores and
      * returns the reopened relative paths, sorted.
      */
-    fun reopen(language: String): List<String> {
+    public fun reopen(language: String): List<String> {
         val frozen = scan(language)
         if (frozen.isEmpty()) return emptyList()
 

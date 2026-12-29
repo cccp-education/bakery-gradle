@@ -17,8 +17,8 @@ import bakery.FirebaseContactFormConfig
  * - Contact form: firestore collection names non-empty
  * - Warning: newsletter suggested if contact form present but no analytics
  */
-object FirebaseConfigValidator {
-    fun validateAuthConfig(config: FirebaseAuthConfig): FirebaseValidationResult {
+public object FirebaseConfigValidator {
+    public fun validateAuthConfig(config: FirebaseAuthConfig): FirebaseValidationResult {
         val result = FirebaseValidationResult()
         var current = result
 
@@ -59,7 +59,7 @@ object FirebaseConfigValidator {
         return current
     }
 
-    fun validateContactConfig(config: FirebaseContactFormConfig): FirebaseValidationResult {
+    public fun validateContactConfig(config: FirebaseContactFormConfig): FirebaseValidationResult {
         val result = FirebaseValidationResult()
         var current = result
 

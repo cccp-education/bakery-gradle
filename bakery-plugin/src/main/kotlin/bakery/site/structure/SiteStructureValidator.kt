@@ -11,13 +11,13 @@ import bakery.i18n.model.I18nMode
  * itself (schema, identity placeholders, sections, templates, slots, guards,
  * sub-site) and never the site content (that is `verifySiteStructure`).
  */
-object SiteStructureValidator {
+public object SiteStructureValidator {
     private val SLUG = Regex("[a-z0-9][a-z0-9-]*")
     private val LOCALE = Regex("[a-z]{2}")
     private val RESERVED_DIRS =
         setOf("content", "templates", "assets", "i18n", "maquette", "jbake", "build", "site.yml")
 
-    fun validate(model: SiteStructureModel): SiteStructureValidation {
+    public fun validate(model: SiteStructureModel): SiteStructureValidation {
         val findings = mutableListOf<String>()
 
         validateSchema(model, findings)

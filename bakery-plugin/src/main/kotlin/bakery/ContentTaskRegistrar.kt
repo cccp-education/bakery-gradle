@@ -29,7 +29,7 @@ import bakery.theme.ThemeIntentionDsl
 import org.gradle.api.Project
 import java.io.File
 
-object ContentTaskRegistrar {
+public object ContentTaskRegistrar {
     /**
      * Enregistre la tâche `generateArticle` pour un site configuré.
      *

@@ -19,28 +19,28 @@ package bakery.article
  * Pont entre la configuration Gradle (String-based DSL) et le
  * modèle domaine [ArticleIntention] (typed, validated).
  */
-open class ArticleIntentionDsl {
+public open class ArticleIntentionDsl {
     /** Sujet de l'article (obligatoire). */
-    var topic: String = ""
+    public var topic: String = ""
 
     /** Registre stylistique : informatif | technique | pédagogique | convaincre. */
-    var ton: String = "informatif"
+    public var ton: String = "informatif"
 
     /** Public cible : general | développeur | formateur. */
-    var audience: String = "general"
+    public var audience: String = "general"
 
     /** Mots-clés SEO/RAG. */
-    var keywords: List<String> = emptyList()
+    public var keywords: List<String> = emptyList()
 
     /** Langue de l'article : fr, en, zh, hi, es, ar, bn, pt, ru, ur. */
-    var lang: String = "fr"
+    public var lang: String = "fr"
 
     /**
      * Convertit le DSL en modèle domaine validé.
      *
      * @throws IllegalArgumentException si le topic est vide, le ton ou l'audience invalide
      */
-    fun toIntention(): ArticleIntention =
+    public fun toIntention(): ArticleIntention =
         ArticleIntention(
             topic = topic,
             ton =

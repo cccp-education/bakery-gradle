@@ -28,14 +28,14 @@ import org.gradle.work.DisableCachingByDefault
  * ([VariantLayout.discoverLanguages]). The bake root is `structure.bakeRoot`.
  */
 @DisableCachingByDefault(because = "Rewrites the site templates and bake trees in place")
-abstract class ApplySiteAppearanceTask : DefaultTask() {
+public abstract class ApplySiteAppearanceTask : DefaultTask() {
     @get:InputDirectory
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val siteRoot: DirectoryProperty
+    public abstract val siteRoot: DirectoryProperty
 
     @get:InputFile
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val modelFile: RegularFileProperty
+    public abstract val modelFile: RegularFileProperty
 
     init {
         group = BakeryConstants.TRANSFORM_GROUP
@@ -43,7 +43,7 @@ abstract class ApplySiteAppearanceTask : DefaultTask() {
     }
 
     @TaskAction
-    fun apply() {
+    public fun apply() {
         val modelPath = modelFile.get().asFile
         if (!modelPath.isFile) {
             throw GradleException("Site model not found: ${modelPath.path}")

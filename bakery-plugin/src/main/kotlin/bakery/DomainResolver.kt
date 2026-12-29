@@ -9,13 +9,13 @@ import arrow.core.Either
  * XB-FP-3 (arrow-kt): [resolveOutcome] returns an immutable [Outcome] — value plus
  * the optional failure — instead of mutating a shared `MutableList`.
  */
-data class DomainResolver<T>(
+public data class DomainResolver<T>(
     val name: String,
     val resolver: () -> T,
     val fallback: T,
 ) {
     /** Immutable resolution outcome: the resolved value and the failure, if any. */
-    data class Outcome<T>(
+    public data class Outcome<T>(
         val value: T,
         val error: ConfigResolutionError? = null,
     )
@@ -25,7 +25,7 @@ data class DomainResolver<T>(
      * captured as a value (`Either.catch`) and converted into a
      * [ConfigResolutionError.DomainFailure]; the fallback is then used.
      */
-    fun resolveOutcome(): Outcome<T> =
+    public fun resolveOutcome(): Outcome<T> =
         Either.catch(resolver).fold(
             ifLeft = { throwable ->
                 Outcome(

@@ -11,7 +11,7 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties
  * Absent section (null) means: no SEO injection at all (backward compat).
  */
 @JsonIgnoreProperties(ignoreUnknown = true)
-data class SeoConfig(
+public data class SeoConfig(
     /** Site display name used in JSON-LD WebSite and OG tags. */
     val siteName: String = "",
     /** Brand name (may differ from siteName). */
@@ -35,7 +35,7 @@ data class SeoConfig(
  * structure but parametrized by config.
  */
 @JsonIgnoreProperties(ignoreUnknown = true)
-data class Person(
+public data class Person(
     /** Full display name. */
     val name: String = "",
     /** Canonical URL of the person/author page (optional). */

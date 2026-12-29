@@ -29,7 +29,7 @@ package bakery.theme
  *
  * BKY-IA-2 — Theme IA parametrique.
  */
-object ThemeCatalog {
+public object ThemeCatalog {
     private val presets: Map<ThemeVariant, ThemePreset> =
         mapOf(
             ThemeVariant.MINIMAL to
@@ -94,14 +94,14 @@ object ThemeCatalog {
      *
      * @throws IllegalArgumentException si la variante n'est pas dans le catalogue
      */
-    fun presetFor(variant: ThemeVariant): ThemePreset =
+    public fun presetFor(variant: ThemeVariant): ThemePreset =
         presets[variant]
             ?: throw IllegalArgumentException("No preset found for variant: $variant")
 
     /**
      * Retourne toutes les variantes disponibles dans le catalogue.
      */
-    fun availableVariants(): List<ThemeVariant> = presets.keys.toList()
+    public fun availableVariants(): List<ThemeVariant> = presets.keys.toList()
 
     /**
      * Resout le theme final en fusionnant le preset de la variante avec les surcharges utilisateur.
@@ -111,7 +111,7 @@ object ThemeCatalog {
      * 2. Preset catalogue
      * 3. Valeurs par defaut du ThemeConfig (deja dans ThemeConfig)
      */
-    fun resolve(
+    public fun resolve(
         variant: ThemeVariant,
         overrides: ThemeOverrides = ThemeOverrides(),
     ): ThemePreset {
@@ -137,7 +137,7 @@ object ThemeCatalog {
  * Pattern identique a [bakery.ConfigResolver] : chaque champ est nullable,
  * la resolution se fait dans l'ordre surcharge > preset > defaut.
  */
-data class ThemeOverrides(
+public data class ThemeOverrides(
     val primaryColor: String? = null,
     val secondaryColor: String? = null,
     val accentColor: String? = null,

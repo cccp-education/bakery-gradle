@@ -17,8 +17,8 @@ import education.cccp.document.translation.delta.BlockTranslationStatus
  * Pure: the caller supplies the block-checksum reader, so this is testable
  * without Gradle, files or an LLM.
  */
-object PendingBlockRetry {
-    fun filesWithPendingBlocks(
+public object PendingBlockRetry {
+    public fun filesWithPendingBlocks(
         existingTargetFiles: Set<String>,
         blockChecksumsOf: (String) -> Map<String, BlockChecksumEntry>,
     ): Set<String> =

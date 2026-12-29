@@ -19,12 +19,12 @@ package bakery.seo
  * the reference language are caller data. Pure string builder: no I/O, no Gradle,
  * no Thymeleaf engine.
  */
-object HreflangAlternates {
+public object HreflangAlternates {
     /** The JBake host expression; the configured host must end with `/`. */
-    const val HOST_EXPRESSION: String = "\${config.site_host}"
+    public const val HOST_EXPRESSION: String = "\${config.site_host}"
 
     /** The page path of the reference bake, relative to the site root. */
-    const val PAGE_EXPRESSION: String = "\${content.uri}"
+    public const val PAGE_EXPRESSION: String = "\${content.uri}"
 
     /**
      * The `th:href` expression for the alternate of [language] at [pathExpression].
@@ -32,7 +32,7 @@ object HreflangAlternates {
      * The reference resolves to `host + path`; every other language to
      * `host + '{lang}/' + path`.
      */
-    fun hrefExpression(
+    public fun hrefExpression(
         language: String,
         pathExpression: String,
         defaultLanguage: String,
@@ -57,7 +57,7 @@ object HreflangAlternates {
      *   every non-reference alternate (for a site that must not advertise a
      *   `noindex` mirror as a translation)
      */
-    fun headerBlock(
+    public fun headerBlock(
         languages: List<String>,
         defaultLanguage: String,
         alternateGuardExpression: String? = null,
@@ -84,7 +84,7 @@ object HreflangAlternates {
      * first and `x-default` last. The enclosing `<url>` is expected to be filtered
      * by the caller (no alternate guard is emitted).
      */
-    fun sitemapBlock(
+    public fun sitemapBlock(
         languages: List<String>,
         defaultLanguage: String,
         pathExpression: String = PAGE_EXPRESSION,

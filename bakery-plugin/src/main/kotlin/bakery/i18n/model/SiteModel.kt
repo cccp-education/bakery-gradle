@@ -8,7 +8,7 @@ package bakery.i18n.model
  * [SINGLE_TREE] is a bake tree with client dictionaries and no variants, and
  * [NONE] is a monolingual tree (no variant, no dictionary).
  */
-enum class SiteLayout {
+public enum class SiteLayout {
     VARIANTS,
     SINGLE_TREE,
     NONE,
@@ -22,7 +22,7 @@ enum class SiteLayout {
  * A consumer (task, guard, scaffold) reads this descriptor instead of
  * re-interpreting `site.yml` or re-walking the tree.
  */
-data class SiteModel(
+public data class SiteModel(
     val mode: I18nMode,
     val layout: SiteLayout,
     val sourceLanguage: String,

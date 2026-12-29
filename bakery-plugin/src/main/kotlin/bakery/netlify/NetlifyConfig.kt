@@ -16,7 +16,7 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties
  * Absent section (null) means: no Netlify target at all (backward compat).
  */
 @JsonIgnoreProperties(ignoreUnknown = true)
-data class NetlifyConfig(
+public data class NetlifyConfig(
     /** Netlify site id (never a secret). */
     val siteId: String = "",
     /** Name of the environment variable holding the token. */
@@ -32,7 +32,7 @@ data class NetlifyConfig(
 }
 
 @JsonIgnoreProperties(ignoreUnknown = true)
-data class NetlifyDeployOptions(
+public data class NetlifyDeployOptions(
     /** Extra payload exclusions (CNAME is always excluded, D5). */
     val exclude: List<String> = emptyList(),
     /** Netlify deploy title. */
@@ -44,7 +44,7 @@ data class NetlifyDeployOptions(
 )
 
 @JsonIgnoreProperties(ignoreUnknown = true)
-data class NetlifyTomlOptions(
+public data class NetlifyTomlOptions(
     /** Write `netlify.toml` + platform files. */
     val enabled: Boolean = false,
     /** Published directory inside the site repo (build-from-git mode). */

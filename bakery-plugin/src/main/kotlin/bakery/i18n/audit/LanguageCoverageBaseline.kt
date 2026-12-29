@@ -21,26 +21,26 @@ import java.io.File
  * An absent file or resource is an **empty** baseline: any missing article is a
  * genuine regression, never tolerated backlog.
  */
-class LanguageCoverageBaseline(
+public class LanguageCoverageBaseline(
     private val known: Map<String, Set<String>> = emptyMap(),
 ) {
     /** The reference articles [language] is documented as still missing. */
-    fun knownMissing(language: String): Set<String> = known[language].orEmpty()
+    public fun knownMissing(language: String): Set<String> = known[language].orEmpty()
 
     /** The languages documented as incomplete. A language not listed is complete. */
-    fun incompleteLanguages(): List<String> = known.keys.toList()
+    public fun incompleteLanguages(): List<String> = known.keys.toList()
 
-    fun isIncomplete(language: String): Boolean = language in known
+    public fun isIncomplete(language: String): Boolean = language in known
 
-    fun entries(): Map<String, Set<String>> = known
+    public fun entries(): Map<String, Set<String>> = known
 
-    companion object {
+    public companion object {
         /**
          * Reads a baseline from a **site data file**. An absent file is an empty
          * baseline (a complete corpus), never an error: the absence of the file is
          * the site's declaration that nothing is tolerated.
          */
-        fun read(file: File): LanguageCoverageBaseline =
+        public fun read(file: File): LanguageCoverageBaseline =
             if (!file.isFile) {
                 LanguageCoverageBaseline()
             } else {
@@ -48,14 +48,14 @@ class LanguageCoverageBaseline(
             }
 
         /** Load a baseline resource by its classpath path; absent = empty baseline. */
-        fun load(resourcePath: String): LanguageCoverageBaseline {
+        public fun load(resourcePath: String): LanguageCoverageBaseline {
             val stream =
                 LanguageCoverageBaseline::class.java.getResourceAsStream("/$resourcePath")
                     ?: return LanguageCoverageBaseline()
             return stream.bufferedReader(Charsets.UTF_8).use { parse(it.readText()) }
         }
 
-        fun parse(text: String): LanguageCoverageBaseline {
+        public fun parse(text: String): LanguageCoverageBaseline {
             val known = mutableMapOf<String, Set<String>>()
             text
                 .lineSequence()
@@ -79,7 +79,7 @@ class LanguageCoverageBaseline(
         }
 
         /** Render the exact baseline text from a measured coverage, deterministic. */
-        fun render(coverage: List<LanguageCoverage>): String =
+        public fun render(coverage: List<LanguageCoverage>): String =
             coverage
                 .filterNot { it.isComplete }
                 .sortedBy { it.language }

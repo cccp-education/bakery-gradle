@@ -7,8 +7,8 @@ package bakery.netlify
  * these files document the site and support the secondary "Netlify builds from
  * a Git repository" mode. Rendering is pure and byte-deterministic.
  */
-object NetlifyTomlRenderer {
-    fun renderToml(
+public object NetlifyTomlRenderer {
+    public fun renderToml(
         options: NetlifyTomlOptions,
         fallbackPublishDir: String,
     ): String {
@@ -27,7 +27,7 @@ object NetlifyTomlRenderer {
         }
     }
 
-    fun renderHeaders(): String =
+    public fun renderHeaders(): String =
         buildString {
             appendLine("/*")
             appendLine("  X-Content-Type-Options: nosniff")
@@ -35,5 +35,5 @@ object NetlifyTomlRenderer {
             appendLine("  Referrer-Policy: strict-origin-when-cross-origin")
         }
 
-    fun renderRedirects(notFound: String): String = "/*  $notFound  404\n"
+    public fun renderRedirects(notFound: String): String = "/*  $notFound  404\n"
 }

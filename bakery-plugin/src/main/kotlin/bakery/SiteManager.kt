@@ -7,8 +7,8 @@ import bakery.FileSystemManager.isYmlUri
 import org.gradle.api.Project
 import org.gradle.api.artifacts.Configuration
 
-object SiteManager {
-    fun Project.createJBakeRuntimeConfiguration(): Configuration =
+public object SiteManager {
+    public fun Project.createJBakeRuntimeConfiguration(): Configuration =
         configurations.create("jbakeRuntime").apply {
             description = "Classpath for running Jbake core directly"
             listOf(
@@ -19,7 +19,7 @@ object SiteManager {
             ).forEach { this@createJBakeRuntimeConfiguration.dependencies.add(name, it) }
         }
 
-    fun Project.configureConfigPath(
+    public fun Project.configureConfigPath(
         bakeryExtension: BakeryExtension,
         isGradlePropertiesEnabled: Boolean,
     ): Either<String, Unit> {

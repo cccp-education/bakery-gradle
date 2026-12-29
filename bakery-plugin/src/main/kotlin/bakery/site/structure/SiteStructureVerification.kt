@@ -3,14 +3,14 @@ package bakery.site.structure
 /**
  * BKY-SITE-STRUCTURES SS-5 — the verdict of [SiteStructureVerifier].
  */
-sealed interface SiteStructureVerification {
-    val isValid: Boolean
+public sealed interface SiteStructureVerification {
+    public val isValid: Boolean
 
-    object Valid : SiteStructureVerification {
+    public object Valid : SiteStructureVerification {
         override val isValid: Boolean = true
     }
 
-    data class Invalid(
+    public data class Invalid(
         val findings: List<String>,
     ) : SiteStructureVerification {
         init {

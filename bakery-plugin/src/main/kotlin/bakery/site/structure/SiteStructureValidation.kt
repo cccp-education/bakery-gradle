@@ -6,14 +6,14 @@ package bakery.site.structure
  * A single `Valid` object on success, and an exhaustive list of actionable
  * findings on failure (never a silent partial acceptance).
  */
-sealed interface SiteStructureValidation {
-    val isValid: Boolean
+public sealed interface SiteStructureValidation {
+    public val isValid: Boolean
 
-    object Valid : SiteStructureValidation {
+    public object Valid : SiteStructureValidation {
         override val isValid: Boolean = true
     }
 
-    data class Invalid(
+    public data class Invalid(
         val findings: List<String>,
     ) : SiteStructureValidation {
         init {

@@ -4,12 +4,12 @@ import bakery.pos.PosSpec
 import bakery.pos.loadPosSpec
 import java.io.File
 
-data class MaquetteParityViolation(
+public data class MaquetteParityViolation(
     val kind: String,
     val detail: String,
 )
 
-data class MaquetteParityReport(
+public data class MaquetteParityReport(
     val violations: List<MaquetteParityViolation>,
 ) {
     val isSuccess: Boolean get() = violations.isEmpty()
@@ -44,7 +44,7 @@ data class MaquetteParityReport(
  * are not reachable from the shared navigation, so the reachable-page rule never
  * sees them — but a page that *is* linked by `header.js`/`nav.js` must exist.
  */
-class MaquetteParityGuard(
+public class MaquetteParityGuard(
     private val spec: PosSpec = loadPosSpec(File(System.getProperty("site.projectDir", "."))),
 ) {
     private val parity = spec.maquette
@@ -53,7 +53,7 @@ class MaquetteParityGuard(
     private val i18nAttributePattern = Regex(parity.i18nAttributePattern)
     private val imageExtensions = parity.imageExtensions.map { it.lowercase() }.toSet()
 
-    fun verify(projectDir: File): MaquetteParityReport {
+    public fun verify(projectDir: File): MaquetteParityReport {
         val maquette = projectDir.resolve("maquette")
         if (!maquette.exists() || !maquette.isDirectory) {
             return MaquetteParityReport(
@@ -351,24 +351,24 @@ class MaquetteParityGuard(
         val templateFile: String,
     )
 
-    companion object {
-        const val MISSING_DIRECTORY = "<maquette-directory-missing>"
-        const val MISSING_MODULE = "missing-module"
-        const val DRIFTED_MODULE = "drifted-module"
-        const val MISSING_IMAGE = "missing-image"
-        const val DRIFTED_IMAGE = "drifted-image"
-        const val MISSING_PAGE = "missing-page"
-        const val MISSING_LANDMARK = "missing-landmark"
-        const val MISSING_SKIP_LINK = "missing-skip-link"
-        const val MISSING_SKIP_LINK_STYLE = "missing-skip-link-style"
-        const val MISSING_I18N_KEY = "missing-i18n-key"
-        const val MISSING_CONTACT_FORM = "missing-contact-form"
-        const val MISSING_PHONE_PLUMBING = "missing-phone-plumbing"
-        const val MISSING_REACHABLE_PAGE = "missing-reachable-page"
-        const val MISSING_FIREBASE_WIRING = "missing-firebase-wiring"
-        const val MISSING_TURNSTILE_WIRING = "missing-turnstile-wiring"
-        const val DRIFTED_PAGE_MARKUP = "drifted-page-markup"
-        const val LEAKED_SECRET = "leaked-secret"
+    public companion object {
+        public const val MISSING_DIRECTORY: String = "<maquette-directory-missing>"
+        public const val MISSING_MODULE: String = "missing-module"
+        public const val DRIFTED_MODULE: String = "drifted-module"
+        public const val MISSING_IMAGE: String = "missing-image"
+        public const val DRIFTED_IMAGE: String = "drifted-image"
+        public const val MISSING_PAGE: String = "missing-page"
+        public const val MISSING_LANDMARK: String = "missing-landmark"
+        public const val MISSING_SKIP_LINK: String = "missing-skip-link"
+        public const val MISSING_SKIP_LINK_STYLE: String = "missing-skip-link-style"
+        public const val MISSING_I18N_KEY: String = "missing-i18n-key"
+        public const val MISSING_CONTACT_FORM: String = "missing-contact-form"
+        public const val MISSING_PHONE_PLUMBING: String = "missing-phone-plumbing"
+        public const val MISSING_REACHABLE_PAGE: String = "missing-reachable-page"
+        public const val MISSING_FIREBASE_WIRING: String = "missing-firebase-wiring"
+        public const val MISSING_TURNSTILE_WIRING: String = "missing-turnstile-wiring"
+        public const val DRIFTED_PAGE_MARKUP: String = "drifted-page-markup"
+        public const val LEAKED_SECRET: String = "leaked-secret"
 
         /**
          * Normalisation patterns for [markupSkeleton] — everything that differs by
@@ -389,7 +389,7 @@ class MaquetteParityGuard(
         private val WHITESPACE_PATTERN = Regex("""\s+""")
 
         /** Default inventory the POS mode ships (site data mirrors it). */
-        val SHARED_MODULES =
+        public val SHARED_MODULES: List<String> =
             listOf(
                 "cart.js",
                 "checkout.js",
@@ -413,7 +413,7 @@ class MaquetteParityGuard(
             )
 
         /** Modules migrated to the site only — the prototype must still ship them. */
-        val REQUIRED_MODULES =
+        public val REQUIRED_MODULES: List<String> =
             listOf(
                 "contact.js",
                 "phone-format.js",

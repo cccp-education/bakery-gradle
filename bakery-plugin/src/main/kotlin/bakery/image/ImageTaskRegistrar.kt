@@ -5,7 +5,7 @@ import bakery.SiteConfiguration
 import org.gradle.api.Project
 import java.io.File
 
-object ImageTaskRegistrar {
+public object ImageTaskRegistrar {
     internal fun Project.registerGenerateArticleImagesTask(
         site: SiteConfiguration,
         config: ImagesConfig,

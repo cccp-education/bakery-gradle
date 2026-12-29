@@ -9,16 +9,16 @@ package bakery.seo
  * prefixless). Extracted from cheroliv.com so the guard and the repair share one
  * definition.
  */
-object SeoHeadLocaleAudit {
-    enum class Defect(
-        val kind: String,
+public object SeoHeadLocaleAudit {
+    public enum class Defect(
+        public val kind: String,
     ) {
         CANONICAL_NOT_LOCALIZED("canonical-not-localized"),
         OG_URL_NOT_LOCALIZED("og-url-not-localized"),
         OG_LOCALE_MISMATCH("og-locale-mismatch"),
     }
 
-    fun audit(
+    public fun audit(
         header: String,
         language: String,
         defaultLanguage: String,
@@ -38,7 +38,7 @@ object SeoHeadLocaleAudit {
         return defects
     }
 
-    fun canonicalPrefix(
+    public fun canonicalPrefix(
         language: String,
         defaultLanguage: String,
     ): String {
@@ -47,7 +47,7 @@ object SeoHeadLocaleAudit {
         return if (language == defaultLanguage) "" else "$language/"
     }
 
-    fun languageOf(locale: String): String? = locale.substringBefore('_').substringBefore('-').takeIf { it.isNotBlank() }
+    public fun languageOf(locale: String): String? = locale.substringBefore('_').substringBefore('-').takeIf { it.isNotBlank() }
 
     private fun declaresOwnLanguage(
         value: String,

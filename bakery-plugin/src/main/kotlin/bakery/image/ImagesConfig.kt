@@ -3,7 +3,7 @@ package bakery.image
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties
 
 @JsonIgnoreProperties(ignoreUnknown = true)
-data class ImagesConfig(
+public data class ImagesConfig(
     val enabled: Boolean = false,
     val provider: String = "auto",
     val providerOrder: List<String> = listOf("pollinations", "huggingface", "qwen-image", "cloudflare-flux", "gemini", "fal"),

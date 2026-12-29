@@ -4,10 +4,10 @@ import bakery.tree.SiteNode.Article
 import bakery.tree.SiteNode.Section
 import bakery.tree.SiteNode.Site
 
-class NodeMetadataResolver(
+public class NodeMetadataResolver(
     private val tree: SiteTree,
 ) {
-    fun effectiveMetadata(node: SiteNode): NodeMetadata {
+    public fun effectiveMetadata(node: SiteNode): NodeMetadata {
         val chain = ancestorChain(node)
         var resolved = NodeMetadata()
         for (path in chain.reversed()) {
@@ -17,7 +17,7 @@ class NodeMetadataResolver(
         return resolved
     }
 
-    fun resolveAll(): Map<String, NodeMetadata> = tree.walk().associateBy({ it.path }, { effectiveMetadata(it) })
+    public fun resolveAll(): Map<String, NodeMetadata> = tree.walk().associateBy({ it.path }, { effectiveMetadata(it) })
 
     private fun ancestorChain(node: SiteNode): List<String> {
         if (node is Site) return listOf(node.path)

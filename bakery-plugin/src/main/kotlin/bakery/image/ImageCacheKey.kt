@@ -2,8 +2,8 @@ package bakery.image
 
 import java.security.MessageDigest
 
-object ImageCacheKey {
-    fun sha256(vararg values: String): String {
+public object ImageCacheKey {
+    public fun sha256(vararg values: String): String {
         val digest = MessageDigest.getInstance("SHA-256")
         values.forEach {
             digest.update(it.toByteArray(Charsets.UTF_8))
@@ -12,7 +12,7 @@ object ImageCacheKey {
         return digest.digest().joinToString("") { "%02x".format(it) }
     }
 
-    fun forRequest(
+    public fun forRequest(
         prompt: String,
         model: String,
         width: Int,

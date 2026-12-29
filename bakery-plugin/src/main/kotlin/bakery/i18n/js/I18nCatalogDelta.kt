@@ -6,7 +6,7 @@ package bakery.i18n.js
  * One catalogue file to rewrite for one language: [file] owns the language
  * block, [paths] are the reference literal paths that language is missing.
  */
-data class I18nCatalogFilePlan(
+public data class I18nCatalogFilePlan(
     val file: String,
     val language: String,
     val paths: List<String>,
@@ -24,13 +24,13 @@ data class I18nCatalogFilePlan(
  *
  * No I/O, no Gradle, no LLM.
  */
-object I18nCatalogDelta {
+public object I18nCatalogDelta {
     /**
      * Rewrite plan for [targetLanguages], in the requested order. A file that is
      * not a catalogue, a reference without a catalogue, or a complete target
      * language produces no entry.
      */
-    fun plan(
+    public fun plan(
         files: Map<String, String>,
         referenceLanguage: String,
         targetLanguages: List<String>,

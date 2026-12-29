@@ -2,12 +2,12 @@ package bakery.pos.deploy
 
 import java.io.File
 
-data class PublicationViolation(
+public data class PublicationViolation(
     val kind: String,
     val detail: String,
 )
 
-data class PublicationTargetReport(
+public data class PublicationTargetReport(
     val violations: List<PublicationViolation>,
 ) {
     val isSuccess: Boolean get() = violations.isEmpty()
@@ -37,8 +37,8 @@ data class PublicationTargetReport(
  * committed example is the contract. The actual remote repair (exclusive Pages
  * repo + CI secret + re-deploy) is the pilot action US-2.
  */
-class PublicationTargetGuard {
-    fun verify(projectDir: File): PublicationTargetReport {
+public class PublicationTargetGuard {
+    public fun verify(projectDir: File): PublicationTargetReport {
         if (!projectDir.exists() || !projectDir.isDirectory) {
             return PublicationTargetReport(
                 listOf(PublicationViolation(MISSING_PROJECT_DIRECTORY, MISSING_PROJECT_DIRECTORY)),
@@ -108,23 +108,23 @@ class PublicationTargetGuard {
             }
     }
 
-    companion object {
-        const val EXAMPLE_FILE = "site.yml.example"
-        const val JBAKE_PROPERTIES = "jbake/jbake.properties"
+    public companion object {
+        public const val EXAMPLE_FILE: String = "site.yml.example"
+        public const val JBAKE_PROPERTIES: String = "jbake/jbake.properties"
 
-        const val MISSING_PROJECT_DIRECTORY = "<project-directory-missing>"
-        const val MISSING_SITE_EXAMPLE = "missing-site-example"
-        const val MISSING_CNAME = "missing-cname"
-        const val MISSING_PUBLICATION_TARGET = "missing-publication-target"
-        const val CNAME_HOST_MISMATCH = "cname-host-mismatch"
-        const val SHARED_PUBLICATION_TARGET = "shared-publication-target"
+        public const val MISSING_PROJECT_DIRECTORY: String = "<project-directory-missing>"
+        public const val MISSING_SITE_EXAMPLE: String = "missing-site-example"
+        public const val MISSING_CNAME: String = "missing-cname"
+        public const val MISSING_PUBLICATION_TARGET: String = "missing-publication-target"
+        public const val CNAME_HOST_MISMATCH: String = "cname-host-mismatch"
+        public const val SHARED_PUBLICATION_TARGET: String = "shared-publication-target"
 
         private val CNAME_LINE = Regex("""^\s*cname\s*:\s*["']?([^"'\s#]+)""", RegexOption.MULTILINE)
         private val REPOSITORY_LINE = Regex("""^\s*repository\s*:\s*["']?([^"'\s#]+)""", RegexOption.MULTILINE)
         private val HOST_LINE = Regex("""^\s*site\.host\s*=\s*(\S+)""", RegexOption.MULTILINE)
 
         /** The declared canonical domain of the site (`bake.cname`), or blank. */
-        fun cnameOf(exampleText: String): String =
+        public fun cnameOf(exampleText: String): String =
             CNAME_LINE
                 .find(exampleText)
                 ?.groupValues
@@ -132,7 +132,7 @@ class PublicationTargetGuard {
                 .orEmpty()
 
         /** The declared publication target repository URL, or blank. */
-        fun repositoryOf(exampleText: String): String =
+        public fun repositoryOf(exampleText: String): String =
             REPOSITORY_LINE
                 .find(exampleText)
                 ?.groupValues
@@ -140,13 +140,13 @@ class PublicationTargetGuard {
                 .orEmpty()
 
         /** The canonical host from `jbake.properties` (`https://host/` → `host`). */
-        fun hostOf(jbakeProperties: File): String {
+        public fun hostOf(jbakeProperties: File): String {
             if (!jbakeProperties.isFile) return ""
             return hostOf(jbakeProperties.readText())
         }
 
         /** The canonical host of a `site.host=https://host/` line, scheme and slash stripped. */
-        fun hostOf(propertiesText: String): String =
+        public fun hostOf(propertiesText: String): String =
             HOST_LINE
                 .find(propertiesText)
                 ?.groupValues

@@ -16,7 +16,7 @@ package bakery.langswitch
  * directory, so it works unchanged inside a rendered document. Pure domain:
  * no I/O, no Gradle, no template engine.
  */
-object LangSwitchPath {
+public object LangSwitchPath {
     /**
      * The *symbolic* sibling of [resolveSamePage] — the Thymeleaf host of the
      * same rule (BKY-LANG-NAV-2, D4).
@@ -30,7 +30,7 @@ object LangSwitchPath {
      * The output equals [resolveSamePage] once the engine substitutes a page —
      * the anti split-brain proof is `LangSwitchPathThymeleafHrefTest`.
      */
-    fun thymeleafHref(
+    public fun thymeleafHref(
         currentLang: String,
         targetLang: String,
         defaultLang: String,
@@ -80,7 +80,7 @@ object LangSwitchPath {
      * `LangSwitchPathEachHrefTest`, replaying the same fixture as the Kotlin pure
      * rule (NAV-1) and the JS host (NAV-3).
      */
-    fun thymeleafEachHref(defaultLang: String): String {
+    public fun thymeleafEachHref(defaultLang: String): String {
         require(defaultLang.isNotBlank()) { "defaultLang must not be blank" }
 
         // No Elvis `?:` in Thymeleaf 3.0.x OGNL: each leaf guards on
@@ -98,7 +98,7 @@ object LangSwitchPath {
             "(lang.code == '$defaultLang' ? $upToDefault : $upToNonDefault))}"
     }
 
-    fun resolveSamePage(
+    public fun resolveSamePage(
         currentPageUri: String,
         currentLang: String,
         targetLang: String,

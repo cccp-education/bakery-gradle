@@ -1,6 +1,6 @@
 package bakery.langswitch
 
-data class LangSwitchUrl(
+public data class LangSwitchUrl(
     val targetLanguage: String,
     val currentLanguage: String,
     val currentPath: String,
@@ -12,15 +12,15 @@ data class LangSwitchUrl(
         require(defaultLanguage.isNotBlank()) { "defaultLanguage must not be blank" }
     }
 
-    fun isSelfLink(): Boolean = targetLanguage == currentLanguage
+    public fun isSelfLink(): Boolean = targetLanguage == currentLanguage
 
-    fun rootpath(): String {
+    public fun rootpath(): String {
         if (currentPath.isBlank()) return ""
         val segments = currentPath.trim('/').split('/').filter { it.isNotEmpty() }
         return if (segments.isEmpty()) "" else "../".repeat(segments.size)
     }
 
-    fun resolve(): String {
+    public fun resolve(): String {
         if (isSelfLink()) return "index.html"
         val root = rootpath()
         return if (targetLanguage == defaultLanguage) {
@@ -37,5 +37,5 @@ data class LangSwitchUrl(
      * injected `th:href` points at the *translation of the current page*, not at
      * the language root. [resolve] stays the page-blind degradation target.
      */
-    fun thymeleafHref(): String = LangSwitchPath.thymeleafHref(currentLanguage, targetLanguage, defaultLanguage)
+    public fun thymeleafHref(): String = LangSwitchPath.thymeleafHref(currentLanguage, targetLanguage, defaultLanguage)
 }

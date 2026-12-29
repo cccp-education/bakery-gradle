@@ -11,8 +11,8 @@ import org.gradle.api.Project
  * `siteStructureRoot` (default `.`) and `siteStructureModel` (default
  * `<root>/site.model.yml`).
  */
-object AppearanceTaskRegistrar {
-    fun Project.registerAppearanceTasks() {
+public object AppearanceTaskRegistrar {
+    public fun Project.registerAppearanceTasks() {
         tasks.register("applySiteAppearance", ApplySiteAppearanceTask::class.java) { task ->
             val structureRoot = providers.gradleProperty("siteStructureRoot").getOrElse(".")
             val modelProperty = providers.gradleProperty("siteStructureModel")

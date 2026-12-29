@@ -5,12 +5,12 @@ import bakery.pos.loadPosSpec
 import com.fasterxml.jackson.databind.ObjectMapper
 import java.io.File
 
-data class FirestoreViolation(
+public data class FirestoreViolation(
     val kind: String,
     val detail: String,
 )
 
-data class FirestoreContractReport(
+public data class FirestoreContractReport(
     val violations: List<FirestoreViolation>,
 ) {
     val isSuccess: Boolean get() = violations.isEmpty()
@@ -46,14 +46,14 @@ data class FirestoreContractReport(
  *     `contact.phone` search indexes;
  *   - no service-account secret is committed with the backend artifacts.
  */
-class FirestoreContractGuard(
+public class FirestoreContractGuard(
     private val spec: PosSpec = loadPosSpec(File(System.getProperty("site.projectDir", "."))),
 ) {
     private val firestore = spec.firestore
     private val orders = firestore.orders
     private val contactMessages = firestore.contactMessages
 
-    fun verify(projectDir: File): FirestoreContractReport {
+    public fun verify(projectDir: File): FirestoreContractReport {
         if (!projectDir.exists() || !projectDir.isDirectory) {
             return FirestoreContractReport(
                 listOf(FirestoreViolation(MISSING_PROJECT_DIRECTORY, MISSING_PROJECT_DIRECTORY)),
@@ -249,35 +249,35 @@ class FirestoreContractGuard(
             }.distinct()
             .sorted()
 
-    companion object {
-        const val FIREBASE_JSON = "firebase.json"
-        const val RULES_FILE = "firestore.rules"
-        const val INDEXES_FILE = "firestore.indexes.json"
+    public companion object {
+        public const val FIREBASE_JSON: String = "firebase.json"
+        public const val RULES_FILE: String = "firestore.rules"
+        public const val INDEXES_FILE: String = "firestore.indexes.json"
 
-        const val ORDERS = "orders"
-        const val CONTACT_MESSAGES = "contact_messages"
+        public const val ORDERS: String = "orders"
+        public const val CONTACT_MESSAGES: String = "contact_messages"
 
-        const val MISSING_PROJECT_DIRECTORY = "<project-directory-missing>"
-        const val MISSING_FIREBASE_CONFIG = "missing-firebase-config"
-        const val MISSING_RULES = "missing-firestore-rules"
-        const val MISSING_INDEXES = "missing-firestore-indexes"
-        const val MISSING_FIRESTORE_REFERENCE = "missing-firestore-reference"
-        const val INVALID_JSON = "invalid-json"
-        const val MISSING_COLLECTION_RULE = "missing-collection-rule"
-        const val ORDERS_WRITE_NOT_DENIED = "orders-write-not-denied"
-        const val ORDERS_LIST_NOT_DENIED = "orders-list-not-denied"
-        const val ORDERS_GET_NOT_ALLOWED = "orders-get-not-allowed"
-        const val CONTACT_MESSAGES_CREATE_NOT_PUBLIC = "contact-messages-create-not-public"
-        const val MISSING_MESSAGE_VALIDATION = "missing-message-validation"
-        const val MISSING_COMPOSITE_INDEX = "missing-composite-index"
-        const val MISSING_CONTACT_INDEX = "missing-contact-index"
-        const val LEAKED_SECRET = "leaked-secret"
+        public const val MISSING_PROJECT_DIRECTORY: String = "<project-directory-missing>"
+        public const val MISSING_FIREBASE_CONFIG: String = "missing-firebase-config"
+        public const val MISSING_RULES: String = "missing-firestore-rules"
+        public const val MISSING_INDEXES: String = "missing-firestore-indexes"
+        public const val MISSING_FIRESTORE_REFERENCE: String = "missing-firestore-reference"
+        public const val INVALID_JSON: String = "invalid-json"
+        public const val MISSING_COLLECTION_RULE: String = "missing-collection-rule"
+        public const val ORDERS_WRITE_NOT_DENIED: String = "orders-write-not-denied"
+        public const val ORDERS_LIST_NOT_DENIED: String = "orders-list-not-denied"
+        public const val ORDERS_GET_NOT_ALLOWED: String = "orders-get-not-allowed"
+        public const val CONTACT_MESSAGES_CREATE_NOT_PUBLIC: String = "contact-messages-create-not-public"
+        public const val MISSING_MESSAGE_VALIDATION: String = "missing-message-validation"
+        public const val MISSING_COMPOSITE_INDEX: String = "missing-composite-index"
+        public const val MISSING_CONTACT_INDEX: String = "missing-contact-index"
+        public const val LEAKED_SECRET: String = "leaked-secret"
 
         /**
          * The two collections the site's injected adapters write to: the order
          * store (`orders`) and the contact form (`contact_messages`).
          */
-        val KNOWN_COLLECTIONS = listOf(ORDERS, CONTACT_MESSAGES)
+        public val KNOWN_COLLECTIONS: List<String> = listOf(ORDERS, CONTACT_MESSAGES)
 
         private val CLIENT_MODULES =
             listOf(
@@ -312,7 +312,7 @@ class FirestoreContractGuard(
         private val MAPPER = ObjectMapper()
 
         /** Collection names governed by a `match /<collection>/{id}` block. */
-        fun declaredCollections(rules: String): List<String> =
+        public fun declaredCollections(rules: String): List<String> =
             OBJECT_MATCH
                 .findAll(rules)
                 .map { it.groupValues[1] }
@@ -322,7 +322,7 @@ class FirestoreContractGuard(
                 .toList()
 
         /** Collections a client module references by name (quoted literal). */
-        fun clientCollections(source: String): List<String> =
+        public fun clientCollections(source: String): List<String> =
             KNOWN_COLLECTIONS
                 .filter { quoted(it).containsMatchIn(source) }
                 .sorted()
@@ -331,7 +331,7 @@ class FirestoreContractGuard(
          * The `match /<collection>/{id} { … }` block, brace-matched so the checks
          * never read a sibling collection's rule.
          */
-        fun ruleBlock(
+        public fun ruleBlock(
             rules: String,
             collection: String,
         ): String? {

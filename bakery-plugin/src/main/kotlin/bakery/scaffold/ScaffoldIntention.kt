@@ -13,7 +13,7 @@ import bakery.BakeryConstants
  * - Enums typees pour les choix contraints
  * - Methode [toPromptContext] pour guider le LLM
  */
-data class ScaffoldIntention(
+public data class ScaffoldIntention(
     val description: String,
     val siteType: ScaffoldSiteType = ScaffoldSiteType.BLOG,
     val lang: String = "fr",
@@ -27,7 +27,7 @@ data class ScaffoldIntention(
     /**
      * Genere un contexte lisible par le LLM a partir de l'intention.
      */
-    fun toPromptContext(): String =
+    public fun toPromptContext(): String =
         buildString {
             appendLine("Description du site : $description")
             appendLine("Type de site : ${siteType.label}")
@@ -42,8 +42,8 @@ data class ScaffoldIntention(
  * Chaque type correspond a un ensemble de templates et de metadonnees JBake
  * que le LLM peut selectionner et configurer.
  */
-enum class ScaffoldSiteType(
-    val label: String,
+public enum class ScaffoldSiteType(
+    public val label: String,
 ) {
     BLOG("blog"),
     PORTFOLIO("portfolio"),
@@ -51,8 +51,8 @@ enum class ScaffoldSiteType(
     FORMATION("formation"),
     ;
 
-    companion object {
-        fun fromStringOrDefault(value: String?): ScaffoldSiteType =
+    public companion object {
+        public fun fromStringOrDefault(value: String?): ScaffoldSiteType =
             if (value.isNullOrBlank()) {
                 BLOG
             } else {

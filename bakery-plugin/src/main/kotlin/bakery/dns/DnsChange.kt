@@ -9,23 +9,23 @@ package bakery.dns
  * - [Delete] — an actual record is an orphan (no desired counterpart).
  *   Only applied when the provisioner receives the purge flag.
  */
-sealed interface DnsChange {
-    val record: DnsRecord
+public sealed interface DnsChange {
+    public val record: DnsRecord
 
     /** The desired record is missing from the zone — create it. */
-    data class Create(
+    public data class Create(
         override val record: DnsRecord,
     ) : DnsChange
 
     /** An existing record must be updated to match the desired one. */
-    data class Update(
+    public data class Update(
         val id: Long,
         override val record: DnsRecord,
         val previous: DnsRecord,
     ) : DnsChange
 
     /** An orphan record should be removed (requires the purge flag). */
-    data class Delete(
+    public data class Delete(
         val id: Long,
         override val record: DnsRecord,
     ) : DnsChange

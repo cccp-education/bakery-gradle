@@ -24,19 +24,19 @@ import java.io.File
  * (Ink Economy).
  */
 @DisableCachingByDefault(because = "Template rewrite — file I/O on variant heads, non-cacheable")
-abstract class LocalizeSeoHeadTask : DefaultTask() {
+public abstract class LocalizeSeoHeadTask : DefaultTask() {
     @get:Internal
-    var siteDir: File? = null
+    public var siteDir: File? = null
 
     @get:Internal
-    var defaultLanguage: String = "fr"
+    public var defaultLanguage: String = "fr"
 
     @get:Internal
-    var languages: List<String> = listOf("fr")
+    public var languages: List<String> = listOf("fr")
 
     /** Root-relative directory holding the per-language Open Graph cards. */
     @get:Internal
-    var ogImagesRelativePath: String = "assets/og-images"
+    public var ogImagesRelativePath: String = "assets/og-images"
 
     init {
         group = BakeryConstants.TRANSFORM_GROUP
@@ -45,7 +45,7 @@ abstract class LocalizeSeoHeadTask : DefaultTask() {
     }
 
     @TaskAction
-    fun executeLocalization() {
+    public fun executeLocalization() {
         val site =
             siteDir ?: run {
                 logger.warn("[localizeSeoHead] siteDir not configured — skipping")

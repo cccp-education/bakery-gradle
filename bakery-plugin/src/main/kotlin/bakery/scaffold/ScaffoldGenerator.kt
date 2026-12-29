@@ -17,14 +17,14 @@ import com.fasterxml.jackson.module.kotlin.jacksonObjectMapper
  * Clean Architecture : pure logique metier, zero dependance Gradle.
  * Pattern identique a [bakery.article.ArticleGenerator].
  */
-class ScaffoldGenerator {
+public class ScaffoldGenerator {
     /**
      * Genere une structure de site a partir d'une intention.
      *
      * Surcharge DDD : la [ScaffoldIntention] encapsule la description,
      * le type de site, la langue et le nom du projet pour guider le LLM.
      */
-    suspend fun generate(
+    public suspend fun generate(
         intention: ScaffoldIntention,
         llm: LlmService,
     ): ScaffoldOutput {

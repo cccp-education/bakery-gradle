@@ -21,7 +21,7 @@ package bakery.i18n.repair
  *
  * Pure function: text in, text out. No I/O, no Gradle, no LLM.
  */
-object DiagramQuoteCloser {
+public object DiagramQuoteCloser {
     /** A `[plantuml]` / `[plantuml,name,svg]` block attribute header. */
     private val HEADER = Regex("""^\s*\[plantuml(\s*[,\]].*)?$""")
 
@@ -36,7 +36,7 @@ object DiagramQuoteCloser {
      * dropped quote is closed when the source block carries quotes; a stray quote
      * is removed when the source block has none.
      */
-    fun closeOpenQuotes(
+    public fun closeOpenQuotes(
         source: String,
         variant: String,
     ): String {
@@ -77,7 +77,7 @@ object DiagramQuoteCloser {
     }
 
     /** Append-only repair (used by unit tests and callers without a source). */
-    fun closeOpenQuotes(asciiDoc: String): String = closeOpenQuotes(asciiDoc, asciiDoc)
+    public fun closeOpenQuotes(asciiDoc: String): String = closeOpenQuotes(asciiDoc, asciiDoc)
 
     /** The body lines of every `[plantuml]` block of [lines], in document order. */
     private fun plantumlBodies(lines: List<String>): List<List<String>> {

@@ -12,8 +12,8 @@ package bakery
  * }
  * ```
  */
-enum class LayoutType { FULL_WIDTH, SIDEBAR_LEFT, SIDEBAR_RIGHT, CENTERED }
+public enum class LayoutType { FULL_WIDTH, SIDEBAR_LEFT, SIDEBAR_RIGHT, CENTERED }
 
-open class LayoutDsl(
-    var layoutType: LayoutType = LayoutType.FULL_WIDTH,
+public open class LayoutDsl(
+    public var layoutType: LayoutType = LayoutType.FULL_WIDTH,
 )

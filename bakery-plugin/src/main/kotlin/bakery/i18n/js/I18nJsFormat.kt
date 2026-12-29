@@ -19,16 +19,16 @@ package bakery.i18n.js
  * of the nested structure). This object is the single source of truth for that
  * distinction — no I/O, no Gradle, no LLM.
  */
-enum class I18nJsFormat {
+public enum class I18nJsFormat {
     FLAT,
     CATALOG,
     ;
 
-    val isFlat: Boolean get() = this == FLAT
+    public val isFlat: Boolean get() = this == FLAT
 
-    val isCatalogue: Boolean get() = this == CATALOG
+    public val isCatalogue: Boolean get() = this == CATALOG
 
-    companion object {
+    public companion object {
         private val CATALOG_MARKER = Regex("TALARIA\\s*\\.\\s*I18N\\s*\\.\\s*CATALOG\\s*=")
 
         /**
@@ -37,6 +37,6 @@ enum class I18nJsFormat {
          * catalogue reuses the flat block indentation and must never be treated
          * as a flat dictionary.
          */
-        fun of(source: String): I18nJsFormat = if (CATALOG_MARKER.containsMatchIn(source)) CATALOG else FLAT
+        public fun of(source: String): I18nJsFormat = if (CATALOG_MARKER.containsMatchIn(source)) CATALOG else FLAT
     }
 }

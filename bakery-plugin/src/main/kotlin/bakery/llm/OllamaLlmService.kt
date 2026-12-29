@@ -26,7 +26,7 @@ import java.time.Duration.ofSeconds
  * val service = OllamaLlmService(fakeModel)
  * ```
  */
-class OllamaLlmService(
+public class OllamaLlmService(
     private val model: ChatModel,
 ) : LlmService {
     override suspend fun complete(prompt: String): String {
@@ -35,7 +35,7 @@ class OllamaLlmService(
         return response.aiMessage().text()
     }
 
-    companion object {
+    public companion object {
         /**
          * Factory pour instancier un [OllamaChatModel] réel.
          *
@@ -43,7 +43,7 @@ class OllamaLlmService(
          * @param modelName Nom du modèle (ex: "gpt-oss:120b-cloud")
          * @param timeout Timeout HTTP (par défaut 120 secondes)
          */
-        fun create(
+        public fun create(
             baseUrl: String,
             modelName: String,
             timeout: Duration = ofSeconds(120),

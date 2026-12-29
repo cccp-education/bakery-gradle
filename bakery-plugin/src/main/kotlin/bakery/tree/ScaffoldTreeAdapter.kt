@@ -10,7 +10,7 @@ package bakery.tree
  * Convention : article path + ".thyme" = template name.
  * Domaine pur, zero I/O, testable sans Gradle.
  */
-fun SiteNode.flattenTemplates(): List<String> = walkLeaves().map { "$it.thyme" }
+public fun SiteNode.flattenTemplates(): List<String> = walkLeaves().map { "$it.thyme" }
 
 private fun SiteNode.walkLeaves(): List<String> =
     when (this) {

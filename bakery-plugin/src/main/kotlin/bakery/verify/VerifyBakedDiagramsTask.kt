@@ -20,20 +20,20 @@ import org.gradle.work.DisableCachingByDefault
  * baseline documents the known debt). A missing bake/reference tree is a no-op.
  */
 @DisableCachingByDefault(because = "Verification gate over an external bake tree")
-abstract class VerifyBakedDiagramsTask : DefaultTask() {
+public abstract class VerifyBakedDiagramsTask : DefaultTask() {
     @get:Internal
-    abstract val bakeRoot: DirectoryProperty
+    public abstract val bakeRoot: DirectoryProperty
 
     @get:Internal
-    abstract val referenceContent: DirectoryProperty
+    public abstract val referenceContent: DirectoryProperty
 
     /** Languages to check; empty = every language directory present in the bake. */
     @get:Input
-    abstract val languages: ListProperty<String>
+    public abstract val languages: ListProperty<String>
 
     /** Optional baseline of known degraded `lang/path.html` (one per line). */
     @get:Internal
-    abstract val baselineFile: RegularFileProperty
+    public abstract val baselineFile: RegularFileProperty
 
     init {
         group = BakeryConstants.VALIDATE_GROUP
@@ -41,7 +41,7 @@ abstract class VerifyBakedDiagramsTask : DefaultTask() {
     }
 
     @TaskAction
-    fun verify() {
+    public fun verify() {
         val bake = bakeRoot.orNull?.asFile
         val reference = referenceContent.orNull?.asFile
         if (bake == null || !bake.isDirectory || reference == null || !reference.isDirectory) {

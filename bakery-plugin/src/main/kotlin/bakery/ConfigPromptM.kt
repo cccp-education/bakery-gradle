@@ -1,16 +1,16 @@
 package bakery
 
-fun interface ConfigPromptM<out A> {
-    fun run(env: ConfigPromptEnvironment): A
+public fun interface ConfigPromptM<out A> {
+    public fun run(env: ConfigPromptEnvironment): A
 
-    fun <B> map(f: (A) -> B): ConfigPromptM<B> = ConfigPromptM { env -> f(this.run(env)) }
+    public fun <B> map(f: (A) -> B): ConfigPromptM<B> = ConfigPromptM { env -> f(this.run(env)) }
 
-    fun <B> flatMap(f: (A) -> ConfigPromptM<B>): ConfigPromptM<B> = ConfigPromptM { env -> f(this.run(env)).run(env) }
+    public fun <B> flatMap(f: (A) -> ConfigPromptM<B>): ConfigPromptM<B> = ConfigPromptM { env -> f(this.run(env)).run(env) }
 
-    companion object {
-        fun pure(value: String): ConfigPromptM<String> = ConfigPromptM { value }
+    public companion object {
+        public fun pure(value: String): ConfigPromptM<String> = ConfigPromptM { value }
 
-        fun fromCli(
+        public fun fromCli(
             propertyName: String,
             cliProperty: String,
         ): ConfigPromptM<String?> =
@@ -18,7 +18,7 @@ fun interface ConfigPromptM<out A> {
                 resolveWithoutPrompt(env, propertyName, cliProperty)
             }
 
-        fun prompt(
+        public fun prompt(
             propertyName: String,
             example: String? = null,
         ): ConfigPromptM<String> =
@@ -26,12 +26,12 @@ fun interface ConfigPromptM<out A> {
                 promptNormalValue(env, propertyName, example)
             }
 
-        fun promptSensitive(propertyName: String): ConfigPromptM<String> =
+        public fun promptSensitive(propertyName: String): ConfigPromptM<String> =
             ConfigPromptM { env ->
                 promptSensitiveValue(env, propertyName)
             }
 
-        fun resolveOrPrompt(
+        public fun resolveOrPrompt(
             propertyName: String,
             cliProperty: String,
             sensitive: Boolean = false,

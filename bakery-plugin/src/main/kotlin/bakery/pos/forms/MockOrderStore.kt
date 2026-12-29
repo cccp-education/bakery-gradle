@@ -4,7 +4,7 @@ package bakery.pos.forms
  * In-memory order store mock mirroring the future Firestore collection
  * `orders` (see EPIC T-FIREBASE). No SDK, no network, no secret.
  */
-class MockOrderStore(
+public class MockOrderStore(
     shouldFail: Boolean = false,
 ) : FormChannel<OrderSubmission> {
     private var failing = shouldFail
@@ -12,10 +12,10 @@ class MockOrderStore(
     private val storedOrders = mutableListOf<OrderSubmission>()
 
     /** Orders persisted, in insertion order. */
-    val stored: List<OrderSubmission> get() = storedOrders.toList()
+    public val stored: List<OrderSubmission> get() = storedOrders.toList()
 
     /** Forces the next deliveries to fail. */
-    fun failNext() {
+    public fun failNext() {
         failing = true
     }
 

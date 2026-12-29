@@ -19,8 +19,8 @@ import java.io.File
  *
  * Pure domain: existence checks only, no Gradle, no LLM, no network.
  */
-object LangSwitchReachability {
-    fun offered(
+public object LangSwitchReachability {
+    public fun offered(
         layout: VariantLayout,
         supported: List<String>,
         referenceLanguage: String,
@@ -40,7 +40,7 @@ object LangSwitchReachability {
      * The languages a menu offers that are **not** reachable: each of them is a
      * 404 the visitor can click. Empty means every offered link resolves.
      */
-    fun unreachable(
+    public fun unreachable(
         menu: File,
         offeredLanguages: List<String>,
     ): List<String> {

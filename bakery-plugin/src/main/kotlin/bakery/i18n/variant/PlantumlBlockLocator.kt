@@ -17,12 +17,12 @@ import education.cccp.document.translation.PivotBlock
  *
  * Pure domain: no I/O, no Gradle, no LLM.
  */
-object PlantumlBlockLocator {
+public object PlantumlBlockLocator {
     /** Indices of the `[plantuml]` `Source` blocks of [asciiDoc], in document order. */
-    fun indicesIn(asciiDoc: String): Set<Int> = indicesIn(AsciiDocParser().parse(asciiDoc))
+    public fun indicesIn(asciiDoc: String): Set<Int> = indicesIn(AsciiDocParser().parse(asciiDoc))
 
     /** Indices of the `[plantuml]` `Source` blocks of an already-parsed [article]. */
-    fun indicesIn(article: PivotArticle): Set<Int> =
+    public fun indicesIn(article: PivotArticle): Set<Int> =
         article.blocks
             .withIndex()
             .filter { (_, block) -> block is PivotBlock.Source && isPlantuml(block) }

@@ -2,26 +2,26 @@ package bakery
 
 import contracts.i18n.LanguageCatalog
 
-object BakeryConstants {
-    const val BAKERY_GROUP = "bakery"
-    const val GENERATE_GROUP = "generate"
-    const val DEPLOY_GROUP = "deploy"
-    const val PUBLISH_GROUP = "publish"
-    const val TRANSFORM_GROUP = "transform"
-    const val INFO_GROUP = "info"
-    const val COLLECT_GROUP = "collect"
-    const val VALIDATE_GROUP = "validate"
-    const val AUDIT_GROUP = "audit"
-    const val BAKE_TASK = "bake"
-    const val ASCIIDOCTOR_OPTION_REQUIRES = "asciidoctor.option.requires"
-    const val ASCIIDOCTOR_DIAGRAM = "asciidoctor-diagram"
-    const val ASCIIDOC_ATTRIBUTES_PROP = "asciidoctor.attributes"
-    const val ASCIIDOC_DIAGRAMS_DIRECTORY = "imagesDir=diagrams"
-    const val ASCIIDOC_SOURCE_DIR = "sourceDir"
-    const val BAKERY_CONFIG_PATH_KEY = "bakery.config.path"
-    const val CNAME = "CNAME"
+public object BakeryConstants {
+    public const val BAKERY_GROUP: String = "bakery"
+    public const val GENERATE_GROUP: String = "generate"
+    public const val DEPLOY_GROUP: String = "deploy"
+    public const val PUBLISH_GROUP: String = "publish"
+    public const val TRANSFORM_GROUP: String = "transform"
+    public const val INFO_GROUP: String = "info"
+    public const val COLLECT_GROUP: String = "collect"
+    public const val VALIDATE_GROUP: String = "validate"
+    public const val AUDIT_GROUP: String = "audit"
+    public const val BAKE_TASK: String = "bake"
+    public const val ASCIIDOCTOR_OPTION_REQUIRES: String = "asciidoctor.option.requires"
+    public const val ASCIIDOCTOR_DIAGRAM: String = "asciidoctor-diagram"
+    public const val ASCIIDOC_ATTRIBUTES_PROP: String = "asciidoctor.attributes"
+    public const val ASCIIDOC_DIAGRAMS_DIRECTORY: String = "imagesDir=diagrams"
+    public const val ASCIIDOC_SOURCE_DIR: String = "sourceDir"
+    public const val BAKERY_CONFIG_PATH_KEY: String = "bakery.config.path"
+    public const val CNAME: String = "CNAME"
 
     // Single source of truth: the N0 shared contract `contracts.i18n.LanguageCatalog`
     // (i18n-contracts). No local list — kills the split-brain with the catalog.
-    val SUPPORTED_LANGS: Set<String> = LanguageCatalog.supportedCodes()
+    public val SUPPORTED_LANGS: Set<String> = LanguageCatalog.supportedCodes()
 }

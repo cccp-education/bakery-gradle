@@ -1,7 +1,7 @@
 package bakery.injection
 
-fun interface ConfigInjector {
-    fun inject(
+public fun interface ConfigInjector {
+    public fun inject(
         lines: MutableList<String>,
         resolver: (String, String) -> String,
     )

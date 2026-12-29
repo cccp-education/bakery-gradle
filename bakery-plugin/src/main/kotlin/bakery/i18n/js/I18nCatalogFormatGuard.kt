@@ -19,17 +19,17 @@ package bakery.i18n.js
  *
  * Domain-pure: no I/O, no Gradle, no LLM.
  */
-object I18nCatalogFormatGuard {
-    const val UNBALANCED_CATALOGUE_BLOCK = "unbalanced-catalogue-block"
-    const val LANGUAGE_STRUCTURE_DRIFT = "language-structure-drift"
-    const val ROUND_TRIP_DRIFT = "round-trip-drift"
+public object I18nCatalogFormatGuard {
+    public const val UNBALANCED_CATALOGUE_BLOCK: String = "unbalanced-catalogue-block"
+    public const val LANGUAGE_STRUCTURE_DRIFT: String = "language-structure-drift"
+    public const val ROUND_TRIP_DRIFT: String = "round-trip-drift"
 
-    data class Violation(
+    public data class Violation(
         val kind: String,
         val detail: String,
     )
 
-    data class Report(
+    public data class Report(
         val violations: List<Violation>,
     ) {
         val isValid: Boolean get() = violations.isEmpty()
@@ -41,7 +41,7 @@ object I18nCatalogFormatGuard {
      * [I18nCatalogWriter.complete] and can be overridden to prove the guard
      * detects a non-preserving writer.
      */
-    fun verify(
+    public fun verify(
         source: String,
         referenceSource: String,
         referenceLanguage: String,

@@ -1,9 +1,9 @@
 package bakery.image
 
-object ArticleImagePlanner {
+public object ArticleImagePlanner {
     private const val HOMEPAGE_COUNT = 3
 
-    fun select(
+    public fun select(
         articles: List<ArticleImage>,
         scope: String,
         maxPerRun: Int,

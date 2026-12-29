@@ -8,7 +8,7 @@ package bakery.theme
  *
  * BKY-IA-2 — Theme IA parametrique.
  */
-data class ThemePreset(
+public data class ThemePreset(
     val variant: ThemeVariant,
     val primaryColor: String,
     val secondaryColor: String,

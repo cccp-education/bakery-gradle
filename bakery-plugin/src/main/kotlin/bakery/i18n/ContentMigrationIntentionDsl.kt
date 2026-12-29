@@ -1,17 +1,17 @@
 package bakery.i18n
 
-open class ContentMigrationIntentionDsl {
-    var sourceDir: String = ""
-    var outputDir: String = ""
-    var sourceLanguage: String = "fr"
-    var targetLanguages: List<String> = listOf("en")
-    var dryRun: Boolean = true
-    var excludePaths: List<String> = emptyList()
-    var parallelism: Int = 1
-    var validation: String = "LENIENT"
-    var reopenDivergent: Boolean = false
+public open class ContentMigrationIntentionDsl {
+    public var sourceDir: String = ""
+    public var outputDir: String = ""
+    public var sourceLanguage: String = "fr"
+    public var targetLanguages: List<String> = listOf("en")
+    public var dryRun: Boolean = true
+    public var excludePaths: List<String> = emptyList()
+    public var parallelism: Int = 1
+    public var validation: String = "LENIENT"
+    public var reopenDivergent: Boolean = false
 
-    fun toIntention(): ContentMigrationIntention =
+    public fun toIntention(): ContentMigrationIntention =
         ContentMigrationIntention(
             sourceDir = sourceDir,
             outputDir = outputDir,

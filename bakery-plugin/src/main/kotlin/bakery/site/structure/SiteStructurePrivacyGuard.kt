@@ -8,12 +8,12 @@ import java.io.File
  * [detail] is deliberately redacted: a report must never echo the credential,
  * e-mail or absolute path it detected.
  */
-data class SiteStructurePrivacyFinding(
+public data class SiteStructurePrivacyFinding(
     val kind: Kind,
     val path: String,
     val detail: String,
 ) {
-    enum class Kind {
+    public enum class Kind {
         SECRET,
         EMAIL,
         ABSOLUTE_PATH,
@@ -22,14 +22,14 @@ data class SiteStructurePrivacyFinding(
     }
 }
 
-sealed interface SiteStructurePrivacyReport {
-    val isClean: Boolean
+public sealed interface SiteStructurePrivacyReport {
+    public val isClean: Boolean
 
-    object Clean : SiteStructurePrivacyReport {
+    public object Clean : SiteStructurePrivacyReport {
         override val isClean: Boolean = true
     }
 
-    data class Violations(
+    public data class Violations(
         val findings: List<SiteStructurePrivacyFinding>,
     ) : SiteStructurePrivacyReport {
         init {
@@ -49,8 +49,8 @@ sealed interface SiteStructurePrivacyReport {
  * full-length article. The guard is deterministic, has no network access, and
  * never prints the matched value.
  */
-object SiteStructurePrivacyGuard {
-    const val DEFAULT_MAX_TEXT_LENGTH: Int = 4_000
+public object SiteStructurePrivacyGuard {
+    public const val DEFAULT_MAX_TEXT_LENGTH: Int = 4_000
 
     private val SECRET_PATTERNS: List<Pair<String, Regex>> =
         listOf(
@@ -65,7 +65,7 @@ object SiteStructurePrivacyGuard {
     private val TEXT_EXTENSIONS =
         setOf("adoc", "asciidoc", "css", "ftl", "html", "js", "json", "md", "properties", "thyme", "txt", "yml", "yaml")
 
-    fun scan(
+    public fun scan(
         text: String,
         path: String,
         forbiddenTerms: List<String> = emptyList(),
@@ -124,7 +124,7 @@ object SiteStructurePrivacyGuard {
      * Scans every text file under [root] (binary assets are ignored) and
      * reports violations with project-relative paths.
      */
-    fun scanDirectory(
+    public fun scanDirectory(
         root: File,
         forbiddenTerms: List<String> = emptyList(),
         maxTextLength: Int = DEFAULT_MAX_TEXT_LENGTH,

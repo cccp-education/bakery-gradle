@@ -20,12 +20,12 @@ import java.time.Duration
  *
  * Pure domain: no I/O, no Gradle, no LLM.
  */
-object IaConfigResolver {
+public object IaConfigResolver {
     /**
      * Returns the effective config, or [dsl] unchanged when neither the DSL is
      * enabled nor a pool section is declared.
      */
-    fun resolve(
+    public fun resolve(
         dsl: IaConfig,
         ollama: OllamaConfig?,
     ): IaConfig {

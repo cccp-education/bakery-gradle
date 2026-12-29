@@ -9,7 +9,7 @@ package bakery.dns
  * no-op — combined with the dry-run default, provisioning is a
  * guaranteed no-op and the real zone is never touched.
  */
-class NoOpDnsProvider : DnsProvider {
+public class NoOpDnsProvider : DnsProvider {
     override fun listRecords(domain: String): List<ExistingDnsRecord> = emptyList()
 
     override fun createRecord(
@@ -21,14 +21,14 @@ class NoOpDnsProvider : DnsProvider {
         domain: String,
         id: Long,
         record: DnsRecord,
-    ) = Unit
+    ): Unit = Unit
 
     override fun deleteRecord(
         domain: String,
         id: Long,
-    ) = Unit
+    ): Unit = Unit
 
-    override fun refreshZone(domain: String) = Unit
+    override fun refreshZone(domain: String): Unit = Unit
 
     override fun isAvailable(): Boolean = true
 

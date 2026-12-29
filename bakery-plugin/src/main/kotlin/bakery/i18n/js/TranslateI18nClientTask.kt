@@ -33,32 +33,32 @@ import java.io.File
  * rewritten, and the dry-run never writes.
  */
 @DisableCachingByDefault(because = "Traduction i18n client — résultat non-déterministe (LLM), non-cacheable")
-abstract class TranslateI18nClientTask : DefaultTask() {
+public abstract class TranslateI18nClientTask : DefaultTask() {
     @get:Internal
-    var translationService: TranslationService? = null
+    public var translationService: TranslationService? = null
 
     @get:Internal
-    var dslIntention: I18nClientMigrationIntention? = null
+    public var dslIntention: I18nClientMigrationIntention? = null
 
     @get:Input
     @get:Optional
     @get:Option(option = "i18nClientSource", description = "Repertoires sources separes par virgules (ex: maquette/js)")
-    abstract val i18nClientSource: Property<String>
+    public abstract val i18nClientSource: Property<String>
 
     @get:Input
     @get:Optional
     @get:Option(option = "i18nClientTargetLangs", description = "Langues cibles separees par virgules (ex: en,it,de)")
-    abstract val i18nClientTargetLangs: Property<String>
+    public abstract val i18nClientTargetLangs: Property<String>
 
     @get:Input
     @get:Optional
     @get:Option(option = "i18nClientSourceLang", description = "Langue de reference (ex: fr)")
-    abstract val i18nClientSourceLang: Property<String>
+    public abstract val i18nClientSourceLang: Property<String>
 
     @get:Input
     @get:Optional
     @get:Option(option = "i18nClientDryRun", description = "Mode dry-run (true/false) — previsualise sans ecrire")
-    abstract val i18nClientDryRun: Property<String>
+    public abstract val i18nClientDryRun: Property<String>
 
     @get:Input
     @get:Optional
@@ -66,7 +66,7 @@ abstract class TranslateI18nClientTask : DefaultTask() {
         option = "i18nClientPropagate",
         description = "Propage maquette/js -> jbake/assets/js byte-identique (true/false)",
     )
-    abstract val i18nClientPropagate: Property<String>
+    public abstract val i18nClientPropagate: Property<String>
 
     init {
         group = BakeryConstants.TRANSFORM_GROUP
@@ -80,7 +80,7 @@ abstract class TranslateI18nClientTask : DefaultTask() {
     }
 
     @TaskAction
-    fun executeI18nClientTranslation() {
+    public fun executeI18nClientTranslation() {
         val intention = resolveIntention()
 
         logger.lifecycle("[translateI18nClient] Source : {}", intention.sourceDirs.joinToString(", "))

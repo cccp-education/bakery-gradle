@@ -34,24 +34,24 @@ import java.util.Properties
  * bundle converges to a strict no-op on the second run.
  */
 @DisableCachingByDefault(because = "Matérialisation de templates — I/O fichiers, non-cacheable")
-abstract class MaterializeTemplatesTask : DefaultTask() {
+public abstract class MaterializeTemplatesTask : DefaultTask() {
     @get:Internal
-    var siteDir: File? = null
+    public var siteDir: File? = null
 
     @get:Input
     @get:Optional
     @get:Option(option = "materializeTargetLangs", description = "Langues cibles séparées par virgules (ex: en,de)")
-    abstract val materializeTargetLangs: Property<String>
+    public abstract val materializeTargetLangs: Property<String>
 
     @get:Input
     @get:Optional
     @get:Option(option = "materializeSourceLang", description = "Langue source (ex: fr)")
-    abstract val materializeSourceLang: Property<String>
+    public abstract val materializeSourceLang: Property<String>
 
     @get:Input
     @get:Optional
     @get:Option(option = "materializeDryRun", description = "Mode dry-run (true/false)")
-    abstract val materializeDryRun: Property<String>
+    public abstract val materializeDryRun: Property<String>
 
     init {
         group = BakeryConstants.TRANSFORM_GROUP
@@ -63,7 +63,7 @@ abstract class MaterializeTemplatesTask : DefaultTask() {
     }
 
     @TaskAction
-    fun execute() {
+    public fun execute() {
         val site =
             siteDir ?: run {
                 logger.warn("[materializeTemplates] siteDir non configuré — ignoré")

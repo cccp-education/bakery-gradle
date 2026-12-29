@@ -28,8 +28,8 @@ import java.io.File
  * Pure function: resource/file in, `code -> slot -> value` out. No Gradle, no I/O
  * beyond the stream/file, no LLM.
  */
-object LabelCatalogReader {
-    fun read(resourcePath: String): Map<String, Map<String, String>> {
+public object LabelCatalogReader {
+    public fun read(resourcePath: String): Map<String, Map<String, String>> {
         val stream =
             LabelCatalogReader::class.java.getResourceAsStream("/$resourcePath")
                 ?: error("Missing label catalog resource: $resourcePath")
@@ -42,7 +42,7 @@ object LabelCatalogReader {
      * malformed file fails fast: a label catalog is a contract, never a silently
      * empty map.
      */
-    fun read(file: File): Map<String, Map<String, String>> {
+    public fun read(file: File): Map<String, Map<String, String>> {
         require(file.isFile) { "Missing label catalog file: ${file.path}" }
         return parse(file.readLines(Charsets.UTF_8), file.path)
     }

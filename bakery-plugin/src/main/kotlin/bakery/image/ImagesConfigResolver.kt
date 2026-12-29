@@ -2,10 +2,10 @@ package bakery.image
 
 import bakery.ConfigResolver
 
-object ImagesConfigResolver {
+public object ImagesConfigResolver {
     private const val PREFIX = "bakery.images"
 
-    fun resolve(
+    public fun resolve(
         props: Map<String, String>,
         dsl: ImagesDsl,
         yaml: ImagesConfig?,

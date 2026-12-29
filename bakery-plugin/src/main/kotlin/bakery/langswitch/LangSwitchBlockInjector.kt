@@ -18,7 +18,7 @@ package bakery.langswitch
  *
  * Pure function: text in, text out. No I/O, no Gradle, no network.
  */
-class LangSwitchBlockInjector(
+public class LangSwitchBlockInjector(
     private val startMarker: String = DEFAULT_START_MARKER,
     private val endMarker: String = DEFAULT_END_MARKER,
 ) {
@@ -44,7 +44,7 @@ class LangSwitchBlockInjector(
             RegexOption.MULTILINE,
         )
 
-    fun inject(
+    public fun inject(
         menuThyme: String,
         renderedBlock: String,
     ): String {
@@ -61,8 +61,8 @@ class LangSwitchBlockInjector(
         return menuThyme
     }
 
-    companion object {
-        const val DEFAULT_START_MARKER = "<!-- bakery:lang-switcher:start -->"
-        const val DEFAULT_END_MARKER = "<!-- bakery:lang-switcher:end -->"
+    public companion object {
+        public const val DEFAULT_START_MARKER: String = "<!-- bakery:lang-switcher:start -->"
+        public const val DEFAULT_END_MARKER: String = "<!-- bakery:lang-switcher:end -->"
     }
 }

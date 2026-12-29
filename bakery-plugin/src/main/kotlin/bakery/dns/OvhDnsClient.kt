@@ -13,7 +13,7 @@ import com.fasterxml.jackson.module.kotlin.readValue
  * transport [JavaOvhHttp] computes the HMAC signature and sets the
  * X-Ovh-* headers.
  */
-class OvhDnsClient(
+public class OvhDnsClient(
     private val credentials: OvhCredentials,
     private val http: OvhHttp,
     private val baseUrl: String = OvhEndpoint.BASE_URL,
@@ -21,7 +21,7 @@ class OvhDnsClient(
     private val json = jacksonObjectMapper()
 
     /** Lists the ids of the records in the zone, optionally filtered by type. */
-    fun listRecordIds(
+    public fun listRecordIds(
         domain: String,
         fieldType: String? = null,
     ): List<Long> {
@@ -39,7 +39,7 @@ class OvhDnsClient(
     }
 
     /** Fetches a single record and maps it back to a domain [DnsRecord]. */
-    fun getRecord(
+    public fun getRecord(
         domain: String,
         id: Long,
     ): DnsRecord {
@@ -48,7 +48,7 @@ class OvhDnsClient(
     }
 
     /** Creates a record and returns the new record id. */
-    fun createRecord(
+    public fun createRecord(
         domain: String,
         record: DnsRecord,
     ): Long {
@@ -64,7 +64,7 @@ class OvhDnsClient(
     }
 
     /** Updates an existing record (by id) to the desired [DnsRecord]. */
-    fun updateRecord(
+    public fun updateRecord(
         domain: String,
         id: Long,
         record: DnsRecord,
@@ -74,7 +74,7 @@ class OvhDnsClient(
     }
 
     /** Deletes an existing record (by id). */
-    fun deleteRecord(
+    public fun deleteRecord(
         domain: String,
         id: Long,
     ) {
@@ -82,7 +82,7 @@ class OvhDnsClient(
     }
 
     /** Triggers an OVH zone refresh so pending changes propagate. */
-    fun refreshZone(domain: String) {
+    public fun refreshZone(domain: String) {
         call("POST", OvhEndpoint.refreshPath(domain), "{}", "refresh zone")
     }
 

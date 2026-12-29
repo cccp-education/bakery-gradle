@@ -16,15 +16,15 @@ package bakery.seo
  * list and the reference language are all caller data. Pure string builder: no
  * I/O, no Gradle, no Thymeleaf engine.
  */
-object SitemapDocument {
+public object SitemapDocument {
     /** The JBake host expression; the configured host must end with `/`. */
-    const val HOST_EXPRESSION: String = "\${config.site_host}"
+    public const val HOST_EXPRESSION: String = "\${config.site_host}"
 
     /** The default name bound by the `th:each` over the published content. */
-    const val RECORD_VARIABLE: String = "content"
+    public const val RECORD_VARIABLE: String = "content"
 
     /** The default published-content collection expression. */
-    const val COLLECTION_EXPRESSION: String = "\${published_content}"
+    public const val COLLECTION_EXPRESSION: String = "\${published_content}"
 
     private const val HEADER =
         "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n" +
@@ -39,7 +39,7 @@ object SitemapDocument {
      * The `<loc>` `th:text` expression: the page URL with its own language prefix
      * (the reference at the root, every other under `{lang}/`).
      */
-    fun locExpression(
+    public fun locExpression(
         language: String,
         defaultLanguage: String,
         hostExpression: String = HOST_EXPRESSION,
@@ -60,7 +60,7 @@ object SitemapDocument {
      * @param recordFilterExpression optional `th:if` expression applied to each
      *   `<url>` (a site may need to exclude non-indexable mirrors)
      */
-    fun render(
+    public fun render(
         language: String,
         languages: List<String>,
         defaultLanguage: String,

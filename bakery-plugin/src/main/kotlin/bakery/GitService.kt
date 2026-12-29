@@ -17,8 +17,8 @@ import org.slf4j.Logger
 import java.io.File
 import java.io.IOException
 
-object GitService {
-    const val GIT_ATTRIBUTES_CONTENT = """
+public object GitService {
+    public const val GIT_ATTRIBUTES_CONTENT: String = """
     #
     # https://help.github.com/articles/dealing-with-line-endings/
     #
@@ -32,15 +32,15 @@ object GitService {
     *.jar           binary
     """
 
-    sealed class PrePushValidation {
-        data object Valid : PrePushValidation()
+    public sealed class PrePushValidation {
+        public data object Valid : PrePushValidation()
 
-        data object RemoteNotConfigured : PrePushValidation()
+        public data object RemoteNotConfigured : PrePushValidation()
 
-        data object ContentAbsent : PrePushValidation()
+        public data object ContentAbsent : PrePushValidation()
     }
 
-    fun validatePrePush(
+    public fun validatePrePush(
         destPath: () -> String,
         git: GitPushConfiguration,
     ): PrePushValidation {
@@ -52,7 +52,7 @@ object GitService {
         return PrePushValidation.Valid
     }
 
-    fun pushPages(
+    public fun pushPages(
         destPath: () -> String,
         pathTo: () -> String,
         git: GitPushConfiguration,
@@ -99,7 +99,7 @@ object GitService {
         }
     }
 
-    fun pushToRemote(
+    public fun pushToRemote(
         repoDir: File,
         git: GitPushConfiguration,
         logger: Logger,
@@ -173,7 +173,7 @@ object GitService {
         }
     }
 
-    fun cleanupDir(
+    public fun cleanupDir(
         dir: File,
         logger: Logger,
     ) {
@@ -247,7 +247,7 @@ object GitService {
             }.call()
     }
 
-    fun initAddCommit(
+    public fun initAddCommit(
         repoDir: File,
         git: GitPushConfiguration,
         logger: Logger,

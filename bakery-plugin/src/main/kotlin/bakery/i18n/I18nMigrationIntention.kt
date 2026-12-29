@@ -2,7 +2,7 @@ package bakery.i18n
 
 import bakery.BakeryConstants
 
-data class I18nMigrationIntention(
+public data class I18nMigrationIntention(
     val siteDir: String,
     val languages: List<String> = listOf("en"),
     val defaultLanguage: String = "fr",
@@ -21,7 +21,7 @@ data class I18nMigrationIntention(
         }
     }
 
-    fun toPromptContext(): String =
+    public fun toPromptContext(): String =
         buildString {
             appendLine("Repertoire du site : $siteDir")
             appendLine("Langues cibles : ${languages.joinToString(", ")}")

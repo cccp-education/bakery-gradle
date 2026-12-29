@@ -16,7 +16,7 @@ import java.io.File
  *
  * Pure domain: filesystem probes only, no Gradle, no LLM.
  */
-object SiteModelResolver {
+public object SiteModelResolver {
     private val DICTIONARY_DIRS = listOf("maquette/js", "jbake/assets/js", "assets/js")
 
     /**
@@ -24,7 +24,7 @@ object SiteModelResolver {
      * `i18n*.js` under `maquette/js`, `{bake}/assets/js` or `assets/js`
      * (`i18n.js`, `i18n-content.js`, `i18n-extra-langs.js`).
      */
-    fun defaultDictionaryCandidates(projectDir: File): List<File> =
+    public fun defaultDictionaryCandidates(projectDir: File): List<File> =
         DICTIONARY_DIRS
             .flatMap { dir ->
                 val entries = projectDir.resolve(dir).listFiles()
@@ -33,7 +33,7 @@ object SiteModelResolver {
             }.sortedBy { it.path }
 
     /** The structural layout of the tree: variants win over dictionaries. */
-    fun detectLayout(
+    public fun detectLayout(
         bakeRoot: File,
         dictionaries: List<File>,
     ): SiteLayout {
@@ -56,7 +56,7 @@ object SiteModelResolver {
      * set (N0 catalogue); [projectDir] anchors the project-relative dictionary
      * declarations.
      */
-    fun resolve(
+    public fun resolve(
         settings: I18nSettings,
         projectDir: File,
         bakeRoot: File,

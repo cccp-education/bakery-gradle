@@ -33,7 +33,7 @@ import java.time.Instant
  * The token is `@Internal`: never hashed, never cached, never logged.
  */
 @DisableCachingByDefault(because = "Deployment side effect on the live Netlify site")
-abstract class DeployNetlifyTask : DefaultTask() {
+public abstract class DeployNetlifyTask : DefaultTask() {
     init {
         // A deployment is never "up to date": the digest-skip in the plan is the
         // idempotence mechanism. Gradle up-to-date would hide a failed upload
@@ -43,47 +43,47 @@ abstract class DeployNetlifyTask : DefaultTask() {
 
     @get:InputDirectory
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val payloadRoot: DirectoryProperty
+    public abstract val payloadRoot: DirectoryProperty
 
     @get:Input
-    abstract val siteId: Property<String>
+    public abstract val siteId: Property<String>
 
     @get:Input
-    abstract val tokenEnv: Property<String>
+    public abstract val tokenEnv: Property<String>
 
     @get:Internal
-    abstract val token: Property<String>
+    public abstract val token: Property<String>
 
     @get:Input
-    abstract val excludes: ListProperty<String>
+    public abstract val excludes: ListProperty<String>
 
     @get:Input
-    abstract val message: Property<String>
+    public abstract val message: Property<String>
 
     @get:Input
-    abstract val dryRun: Property<Boolean>
+    public abstract val dryRun: Property<Boolean>
 
     @get:Input
-    abstract val force: Property<Boolean>
+    public abstract val force: Property<Boolean>
 
     @get:Input
-    abstract val verifyUrl: Property<String>
+    public abstract val verifyUrl: Property<String>
 
     /** Internal seam for tests — never a user-facing setting. */
     @get:Internal
-    abstract val apiBaseUrl: Property<String>
+    public abstract val apiBaseUrl: Property<String>
 
     // Local state, NOT an output: Gradle cleans stale outputs before a first
     // execution, which would delete the previous deployment digest and turn a
     // legitimate skip into a fresh upload (discovered by the CI functional run).
     @get:LocalState
-    abstract val recordFile: RegularFileProperty
+    public abstract val recordFile: RegularFileProperty
 
     @get:OutputFile
-    abstract val reportFile: RegularFileProperty
+    public abstract val reportFile: RegularFileProperty
 
     @TaskAction
-    fun deploy() {
+    public fun deploy() {
         val root = payloadRoot.get().asFile
         val files =
             DeployPayload.collect(

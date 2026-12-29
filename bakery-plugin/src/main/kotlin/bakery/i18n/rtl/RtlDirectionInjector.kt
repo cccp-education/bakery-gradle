@@ -18,13 +18,13 @@ import education.cccp.document.translation.PivotFrontmatter
  * MEM-3). Pure domain: no I/O, no file writing. Inspired by the
  * `DeckTranslator.ensureRtlDirection` pattern (MIAMI EPIC SLD-5).
  */
-data class RtlDirective(
+public data class RtlDirective(
     val lang: String,
     val rtl: Boolean,
 )
 
-class RtlDirectionInjector {
-    fun inject(
+public class RtlDirectionInjector {
+    public fun inject(
         frontmatter: PivotFrontmatter,
         lang: String,
     ): PivotFrontmatter {

@@ -10,7 +10,7 @@ package bakery.dns
  * - [noop] — true when the zone already matches the desired state
  *   (no mutation, no refresh).
  */
-data class DnsReconciliationResult(
+public data class DnsReconciliationResult(
     val plan: List<DnsChange>,
     val applied: List<DnsChange>,
     val skipped: List<DnsChange>,

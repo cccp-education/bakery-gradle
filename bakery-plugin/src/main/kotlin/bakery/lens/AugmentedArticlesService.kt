@@ -26,14 +26,14 @@ import kotlin.math.min
  *                                                      applyRules()
  * ```
  */
-class AugmentedArticlesService {
-    companion object {
-        const val ALPHA = 0.40 // poids RAG
-        const val BETA = 0.30 // poids graphe
-        const val GAMMA = 0.15 // poids tags
-        const val DELTA = 0.15 // poids xref
-        const val COMMUNITY_BONUS = 0.2 // bonus même communauté
-        const val CROSS_REF_BONUS = 0.2 // bonus xref vérifiée
+public class AugmentedArticlesService {
+    public companion object {
+        public const val ALPHA: Double = 0.40 // poids RAG
+        public const val BETA: Double = 0.30 // poids graphe
+        public const val GAMMA: Double = 0.15 // poids tags
+        public const val DELTA: Double = 0.15 // poids xref
+        public const val COMMUNITY_BONUS: Double = 0.2 // bonus même communauté
+        public const val CROSS_REF_BONUS: Double = 0.2 // bonus xref vérifiée
     }
 
     /**
@@ -48,7 +48,7 @@ class AugmentedArticlesService {
      * @param currentPageTags Tags de la page courante (pour le recouvrement Jaccard)
      * @return [ScoredNode] avec tous les composants et le score composite
      */
-    fun score(
+    public fun score(
         nodeId: String,
         subgraph: SiteSubgraph,
         ragResults: Map<String, Double> = emptyMap(),
@@ -74,7 +74,7 @@ class AugmentedArticlesService {
      * Score un nœud en réutilisant un cache de proximités BFS.
      * Utilisé par [scoreAll] pour éviter la reconstruction O(n²) de l'adjacency.
      */
-    fun scoreWithCache(
+    public fun scoreWithCache(
         nodeId: String,
         subgraph: SiteSubgraph,
         proximityCache: BfsProximityCache,
@@ -146,7 +146,7 @@ class AugmentedArticlesService {
      * puis l'utilise pour chaque nœud. L'adjacency map et les
      * distances BFS sont calculées à la demande et mises en cache.
      */
-    fun scoreAll(
+    public fun scoreAll(
         subgraph: SiteSubgraph,
         ragResults: Map<String, Double> = emptyMap(),
         nodeTags: Map<String, List<String>> = emptyMap(),
@@ -180,7 +180,7 @@ class AugmentedArticlesService {
      * @param lensRules Règles à appliquer
      * @return Nœuds filtrés
      */
-    fun applyRules(
+    public fun applyRules(
         scoredNodes: List<ScoredNode>,
         lensRules: LensRules,
     ): List<ScoredNode> {
@@ -212,7 +212,7 @@ class AugmentedArticlesService {
  * Tous les composants du score sont exposés pour l'affichage dans les templates
  * (ex: "Similaire à 87% (RAG) + dans la même communauté").
  */
-data class ScoredNode(
+public data class ScoredNode(
     /** ID du nœud dans le graphe */
     val nodeId: String,
     /** Label human-readable */

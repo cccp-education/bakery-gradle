@@ -19,14 +19,14 @@ package bakery
  * }
  * ```
  */
-open class AnalyticsDsl(
-    var provider: String = "",
-    var domain: String = "",
-    var scriptSrc: String = "",
+public open class AnalyticsDsl(
+    public var provider: String = "",
+    public var domain: String = "",
+    public var scriptSrc: String = "",
 )
 
-open class NewsletterDsl(
-    var enabled: Boolean = false,
-    var provider: String = "",
-    var endpoint: String = "",
+public open class NewsletterDsl(
+    public var enabled: Boolean = false,
+    public var provider: String = "",
+    public var endpoint: String = "",
 )

@@ -8,21 +8,21 @@ import org.gradle.work.DisableCachingByDefault
 import java.io.File
 
 @DisableCachingByDefault(because = "Template injection — file I/O, non-cacheable")
-abstract class InjectSeoTask : DefaultTask() {
+public abstract class InjectSeoTask : DefaultTask() {
     @get:Internal
-    var siteDir: File? = null
+    public var siteDir: File? = null
 
     @get:Internal
-    var seoConfig: SeoConfig? = null
+    public var seoConfig: SeoConfig? = null
 
     @get:Internal
-    var defaultLanguage: String = "fr"
+    public var defaultLanguage: String = "fr"
 
     @get:Internal
-    var supportedLanguages: List<String> = listOf("fr")
+    public var supportedLanguages: List<String> = listOf("fr")
 
     @get:Internal
-    var languages: List<String> = listOf("fr")
+    public var languages: List<String> = listOf("fr")
 
     init {
         group = BakeryConstants.TRANSFORM_GROUP
@@ -30,7 +30,7 @@ abstract class InjectSeoTask : DefaultTask() {
     }
 
     @TaskAction
-    fun executeInjection() {
+    public fun executeInjection() {
         val site =
             siteDir ?: run {
                 logger.warn("[injectSeo] siteDir not configured — skipping")

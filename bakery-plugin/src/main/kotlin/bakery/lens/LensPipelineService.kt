@@ -27,7 +27,7 @@ import java.io.File
  *
  * @see LensPipelineOutput Sortie structurée du pipeline
  */
-class LensPipelineService {
+public class LensPipelineService {
     private val logger: Logger = Logging.getLogger(LensPipelineService::class.java)
     private val mapper = jacksonObjectMapper()
 
@@ -40,7 +40,7 @@ class LensPipelineService {
      * @param outputDir Répertoire de sortie pour augmented-context.json
      * @return [LensPipelineOutput] avec métriques et nœuds retenus
      */
-    fun execute(
+    public fun execute(
         augmentedContextDsl: AugmentedContextDsl,
         contextFile: File,
         graphFile: File,

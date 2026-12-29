@@ -36,12 +36,12 @@ import java.io.File
  * eight partial cheroliv.com variants converge instead of being skipped whole.
  */
 @DisableCachingByDefault(because = "Traduction de templates — résultat non-déterministe (LLM), non-cacheable")
-abstract class TranslateTemplatesTask : DefaultTask() {
+public abstract class TranslateTemplatesTask : DefaultTask() {
     @get:Internal
-    var translationService: TranslationService? = null
+    public var translationService: TranslationService? = null
 
     @get:Internal
-    var siteDir: File? = null
+    public var siteDir: File? = null
 
     /**
      * GBL-010 G-1b — the `template-tree` audit report (status per template ×
@@ -49,22 +49,22 @@ abstract class TranslateTemplatesTask : DefaultTask() {
      * task still runs when no report path is wired.
      */
     @get:Internal
-    var templateTreeReport: File? = null
+    public var templateTreeReport: File? = null
 
     @get:Input
     @get:Optional
     @get:Option(option = "templateTargetLangs", description = "Langues cibles séparées par virgules (ex: en,de,it)")
-    abstract val templateTargetLangs: Property<String>
+    public abstract val templateTargetLangs: Property<String>
 
     @get:Input
     @get:Optional
     @get:Option(option = "templateSourceLang", description = "Langue source (ex: fr)")
-    abstract val templateSourceLang: Property<String>
+    public abstract val templateSourceLang: Property<String>
 
     @get:Input
     @get:Optional
     @get:Option(option = "templateDryRun", description = "Mode dry-run (true/false)")
-    abstract val templateDryRun: Property<String>
+    public abstract val templateDryRun: Property<String>
 
     @get:Input
     @get:Optional
@@ -72,12 +72,12 @@ abstract class TranslateTemplatesTask : DefaultTask() {
         option = "templateForceLangs",
         description = "Langues à régénérer intégralement (ex: es,ar) — variantes héritées restées françaises",
     )
-    abstract val templateForceLangs: Property<String>
+    public abstract val templateForceLangs: Property<String>
 
     @get:Input
     @get:Optional
     @get:Option(option = "templateParallelism", description = "Traductions parallèles (1 à 25 ports sains du pool)")
-    abstract val templateParallelism: Property<String>
+    public abstract val templateParallelism: Property<String>
 
     init {
         group = BakeryConstants.TRANSFORM_GROUP
@@ -91,7 +91,7 @@ abstract class TranslateTemplatesTask : DefaultTask() {
     }
 
     @TaskAction
-    fun execute() {
+    public fun execute() {
         val site =
             siteDir ?: run {
                 logger.warn("[translateTemplates] siteDir non configuré — ignoré")

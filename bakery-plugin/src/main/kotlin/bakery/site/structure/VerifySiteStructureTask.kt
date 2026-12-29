@@ -22,18 +22,18 @@ import org.gradle.work.DisableCachingByDefault
  * home section, sub-site mount) or when the model carries a forbidden term.
  */
 @DisableCachingByDefault(because = "Verifies the local site tree and model")
-abstract class VerifySiteStructureTask : DefaultTask() {
+public abstract class VerifySiteStructureTask : DefaultTask() {
     @get:InputDirectory
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val siteRoot: DirectoryProperty
+    public abstract val siteRoot: DirectoryProperty
 
     @get:InputFile
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val modelFile: RegularFileProperty
+    public abstract val modelFile: RegularFileProperty
 
     @get:Input
     @get:Optional
-    abstract val forbiddenTerms: Property<String>
+    public abstract val forbiddenTerms: Property<String>
 
     init {
         group = "verification"
@@ -41,7 +41,7 @@ abstract class VerifySiteStructureTask : DefaultTask() {
     }
 
     @TaskAction
-    fun verify() {
+    public fun verify() {
         val modelPath = modelFile.get().asFile
         if (!modelPath.isFile) {
             throw GradleException("Site model not found: ${modelPath.path}")

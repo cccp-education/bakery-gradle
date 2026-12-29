@@ -27,7 +27,7 @@ import java.io.File
  *
  * Contrat DAG : bakery (N2) importe codebase-contracts (N0).
  */
-class AugmentedContextResolver {
+public class AugmentedContextResolver {
     private val logger = LoggerFactory.getLogger(AugmentedContextResolver::class.java)
     private val objectMapper = ObjectMapper().registerKotlinModule()
 
@@ -37,7 +37,7 @@ class AugmentedContextResolver {
      * @param contextFilePath Chemin vers le fichier composite-context.json
      * @return CompositeContext si le fichier existe et est valide, null sinon
      */
-    fun resolve(contextFilePath: String): CompositeContext? {
+    public fun resolve(contextFilePath: String): CompositeContext? {
         val file = File(contextFilePath)
         if (!file.exists()) return null
         return try {
@@ -57,7 +57,7 @@ class AugmentedContextResolver {
      * @param context Contexte composite à analyser
      * @return Map des types de canaux vers leur contenu
      */
-    fun extractChannels(context: CompositeContext): Map<ChannelType, String> {
+    public fun extractChannels(context: CompositeContext): Map<ChannelType, String> {
         val channels = context.toChannels()
         return channels
             .filter { it.contentNonEmpty }
@@ -71,7 +71,7 @@ class AugmentedContextResolver {
      * @param contextFilePath Chemin vers composite-context.json
      * @return Map des types de canaux vers leur contenu, ou emptyMap si fichier absent/invalide
      */
-    fun extractChannelsFromPath(contextFilePath: String): Map<ChannelType, String> {
+    public fun extractChannelsFromPath(contextFilePath: String): Map<ChannelType, String> {
         val context = resolve(contextFilePath) ?: return emptyMap()
         return extractChannels(context)
     }
@@ -80,11 +80,11 @@ class AugmentedContextResolver {
      * Retourne les sections disponibles dans un contexte composite.
      * Utile pour le debug et le diagnostic.
      */
-    fun availableSections(contextFilePath: String): Set<ChannelType> = extractChannelsFromPath(contextFilePath).keys
+    public fun availableSections(contextFilePath: String): Set<ChannelType> = extractChannelsFromPath(contextFilePath).keys
 }
 
 /**
  * Types de canaux extraits du contexte composite.
  * Alias pour faciliter l'usage dans le package lens.
  */
-typealias ChannelType = contracts.context.ChannelType
+public typealias ChannelType = contracts.context.ChannelType

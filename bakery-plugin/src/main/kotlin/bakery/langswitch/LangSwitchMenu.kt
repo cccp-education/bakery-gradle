@@ -1,10 +1,10 @@
 package bakery.langswitch
 
-class LangSwitchMenu(
-    val supportedLanguages: List<String>,
-    val defaultLanguage: String,
-    val currentLanguage: String,
-    val currentPath: String,
+public class LangSwitchMenu(
+    public val supportedLanguages: List<String>,
+    public val defaultLanguage: String,
+    public val currentLanguage: String,
+    public val currentPath: String,
 ) {
     init {
         require(supportedLanguages.isNotEmpty()) { "supportedLanguages must not be empty" }
@@ -16,7 +16,7 @@ class LangSwitchMenu(
         }
     }
 
-    fun generateLinks(): List<LangSwitchUrl> =
+    public fun generateLinks(): List<LangSwitchUrl> =
         supportedLanguages.map { lang ->
             LangSwitchUrl(
                 targetLanguage = lang,

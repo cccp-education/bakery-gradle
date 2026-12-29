@@ -12,21 +12,21 @@ import java.io.File
  * language). The partial corpus is a legitimate state, so a language with no
  * variant carries no menu obligation.
  */
-object LangSwitchReachabilityAudit {
-    enum class Defect(
-        val kind: String,
+public object LangSwitchReachabilityAudit {
+    public enum class Defect(
+        public val kind: String,
     ) {
         MISSING_MENU("missing-menu"),
         UNREACHABLE_LANGUAGE("unreachable-language"),
         MISSING_LANGUAGE("missing-language"),
     }
 
-    data class Violation(
+    public data class Violation(
         val defect: Defect,
         val detail: String,
     )
 
-    fun audit(
+    public fun audit(
         layout: VariantLayout,
         supported: List<String>,
         referenceLanguage: String,
@@ -61,7 +61,7 @@ object LangSwitchReachabilityAudit {
         return violations
     }
 
-    fun languagesOffered(menuFile: File): Set<String> =
+    public fun languagesOffered(menuFile: File): Set<String> =
         DATA_LANG_PATTERN
             .findAll(menuFile.readText())
             .map { it.groupValues[1] }

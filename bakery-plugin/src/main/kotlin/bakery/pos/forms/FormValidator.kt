@@ -1,10 +1,10 @@
 package bakery.pos.forms
 
 /** Validation failure bound to a form field. */
-sealed interface FormError {
-    val field: String
+public sealed interface FormError {
+    public val field: String
 
-    data class Field(
+    public data class Field(
         override val field: String,
     ) : FormError
 }
@@ -16,10 +16,10 @@ sealed interface FormError {
  * form (free text that routes nothing) — see EPIC T-CONTACT-SUBJECT. Honeypot
  * content is ignored here — the [FormSubmissionService] handles it separately.
  */
-object FormValidator {
+public object FormValidator {
     private val EMAIL_PATTERN = Regex("^\\S+@\\S+\\.\\S+$")
 
-    fun errors(submission: FormSubmission): List<FormError> {
+    public fun errors(submission: FormSubmission): List<FormError> {
         val errors = mutableListOf<FormError>()
 
         if (submission.name.isBlank()) {
@@ -38,5 +38,5 @@ object FormValidator {
         return errors
     }
 
-    fun isValid(submission: FormSubmission): Boolean = errors(submission).isEmpty()
+    public fun isValid(submission: FormSubmission): Boolean = errors(submission).isEmpty()
 }

@@ -15,7 +15,7 @@ package bakery.i18n
  *
  * Pure domain: no I/O, no regex on the whole document, no Gradle.
  */
-object VisibleTextExtractor {
+public object VisibleTextExtractor {
     private const val MIN_SEGMENT_LENGTH = 2
 
     /**
@@ -85,7 +85,7 @@ object VisibleTextExtractor {
      * tokens at least) carrying a French function word. The token floor keeps
      * language codes (`en-gb`), place names and hyphenated technology names out.
      */
-    fun isFrenchProse(text: String): Boolean {
+    public fun isFrenchProse(text: String): Boolean {
         val tokens = text.trim().split(Regex("\\s+")).filter { it.isNotBlank() }
         if (tokens.size < MIN_TOKENS) return false
         return tokens.any { token ->
@@ -103,7 +103,7 @@ object VisibleTextExtractor {
      * tokens and must never be flagged. Only the template guard calls this second
      * predicate, as the complement of [isFrenchProse].
      */
-    fun isShortFrenchLabel(text: String): Boolean {
+    public fun isShortFrenchLabel(text: String): Boolean {
         val tokens = text.trim().split(Regex("\\s+")).filter { it.isNotBlank() }
         if (tokens.isEmpty() || tokens.size >= MIN_TOKENS) return false
         if (text.any { it.lowercaseChar() in FRENCH_DIACRITICS }) return true
@@ -145,7 +145,7 @@ object VisibleTextExtractor {
      * prose floor). Used by the template translation guard, never by the
      * whole-template translator.
      */
-    fun extractShortLabels(content: String): List<String> {
+    public fun extractShortLabels(content: String): List<String> {
         if (content.isEmpty()) return emptyList()
 
         val segments = LinkedHashSet<String>()
@@ -156,7 +156,7 @@ object VisibleTextExtractor {
         return segments.toList()
     }
 
-    fun extract(content: String): List<String> {
+    public fun extract(content: String): List<String> {
         if (content.isEmpty()) return emptyList()
 
         val segments = LinkedHashSet<String>()
@@ -173,7 +173,7 @@ object VisibleTextExtractor {
      * are applied longest first so a segment containing another is never
      * corrupted by the shorter one.
      */
-    fun replaceVisibleText(
+    public fun replaceVisibleText(
         content: String,
         replacements: Map<String, String>,
     ): String {

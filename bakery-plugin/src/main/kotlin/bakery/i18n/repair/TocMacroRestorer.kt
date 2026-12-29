@@ -17,11 +17,11 @@ package bakery.i18n.repair
  *
  * Pure value object: no I/O, no Gradle, no LLM.
  */
-object TocMacroRestorer {
-    const val MACRO: String = "toc::[]"
+public object TocMacroRestorer {
+    public const val MACRO: String = "toc::[]"
 
     /** [variant] with the missing table-of-contents macro restored from [reference]. */
-    fun restore(
+    public fun restore(
         reference: String,
         variant: String,
     ): String {

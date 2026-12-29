@@ -11,8 +11,8 @@ package bakery.seo
  *
  * No I/O, no Gradle coupling — pure String generation.
  */
-class SeoThymeleafRenderer {
-    fun render(
+public class SeoThymeleafRenderer {
+    public fun render(
         meta: SeoPageMeta,
         config: SeoConfig,
         defaultLanguage: String,

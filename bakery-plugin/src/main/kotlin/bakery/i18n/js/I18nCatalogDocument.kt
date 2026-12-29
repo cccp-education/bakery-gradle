@@ -16,9 +16,9 @@ package bakery.i18n.js
  * internal [LocatedLiteral] so the writer can splice translated values in place
  * without re-parsing. No I/O, no Gradle, no LLM.
  */
-object I18nCatalogDocument {
+public object I18nCatalogDocument {
     /** One quoted literal of a language: its [path] within the entry and its decoded [value]. */
-    data class Literal(
+    public data class Literal(
         val path: String,
         val value: String,
     )
@@ -31,7 +31,7 @@ object I18nCatalogDocument {
     )
 
     /** Ordered literals of [language], or empty when the block/source is absent. */
-    fun literals(
+    public fun literals(
         source: String,
         language: String,
     ): List<Literal> = locatedLiterals(source, language).map { it.literal }
@@ -41,7 +41,7 @@ object I18nCatalogDocument {
      * order. A language without a block misses every reference literal; the
      * reference language misses nothing (Ink Economy Law).
      */
-    fun missingLiterals(
+    public fun missingLiterals(
         source: String,
         referenceLanguage: String,
         language: String,

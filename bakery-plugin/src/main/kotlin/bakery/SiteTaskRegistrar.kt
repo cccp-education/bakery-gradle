@@ -13,8 +13,8 @@ import org.jbake.gradle.JBakePlugin
 import org.jbake.gradle.JBakeTask
 import java.io.File
 
-object SiteTaskRegistrar {
-    fun Project.registerGenerateSiteTask(
+public object SiteTaskRegistrar {
+    public fun Project.registerGenerateSiteTask(
         siteTargetDir: File = projectDir,
         siteType: SiteType = SiteType.BLOG,
         extension: BakeryExtension? = null,

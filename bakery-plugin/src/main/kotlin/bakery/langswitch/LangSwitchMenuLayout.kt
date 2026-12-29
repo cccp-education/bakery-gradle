@@ -26,14 +26,14 @@ import java.io.File
  *
  * Domain-pure: relative candidate order and a filesystem probe only. No Gradle.
  */
-object LangSwitchMenuLayout {
-    const val MENU_THYME = "menu.thyme"
+public object LangSwitchMenuLayout {
+    public const val MENU_THYME: String = "menu.thyme"
 
     /**
      * Ordered relative paths to probe for `{lang}`'s menu, most specific first.
      * Pure ordering, no disk access: the caller probes the actual file.
      */
-    fun relativeCandidates(
+    public fun relativeCandidates(
         lang: String,
         defaultLang: String,
     ): List<String> = I18nTemplateLayout.relativeCandidates(MENU_THYME, lang, defaultLang)
@@ -43,7 +43,7 @@ object LangSwitchMenuLayout {
      * has no menu in any known layout. The caller decides whether a missing menu
      * is a skip (`injectLangSwitch`) or a violation.
      */
-    fun resolve(
+    public fun resolve(
         siteRoot: File,
         lang: String,
         defaultLang: String,

@@ -7,7 +7,7 @@ import java.io.File
  * CHE-SITE-MODELS US-9d-2 — one audit finding: a stable contract kind plus a
  * human-readable detail.
  */
-data class AuditViolation(
+public data class AuditViolation(
     val kind: String,
     val detail: String,
 )
@@ -30,11 +30,11 @@ data class AuditViolation(
  *
  * Pure domain over the filesystem: no LLM, no Gradle, no network.
  */
-object DraftExclusionAudit {
-    const val DEPLOYED_DRAFT = "deployed-draft"
-    const val LEGACY_TREE = "legacy-i18n-tree"
+public object DraftExclusionAudit {
+    public const val DEPLOYED_DRAFT: String = "deployed-draft"
+    public const val LEGACY_TREE: String = "legacy-i18n-tree"
 
-    fun audit(
+    public fun audit(
         layout: VariantLayout,
         languages: List<String>,
         referenceLanguage: String,

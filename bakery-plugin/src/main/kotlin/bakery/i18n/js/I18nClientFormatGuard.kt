@@ -17,18 +17,18 @@ package bakery.i18n.js
  *
  * This object is domain-pure: no I/O, no Gradle, no LLM.
  */
-object I18nClientFormatGuard {
-    const val UNBALANCED_LANGUAGE_BLOCK = "unbalanced-language-block"
-    const val ROUND_TRIP_DRIFT = "round-trip-drift"
+public object I18nClientFormatGuard {
+    public const val UNBALANCED_LANGUAGE_BLOCK: String = "unbalanced-language-block"
+    public const val ROUND_TRIP_DRIFT: String = "round-trip-drift"
 
     private const val HTML_SUFFIX = ".html"
 
-    data class Violation(
+    public data class Violation(
         val kind: String,
         val detail: String,
     )
 
-    data class Report(
+    public data class Report(
         val violations: List<Violation>,
     ) {
         val isValid: Boolean get() = violations.isEmpty()
@@ -39,7 +39,7 @@ object I18nClientFormatGuard {
      * [I18nJsDictionary.insertTranslations] writer and can be overridden to
      * prove the guard detects a non-preserving writer.
      */
-    fun verify(
+    public fun verify(
         vararg sources: String,
         rewriter: (String, String, Map<String, String>) -> String = I18nJsDictionary::insertTranslations,
     ): Report {

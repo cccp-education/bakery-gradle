@@ -1,14 +1,14 @@
 package bakery.image
 
-class ImagesDsl {
-    var enabled: Boolean = false
-    var provider: String = "auto"
-    var providerOrder: String = "cloudflare-flux,huggingface,gemini,pollinations"
-    var style: String = "editorial illustration, flat, clean"
-    var scope: String = "homepage"
-    var maxPerRun: Int = 25
-    var width: Int = 1024
-    var height: Int = 1024
-    var force: Boolean = false
-    var dryRun: Boolean = false
+public class ImagesDsl {
+    public var enabled: Boolean = false
+    public var provider: String = "auto"
+    public var providerOrder: String = "cloudflare-flux,huggingface,gemini,pollinations"
+    public var style: String = "editorial illustration, flat, clean"
+    public var scope: String = "homepage"
+    public var maxPerRun: Int = 25
+    public var width: Int = 1024
+    public var height: Int = 1024
+    public var force: Boolean = false
+    public var dryRun: Boolean = false
 }

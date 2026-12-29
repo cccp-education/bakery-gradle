@@ -4,12 +4,12 @@ import bakery.pos.PosSpec
 import bakery.pos.loadPosSpec
 import java.io.File
 
-data class SmokeViolation(
+public data class SmokeViolation(
     val kind: String,
     val detail: String,
 )
 
-data class PostDeploySmokeReport(
+public data class PostDeploySmokeReport(
     val violations: List<SmokeViolation>,
 ) {
     val isSuccess: Boolean get() = violations.isEmpty()
@@ -44,10 +44,10 @@ data class PostDeploySmokeReport(
  *     foreign bake served at the domain fails the run;
  *   - a mismatch **fails the workflow** (`exit 1`), never warns silently.
  */
-class PostDeploySmokeGuard(
+public class PostDeploySmokeGuard(
     private val spec: PosSpec = loadPosSpec(File(System.getProperty("site.projectDir", "."))),
 ) {
-    fun verify(projectDir: File): PostDeploySmokeReport {
+    public fun verify(projectDir: File): PostDeploySmokeReport {
         if (!projectDir.exists() || !projectDir.isDirectory) {
             return PostDeploySmokeReport(
                 listOf(SmokeViolation(MISSING_PROJECT_DIRECTORY, MISSING_PROJECT_DIRECTORY)),
@@ -141,16 +141,16 @@ class PostDeploySmokeGuard(
         return blocks.map { it.toString() }
     }
 
-    companion object {
-        const val EXAMPLE_FILE = "site.yml.example"
+    public companion object {
+        public const val EXAMPLE_FILE: String = "site.yml.example"
 
-        const val MISSING_PROJECT_DIRECTORY = "<project-directory-missing>"
-        const val MISSING_WORKFLOW = "missing-deploy-workflow"
-        const val MISSING_CNAME = "missing-cname"
-        const val MISSING_SMOKE_STEP = "missing-smoke-step"
-        const val WRONG_SMOKE_HOST = "wrong-smoke-host"
-        const val MISSING_SMOKE_MARKER = "missing-smoke-marker"
-        const val MISSING_SMOKE_FAILURE = "missing-smoke-failure"
+        public const val MISSING_PROJECT_DIRECTORY: String = "<project-directory-missing>"
+        public const val MISSING_WORKFLOW: String = "missing-deploy-workflow"
+        public const val MISSING_CNAME: String = "missing-cname"
+        public const val MISSING_SMOKE_STEP: String = "missing-smoke-step"
+        public const val WRONG_SMOKE_HOST: String = "wrong-smoke-host"
+        public const val MISSING_SMOKE_MARKER: String = "missing-smoke-marker"
+        public const val MISSING_SMOKE_FAILURE: String = "missing-smoke-failure"
 
         private val STEP_START = Regex("""^\s*-\s""")
 
@@ -172,7 +172,7 @@ class PostDeploySmokeGuard(
         private val CNAME_LINE = Regex("""^\s*cname\s*:\s*["']?([^"'\s#]+)""", RegexOption.MULTILINE)
 
         /** The declared canonical domain (`bake.cname`), or blank. */
-        fun cnameOf(exampleText: String): String =
+        public fun cnameOf(exampleText: String): String =
             CNAME_LINE
                 .find(exampleText)
                 ?.groupValues

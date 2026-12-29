@@ -16,14 +16,14 @@ import java.io.File
  * change. The site's six near-identical `*ChromeContract`/`*ChromeApplier`
  * become one data declaration.
  */
-object ChromeSurfaceAudit {
-    data class Violation(
+public object ChromeSurfaceAudit {
+    public data class Violation(
         val language: String,
         val path: String,
         val slot: String,
     )
 
-    fun audit(
+    public fun audit(
         layout: VariantLayout,
         languages: List<String>,
         defaultLanguage: String,

@@ -20,7 +20,7 @@ package bakery.i18n.audit
  *
  * Pure domain: no I/O, no Gradle, no LLM.
  */
-object ArticleProseExtractor {
+public object ArticleProseExtractor {
     /**
      * French function words. Mirrors bakery.i18n.VisibleTextExtractor; kept as an explicit
      * list so the extractor stays hermetic (no workspace-bom dependency).
@@ -103,7 +103,7 @@ object ArticleProseExtractor {
      * line, a frontmatter attribute, a comment, a block attribute, a block title,
      * a table row or a block macro ends the current run.
      */
-    fun extract(article: String): List<String> {
+    public fun extract(article: String): List<String> {
         if (article.isEmpty()) return emptyList()
 
         val paragraphs = LinkedHashSet<String>()
@@ -233,7 +233,7 @@ object ArticleProseExtractor {
      * the same prose (dogfooding S-073: `vi/2019/0003` stayed French while the
      * reopener reported 84 other articles).
      */
-    fun carriedParagraphs(
+    public fun carriedParagraphs(
         reference: String,
         variant: String,
     ): List<String> {
@@ -251,7 +251,7 @@ object ArticleProseExtractor {
      * Mirrors bakery.i18n.VisibleTextExtractor.isFrenchProse so article and template rules
      * agree on what a French segment means.
      */
-    fun isFrenchProse(text: String): Boolean {
+    public fun isFrenchProse(text: String): Boolean {
         val tokens = text.trim().split(Regex("\\s+")).filter { it.isNotBlank() }
         if (tokens.size < MIN_TOKENS) return false
         return tokens.any { token ->

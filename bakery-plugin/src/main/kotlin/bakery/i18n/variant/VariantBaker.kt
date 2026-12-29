@@ -14,11 +14,11 @@ import java.io.File
  * The actual bake is an injected `(sourceRoot, outputDir) -> Unit` — the domain
  * stays jbake-free, and the orchestration is unit-testable with a fake bake.
  */
-class VariantBaker(
+public class VariantBaker(
     private val layout: VariantLayout,
     private val bake: (sourceRoot: File, outputDir: File) -> Unit,
 ) {
-    fun bakeAll(
+    public fun bakeAll(
         languages: List<String>,
         dest: File,
     ): List<String> {

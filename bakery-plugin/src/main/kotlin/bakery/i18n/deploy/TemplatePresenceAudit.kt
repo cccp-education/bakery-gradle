@@ -9,8 +9,8 @@ import bakery.i18n.variant.VariantLayout
  *
  * Ported verbatim from the cheroliv.com deployment contract (S-123).
  */
-object TemplatePresenceAudit {
-    fun structural(
+public object TemplatePresenceAudit {
+    public fun structural(
         language: String,
         layout: VariantLayout,
         policy: DeploymentPolicy,

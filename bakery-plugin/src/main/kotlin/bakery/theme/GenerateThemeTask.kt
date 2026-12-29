@@ -44,13 +44,13 @@ import java.io.File
  * Résolution cascade : CLI > gradle.properties > DSL > YAML > preset (variante) > defaults.
  */
 @DisableCachingByDefault(because = "Résolution de thème — résultat déterministe mais dépendant de la config")
-abstract class GenerateThemeTask : DefaultTask() {
+public abstract class GenerateThemeTask : DefaultTask() {
     /**
      * Répertoire cible du site JBake.
      * Résolu depuis `bake.srcPath` du site config.
      */
     @get:Internal
-    var targetDir: File? = null
+    public var targetDir: File? = null
 
     /**
      * Description du thème en langage naturel (obligatoire pour IA, optionnel pour catalogue).
@@ -59,7 +59,7 @@ abstract class GenerateThemeTask : DefaultTask() {
     @get:Input
     @get:Optional
     @get:Option(option = "themeDescription", description = "Description du thème à générer")
-    abstract val themeDescription: Property<String>
+    public abstract val themeDescription: Property<String>
 
     /**
      * Variante de catalogue : minimal, magazine, documentation, portfolio, formation.
@@ -68,7 +68,7 @@ abstract class GenerateThemeTask : DefaultTask() {
     @get:Input
     @get:Optional
     @get:Option(option = "themeVariant", description = "Variante de catalogue (minimal/magazine/documentation/portfolio/formation)")
-    abstract val themeVariant: Property<String>
+    public abstract val themeVariant: Property<String>
 
     /**
      * Couleur primaire de surcharge.
@@ -77,7 +77,7 @@ abstract class GenerateThemeTask : DefaultTask() {
     @get:Input
     @get:Optional
     @get:Option(option = "themePrimaryColor", description = "Couleur primaire (hex)")
-    abstract val themePrimaryColor: Property<String>
+    public abstract val themePrimaryColor: Property<String>
 
     /**
      * Couleur secondaire de surcharge.
@@ -86,7 +86,7 @@ abstract class GenerateThemeTask : DefaultTask() {
     @get:Input
     @get:Optional
     @get:Option(option = "themeSecondaryColor", description = "Couleur secondaire (hex)")
-    abstract val themeSecondaryColor: Property<String>
+    public abstract val themeSecondaryColor: Property<String>
 
     /**
      * Couleur d'accent de surcharge.
@@ -95,7 +95,7 @@ abstract class GenerateThemeTask : DefaultTask() {
     @get:Input
     @get:Optional
     @get:Option(option = "themeAccentColor", description = "Couleur d'accent (hex)")
-    abstract val themeAccentColor: Property<String>
+    public abstract val themeAccentColor: Property<String>
 
     /**
      * Couleur de fond de surcharge.
@@ -104,7 +104,7 @@ abstract class GenerateThemeTask : DefaultTask() {
     @get:Input
     @get:Optional
     @get:Option(option = "themeBackgroundColor", description = "Couleur de fond (hex)")
-    abstract val themeBackgroundColor: Property<String>
+    public abstract val themeBackgroundColor: Property<String>
 
     /**
      * Couleur de texte de surcharge.
@@ -113,7 +113,7 @@ abstract class GenerateThemeTask : DefaultTask() {
     @get:Input
     @get:Optional
     @get:Option(option = "themeTextColor", description = "Couleur de texte (hex)")
-    abstract val themeTextColor: Property<String>
+    public abstract val themeTextColor: Property<String>
 
     /**
      * Police de caractères de surcharge.
@@ -122,7 +122,7 @@ abstract class GenerateThemeTask : DefaultTask() {
     @get:Input
     @get:Optional
     @get:Option(option = "themeFontFamily", description = "Police de caractères")
-    abstract val themeFontFamily: Property<String>
+    public abstract val themeFontFamily: Property<String>
 
     /**
      * Police des titres de surcharge.
@@ -131,14 +131,14 @@ abstract class GenerateThemeTask : DefaultTask() {
     @get:Input
     @get:Optional
     @get:Option(option = "themeHeadingFont", description = "Police des titres")
-    abstract val themeHeadingFont: Property<String>
+    public abstract val themeHeadingFont: Property<String>
 
     /**
      * Intention DSL injectée depuis [bakery.BakeryExtension.themeIntention].
      * Priorité : CLI > DSL > defaults.
      */
     @get:Internal
-    var dslIntention: ThemeIntention? = null
+    public var dslIntention: ThemeIntention? = null
 
     init {
         group = "generate"
@@ -155,7 +155,7 @@ abstract class GenerateThemeTask : DefaultTask() {
     }
 
     @TaskAction
-    fun executeGenerate() {
+    public fun executeGenerate() {
         val resolvedIntention = resolveIntention()
 
         logger.lifecycle(

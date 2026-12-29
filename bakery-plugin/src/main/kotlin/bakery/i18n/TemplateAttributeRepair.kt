@@ -20,8 +20,8 @@ package bakery.i18n
  *
  * Pure domain: no I/O, no LLM, no Gradle.
  */
-object TemplateAttributeRepair {
-    fun pending(
+public object TemplateAttributeRepair {
+    public fun pending(
         reference: String,
         target: String,
     ): List<String> {
@@ -30,7 +30,7 @@ object TemplateAttributeRepair {
         return VisibleAttributeExtractor.extract(reference).filter { it in targetValues }
     }
 
-    fun repair(
+    public fun repair(
         target: String,
         replacements: Map<String, String>,
     ): String = VisibleAttributeExtractor.replace(target, replacements)

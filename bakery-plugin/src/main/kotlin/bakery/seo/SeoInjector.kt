@@ -10,8 +10,8 @@ package bakery.seo
  * Idempotent: re-injecting the same fragment on an already-injected header
  * yields the same output (the marker block is replaced, not re-added).
  */
-class SeoInjector {
-    fun inject(
+public class SeoInjector {
+    public fun inject(
         headerThyme: String,
         renderedFragment: String,
     ): String {

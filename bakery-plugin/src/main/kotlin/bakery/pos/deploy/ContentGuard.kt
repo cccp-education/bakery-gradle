@@ -3,12 +3,12 @@ package bakery.pos.deploy
 import bakery.pos.loadPosSpec
 import java.io.File
 
-data class ForbiddenWording(
+public data class ForbiddenWording(
     val file: String,
     val phrase: String,
 )
 
-data class ContentReport(
+public data class ContentReport(
     val violations: List<ForbiddenWording>,
 ) {
     val isSuccess: Boolean get() = violations.isEmpty()
@@ -26,12 +26,12 @@ data class ContentReport(
  * file quoting a forbidden phrase (case-insensitive). Hidden entries and build
  * output are ignored; unreadable binary artefacts are skipped.
  */
-class ContentGuard(
+public class ContentGuard(
     private val phrases: List<String> = loadPosSpec(File(System.getProperty("site.projectDir", "."))).content.forbiddenPhrases,
 ) {
-    fun forbiddenPhrases(): List<String> = phrases
+    public fun forbiddenPhrases(): List<String> = phrases
 
-    fun verify(sourceDir: File): ContentReport {
+    public fun verify(sourceDir: File): ContentReport {
         if (!sourceDir.exists() || !sourceDir.isDirectory) {
             return ContentReport(listOf(ForbiddenWording(MISSING_DIRECTORY, MISSING_DIRECTORY)))
         }
@@ -77,8 +77,8 @@ class ContentGuard(
             .map { it.toString() }
             .any { it.startsWith(".") || it == BUILD_DIRECTORY }
 
-    companion object {
-        const val MISSING_DIRECTORY = "<source-directory-missing>"
+    public companion object {
+        public const val MISSING_DIRECTORY: String = "<source-directory-missing>"
 
         private const val BUILD_DIRECTORY = "build"
     }

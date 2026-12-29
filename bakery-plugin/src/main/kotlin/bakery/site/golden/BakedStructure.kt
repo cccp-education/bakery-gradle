@@ -4,10 +4,10 @@ import java.io.File
 import java.security.MessageDigest
 
 /** A structural parity defect between a golden bake and the current bake. */
-enum class BakedStructureDefect { MISSING_PAGE, ADDED_PAGE, STRUCTURE_DRIFT }
+public enum class BakedStructureDefect { MISSING_PAGE, ADDED_PAGE, STRUCTURE_DRIFT }
 
 /** One structural parity finding: `path` is relative to the bake root. */
-data class BakedStructureFinding(
+public data class BakedStructureFinding(
     val defect: BakedStructureDefect,
     val path: String,
 )
@@ -21,8 +21,8 @@ data class BakedStructureFinding(
  * comment removed — so prose and links may change while the roles and slots must
  * not. A manifest (relative path → digest) is deterministic and diffable.
  */
-object BakedStructure {
-    fun digest(html: String): String {
+public object BakedStructure {
+    public fun digest(html: String): String {
         val stripped =
             html
                 .replace(Regex("(?s)<!--.*?-->"), "")
@@ -108,7 +108,7 @@ object BakedStructure {
     }
 
     /** Relative path (with `/`) → structural digest, for every `.html` under [bakeDir]. */
-    fun manifest(bakeDir: File): Map<String, String> {
+    public fun manifest(bakeDir: File): Map<String, String> {
         if (!bakeDir.isDirectory) return emptyMap()
         return bakeDir
             .walkTopDown()
@@ -117,9 +117,9 @@ object BakedStructure {
     }
 
     /** Deterministic text manifest: one `path<TAB>digest` line per page, path-sorted. */
-    fun render(manifest: Map<String, String>): String = manifest.toSortedMap().entries.joinToString("\n", postfix = "\n") { "${it.key}\t${it.value}" }
+    public fun render(manifest: Map<String, String>): String = manifest.toSortedMap().entries.joinToString("\n", postfix = "\n") { "${it.key}\t${it.value}" }
 
-    fun parse(text: String): Map<String, String> =
+    public fun parse(text: String): Map<String, String> =
         text
             .lineSequence()
             .filter { it.isNotBlank() }
@@ -128,7 +128,7 @@ object BakedStructure {
                 if (tab <= 0) null else line.substring(0, tab) to line.substring(tab + 1).trim()
             }.toMap()
 
-    fun compare(
+    public fun compare(
         golden: Map<String, String>,
         current: Map<String, String>,
     ): List<BakedStructureFinding> {

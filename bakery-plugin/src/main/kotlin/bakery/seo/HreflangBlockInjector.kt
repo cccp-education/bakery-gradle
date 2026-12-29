@@ -23,11 +23,11 @@ package bakery.seo
  *
  * Pure function: text in, text out. No I/O, no Gradle, no engine.
  */
-object HreflangBlockInjector {
+public object HreflangBlockInjector {
     private const val INDENT = "        "
 
-    const val START_MARKER = "<!-- che-i18n:hreflang:start -->"
-    const val END_MARKER = "<!-- che-i18n:hreflang:end -->"
+    public const val START_MARKER: String = "<!-- che-i18n:hreflang:start -->"
+    public const val END_MARKER: String = "<!-- che-i18n:hreflang:end -->"
 
     private val MARKED_BLOCK =
         Regex(
@@ -47,7 +47,7 @@ object HreflangBlockInjector {
 
     private val HEAD_OPEN = Regex("""(\s*<head\b[^>]*>)[^\n]*\n""", RegexOption.MULTILINE)
 
-    fun inject(
+    public fun inject(
         header: String,
         language: String,
         languages: List<String>,

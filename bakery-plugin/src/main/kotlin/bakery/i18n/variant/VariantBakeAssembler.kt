@@ -18,10 +18,10 @@ import java.io.File
  *
  * Pure filesystem domain: no Gradle, no LLM, no network.
  */
-class VariantBakeAssembler(
+public class VariantBakeAssembler(
     private val layout: VariantLayout,
 ) {
-    fun assemble(
+    public fun assemble(
         language: String,
         target: File,
     ) {

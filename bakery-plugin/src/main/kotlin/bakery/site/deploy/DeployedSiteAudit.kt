@@ -28,14 +28,14 @@ import bakery.site.appearance.ChromeSurfaceSpec
  * Pure: a [VariantLayout], a [DeploymentPolicy] and a baseline in; findings out.
  * The consumer supplies the data; bakery owns the mechanics and its tests.
  */
-object DeployedSiteAudit {
-    data class SeoHeadViolation(
+public object DeployedSiteAudit {
+    public data class SeoHeadViolation(
         val language: String,
         val path: String,
         val defect: SeoHeadLocaleAudit.Defect,
     )
 
-    data class Report(
+    public data class Report(
         val findings: List<DeploymentFinding>,
         val artifacts: List<ArtifactIntegrityEntry>,
         val undocumented: List<ArtifactIntegrityEntry>,
@@ -53,7 +53,7 @@ object DeployedSiteAudit {
          * the translation tree and the artifact report share one vocabulary
          * without re-deriving it from the typed sub-reports.
          */
-        fun violations(): List<SiteViolation> =
+        public fun violations(): List<SiteViolation> =
             buildList {
                 findings.forEach { add(SiteViolation(it.defect.kind, it.detail)) }
                 undocumented.forEach { add(SiteViolation(it.kind, "${it.language}/${it.path}")) }
@@ -81,7 +81,7 @@ object DeployedSiteAudit {
                     reference.isEmpty()
     }
 
-    fun audit(
+    public fun audit(
         layout: VariantLayout,
         policy: DeploymentPolicy,
         baseline: ArtifactIntegrityBaseline = ArtifactIntegrityBaseline(),
@@ -204,7 +204,7 @@ object DeployedSiteAudit {
 }
 
 /** SS-7-7 — one stable deployment violation (kind + reviewable detail). */
-data class SiteViolation(
+public data class SiteViolation(
     val kind: String,
     val detail: String,
 )

@@ -5,7 +5,7 @@ package bakery.pos.forms
  * In Cercle 1 this is always backed by an in-memory mock; the real backend
  * (Firebase / SMTP) plugs into the same interface in EPIC T-FIREBASE.
  */
-fun interface FormChannel<T> {
+public fun interface FormChannel<T> {
     /** Attempts delivery and reports success. */
-    fun submit(submission: T): Boolean
+    public fun submit(submission: T): Boolean
 }

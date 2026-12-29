@@ -12,8 +12,8 @@ package bakery.i18n.chrome
  *
  * Pure function: text in, text out. No I/O, no Gradle, no LLM.
  */
-object ChromeRewrite {
-    fun apply(
+public object ChromeRewrite {
+    public fun apply(
         template: String,
         slots: List<Pair<String, Regex>>,
         valueOf: (String) -> String,
@@ -66,7 +66,7 @@ object ChromeRewrite {
      * Public so a consumer's chrome wrapper (e.g. the contact-form legend) shares
      * the exact same definition of "live markup" instead of duplicating it.
      */
-    fun liveMask(template: String): BooleanArray {
+    public fun liveMask(template: String): BooleanArray {
         val live = BooleanArray(template.length) { true }
         val lower = template.lowercase()
         var index = 0
@@ -125,7 +125,7 @@ object ChromeRewrite {
  * [changedSlots] is empty when the chrome is already native (Ink Economy Law: a
  * converged variant is a strict no-op).
  */
-data class ChromeRewriteResult(
+public data class ChromeRewriteResult(
     val output: String,
     val changedSlots: List<String>,
 )

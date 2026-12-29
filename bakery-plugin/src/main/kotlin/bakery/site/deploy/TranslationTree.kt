@@ -18,8 +18,8 @@ package bakery.site.deploy
  *
  * Pure domain: no I/O, no Gradle, no LLM.
  */
-enum class TreeBranch(
-    val owner: TreeOwner,
+public enum class TreeBranch(
+    public val owner: TreeOwner,
 ) {
     TEMPLATES(TreeOwner.BAKERY),
     ARTICLES(TreeOwner.DOCUMENT),
@@ -28,7 +28,7 @@ enum class TreeBranch(
 }
 
 /** The borough responsible for repairing a node. */
-enum class TreeOwner {
+public enum class TreeOwner {
     BAKERY,
     DOCUMENT,
     PLANTUML,
@@ -36,8 +36,8 @@ enum class TreeOwner {
 }
 
 /** The translation status of a node; a higher [severity] wins inside a node. */
-enum class TreeStatus(
-    val severity: Int,
+public enum class TreeStatus(
+    public val severity: Int,
 ) {
     CONVERGED(0),
     PENDING(1),
@@ -45,7 +45,7 @@ enum class TreeStatus(
     BROKEN(3),
 }
 
-data class TreeNode(
+public data class TreeNode(
     val branch: TreeBranch,
     val violations: List<SiteViolation>,
 ) {
@@ -59,7 +59,7 @@ data class TreeNode(
                 ?: TreeStatus.CONVERGED
 }
 
-data class TranslationTree(
+public data class TranslationTree(
     val nodes: List<TreeNode>,
 ) {
     val isConverged: Boolean get() = nodes.all { it.status == TreeStatus.CONVERGED }
@@ -67,22 +67,22 @@ data class TranslationTree(
     /** The nodes a reprise must touch — the tree's actionable view. */
     val unconverged: List<TreeNode> get() = nodes.filter { it.status != TreeStatus.CONVERGED }
 
-    fun node(branch: TreeBranch): TreeNode = nodes.first { it.branch == branch }
+    public fun node(branch: TreeBranch): TreeNode = nodes.first { it.branch == branch }
 }
 
-object TranslationTreeAudit {
-    fun of(violations: List<SiteViolation>): TranslationTree {
+public object TranslationTreeAudit {
+    public fun of(violations: List<SiteViolation>): TranslationTree {
         val byBranch = violations.groupBy { branchOf(it.kind) }
         return TranslationTree(TreeBranch.entries.map { TreeNode(it, byBranch[it].orEmpty()) })
     }
 
-    fun of(report: DeployedSiteAudit.Report): TranslationTree = of(report.violations())
+    public fun of(report: DeployedSiteAudit.Report): TranslationTree = of(report.violations())
 
     /**
      * Routes a violation kind to its branch. Unknown kinds are surfaced under the
      * site, never dropped — a new guard must not silently vanish from the tree.
      */
-    fun branchOf(kind: String): TreeBranch =
+    public fun branchOf(kind: String): TreeBranch =
         when (kind) {
             "missing-template",
             "structural-drift",
@@ -125,7 +125,7 @@ object TranslationTreeAudit {
      *  - `PENDING` — present but not converged (untranslated prose/chrome);
      *  - `BROKEN` — present but structurally invalid (drift, wrong lang, blank).
      */
-    fun statusOf(kind: String): TreeStatus =
+    public fun statusOf(kind: String): TreeStatus =
         when (kind) {
             "structural-drift",
             "wrong-html-lang",

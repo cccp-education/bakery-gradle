@@ -7,11 +7,11 @@ import education.cccp.document.translation.validation.PlantUmlValidationReportEn
 import education.cccp.document.translation.validation.TableValidationReportEntry
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
-data class ValidationReport(
+public data class ValidationReport(
     val table: List<TableValidationReportEntry>,
     val plantUml: List<PlantUmlValidationReportEntry>,
 ) {
-    fun toJson(): String {
+    public fun toJson(): String {
         val mapper = ObjectMapper().enable(SerializationFeature.INDENT_OUTPUT)
         return mapper.writeValueAsString(this)
     }

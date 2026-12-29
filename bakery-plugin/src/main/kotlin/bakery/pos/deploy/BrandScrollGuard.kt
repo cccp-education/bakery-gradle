@@ -4,12 +4,12 @@ import bakery.pos.PosSpec
 import bakery.pos.loadPosSpec
 import java.io.File
 
-data class BrandScrollViolation(
+public data class BrandScrollViolation(
     val kind: String,
     val detail: String,
 )
 
-data class BrandScrollReport(
+public data class BrandScrollReport(
     val violations: List<BrandScrollViolation>,
 ) {
     val isSuccess: Boolean get() = violations.isEmpty()
@@ -41,7 +41,7 @@ data class BrandScrollReport(
  * and [JbakeDesignSystemGuard] (CSS); this guard reads the source and the baked
  * output, never the copies.
  */
-class BrandScrollGuard(
+public class BrandScrollGuard(
     private val spec: PosSpec = loadPosSpec(File(System.getProperty("site.projectDir", "."))),
 ) {
     private val brandScroll = spec.design.brandScroll
@@ -61,7 +61,7 @@ class BrandScrollGuard(
     private val scopedHiddenBrandTextRule = Regex(brandScroll.scopedHiddenPattern)
     private val globalHiddenBrandTextRule = Regex(brandScroll.globalHiddenPattern)
 
-    fun verify(projectDir: File): BrandScrollReport {
+    public fun verify(projectDir: File): BrandScrollReport {
         val maquette = projectDir.resolve("maquette")
         if (!maquette.exists() || !maquette.isDirectory) {
             return BrandScrollReport(
@@ -85,7 +85,7 @@ class BrandScrollGuard(
      * copy). This level audits what the visitor actually downloads — the hidden
      * brand text, the management module and the brand hero.
      */
-    fun verifyBaked(outputDir: File): BrandScrollReport {
+    public fun verifyBaked(outputDir: File): BrandScrollReport {
         if (!outputDir.exists() || !outputDir.isDirectory) {
             return BrandScrollReport(
                 listOf(BrandScrollViolation(MISSING_DIRECTORY, MISSING_DIRECTORY)),
@@ -314,24 +314,24 @@ class BrandScrollGuard(
     /** The name is hidden at the top, scoped to the home that carries the hero. */
     private fun scopedBrandTextHidden(css: String): Boolean = scopedHiddenBrandTextRule.containsMatchIn(css)
 
-    companion object {
-        const val MISSING_DIRECTORY = "<maquette-directory-missing>"
-        const val MISSING_STYLESHEET = "missing-stylesheet"
-        const val MISSING_NAV_MODULE = "missing-nav-module"
-        const val BRAND_SWAPPER_STILL_PRESENT = "brand-swapper-still-present"
-        const val MISSING_BRAND_VISIBILITY = "missing-brand-visibility"
-        const val MISSING_BRAND_TEXT_SELECTOR = "missing-brand-text-selector"
-        const val MISSING_HIDDEN_BRAND_TEXT = "missing-hidden-brand-text"
-        const val GLOBAL_HIDDEN_BRAND_TEXT = "global-hidden-brand-text"
-        const val MISSING_RTL_BRAND = "missing-rtl-brand"
-        const val MISSING_BRAND_HERO = "missing-brand-hero"
-        const val BAKED_BRAND_TEXT_NOT_HIDDEN = "baked-brand-text-not-hidden"
-        const val BAKED_BRAND_VISIBILITY_MISSING = "baked-brand-visibility-missing"
-        const val BAKED_BRAND_HERO_MISSING = "baked-brand-hero-missing"
-        const val MISSING_BRAND_LOGO_REF = "missing-brand-logo-ref"
-        const val BRAND_TS_PASTILLE_STILL_PRESENT = "brand-ts-pastille-still-present"
-        const val MISSING_BRAND_LOGO_STYLE = "missing-brand-logo-style"
-        const val MISSING_BRAND_LOGO = "missing-brand-logo"
-        const val BAKED_BRAND_HEAD_MISSING = "baked-brand-head-missing"
+    public companion object {
+        public const val MISSING_DIRECTORY: String = "<maquette-directory-missing>"
+        public const val MISSING_STYLESHEET: String = "missing-stylesheet"
+        public const val MISSING_NAV_MODULE: String = "missing-nav-module"
+        public const val BRAND_SWAPPER_STILL_PRESENT: String = "brand-swapper-still-present"
+        public const val MISSING_BRAND_VISIBILITY: String = "missing-brand-visibility"
+        public const val MISSING_BRAND_TEXT_SELECTOR: String = "missing-brand-text-selector"
+        public const val MISSING_HIDDEN_BRAND_TEXT: String = "missing-hidden-brand-text"
+        public const val GLOBAL_HIDDEN_BRAND_TEXT: String = "global-hidden-brand-text"
+        public const val MISSING_RTL_BRAND: String = "missing-rtl-brand"
+        public const val MISSING_BRAND_HERO: String = "missing-brand-hero"
+        public const val BAKED_BRAND_TEXT_NOT_HIDDEN: String = "baked-brand-text-not-hidden"
+        public const val BAKED_BRAND_VISIBILITY_MISSING: String = "baked-brand-visibility-missing"
+        public const val BAKED_BRAND_HERO_MISSING: String = "baked-brand-hero-missing"
+        public const val MISSING_BRAND_LOGO_REF: String = "missing-brand-logo-ref"
+        public const val BRAND_TS_PASTILLE_STILL_PRESENT: String = "brand-ts-pastille-still-present"
+        public const val MISSING_BRAND_LOGO_STYLE: String = "missing-brand-logo-style"
+        public const val MISSING_BRAND_LOGO: String = "missing-brand-logo"
+        public const val BAKED_BRAND_HEAD_MISSING: String = "baked-brand-head-missing"
     }
 }

@@ -2,7 +2,7 @@ package bakery.pos.deploy
 
 import java.io.File
 
-data class FirebasePaymentGatewayReport(
+public data class FirebasePaymentGatewayReport(
     val missing: List<String>,
 ) {
     val isSuccess: Boolean get() = missing.isEmpty()
@@ -24,8 +24,8 @@ data class FirebasePaymentGatewayReport(
  * A silently dropped gateway, a diverging copy or a leaked API key fails the
  * build instead of shipping a checkout the customer cannot pay with.
  */
-class FirebasePaymentGatewayGuard {
-    fun verify(projectDir: File): FirebasePaymentGatewayReport {
+public class FirebasePaymentGatewayGuard {
+    public fun verify(projectDir: File): FirebasePaymentGatewayReport {
         if (!projectDir.exists() || !projectDir.isDirectory) {
             return FirebasePaymentGatewayReport(listOf(MISSING_PROJECT_DIRECTORY))
         }
@@ -61,13 +61,13 @@ class FirebasePaymentGatewayGuard {
         return FirebasePaymentGatewayReport(missing)
     }
 
-    companion object {
-        const val MODULE = "firebase-payment-gateway.js"
-        const val MISSING_PROJECT_DIRECTORY = "<project-directory-missing>"
-        const val CHECKOUT_CALLABLE = "checkout"
+    public companion object {
+        public const val MODULE: String = "firebase-payment-gateway.js"
+        public const val MISSING_PROJECT_DIRECTORY: String = "<project-directory-missing>"
+        public const val CHECKOUT_CALLABLE: String = "checkout"
 
         /** The port surface the gateway must expose, plus its factory. */
-        val PORT_SURFACE =
+        public val PORT_SURFACE: List<String> =
             listOf(
                 "createFirebasePaymentGateway",
                 "toCallablePayload",

@@ -4,11 +4,11 @@ import bakery.pos.PosSpec
 import bakery.pos.loadPosSpec
 import java.io.File
 
-data class MissingPhoneInputAsset(
+public data class MissingPhoneInputAsset(
     val asset: String,
 )
 
-data class PhoneInputReport(
+public data class PhoneInputReport(
     val missing: List<MissingPhoneInputAsset>,
 ) {
     val isSuccess: Boolean get() = missing.isEmpty()
@@ -29,7 +29,7 @@ data class PhoneInputReport(
  * `phone-format.js` normalisation module (and its E.164 rule) is part of the
  * contract: without it the form silently rejects every dial-code-formatted number.
  */
-class PhoneInputGuard(
+public class PhoneInputGuard(
     private val spec: PosSpec = loadPosSpec(File(System.getProperty("site.projectDir", "."))),
 ) {
     private val phone = spec.phone
@@ -37,9 +37,9 @@ class PhoneInputGuard(
     private val headerStylesheet = phone.headerStylesheet.replace(VERSION_TOKEN, version)
     private val footerLibrary = phone.footerLibrary.replace(VERSION_TOKEN, version)
 
-    fun expectedVersion(): String = version
+    public fun expectedVersion(): String = version
 
-    fun verify(jbakeDir: File): PhoneInputReport {
+    public fun verify(jbakeDir: File): PhoneInputReport {
         if (!jbakeDir.exists() || !jbakeDir.isDirectory) {
             return PhoneInputReport(listOf(MissingPhoneInputAsset(MISSING_JBAKE_DIRECTORY)))
         }
@@ -75,15 +75,15 @@ class PhoneInputGuard(
 
     private fun File.contains(fragment: String): Boolean = exists() && isFile && readText().contains(fragment)
 
-    companion object {
-        const val VERSION_TOKEN = "{version}"
-        const val CONVENTION_VERSION = "25.10.1"
-        const val HEADER_STYLESHEET = "templates/header.thyme → intlTelInput.css"
-        const val FOOTER_LIBRARY = "templates/footer.thyme → intlTelInput.min.js"
-        const val FOOTER_MODULE = "templates/footer.thyme → phone-input.js"
-        const val FOOTER_FORMAT_MODULE = "templates/footer.thyme → phone-format.js"
-        const val MODULE_INIT = "assets/js/phone-input.js → intlTelInput(init)"
-        const val FORMAT_MODULE = "assets/js/phone-format.js → E.164 normalisation"
-        const val MISSING_JBAKE_DIRECTORY = "<jbake-directory-missing>"
+    public companion object {
+        public const val VERSION_TOKEN: String = "{version}"
+        public const val CONVENTION_VERSION: String = "25.10.1"
+        public const val HEADER_STYLESHEET: String = "templates/header.thyme → intlTelInput.css"
+        public const val FOOTER_LIBRARY: String = "templates/footer.thyme → intlTelInput.min.js"
+        public const val FOOTER_MODULE: String = "templates/footer.thyme → phone-input.js"
+        public const val FOOTER_FORMAT_MODULE: String = "templates/footer.thyme → phone-format.js"
+        public const val MODULE_INIT: String = "assets/js/phone-input.js → intlTelInput(init)"
+        public const val FORMAT_MODULE: String = "assets/js/phone-format.js → E.164 normalisation"
+        public const val MISSING_JBAKE_DIRECTORY: String = "<jbake-directory-missing>"
     }
 }

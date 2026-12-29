@@ -2,15 +2,15 @@ package contracts.pipeline
 
 import java.io.File
 
-interface GitLogParser {
-    fun parse(
+public interface GitLogParser {
+    public fun parse(
         fromTag: String,
         toTag: String,
     ): List<ConventionalCommit>
 
-    fun detectVersion(projectDir: File): String?
+    public fun detectVersion(projectDir: File): String?
 
-    fun detectFromTag(
+    public fun detectFromTag(
         projectDir: File,
         toTag: String,
     ): String?

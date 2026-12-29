@@ -14,31 +14,31 @@ import org.gradle.work.DisableCachingByDefault
 import java.io.File
 
 @DisableCachingByDefault(because = "External AI image generation; delta handled by the manifest")
-abstract class GenerateArticleImagesTask : DefaultTask() {
+public abstract class GenerateArticleImagesTask : DefaultTask() {
     @get:Internal
-    var contentDir: File? = null
+    public var contentDir: File? = null
 
     @get:Internal
-    var assetsDir: File? = null
+    public var assetsDir: File? = null
 
     @get:Internal
-    var manifestFile: File? = null
+    public var manifestFile: File? = null
 
     @get:Internal
-    var language: String = "fr"
+    public var language: String = "fr"
 
     @get:Internal
-    var config: ImagesConfig = ImagesConfig()
+    public var config: ImagesConfig = ImagesConfig()
 
     @get:Internal
-    var envReader: (String) -> String? = { System.getenv(it) }
+    public var envReader: (String) -> String? = { System.getenv(it) }
 
     init {
         outputs.upToDateWhen { false }
     }
 
     @TaskAction
-    fun generateImages() {
+    public fun generateImages() {
         val content = contentDir
         val assets = assetsDir
         val manifest = manifestFile

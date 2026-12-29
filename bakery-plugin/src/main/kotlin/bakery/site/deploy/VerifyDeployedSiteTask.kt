@@ -27,14 +27,14 @@ import org.gradle.work.DisableCachingByDefault
  * without owning the mechanics.
  */
 @DisableCachingByDefault(because = "Verification gate over an external site tree")
-abstract class VerifyDeployedSiteTask : DefaultTask() {
+public abstract class VerifyDeployedSiteTask : DefaultTask() {
     @get:InputDirectory
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val siteRoot: DirectoryProperty
+    public abstract val siteRoot: DirectoryProperty
 
     @get:InputFile
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val modelFile: RegularFileProperty
+    public abstract val modelFile: RegularFileProperty
 
     init {
         group = BakeryConstants.VALIDATE_GROUP
@@ -42,7 +42,7 @@ abstract class VerifyDeployedSiteTask : DefaultTask() {
     }
 
     @TaskAction
-    fun verify() {
+    public fun verify() {
         val modelPath = modelFile.get().asFile
         if (!modelPath.isFile) throw GradleException("Site model not found: ${modelPath.path}")
         val model =

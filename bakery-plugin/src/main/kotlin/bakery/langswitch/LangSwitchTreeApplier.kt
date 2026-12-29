@@ -11,7 +11,7 @@ import java.io.File
  * deploys what exists) or not offered (a menu that would expose a dead link is
  * never rewritten).
  */
-data class LangSwitchTreeReport(
+public data class LangSwitchTreeReport(
     val changed: List<String>,
     val unchanged: List<String>,
     val skipped: List<String>,
@@ -42,7 +42,7 @@ data class LangSwitchTreeReport(
  * This is the DDD application layer: pure orchestration over the renderer and
  * the injector, with a thin filesystem boundary.
  */
-class LangSwitchTreeApplier(
+public class LangSwitchTreeApplier(
     private val options: List<LangSwitchOption>,
     private val defaultLanguage: String,
     private val offeredLanguages: List<String> = options.map { it.code },
@@ -60,7 +60,7 @@ class LangSwitchTreeApplier(
         }
     }
 
-    fun apply(siteRoot: File): LangSwitchTreeReport {
+    public fun apply(siteRoot: File): LangSwitchTreeReport {
         val renderer =
             LangSwitchDropdownRenderer(options.filter { it.code in offeredLanguages }, defaultLanguage)
 

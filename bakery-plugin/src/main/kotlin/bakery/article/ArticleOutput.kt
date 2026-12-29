@@ -15,7 +15,7 @@ import java.time.LocalDate
  * @property tags Tags de l'article (métadonnée :tags:)
  * @property body Corps de l'article en AsciiDoc (sans les métadonnées d'en-tête)
  */
-data class ArticleOutput(
+public data class ArticleOutput(
     val titre: String,
     val slug: String,
     val date: LocalDate,

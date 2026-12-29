@@ -1,13 +1,13 @@
 package bakery.a11y
 
-data class AccessibilityFinding(
+public data class AccessibilityFinding(
     val selector: String,
     val rule: String,
     val pass: Boolean,
     val message: String,
 )
 
-data class AccessibilityReport(
+public data class AccessibilityReport(
     val findings: List<AccessibilityFinding>,
     val passedCount: Int,
     val failedCount: Int,
@@ -15,7 +15,7 @@ data class AccessibilityReport(
     val isCompliant: Boolean get() = failedCount == 0
 }
 
-fun audit(findings: List<AccessibilityFinding>): AccessibilityReport {
+public fun audit(findings: List<AccessibilityFinding>): AccessibilityReport {
     val passed = findings.count { it.pass }
     val failed = findings.size - passed
     return AccessibilityReport(

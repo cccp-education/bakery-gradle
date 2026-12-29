@@ -1,7 +1,7 @@
 package bakery.injection
 
-sealed class InjectorSpec {
-    abstract val domain: String
+public sealed class InjectorSpec {
+    public abstract val domain: String
 
     protected fun MutableList<String>.injectProp(
         key: String,
@@ -10,12 +10,12 @@ sealed class InjectorSpec {
         updateProperty(this, key, value)
     }
 
-    abstract fun inject(
+    public abstract fun inject(
         lines: MutableList<String>,
         resolver: (String, String) -> String,
     )
 
-    data class GateOnTriggerField(
+    public data class GateOnTriggerField(
         override val domain: String,
         private val triggerKey: String,
         private val properties: List<PropSpec>,
@@ -32,7 +32,7 @@ sealed class InjectorSpec {
         }
     }
 
-    data class GateOnBoolean(
+    public data class GateOnBoolean(
         override val domain: String,
         private val booleanKey: String,
         private val booleanDefault: String,
@@ -51,7 +51,7 @@ sealed class InjectorSpec {
         }
     }
 
-    data class Always(
+    public data class Always(
         override val domain: String,
         private val properties: List<PropSpec>,
     ) : InjectorSpec() {
@@ -66,14 +66,14 @@ sealed class InjectorSpec {
     }
 }
 
-data class PropSpec(
+public data class PropSpec(
     val readKey: String,
     val default: String,
     val writeKey: String = readKey,
 )
 
-object InjectorRegistry {
-    val all: Map<String, InjectorSpec> =
+public object InjectorRegistry {
+    public val all: Map<String, InjectorSpec> =
         listOf(
             InjectorSpec.GateOnTriggerField(
                 domain = "firebase",

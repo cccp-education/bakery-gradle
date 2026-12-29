@@ -14,10 +14,10 @@ import java.io.File
  * dictionaries), the home section and the sub-site mount. It never reads a
  * content body: existence is enough.
  */
-object SiteStructureVerifier {
+public object SiteStructureVerifier {
     private val TEMPLATE_EXTENSIONS = listOf("thyme", "html", "ftl", "peb")
 
-    fun verify(
+    public fun verify(
         model: SiteStructureModel,
         siteRoot: File,
         forbiddenTerms: List<String> = emptyList(),

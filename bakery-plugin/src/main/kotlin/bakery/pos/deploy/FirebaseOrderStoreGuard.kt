@@ -2,7 +2,7 @@ package bakery.pos.deploy
 
 import java.io.File
 
-data class FirebaseOrderStoreReport(
+public data class FirebaseOrderStoreReport(
     val missing: List<String>,
 ) {
     val isSuccess: Boolean get() = missing.isEmpty()
@@ -30,8 +30,8 @@ data class FirebaseOrderStoreReport(
  * Firestore operation or a missing local fallback fails the build instead of
  * shipping a store that cannot read back a paid order or crashes on `suivi`.
  */
-class FirebaseOrderStoreGuard {
-    fun verify(projectDir: File): FirebaseOrderStoreReport {
+public class FirebaseOrderStoreGuard {
+    public fun verify(projectDir: File): FirebaseOrderStoreReport {
         if (!projectDir.exists() || !projectDir.isDirectory) {
             return FirebaseOrderStoreReport(listOf(MISSING_PROJECT_DIRECTORY))
         }
@@ -73,15 +73,15 @@ class FirebaseOrderStoreGuard {
         return FirebaseOrderStoreReport(missing)
     }
 
-    companion object {
-        const val MODULE = "firebase-order-store.js"
-        const val MISSING_PROJECT_DIRECTORY = "<project-directory-missing>"
-        const val ORDERS_COLLECTION = "orders"
-        const val CLIENT_WRITE_VIOLATION = "orders-client-write-denied"
-        const val COLLECTION_LISTING_VIOLATION = "orders-collection-listing-denied"
+    public companion object {
+        public const val MODULE: String = "firebase-order-store.js"
+        public const val MISSING_PROJECT_DIRECTORY: String = "<project-directory-missing>"
+        public const val ORDERS_COLLECTION: String = "orders"
+        public const val CLIENT_WRITE_VIOLATION: String = "orders-client-write-denied"
+        public const val COLLECTION_LISTING_VIOLATION: String = "orders-collection-listing-denied"
 
         /** The `TALARIA.DB` surface the adapter must expose, plus its factory. */
-        val PORT_SURFACE =
+        public val PORT_SURFACE: List<String> =
             listOf(
                 "createFirebaseOrderStore",
                 "loadOrders",
@@ -97,7 +97,7 @@ class FirebaseOrderStoreGuard {
          * listings (D7). Without the fallback the denied surface would throw
          * `permission-denied` instead of degrading gracefully.
          */
-        val REQUIRED_FRAGMENTS =
+        public val REQUIRED_FRAGMENTS: List<String> =
             listOf(
                 "fallback",
                 "firestore.getDoc(",

@@ -4,16 +4,16 @@ import bakery.pos.PosSpec
 import bakery.pos.loadPosSpec
 import java.io.File
 
-data class MissingFirebaseAsset(
+public data class MissingFirebaseAsset(
     val asset: String,
 )
 
-data class LeakedFirebaseSecret(
+public data class LeakedFirebaseSecret(
     val file: String,
     val pattern: String,
 )
 
-data class FirebaseConfigReport(
+public data class FirebaseConfigReport(
     val missing: List<MissingFirebaseAsset>,
     val leakedSecrets: List<LeakedFirebaseSecret>,
 ) {
@@ -41,14 +41,14 @@ data class FirebaseConfigReport(
  * A silently dropped bootstrap or a committed key fails the build instead of
  * shipping a degraded (or leaked) site.
  */
-class FirebaseConfigGuard(
+public class FirebaseConfigGuard(
     private val spec: PosSpec = loadPosSpec(File(System.getProperty("site.projectDir", "."))),
 ) {
     private val firebase = spec.firebase
 
-    fun localConfigFile(): String = firebase.localConfigFile
+    public fun localConfigFile(): String = firebase.localConfigFile
 
-    fun verify(projectDir: File): FirebaseConfigReport {
+    public fun verify(projectDir: File): FirebaseConfigReport {
         if (!projectDir.exists() || !projectDir.isDirectory) {
             return FirebaseConfigReport(
                 missing = listOf(MissingFirebaseAsset(MISSING_PROJECT_DIRECTORY)),
@@ -134,16 +134,16 @@ class FirebaseConfigGuard(
 
     private fun File.contains(fragment: String): Boolean = exists() && isFile && readText().contains(fragment)
 
-    companion object {
-        const val LOCAL_CONFIG_FILE = "assets/js/firebase-config.local.js"
-        const val CONFIG_MODULE = "assets/js/firebase-config.js"
-        const val BOOTSTRAP_MODULE = "assets/js/firebase-app.js"
-        const val LOCAL_CONFIG_MODULE = "assets/js/firebase-config.local.js"
-        const val FOOTER_LOCAL_MODULE = "templates/footer.thyme → firebase-config.local.js"
-        const val FOOTER_CONFIG_MODULE = "templates/footer.thyme → firebase-config.js"
-        const val FOOTER_BOOTSTRAP_MODULE = "templates/footer.thyme → firebase-app.js"
-        const val EXAMPLE_SURFACE = "site.yml.example → firebase:"
-        const val MISSING_PROJECT_DIRECTORY = "<project-directory-missing>"
+    public companion object {
+        public const val LOCAL_CONFIG_FILE: String = "assets/js/firebase-config.local.js"
+        public const val CONFIG_MODULE: String = "assets/js/firebase-config.js"
+        public const val BOOTSTRAP_MODULE: String = "assets/js/firebase-app.js"
+        public const val LOCAL_CONFIG_MODULE: String = "assets/js/firebase-config.local.js"
+        public const val FOOTER_LOCAL_MODULE: String = "templates/footer.thyme → firebase-config.local.js"
+        public const val FOOTER_CONFIG_MODULE: String = "templates/footer.thyme → firebase-config.js"
+        public const val FOOTER_BOOTSTRAP_MODULE: String = "templates/footer.thyme → firebase-app.js"
+        public const val EXAMPLE_SURFACE: String = "site.yml.example → firebase:"
+        public const val MISSING_PROJECT_DIRECTORY: String = "<project-directory-missing>"
 
         private const val BUILD_DIRECTORY = "build"
     }

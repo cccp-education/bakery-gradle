@@ -11,21 +11,21 @@ import bakery.pos.CommerceSpec
  * Function prices the order from this immutable catalogue. The values (prices,
  * trainings, modules) are site data; the rule is generic.
  */
-class PriceCatalog(
+public class PriceCatalog(
     spec: CommerceSpec,
 ) {
-    val pricePerModule: Int = spec.pricePerModule
-    val modulesPerFormation: Int = spec.modulesPerFormation
-    val blocDiscountPct: Int = spec.blocDiscountPct
+    public val pricePerModule: Int = spec.pricePerModule
+    public val modulesPerFormation: Int = spec.modulesPerFormation
+    public val blocDiscountPct: Int = spec.blocDiscountPct
 
-    data class TrainingInfo(
+    public data class TrainingInfo(
         val id: String,
         val name: String,
         val modules: List<String>,
     )
 
     /** The sellable trainings, each with its canonical module list. */
-    val trainings: Map<String, TrainingInfo> =
+    public val trainings: Map<String, TrainingInfo> =
         spec.trainings.associate { training ->
             training.id to
                 TrainingInfo(
@@ -36,12 +36,12 @@ class PriceCatalog(
         }
 
     /** The canonical training, or a rejection for an id the shop does not sell. */
-    fun trainingOf(trainingId: String): TrainingInfo =
+    public fun trainingOf(trainingId: String): TrainingInfo =
         trainings[trainingId]
             ?: throw IllegalArgumentException("unknown training: $trainingId")
 
     /** The price of a complete training, bloc discount applied. */
-    fun blocPrice(trainingId: String): Int {
+    public fun blocPrice(trainingId: String): Int {
         trainingOf(trainingId)
         val base = modulesPerFormation * pricePerModule
         if (blocDiscountPct <= 0) return base
@@ -49,7 +49,7 @@ class PriceCatalog(
     }
 
     /** The server price of one item: per module, or the fixed bloc price. */
-    fun priceOf(item: CheckoutItem): Int =
+    public fun priceOf(item: CheckoutItem): Int =
         when (item.type) {
             "module" -> item.moduleIds.size * pricePerModule
             "bloc" -> blocPrice(item.trainingId)
@@ -57,7 +57,7 @@ class PriceCatalog(
         }
 
     /** Whether the selection is a valid subset of the training's modules. */
-    fun isValidSelection(item: CheckoutItem): Boolean {
+    public fun isValidSelection(item: CheckoutItem): Boolean {
         val training = trainingOf(item.trainingId)
         if (item.moduleIds.isEmpty()) return false
         if (item.moduleIds.size > training.modules.size) return false

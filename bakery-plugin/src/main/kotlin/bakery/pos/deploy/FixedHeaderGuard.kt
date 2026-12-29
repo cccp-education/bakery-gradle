@@ -4,12 +4,12 @@ import bakery.pos.PosSpec
 import bakery.pos.loadPosSpec
 import java.io.File
 
-data class FixedHeaderViolation(
+public data class FixedHeaderViolation(
     val kind: String,
     val detail: String,
 )
 
-data class FixedHeaderReport(
+public data class FixedHeaderReport(
     val violations: List<FixedHeaderViolation>,
 ) {
     val isSuccess: Boolean get() = violations.isEmpty()
@@ -41,7 +41,7 @@ data class FixedHeaderReport(
  * The byte-identity of the site copy stays owned by [JbakeDesignSystemGuard];
  * this guard reads the source and the baked output, never the copy.
  */
-class FixedHeaderGuard(
+public class FixedHeaderGuard(
     private val spec: PosSpec = loadPosSpec(File(System.getProperty("site.projectDir", "."))),
 ) {
     private val fixedHeader = spec.design.fixedHeader
@@ -49,7 +49,7 @@ class FixedHeaderGuard(
     private val fixedRule = Regex(fixedHeader.fixedPattern)
     private val bodyOffsetRule = Regex(fixedHeader.bodyOffsetPattern)
 
-    fun verify(projectDir: File): FixedHeaderReport {
+    public fun verify(projectDir: File): FixedHeaderReport {
         val maquette = projectDir.resolve("maquette")
         if (!maquette.exists() || !maquette.isDirectory) {
             return FixedHeaderReport(
@@ -74,7 +74,7 @@ class FixedHeaderGuard(
      * guard. This level audits what the visitor actually downloads — the pinned
      * baked stylesheet and the header mount of every baked page.
      */
-    fun verifyBaked(outputDir: File): FixedHeaderReport {
+    public fun verifyBaked(outputDir: File): FixedHeaderReport {
         if (!outputDir.exists() || !outputDir.isDirectory) {
             return FixedHeaderReport(
                 listOf(FixedHeaderViolation(MISSING_DIRECTORY, MISSING_DIRECTORY)),
@@ -158,13 +158,13 @@ class FixedHeaderGuard(
             .filter { it.isFile && it.name.endsWith(".html") }
             .sortedBy { it.name }
 
-    companion object {
-        const val MISSING_DIRECTORY = "<maquette-directory-missing>"
-        const val MISSING_STYLESHEET = "missing-stylesheet"
-        const val HEADER_STILL_STICKY = "header-still-sticky"
-        const val HEADER_NOT_FIXED = "header-not-fixed"
-        const val MISSING_BODY_OFFSET = "missing-body-offset"
-        const val BAKED_HEADER_NOT_PINNED = "baked-header-not-pinned"
-        const val BAKED_HEADER_MOUNT_MISSING = "baked-header-mount-missing"
+    public companion object {
+        public const val MISSING_DIRECTORY: String = "<maquette-directory-missing>"
+        public const val MISSING_STYLESHEET: String = "missing-stylesheet"
+        public const val HEADER_STILL_STICKY: String = "header-still-sticky"
+        public const val HEADER_NOT_FIXED: String = "header-not-fixed"
+        public const val MISSING_BODY_OFFSET: String = "missing-body-offset"
+        public const val BAKED_HEADER_NOT_PINNED: String = "baked-header-not-pinned"
+        public const val BAKED_HEADER_MOUNT_MISSING: String = "baked-header-mount-missing"
     }
 }

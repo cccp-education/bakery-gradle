@@ -18,13 +18,13 @@ package bakery
  * }
  * ```
  */
-open class FirebaseAuthDsl(
-    var apiKey: String = "",
-    var authDomain: String = "",
-    var projectId: String = "",
+public open class FirebaseAuthDsl(
+    public var apiKey: String = "",
+    public var authDomain: String = "",
+    public var projectId: String = "",
 )
 
-open class CommentsDsl(
-    var enabled: Boolean = false,
-    var collection: String = "comments",
+public open class CommentsDsl(
+    public var enabled: Boolean = false,
+    public var collection: String = "comments",
 )

@@ -12,7 +12,7 @@ package bakery.i18n.repair
  *
  * Pure function: text in, fragments out. No I/O, no Gradle, no LLM.
  */
-object PlantumlProseFragmentExtractor {
+public object PlantumlProseFragmentExtractor {
     private val QUOTED = Regex("""\"([^\"\n]+)\"""")
     private val DIRECTIVE = Regex("""(?m)^\s*(?:title|header|footer|caption)\s+(.+?)\s*$""")
     private val NOTE_SINGLE = Regex("""(?m)^\s*note\b[^:\n]*:\s*(.+?)\s*$""")
@@ -28,7 +28,7 @@ object PlantumlProseFragmentExtractor {
     private val MINDMAP_START = Regex("""^\s*@start(?:mindmap|wbs)\b""")
     private val MINDMAP_END = Regex("""^\s*@end(?:mindmap|wbs)\b""")
 
-    fun of(text: String): List<String> {
+    public fun of(text: String): List<String> {
         if (text.isBlank()) return emptyList()
         val found = mutableListOf<String>()
         QUOTED.findAll(text).forEach { found += it.groupValues[1] }

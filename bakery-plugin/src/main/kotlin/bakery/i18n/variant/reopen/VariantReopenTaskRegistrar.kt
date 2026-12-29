@@ -15,8 +15,8 @@ import org.gradle.api.Project
  * Configuration (`-P`) : `variantBakeRoot` (défaut `jbake`), `variantLanguages`
  * (CSV, défaut : variantes découvertes), `referenceLanguage` (défaut `fr`).
  */
-object VariantReopenTaskRegistrar {
-    fun Project.registerVariantReopenTasks() {
+public object VariantReopenTaskRegistrar {
+    public fun Project.registerVariantReopenTasks() {
         val bakeRoot = providers.gradleProperty("variantBakeRoot").orNull ?: "jbake"
         val languages = providers.gradleProperty("variantLanguages").orNull ?: ""
         val reference = providers.gradleProperty("referenceLanguage").orNull ?: "fr"

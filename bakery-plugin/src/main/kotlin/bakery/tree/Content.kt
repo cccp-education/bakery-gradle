@@ -5,12 +5,12 @@ import education.cccp.document.translation.PivotBlock
 import education.cccp.document.translation.PivotInline
 import education.cccp.document.translation.TextTranslatableClassifier
 
-data class Content(
+public data class Content(
     val pivot: PivotArticle,
 ) {
-    fun blocs(): List<PivotBlock> = pivot.blocks
+    public fun blocs(): List<PivotBlock> = pivot.blocks
 
-    fun inlineTexts(): List<PivotInline> = pivot.blocks.flatMap { inlineOf(it) }
+    public fun inlineTexts(): List<PivotInline> = pivot.blocks.flatMap { inlineOf(it) }
 
     private fun inlineOf(block: PivotBlock): List<PivotInline> =
         when (block) {
@@ -25,7 +25,7 @@ data class Content(
             is PivotBlock.BlockMacro -> emptyList()
         }
 
-    fun translatableSegments(): List<PivotInline> = inlineTexts().filter { it.translatable && TextTranslatableClassifier.isTranslatable(it.textValue()) }
+    public fun translatableSegments(): List<PivotInline> = inlineTexts().filter { it.translatable && TextTranslatableClassifier.isTranslatable(it.textValue()) }
 }
 
 private fun PivotInline.textValue(): String =

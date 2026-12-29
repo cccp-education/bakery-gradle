@@ -14,10 +14,10 @@ import java.io.File
  *
  * Pure filesystem domain: reads index files only, no Gradle, no LLM.
  */
-object BakedLanguages {
+public object BakedLanguages {
     private val HTML_LANG = Regex("""<html\b[^>]*\blang="([^"]+)"""", RegexOption.IGNORE_CASE)
 
-    fun discover(bakeRoot: File): Set<String> {
+    public fun discover(bakeRoot: File): Set<String> {
         val codes = sortedSetOf<String>()
         langOf(bakeRoot.resolve("index.html"))?.let { codes += it }
         bakeRoot
@@ -29,7 +29,7 @@ object BakedLanguages {
         return codes
     }
 
-    fun langOf(indexHtml: File): String? {
+    public fun langOf(indexHtml: File): String? {
         if (!indexHtml.isFile) return null
         val raw = HTML_LANG.find(indexHtml.readText())?.groupValues?.get(1) ?: return null
         return raw.trim().lowercase()

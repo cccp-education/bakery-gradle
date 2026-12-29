@@ -2,9 +2,9 @@ package contracts.pipeline
 
 import java.io.File
 
-interface ReleaseNotesGenerator {
-    val parser: GitLogParser
-    val renderer: ReleaseNotesRenderer
+public interface ReleaseNotesGenerator {
+    public val parser: GitLogParser
+    public val renderer: ReleaseNotesRenderer
 
-    fun generate(config: ReleaseNotesConfig): File
+    public fun generate(config: ReleaseNotesConfig): File
 }

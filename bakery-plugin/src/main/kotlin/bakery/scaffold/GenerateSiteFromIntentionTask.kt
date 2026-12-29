@@ -52,21 +52,21 @@ import java.io.File
  * - Test : [bakery.llm.FakeLlmService] (deterministe, zero reseau)
  */
 @DisableCachingByDefault(because = "Generation IA — resultat non-deterministe, non-cacheable")
-abstract class GenerateSiteFromIntentionTask : DefaultTask() {
+public abstract class GenerateSiteFromIntentionTask : DefaultTask() {
     /**
      * Service LLM injectable.
      * En production : [OllamaLlmService] configure depuis `bakery { ia { ... } }`.
      * En test : `FakeLlmService`.
      */
     @get:Internal
-    var llmService: LlmService? = null
+    public var llmService: LlmService? = null
 
     /**
      * Repertoire cible du site JBake.
      * Resolution : `sitesBaseDir/siteName` ou `projectDir`.
      */
     @get:Internal
-    var targetDir: File? = null
+    public var targetDir: File? = null
 
     /**
      * Description du site en langage naturel (obligatoire).
@@ -75,7 +75,7 @@ abstract class GenerateSiteFromIntentionTask : DefaultTask() {
     @get:Input
     @get:Optional
     @get:Option(option = "scaffoldDescription", description = "Description du site a generer")
-    abstract val scaffoldDescription: Property<String>
+    public abstract val scaffoldDescription: Property<String>
 
     /**
      * Type de site : blog, portfolio, doc, formation.
@@ -84,7 +84,7 @@ abstract class GenerateSiteFromIntentionTask : DefaultTask() {
     @get:Input
     @get:Optional
     @get:Option(option = "siteType", description = "Type de site (blog/portfolio/doc/formation)")
-    abstract val siteType: Property<String>
+    public abstract val siteType: Property<String>
 
     /**
      * Langue du site : fr (defaut), en.
@@ -93,7 +93,7 @@ abstract class GenerateSiteFromIntentionTask : DefaultTask() {
     @get:Input
     @get:Optional
     @get:Option(option = "scaffoldLang", description = "Langue du site (fr/en)")
-    abstract val scaffoldLang: Property<String>
+    public abstract val scaffoldLang: Property<String>
 
     /**
      * Nom du projet (slug URL-friendly).
@@ -102,14 +102,14 @@ abstract class GenerateSiteFromIntentionTask : DefaultTask() {
     @get:Input
     @get:Optional
     @get:Option(option = "projectName", description = "Nom du projet (slug)")
-    abstract val projectName: Property<String>
+    public abstract val projectName: Property<String>
 
     /**
      * Intention DSL injectee depuis [bakery.BakeryExtension.scaffoldIntention].
      * Priorite : CLI > DSL > defauts.
      */
     @get:Internal
-    var dslIntention: ScaffoldIntention? = null
+    public var dslIntention: ScaffoldIntention? = null
 
     init {
         group = "generate"
@@ -121,7 +121,7 @@ abstract class GenerateSiteFromIntentionTask : DefaultTask() {
     }
 
     @TaskAction
-    fun executeGenerate() {
+    public fun executeGenerate() {
         val resolvedIntention = resolveIntention()
 
         logger.lifecycle("[generateSiteFromIntention] Scaffolding IA pour : {}", resolvedIntention.description)

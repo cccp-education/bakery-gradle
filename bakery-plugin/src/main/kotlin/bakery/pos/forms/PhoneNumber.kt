@@ -14,7 +14,7 @@ package bakery.pos.forms
  * → `+33612345678`). Formatting separators (spaces, dots, dashes, parentheses) are
  * stripped; a `+` anywhere but the first position is dropped.
  */
-object PhoneNumber {
+public object PhoneNumber {
     private val SEPARATORS = Regex("[\\s.()\\-]")
     private val NATIONAL_PATTERN = Regex("^\\d{10,15}$")
     private val E164_PATTERN = Regex("^\\+[1-9]\\d{6,14}$")
@@ -23,7 +23,7 @@ object PhoneNumber {
      * Reduces a human-formatted phone string to its comparable digits-only form,
      * preserving a leading `+`. Blank input collapses to an empty string.
      */
-    fun normalize(raw: String): String {
+    public fun normalize(raw: String): String {
         val withoutSeparators = raw.trim().replace(SEPARATORS, "")
         val hasLeadingPlus = withoutSeparators.startsWith("+")
         val digits = withoutSeparators.replace("+", "")
@@ -31,7 +31,7 @@ object PhoneNumber {
     }
 
     /** Tells whether [raw] is a valid national (10-15 digits) or E.164 number. */
-    fun isValid(raw: String): Boolean {
+    public fun isValid(raw: String): Boolean {
         val normalized = normalize(raw)
         return NATIONAL_PATTERN.matches(normalized) || E164_PATTERN.matches(normalized)
     }

@@ -16,19 +16,19 @@ package bakery.i18n
  *
  * Pure domain: no I/O, no LLM, no Gradle.
  */
-object SwitcherBlockMask {
-    const val START_MARKER = "<!-- che-i18n:lang-switcher:start -->"
-    const val END_MARKER = "<!-- che-i18n:lang-switcher:end -->"
+public object SwitcherBlockMask {
+    public const val START_MARKER: String = "<!-- che-i18n:lang-switcher:start -->"
+    public const val END_MARKER: String = "<!-- che-i18n:lang-switcher:end -->"
 
     private const val PLACEHOLDER_PREFIX = "@@CHE_I18N_SWITCHER_"
     private const val PLACEHOLDER_SUFFIX = "@@"
 
-    data class Masked(
+    public data class Masked(
         val text: String,
         val blocks: List<String>,
     )
 
-    fun mask(template: String): Masked {
+    public fun mask(template: String): Masked {
         if (!template.contains(START_MARKER)) return Masked(template, emptyList())
 
         val blocks = mutableListOf<String>()
@@ -54,7 +54,7 @@ object SwitcherBlockMask {
         return Masked(builder.toString(), blocks)
     }
 
-    fun unmask(
+    public fun unmask(
         text: String,
         blocks: List<String>,
     ): String {

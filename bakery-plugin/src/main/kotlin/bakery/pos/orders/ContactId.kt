@@ -4,9 +4,9 @@ package bakery.pos.orders
  * Value object representing a contact identifier (email or phone).
  * At least one of email or phone must be provided.
  */
-class ContactId(
-    val email: String?,
-    val phone: String?,
+public class ContactId(
+    public val email: String?,
+    public val phone: String?,
 ) {
     init {
         val emailProvided = email?.isNotBlank() == true
@@ -19,6 +19,6 @@ class ContactId(
     /**
      * Returns the contact string (email if present, otherwise phone).
      */
-    val contactString: String
+    public val contactString: String
         get() = email?.let { return@let it } ?: phone!!
 }

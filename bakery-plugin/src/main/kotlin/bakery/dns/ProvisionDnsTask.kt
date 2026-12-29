@@ -25,33 +25,33 @@ import org.gradle.work.DisableCachingByDefault
  * never participate in up-to-date checks or build cache fingerprints.
  */
 @DisableCachingByDefault(because = "DNS reconciliation — side effect on the live zone")
-abstract class ProvisionDnsTask : DefaultTask() {
+public abstract class ProvisionDnsTask : DefaultTask() {
     /** Provider handle, e.g. `ovh`. */
     @get:Input
-    abstract val providerName: Property<String>
+    public abstract val providerName: Property<String>
 
     /** Zone to manage, e.g. `talaria.school`. */
     @get:Input
-    abstract val domain: Property<String>
+    public abstract val domain: Property<String>
 
     /** Desired records. */
     @get:Input
-    abstract val records: ListProperty<DnsRecord>
+    public abstract val records: ListProperty<DnsRecord>
 
     /** When true, only validate — never mutate the zone. */
     @get:Input
-    abstract val dryRun: Property<Boolean>
+    public abstract val dryRun: Property<Boolean>
 
     /** When true, orphans are deleted (purge flag). */
     @get:Input
-    abstract val allowDelete: Property<Boolean>
+    public abstract val allowDelete: Property<Boolean>
 
     /** OVH credentials — never hashed, never logged. */
     @get:Internal
-    abstract val credentials: Property<OvhCredentials>
+    public abstract val credentials: Property<OvhCredentials>
 
     @TaskAction
-    fun provision() {
+    public fun provision() {
         val name = providerName.get()
         val zone = domain.get()
         if (zone.isBlank()) {

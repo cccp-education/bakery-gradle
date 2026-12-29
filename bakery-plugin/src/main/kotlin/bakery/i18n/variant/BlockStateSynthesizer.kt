@@ -22,9 +22,9 @@ import education.cccp.document.translation.delta.BlockChecksum
  *
  * Pure domain: no I/O, no Gradle, no LLM.
  */
-object BlockStateSynthesizer {
+public object BlockStateSynthesizer {
     /** The `.checksums` file body (`idx=hash:STATUS`) pinning the diagrams to `PENDING`. */
-    fun synthesize(asciiDoc: String): String {
+    public fun synthesize(asciiDoc: String): String {
         val article = AsciiDocParser().parse(asciiDoc)
         return synthesize(article, PlantumlBlockLocator.indicesIn(article), restrictToDiagrams = false)
     }
@@ -35,7 +35,7 @@ object BlockStateSynthesizer {
      * Used to re-translate only some diagram blocks
      * without touching the prose.
      */
-    fun synthesize(
+    public fun synthesize(
         asciiDoc: String,
         pendingDiagramIndices: Set<Int>,
     ): String = synthesize(AsciiDocParser().parse(asciiDoc), pendingDiagramIndices)
@@ -46,7 +46,7 @@ object BlockStateSynthesizer {
      * same ones the delta persisted, so the next run re-translates exactly those
      * blocks and preserves the rest (Ink Economy).
      */
-    fun synthesizePausing(
+    public fun synthesizePausing(
         asciiDoc: String,
         pendingIndices: Set<Int>,
     ): String = synthesize(AsciiDocParser().parse(asciiDoc), pendingIndices, restrictToDiagrams = false)

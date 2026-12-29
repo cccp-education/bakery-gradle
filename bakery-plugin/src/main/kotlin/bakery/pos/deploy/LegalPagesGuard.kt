@@ -16,8 +16,8 @@ import java.io.File
  * The legal texts themselves are validated by a professional before the first
  * sale (pilot gate, `CADRAGE` T-LEGAL).
  */
-class LegalPagesGuard {
-    fun verify(projectDir: File): LegalPagesReport {
+public class LegalPagesGuard {
+    public fun verify(projectDir: File): LegalPagesReport {
         if (!projectDir.exists() || !projectDir.isDirectory) {
             return LegalPagesReport(listOf(LegalViolation(MISSING_PROJECT_DIRECTORY, MISSING_PROJECT_DIRECTORY)))
         }
@@ -86,21 +86,21 @@ class LegalPagesGuard {
         val sections: List<String>,
     )
 
-    companion object {
-        const val FOOTER_MODULE = "maquette/js/header.js"
-        const val MISSING_PROJECT_DIRECTORY = "<project-directory-missing>"
-        const val MISSING_PAGE = "missing-legal-page"
-        const val MISSING_SECTION = "missing-legal-section"
-        const val MISSING_FOOTER = "missing-footer-module"
-        const val MISSING_FOOTER_LINK = "missing-legal-footer-link"
-        const val PLACEHOLDER = "legal-placeholder"
-        const val FALSE_CERTIFICATION = "false-certification-claim"
-        const val MISSING_SALES_CLOSED_NOTICE = "missing-sales-closed-notice"
-        const val STALE_SALES_CLOSED_NOTICE = "stale-sales-closed-notice"
-        const val MISSING_SALES_GATE = "missing-sales-gate"
+    public companion object {
+        public const val FOOTER_MODULE: String = "maquette/js/header.js"
+        public const val MISSING_PROJECT_DIRECTORY: String = "<project-directory-missing>"
+        public const val MISSING_PAGE: String = "missing-legal-page"
+        public const val MISSING_SECTION: String = "missing-legal-section"
+        public const val MISSING_FOOTER: String = "missing-footer-module"
+        public const val MISSING_FOOTER_LINK: String = "missing-legal-footer-link"
+        public const val PLACEHOLDER: String = "legal-placeholder"
+        public const val FALSE_CERTIFICATION: String = "false-certification-claim"
+        public const val MISSING_SALES_CLOSED_NOTICE: String = "missing-sales-closed-notice"
+        public const val STALE_SALES_CLOSED_NOTICE: String = "stale-sales-closed-notice"
+        public const val MISSING_SALES_GATE: String = "missing-sales-gate"
 
         /** The visible closure of the shop while the publisher is not registered. */
-        const val SALES_CLOSED_MARKER = "sales-closed"
+        public const val SALES_CLOSED_MARKER: String = "sales-closed"
         private const val SALES_GATE_TOKEN = "salesClosed"
         private const val CHECKOUT_MODULE = "maquette/js/checkout.js"
         private val SALES_PAGES = listOf("maquette/panier.html", "jbake/templates/panier.thyme")
@@ -131,12 +131,12 @@ class LegalPagesGuard {
     }
 }
 
-data class LegalViolation(
+public data class LegalViolation(
     val kind: String,
     val detail: String,
 )
 
-data class LegalPagesReport(
+public data class LegalPagesReport(
     val violations: List<LegalViolation>,
 ) {
     /** Placeholders are a tracked legal debt, not a structural failure. */

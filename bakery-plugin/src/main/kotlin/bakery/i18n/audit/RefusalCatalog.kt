@@ -29,12 +29,12 @@ package bakery.i18n.audit
  *
  * Pure value object: no I/O, no Gradle, no network.
  */
-object RefusalCatalog {
+public object RefusalCatalog {
     /** True when [text] carries any measured model refusal, English or localised. */
-    fun containsRefusal(text: String): Boolean = MARKERS.any { it.containsMatchIn(text) }
+    public fun containsRefusal(text: String): Boolean = MARKERS.any { it.containsMatchIn(text) }
 
     /** The localised families the catalog knows — the audit surface, one per language. */
-    fun localizedLanguages(): Set<String> = LOCALIZED.keys
+    public fun localizedLanguages(): Set<String> = LOCALIZED.keys
 
     /**
      * The English model sentinels. The shape is always *imperative request for

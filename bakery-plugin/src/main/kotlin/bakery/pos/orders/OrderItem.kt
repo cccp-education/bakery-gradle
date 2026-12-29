@@ -3,7 +3,7 @@ package bakery.pos.orders
 /**
  * Represents an item in an order: a training module or the complete bloc.
  */
-data class OrderItem(
+public data class OrderItem(
     val trainingId: String, // the sellable training id (site data)
     val trainingName: String, // the training display name (site data)
     val type: String, // "module" or "bloc"
@@ -31,5 +31,5 @@ data class OrderItem(
     /**
      * Returns the total price for this item (unitPrice * quantity).
      */
-    fun totalPrice(): Int = unitPrice * quantity
+    public fun totalPrice(): Int = unitPrice * quantity
 }

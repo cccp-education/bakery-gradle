@@ -2,7 +2,7 @@ package bakery
 
 import org.gradle.api.Project
 
-object LensTaskRegistrar {
+public object LensTaskRegistrar {
     internal fun Project.registerCollectSiteContextTask(
         site: SiteConfiguration,
         augmentedContext: bakery.lens.AugmentedContextDsl? = null,

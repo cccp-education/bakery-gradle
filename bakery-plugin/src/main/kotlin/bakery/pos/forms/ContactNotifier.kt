@@ -13,7 +13,7 @@ import java.time.format.DateTimeFormatter
  * S-030). The Cloud Function `onContactMessage` reads it to build the
  * notification e-mail.
  */
-data class ContactMessage(
+public data class ContactMessage(
     val name: String = "",
     val email: String = "",
     val phone: String = "",
@@ -28,7 +28,7 @@ data class ContactMessage(
  * concern, so the address/subject/body decisions stay pure and testable in
  * Cercle 1 — the twin of `functions/lib/contact.js`.
  */
-data class ContactNotification(
+public data class ContactNotification(
     val to: String,
     val fromName: String,
     val replyTo: String,
@@ -44,11 +44,11 @@ data class ContactNotification(
  * mailbox: a site deployment must never send a mail labelled or addressed
  * as another site. The function only decides the message; it never sends.
  */
-object ContactNotifier {
-    const val ANONYMOUS = "Anonyme"
-    const val PHONE_LABEL = "Téléphone"
+public object ContactNotifier {
+    public const val ANONYMOUS: String = "Anonyme"
+    public const val PHONE_LABEL: String = "Téléphone"
 
-    fun build(
+    public fun build(
         message: ContactMessage,
         site: String,
         mailbox: String,

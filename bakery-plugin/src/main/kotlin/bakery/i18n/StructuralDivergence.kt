@@ -16,15 +16,15 @@ import education.cccp.document.translation.PivotBlock
  * `StructuralDivergenceTest` are the contract between the two layers: changing the
  * alignment rule in document-gradle must update them in the same release cycle.
  */
-object StructuralDivergence {
-    fun isAligned(
+public object StructuralDivergence {
+    public fun isAligned(
         source: PivotArticle,
         variant: PivotArticle,
     ): Boolean =
         source.blocks.size == variant.blocks.size &&
             signature(source.blocks) == signature(variant.blocks)
 
-    fun signature(blocks: List<PivotBlock>): List<String> = blocks.map(::kindOf)
+    public fun signature(blocks: List<PivotBlock>): List<String> = blocks.map(::kindOf)
 
     private fun kindOf(block: PivotBlock): String =
         when (block) {

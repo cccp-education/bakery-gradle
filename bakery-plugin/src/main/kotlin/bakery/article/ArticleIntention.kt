@@ -23,7 +23,7 @@ import bakery.BakeryConstants
  * )
  * ```
  */
-data class ArticleIntention(
+public data class ArticleIntention(
     val topic: String,
     val ton: ArticleTon = ArticleTon.INFORMATIF,
     val audience: ArticleAudience = ArticleAudience.GENERAL,
@@ -48,7 +48,7 @@ data class ArticleIntention(
      * Format structuré pour guider le modèle vers le ton, l'audience
      * et les mots-clés attendus.
      */
-    fun toPromptContext(): String =
+    public fun toPromptContext(): String =
         buildString {
             appendLine("Sujet : $topic")
             appendLine("Ton : ${ton.label}")
@@ -68,8 +68,8 @@ data class ArticleIntention(
  * - PEDAGOGIQUE : progressif, exemples, exercices
  * - CONVAINCRE : argumenté, comparaisons, avis tranché
  */
-enum class ArticleTon(
-    val label: String,
+public enum class ArticleTon(
+    public val label: String,
 ) {
     INFORMATIF("informatif"),
     TECHNIQUE("technique"),
@@ -84,8 +84,8 @@ enum class ArticleTon(
  * - DEVELOPPEUR : professionnel logiciel, familiarité code/outils
  * - FORMATEUR : enseignant, familiarité pédagogie et contenu
  */
-enum class ArticleAudience(
-    val label: String,
+public enum class ArticleAudience(
+    public val label: String,
 ) {
     GENERAL("grand public"),
     DEVELOPPEUR("développeur"),

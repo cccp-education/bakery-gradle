@@ -26,29 +26,29 @@ import org.gradle.work.DisableCachingByDefault
  * always available; the write variant touches only the measured paths.
  */
 @DisableCachingByDefault(because = "Reads the site corpus and rewrites its translation work state")
-abstract class VariantReopenTask : DefaultTask() {
+public abstract class VariantReopenTask : DefaultTask() {
     @get:InputDirectory
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val bakeRoot: DirectoryProperty
+    public abstract val bakeRoot: DirectoryProperty
 
     @get:Input
     @get:Optional
-    abstract val languages: Property<String>
+    public abstract val languages: Property<String>
 
     @get:Input
-    abstract val referenceLanguage: Property<String>
+    public abstract val referenceLanguage: Property<String>
 
     @get:Input
-    abstract val kind: Property<String>
+    public abstract val kind: Property<String>
 
     @get:Input
-    abstract val write: Property<Boolean>
+    public abstract val write: Property<Boolean>
 
     @get:OutputFile
-    abstract val reportFile: RegularFileProperty
+    public abstract val reportFile: RegularFileProperty
 
     @TaskAction
-    fun run() {
+    public fun run() {
         val layout = VariantLayout(bakeRoot.get().asFile)
         val reference = referenceLanguage.get()
         val selected = resolveLanguages(languages.orNull, layout, reference)
@@ -105,10 +105,10 @@ abstract class VariantReopenTask : DefaultTask() {
             else -> error("Unknown reopen kind '${kind.get()}'")
         }
 
-    companion object {
-        const val FROZEN_PROSE = "FROZEN_PROSE"
-        const val BROKEN_DIAGRAMS = "BROKEN_DIAGRAMS"
-        const val REFUSALS = "REFUSALS"
-        const val INCOMPLETE_DIAGRAMS = "INCOMPLETE_DIAGRAMS"
+    public companion object {
+        public const val FROZEN_PROSE: String = "FROZEN_PROSE"
+        public const val BROKEN_DIAGRAMS: String = "BROKEN_DIAGRAMS"
+        public const val REFUSALS: String = "REFUSALS"
+        public const val INCOMPLETE_DIAGRAMS: String = "INCOMPLETE_DIAGRAMS"
     }
 }

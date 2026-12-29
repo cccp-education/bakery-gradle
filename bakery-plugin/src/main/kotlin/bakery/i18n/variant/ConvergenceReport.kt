@@ -11,7 +11,7 @@ import bakery.i18n.variant.reopen.BrokenDiagramReopener
  * @property pendingFiles articles holding at least one `PENDING` block.
  * @property brokenDiagramFiles variant articles whose `[plantuml]` label is broken.
  */
-data class LanguageConvergence(
+public data class LanguageConvergence(
     val language: String,
     val pendingBlocks: Int,
     val pendingFiles: Int,
@@ -29,9 +29,9 @@ data class LanguageConvergence(
  * [VariantLayout] and the broken-diagram detector ([BrokenDiagramReopener]).
  * Pure-ish domain: I/O is limited to reading the work state; no Gradle, no LLM.
  */
-object ConvergenceReport {
+public object ConvergenceReport {
     /** One [LanguageConvergence] per variant directory, language-sorted. */
-    fun of(
+    public fun of(
         layout: VariantLayout,
         referenceLanguage: String = "fr",
     ): List<LanguageConvergence> {
@@ -45,7 +45,7 @@ object ConvergenceReport {
     }
 
     /** The convergence of a single [language]. */
-    fun ofLanguage(
+    public fun ofLanguage(
         layout: VariantLayout,
         language: String,
         referenceLanguage: String = "fr",
@@ -74,7 +74,7 @@ object ConvergenceReport {
     }
 
     /** Deterministic AsciiDoc rendering (no timestamp); [siteName] titles the report. */
-    fun render(
+    public fun render(
         report: List<LanguageConvergence>,
         siteName: String = "site",
     ): String =

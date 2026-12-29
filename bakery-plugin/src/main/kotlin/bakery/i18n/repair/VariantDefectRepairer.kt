@@ -25,7 +25,7 @@ import bakery.i18n.variant.VariantLayout
  * [tocTitleFor]. Domain with narrow I/O: reads the corpus, writes the repaired
  * article; no Gradle, no LLM.
  */
-class VariantDefectRepairer(
+public class VariantDefectRepairer(
     private val layout: VariantLayout,
     tocTitleFor: (String) -> String,
     private val frontMatter: VariantFrontMatterRepairer = VariantFrontMatterRepairer(tocTitleFor),
@@ -35,10 +35,10 @@ class VariantDefectRepairer(
     private val onStructuralDivergence: (String) -> Unit = {},
 ) {
     /** Reference-relative paths of [language] that a repair would change (dry-run), sorted. */
-    fun scan(language: String): List<String> = walk(language, write = false)
+    public fun scan(language: String): List<String> = walk(language, write = false)
 
     /** Repairs [language] in place and returns the changed reference-relative paths, sorted. */
-    fun repair(language: String): List<String> = walk(language, write = true)
+    public fun repair(language: String): List<String> = walk(language, write = true)
 
     private fun walk(
         language: String,
@@ -128,7 +128,7 @@ class VariantDefectRepairer(
     /** Never-deployed reference subtrees, mirrored from the translation pipeline. */
     private fun isExcluded(relativePath: String): Boolean = EXCLUDE_PREFIXES.any { relativePath == it || relativePath.startsWith("$it/") }
 
-    companion object {
-        val EXCLUDE_PREFIXES = listOf("draft", ".well-known")
+    public companion object {
+        public val EXCLUDE_PREFIXES: List<String> = listOf("draft", ".well-known")
     }
 }

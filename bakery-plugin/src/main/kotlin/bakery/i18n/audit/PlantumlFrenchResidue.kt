@@ -20,8 +20,8 @@ import bakery.i18n.repair.PlantumlProseFragmentExtractor
  * Conservative by design: code/identifiers have no French marker and are never
  * flagged. Pure function: texts in, boolean out.
  */
-object PlantumlFrenchResidue {
-    fun hasResidue(
+public object PlantumlFrenchResidue {
+    public fun hasResidue(
         sourceText: String,
         variantText: String,
         language: String,

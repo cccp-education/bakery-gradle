@@ -12,10 +12,10 @@ import contracts.i18n.TranslationService
  * chaque valeur FR est traduite une par une. En cas d'échec du service,
  * la valeur FR originale est conservée (fallback, pas de crash).
  */
-class LlmTranslationApplier(
+public class LlmTranslationApplier(
     private val translator: TranslationService,
 ) {
-    fun translateFrenchToEnglish(frenchValues: Map<String, String>): Map<String, String> {
+    public fun translateFrenchToEnglish(frenchValues: Map<String, String>): Map<String, String> {
         if (frenchValues.isEmpty()) return emptyMap()
 
         val result = linkedMapOf<String, String>()

@@ -23,9 +23,9 @@ import java.io.File
  * the reference-relative path, so the plugin learns nothing about a site's
  * layout (the site keeps `I18nLayout`).
  */
-object VariantWorkState {
-    const val FILE_STORE = ".bakery-checksums.properties"
-    const val BLOCK_STORE_DIR = ".bakery-block-checksums"
+public object VariantWorkState {
+    public const val FILE_STORE: String = ".bakery-checksums.properties"
+    public const val BLOCK_STORE_DIR: String = ".bakery-block-checksums"
 
     private const val BLOCK_CONTENT_DIR = "content"
     private const val CONTENT_PREFIX = "content/"
@@ -35,11 +35,11 @@ object VariantWorkState {
      * Never-deployed reference subtrees (`draft`, `.well-known`), mirrored from
      * the translation pipeline. A consumer may pass its own list.
      */
-    val DEFAULT_EXCLUDE_PREFIXES = listOf("draft", ".well-known")
+    public val DEFAULT_EXCLUDE_PREFIXES: List<String> = listOf("draft", ".well-known")
 
-    fun fileStore(variantDir: File): File = variantDir.resolve(FILE_STORE)
+    public fun fileStore(variantDir: File): File = variantDir.resolve(FILE_STORE)
 
-    fun blockStore(
+    public fun blockStore(
         variantDir: File,
         relativePath: String,
     ): File =
@@ -48,7 +48,7 @@ object VariantWorkState {
             .resolve(BLOCK_CONTENT_DIR)
             .resolve("$relativePath$CHECKSUMS_SUFFIX")
 
-    fun isExcluded(
+    public fun isExcluded(
         relativePath: String,
         prefixes: List<String> = DEFAULT_EXCLUDE_PREFIXES,
     ): Boolean = prefixes.any { relativePath == it || relativePath.startsWith("$it/") }
@@ -58,7 +58,7 @@ object VariantWorkState {
      * `content/` key prefix is normalised so both conventions are evicted, and the
      * store file is deleted when nothing remains. A missing store is a no-op.
      */
-    fun evictFileEntries(
+    public fun evictFileEntries(
         variantDir: File,
         reopened: Set<String>,
     ) {
@@ -81,7 +81,7 @@ object VariantWorkState {
     }
 
     /** Deletes the block-level store of [relativePath] (a whole-article retry). */
-    fun evictBlockStore(
+    public fun evictBlockStore(
         variantDir: File,
         relativePath: String,
     ) {
@@ -93,7 +93,7 @@ object VariantWorkState {
      * Pins the `[plantuml]` blocks of [source] to `PENDING` (every other block
      * `TRANSLATED`), so the next delta re-translates the diagrams only.
      */
-    fun pinDiagramBlocks(
+    public fun pinDiagramBlocks(
         variantDir: File,
         relativePath: String,
         source: String,
@@ -105,7 +105,7 @@ object VariantWorkState {
      * Pins the [pendingIndices] blocks of [source] to `PENDING` (every other block
      * `TRANSLATED`) — a refusal or any measured defect at block grain.
      */
-    fun pinPending(
+    public fun pinPending(
         variantDir: File,
         relativePath: String,
         source: String,
@@ -119,7 +119,7 @@ object VariantWorkState {
      * a structurally divergent variant is never armed `PENDING`, it waits for a
      * full re-translation.
      */
-    fun neutralise(
+    public fun neutralise(
         variantDir: File,
         relativePath: String,
         source: String,

@@ -7,14 +7,14 @@ package bakery.deploy
  * push; making the destination explicit lets a second target consume the same
  * payload without changing the first one.
  */
-sealed interface DeployTarget {
-    val id: String
+public sealed interface DeployTarget {
+    public val id: String
 
-    data object GitPages : DeployTarget {
+    public data object GitPages : DeployTarget {
         override val id: String = "git-pages"
     }
 
-    data object Netlify : DeployTarget {
+    public data object Netlify : DeployTarget {
         override val id: String = "netlify"
     }
 }
@@ -26,21 +26,21 @@ sealed interface DeployTarget {
  * successful deployment (Ink Economy, D7). `Failed` carries a message that is
  * safe to log (never a credential).
  */
-sealed interface DeployOutcome {
-    val target: DeployTarget
+public sealed interface DeployOutcome {
+    public val target: DeployTarget
 
-    data class Deployed(
+    public data class Deployed(
         override val target: DeployTarget,
         val url: String,
         val deployId: String? = null,
     ) : DeployOutcome
 
-    data class Skipped(
+    public data class Skipped(
         override val target: DeployTarget,
         val reason: String,
     ) : DeployOutcome
 
-    data class Failed(
+    public data class Failed(
         override val target: DeployTarget,
         val message: String,
     ) : DeployOutcome

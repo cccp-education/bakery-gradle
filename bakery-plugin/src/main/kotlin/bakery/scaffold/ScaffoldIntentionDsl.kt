@@ -8,11 +8,11 @@ package bakery.scaffold
  * - Methode [toIntention()] pour convertir en modele domaine valide
  * - Validateurs dans le modele, pas dans la DSL
  */
-open class ScaffoldIntentionDsl {
-    var description: String = ""
-    var siteType: String = "blog"
-    var lang: String = "fr"
-    var projectName: String = ""
+public open class ScaffoldIntentionDsl {
+    public var description: String = ""
+    public var siteType: String = "blog"
+    public var lang: String = "fr"
+    public var projectName: String = ""
 
     /**
      * Convertit la DSL en modele domaine valide.
@@ -20,7 +20,7 @@ open class ScaffoldIntentionDsl {
      * @throws IllegalArgumentException si la description est vide
      * (la validation est deleguee au constructeur de [ScaffoldIntention])
      */
-    fun toIntention(): ScaffoldIntention =
+    public fun toIntention(): ScaffoldIntention =
         ScaffoldIntention(
             description = description,
             siteType = ScaffoldSiteType.fromStringOrDefault(siteType),

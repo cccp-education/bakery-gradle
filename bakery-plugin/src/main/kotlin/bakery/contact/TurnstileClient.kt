@@ -8,22 +8,22 @@ package bakery.contact
  * the real adapter lives outside the domain).
  */
 
-data class TurnstileVerifyRequest(
+public data class TurnstileVerifyRequest(
     val secret: String,
     val response: String,
     val remoteIp: String? = null,
 ) {
-    fun siteverifyUrl(): String = "https://challenges.cloudflare.com/turnstile/v0/siteverify"
+    public fun siteverifyUrl(): String = "https://challenges.cloudflare.com/turnstile/v0/siteverify"
 }
 
-sealed interface VerifyResult {
-    val success: Boolean
+public sealed interface VerifyResult {
+    public val success: Boolean
 
-    data object Success : VerifyResult {
+    public data object Success : VerifyResult {
         override val success: Boolean = true
     }
 
-    data class Failure(
+    public data class Failure(
         val code: String,
     ) : VerifyResult {
         override val success: Boolean = false
@@ -36,8 +36,8 @@ sealed interface VerifyResult {
  * The real HTTP adapter (UrlFetchApp in Apps Script) lives outside this domain.
  * This object provides the pure decision logic testable without network.
  */
-object TurnstileVerifier {
-    fun verify(request: TurnstileVerifyRequest): VerifyResult {
+public object TurnstileVerifier {
+    public fun verify(request: TurnstileVerifyRequest): VerifyResult {
         if (request.secret.isBlank()) return VerifyResult.Failure("missing-secret")
         if (request.response.isBlank()) return VerifyResult.Failure("missing-response")
         return VerifyResult.Success

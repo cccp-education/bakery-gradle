@@ -12,7 +12,7 @@ import java.time.LocalDate
  *
  * Clean Architecture : pure logique métier, zéro dépendance Gradle.
  */
-class ArticleGenerator {
+public class ArticleGenerator {
     /**
      * Génère un article structuré à partir d'une intention riche.
      *
@@ -23,7 +23,7 @@ class ArticleGenerator {
      * @param llm Service de complétion LLM (Ollama en prod, FakeLlmService en test)
      * @return [ArticleOutput] structuré, prêt à injecter dans un site JBake
      */
-    suspend fun generate(
+    public suspend fun generate(
         intention: ArticleIntention,
         llm: LlmService,
     ): ArticleOutput {
@@ -39,7 +39,7 @@ class ArticleGenerator {
      * @param llm Service de complétion LLM (Ollama en prod, FakeLlmService en test)
      * @return [ArticleOutput] structuré, prêt à injecter dans un site JBake
      */
-    suspend fun generate(
+    public suspend fun generate(
         topic: String,
         llm: LlmService,
     ): ArticleOutput {

@@ -11,13 +11,13 @@ package bakery.i18n.repair
  *
  * Pure function: HTML in, text out. No I/O, no Gradle, no LLM.
  */
-object PageTitleTemplate {
+public object PageTitleTemplate {
     private val H1 = Regex("(?is)<h1\\b[^>]*>(.*?)</h1>")
     private val TAG = Regex("(?s)<[^>]+>")
     private val WHITESPACE = Regex("\\s+")
 
     /** The plain-text `<h1>` of [html], or `null` when absent/blank. */
-    fun extract(html: String): String? =
+    public fun extract(html: String): String? =
         H1
             .find(html)
             ?.groupValues

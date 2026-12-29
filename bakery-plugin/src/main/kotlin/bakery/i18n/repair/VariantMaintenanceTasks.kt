@@ -30,29 +30,29 @@ import java.util.Properties
  * Domain with narrow I/O: reads the corpus, writes the repaired article; no LLM.
  */
 @DisableCachingByDefault(because = "Reads the site corpus and repairs it in place")
-abstract class VariantDefectRepairTask : DefaultTask() {
+public abstract class VariantDefectRepairTask : DefaultTask() {
     @get:InputDirectory
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val bakeRoot: DirectoryProperty
+    public abstract val bakeRoot: DirectoryProperty
 
     @get:Input
     @get:Optional
-    abstract val languages: Property<String>
+    public abstract val languages: Property<String>
 
     @get:Input
-    abstract val referenceLanguage: Property<String>
+    public abstract val referenceLanguage: Property<String>
 
     @get:Internal
-    abstract val tocTitleLabels: RegularFileProperty
+    public abstract val tocTitleLabels: RegularFileProperty
 
     @get:Input
-    abstract val write: Property<Boolean>
+    public abstract val write: Property<Boolean>
 
     @get:OutputFile
-    abstract val reportFile: RegularFileProperty
+    public abstract val reportFile: RegularFileProperty
 
     @TaskAction
-    fun run() {
+    public fun run() {
         val layout = VariantLayout(bakeRoot.get().asFile)
         val reference = referenceLanguage.get()
         val selected = resolveLanguages(languages.orNull, layout, reference)
@@ -114,26 +114,26 @@ abstract class VariantDefectRepairTask : DefaultTask() {
  * next delta then re-translates it — Ink Economy Law).
  */
 @DisableCachingByDefault(because = "Reads and purges the site corpus")
-abstract class CorruptedTranslationTask : DefaultTask() {
+public abstract class CorruptedTranslationTask : DefaultTask() {
     @get:InputDirectory
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val bakeRoot: DirectoryProperty
+    public abstract val bakeRoot: DirectoryProperty
 
     @get:Input
     @get:Optional
-    abstract val languages: Property<String>
+    public abstract val languages: Property<String>
 
     @get:Input
-    abstract val referenceLanguage: Property<String>
+    public abstract val referenceLanguage: Property<String>
 
     @get:Input
-    abstract val purge: Property<Boolean>
+    public abstract val purge: Property<Boolean>
 
     @get:OutputFile
-    abstract val reportFile: RegularFileProperty
+    public abstract val reportFile: RegularFileProperty
 
     @TaskAction
-    fun run() {
+    public fun run() {
         val layout = VariantLayout(bakeRoot.get().asFile)
         val selected = resolveLanguages(languages.orNull, layout, referenceLanguage.get())
         val scanner = CorruptedTranslationScanner(layout)

@@ -13,10 +13,10 @@ package bakery.i18n
  * Pure domain: no I/O, no LLM, no Gradle. Applying the source language is a
  * strict no-op (Ink Economy Law).
  */
-object TemplateLanguageAttribute {
+public object TemplateLanguageAttribute {
     private val HTML_LANG = Regex("""(<html\b[^>]*?\blang\s*=\s*")[^"]*(")""")
 
-    fun ensureLanguage(
+    public fun ensureLanguage(
         template: String,
         targetLanguage: String,
     ): String {
@@ -26,5 +26,5 @@ object TemplateLanguageAttribute {
         }
     }
 
-    const val SOURCE_LANGUAGE = "fr"
+    public const val SOURCE_LANGUAGE: String = "fr"
 }

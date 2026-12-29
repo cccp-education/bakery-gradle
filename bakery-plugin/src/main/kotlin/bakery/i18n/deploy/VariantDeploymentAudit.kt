@@ -12,8 +12,8 @@ import bakery.i18n.variant.VariantLayout
  * surface contracts (chrome, SEO, diagrams, artifact). Ported verbatim from the
  * cheroliv.com deployment contract (S-123).
  */
-object VariantDeploymentAudit {
-    fun verify(
+public object VariantDeploymentAudit {
+    public fun verify(
         layout: VariantLayout,
         policy: DeploymentPolicy,
     ): List<DeploymentFinding> {

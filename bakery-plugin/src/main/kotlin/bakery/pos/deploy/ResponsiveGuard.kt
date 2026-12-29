@@ -4,12 +4,12 @@ import bakery.pos.PosSpec
 import bakery.pos.loadPosSpec
 import java.io.File
 
-data class ResponsiveViolation(
+public data class ResponsiveViolation(
     val kind: String,
     val detail: String,
 )
 
-data class ResponsiveReport(
+public data class ResponsiveReport(
     val violations: List<ResponsiveViolation>,
 ) {
     val isSuccess: Boolean get() = violations.isEmpty()
@@ -50,7 +50,7 @@ data class ResponsiveReport(
  *   - the `.lang-menu` mobile rule must keep its panel on-screen (anchor right,
  *     C-7) — a `left: 0` anchor spilled ~80px past a 320px viewport.
  */
-class ResponsiveGuard(
+public class ResponsiveGuard(
     private val spec: PosSpec = loadPosSpec(File(System.getProperty("site.projectDir", "."))),
 ) {
     private val responsive = spec.design.responsive
@@ -72,7 +72,7 @@ class ResponsiveGuard(
     private val requiredHeaderMarkers = responsive.requiredHeaderMarkers
     private val hiddenMainNav = Regex(responsive.hiddenMainNavPattern)
 
-    fun verify(projectDir: File): ResponsiveReport {
+    public fun verify(projectDir: File): ResponsiveReport {
         val maquette = projectDir.resolve("maquette")
         if (!maquette.exists() || !maquette.isDirectory) {
             return ResponsiveReport(
@@ -344,39 +344,39 @@ class ResponsiveGuard(
         return violations
     }
 
-    companion object {
+    public companion object {
         /**
          * Strips CSS block comments so a banned rule quoted in documentation
          * (`/* .x { … } */`) is never mistaken for a live rule. Public so tests
          * assert on the same comment-free text the guard analyses (single tool
          * for the contract, lesson S-068).
          */
-        fun stripComments(css: String): String = css.replace(Regex("""/\*[\s\S]*?\*/"""), " ")
+        public fun stripComments(css: String): String = css.replace(Regex("""/\*[\s\S]*?\*/"""), " ")
 
-        const val MISSING_DIRECTORY = "<maquette-directory-missing>"
-        const val MISSING_STYLESHEET = "missing-stylesheet"
-        const val MISSING_HEADER_MODULE = "missing-header-module"
-        const val HIDDEN_NAV = "hidden-nav-without-toggle"
-        const val MISSING_NAV_TOGGLE_SELECTOR = "missing-nav-toggle-selector"
-        const val MISSING_OPEN_STATE = "missing-open-state"
-        const val MISSING_SCREEN_READER_UTILITY = "missing-screen-reader-utility"
-        const val MISSING_BREAKPOINT_SCALE = "missing-breakpoint-scale"
-        const val ORPHAN_BREAKPOINT = "orphan-breakpoint"
-        const val OVERFLOWING_GRID_TRACK = "overflowing-grid-track"
-        const val ORPHAN_STATS_CELL = "orphan-stats-cell"
-        const val HIDDEN_CONTENT_PANEL = "hidden-content-panel"
-        const val MISALIGNED_AUDIENCE_PILL = "misaligned-audience-pill"
-        const val ROW_STEP_LAYOUT = "row-step-layout"
-        const val OVERFLOWING_STEPS_GRID = "overflowing-steps-grid"
-        const val CLIPPED_HEADER_OVERFLOW = "clipped-header-overflow"
-        const val MISANCHORED_LANG_MENU = "misanchored-lang-menu"
-        const val MISSING_MOBILE_HEADER_REDUCTION = "missing-mobile-header-reduction"
-        const val MISSING_NAV_TOGGLE = "missing-nav-toggle"
-        const val MISSING_ARIA_EXPANDED = "missing-aria-expanded"
-        const val MISSING_ARIA_CONTROLS = "missing-aria-controls"
-        const val MISSING_PURE_CONTROLLER = "missing-pure-controller"
-        const val MISSING_REQUIRED_SELECTOR = "missing-required-selector"
-        const val MISSING_HEADER_MARKER = "missing-header-marker"
+        public const val MISSING_DIRECTORY: String = "<maquette-directory-missing>"
+        public const val MISSING_STYLESHEET: String = "missing-stylesheet"
+        public const val MISSING_HEADER_MODULE: String = "missing-header-module"
+        public const val HIDDEN_NAV: String = "hidden-nav-without-toggle"
+        public const val MISSING_NAV_TOGGLE_SELECTOR: String = "missing-nav-toggle-selector"
+        public const val MISSING_OPEN_STATE: String = "missing-open-state"
+        public const val MISSING_SCREEN_READER_UTILITY: String = "missing-screen-reader-utility"
+        public const val MISSING_BREAKPOINT_SCALE: String = "missing-breakpoint-scale"
+        public const val ORPHAN_BREAKPOINT: String = "orphan-breakpoint"
+        public const val OVERFLOWING_GRID_TRACK: String = "overflowing-grid-track"
+        public const val ORPHAN_STATS_CELL: String = "orphan-stats-cell"
+        public const val HIDDEN_CONTENT_PANEL: String = "hidden-content-panel"
+        public const val MISALIGNED_AUDIENCE_PILL: String = "misaligned-audience-pill"
+        public const val ROW_STEP_LAYOUT: String = "row-step-layout"
+        public const val OVERFLOWING_STEPS_GRID: String = "overflowing-steps-grid"
+        public const val CLIPPED_HEADER_OVERFLOW: String = "clipped-header-overflow"
+        public const val MISANCHORED_LANG_MENU: String = "misanchored-lang-menu"
+        public const val MISSING_MOBILE_HEADER_REDUCTION: String = "missing-mobile-header-reduction"
+        public const val MISSING_NAV_TOGGLE: String = "missing-nav-toggle"
+        public const val MISSING_ARIA_EXPANDED: String = "missing-aria-expanded"
+        public const val MISSING_ARIA_CONTROLS: String = "missing-aria-controls"
+        public const val MISSING_PURE_CONTROLLER: String = "missing-pure-controller"
+        public const val MISSING_REQUIRED_SELECTOR: String = "missing-required-selector"
+        public const val MISSING_HEADER_MARKER: String = "missing-header-marker"
 
         /**
          * The contract vocabulary of the required selectors and header markers.

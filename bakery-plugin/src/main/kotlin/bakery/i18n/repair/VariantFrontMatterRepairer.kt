@@ -20,10 +20,10 @@ import contracts.i18n.LanguageCatalog
  *
  * Pure function: text in, text out. No I/O, no Gradle, no LLM.
  */
-class VariantFrontMatterRepairer(
+public class VariantFrontMatterRepairer(
     private val tocTitleFor: (String) -> String,
 ) {
-    fun localizeTocTitle(
+    public fun localizeTocTitle(
         text: String,
         language: String,
     ): String {
@@ -41,7 +41,7 @@ class VariantFrontMatterRepairer(
      * reports the variant. An article (`:jbake-type: post`) is never repaired —
      * its title is editorial content. Idempotent: a non-blank title is untouched.
      */
-    fun ensurePageTitle(
+    public fun ensurePageTitle(
         text: String,
         templateTitle: String?,
     ): String {
@@ -51,11 +51,11 @@ class VariantFrontMatterRepairer(
     }
 
     /** True when [text] is a page whose AsciiDoc title is blank (`= `). */
-    fun isPageWithEmptyTitle(text: String): Boolean =
+    public fun isPageWithEmptyTitle(text: String): Boolean =
         PAGE_TYPE.containsMatchIn(text) &&
             text.lineSequence().firstOrNull()?.let { EMPTY_TITLE_LINE.matches(it.trimEnd()) } == true
 
-    fun normalizeJbakeLang(
+    public fun normalizeJbakeLang(
         text: String,
         language: String,
     ): String {
@@ -67,7 +67,7 @@ class VariantFrontMatterRepairer(
         }
     }
 
-    fun normalizeDirection(
+    public fun normalizeDirection(
         text: String,
         language: String,
     ): String {

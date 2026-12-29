@@ -23,8 +23,8 @@ import java.nio.file.StandardCopyOption
 import java.util.jar.JarFile
 import kotlin.text.Charsets.UTF_8
 
-typealias FsError = String
-typealias FsResult = Either<FsError, Unit>
+public typealias FsError = String
+public typealias FsResult = Either<FsError, Unit>
 
 // BKY-CONFIG-ROUNDTRIP — `contracts.i18n.OllamaConfig` exposes *derived* getters
 // (`portRange`, `isConfigured`) that Jackson serialises like stored fields.
@@ -40,15 +40,15 @@ private abstract class OllamaConfigYamlMixin {
     abstract val isConfigured: Boolean
 }
 
-object FileSystemManager {
-    val String.isYmlUri: Boolean
+public object FileSystemManager {
+    public val String.isYmlUri: Boolean
         get() =
             runCatching {
                 val uri = URI(this)
                 uri.path?.endsWith(".yml", ignoreCase = true) ?: false
             }.getOrDefault(false)
 
-    fun copyResourceDirectory(
+    public fun copyResourceDirectory(
         resourcePath: String,
         targetDir: File,
         project: Project,
@@ -180,7 +180,7 @@ object FileSystemManager {
         }
 
     // Publishing logic
-    fun createRepoDir(
+    public fun createRepoDir(
         path: String,
         logger: Logger,
     ): File =
@@ -224,7 +224,7 @@ object FileSystemManager {
      * build, and a post-deploy check must be able to inspect what was shipped.
      * Only the temporary repository is cleaned up (see `GitService`).
      */
-    fun copyBakedFilesToRepo(
+    public fun copyBakedFilesToRepo(
         bakeDirPath: String,
         repoDir: File,
         logger: Logger,
@@ -268,7 +268,7 @@ object FileSystemManager {
         }
     }
 
-    val yamlMapper: ObjectMapper by lazy {
+    public val yamlMapper: ObjectMapper by lazy {
         YAMLFactory()
             .let(::ObjectMapper)
             .disable(WRITE_DATES_AS_TIMESTAMPS)
@@ -281,7 +281,7 @@ object FileSystemManager {
             )
     }
 
-    fun SiteConfiguration.createCnameFile(project: Project) {
+    public fun SiteConfiguration.createCnameFile(project: Project) {
         project.layout.buildDirectory
             .get()
             .asFile
@@ -296,9 +296,9 @@ object FileSystemManager {
             }
     }
 
-    fun Project.from(configPath: String): Either<Exception, SiteConfiguration> = read(file(configPath))
+    public fun Project.from(configPath: String): Either<Exception, SiteConfiguration> = read(file(configPath))
 
-    fun Project.read(configFile: File): Either<Exception, SiteConfiguration> =
+    public fun Project.read(configFile: File): Either<Exception, SiteConfiguration> =
         try {
             yamlMapper.readValue<SiteConfiguration>(configFile).right()
         } catch (e: Exception) {

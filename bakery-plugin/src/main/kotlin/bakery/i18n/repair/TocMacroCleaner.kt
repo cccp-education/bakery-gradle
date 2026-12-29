@@ -26,8 +26,8 @@ import bakery.i18n.audit.RefusalCatalog
  *
  * Pure function: text in, text out. No I/O, no Gradle, no LLM.
  */
-object TocMacroCleaner {
-    fun clean(
+public object TocMacroCleaner {
+    public fun clean(
         reference: String,
         variant: String,
     ): String {

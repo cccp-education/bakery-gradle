@@ -1,6 +1,6 @@
 package bakery.image
 
-data class ArticleImage(
+public data class ArticleImage(
     val uri: String,
     val title: String,
     val summary: String = "",
@@ -8,7 +8,7 @@ data class ArticleImage(
     val language: String = "fr",
 )
 
-data class GeneratedImageAsset(
+public data class GeneratedImageAsset(
     val uri: String,
     val relativePath: String,
     val promptHash: String,

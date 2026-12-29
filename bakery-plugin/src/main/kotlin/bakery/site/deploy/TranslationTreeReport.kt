@@ -8,10 +8,10 @@ package bakery.site.deploy
  * identical tree, so it never churns a diff. The detail list is capped per node so
  * a large residue (the prose backlog) stays readable; the counts are exhaustive.
  */
-object TranslationTreeReport {
+public object TranslationTreeReport {
     private const val MAX_DETAILS_PER_NODE = 50
 
-    fun render(
+    public fun render(
         tree: TranslationTree,
         siteName: String,
     ): String =

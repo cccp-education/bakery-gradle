@@ -10,13 +10,13 @@ import bakery.i18n.variant.VariantLayout
  *
  * Ported verbatim from the cheroliv.com deployment contract (S-123).
  */
-object PageStructureAudit {
+public object PageStructureAudit {
     /** An empty AsciiDoc title line (`= `); JBake silently drops such a page. */
     private val EMPTY_TITLE = Regex("^=[\\t ]*$")
 
     private val HTML_LANG = Regex("""<html\b[^>]*?\blang\s*=\s*"([^"]*)"""")
 
-    fun page(
+    public fun page(
         language: String,
         layout: VariantLayout,
         policy: DeploymentPolicy,
@@ -47,7 +47,7 @@ object PageStructureAudit {
             .toList()
     }
 
-    fun htmlLang(
+    public fun htmlLang(
         language: String,
         layout: VariantLayout,
     ): List<DeploymentFinding> {

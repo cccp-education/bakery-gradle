@@ -23,28 +23,28 @@ import java.io.File
  * The resource path and the file itself stay site data (the caller passes its
  * resource path); the borough owns only the parse/render mechanics.
  */
-class ArtifactIntegrityBaseline(
+public class ArtifactIntegrityBaseline(
     private val known: Map<Pair<String, String>, Set<String>> = emptyMap(),
 ) {
     /** True when [path] is documented as carrying [kind] in [language]. */
-    fun permits(
+    public fun permits(
         language: String,
         kind: String,
         path: String,
     ): Boolean = known[language to kind]?.contains(path) == true
 
-    fun entries(): Map<Pair<String, String>, Set<String>> = known
+    public fun entries(): Map<Pair<String, String>, Set<String>> = known
 
-    companion object {
+    public companion object {
         /** Load a baseline resource by its classpath path; absent = empty baseline. */
-        fun load(resourcePath: String): ArtifactIntegrityBaseline {
+        public fun load(resourcePath: String): ArtifactIntegrityBaseline {
             val stream =
                 ArtifactIntegrityBaseline::class.java.getResourceAsStream("/$resourcePath")
                     ?: return ArtifactIntegrityBaseline()
             return stream.bufferedReader(Charsets.UTF_8).use { parse(it.readText()) }
         }
 
-        fun parse(text: String): ArtifactIntegrityBaseline {
+        public fun parse(text: String): ArtifactIntegrityBaseline {
             val known = mutableMapOf<Pair<String, String>, Set<String>>()
             text
                 .lineSequence()
@@ -69,7 +69,7 @@ class ArtifactIntegrityBaseline(
         }
 
         /** Render the exact resource text from measured [entries], deterministic. */
-        fun render(entries: List<ArtifactIntegrityEntry>): String =
+        public fun render(entries: List<ArtifactIntegrityEntry>): String =
             entries
                 .groupBy { it.language to it.kind }
                 .toSortedMap(compareBy({ it.first }, { it.second }))
@@ -97,8 +97,8 @@ class ArtifactIntegrityBaseline(
  *
  * Pure domain over the filesystem: no Gradle, no LLM, no network.
  */
-object ArtifactIntegrityScanner {
-    fun scan(
+public object ArtifactIntegrityScanner {
+    public fun scan(
         layout: VariantLayout,
         languages: List<String>,
         referenceLanguage: String,

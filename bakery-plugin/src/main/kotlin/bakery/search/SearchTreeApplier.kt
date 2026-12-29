@@ -6,7 +6,7 @@ import java.io.File
 /**
  * CHE-SITE-MODELS US-9f — the result of one search pass over the site tree.
  */
-data class SearchTreeReport(
+public data class SearchTreeReport(
     val changed: List<String>,
     val unchanged: List<String>,
 ) {
@@ -26,12 +26,12 @@ data class SearchTreeReport(
  *
  * Pure orchestration with a thin filesystem boundary: no Gradle, no engine.
  */
-class SearchTreeApplier(
+public class SearchTreeApplier(
     private val layout: VariantLayout,
     /** Root the report paths are relative to (defaults to the bake root). */
     private val reportRoot: File = layout.bakeRoot,
 ) {
-    fun apply(
+    public fun apply(
         templates: List<String>,
         rewrite: (template: String, language: String?, text: String) -> String,
     ): SearchTreeReport {

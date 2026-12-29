@@ -25,7 +25,7 @@ package bakery.seo
  * Pure value object: no I/O, no Gradle, no Thymeleaf engine. Idempotent by
  * construction (a prefixed path is recognised and left alone).
  */
-object LocalizedSeoHead {
+public object LocalizedSeoHead {
     /**
      * The `og:locale` catalog: the Facebook `ll_CC` form expected by crawlers.
      * An unknown language falls back to its own code — never to the reference
@@ -58,7 +58,7 @@ object LocalizedSeoHead {
         )
 
     /** The `og:locale` value of [language] (`ll_CC`, or the code itself when unknown). */
-    fun localeOf(language: String): String {
+    public fun localeOf(language: String): String {
         require(language.isNotBlank()) { "language must not be blank" }
         return LOCALES[language] ?: language
     }
@@ -73,7 +73,7 @@ object LocalizedSeoHead {
      *   the cards for this variant — the caller probes the disk and passes a
      *   fallback, so a language without its own cards never emits a 404
      */
-    fun rewrite(
+    public fun rewrite(
         header: String,
         language: String,
         defaultLanguage: String,

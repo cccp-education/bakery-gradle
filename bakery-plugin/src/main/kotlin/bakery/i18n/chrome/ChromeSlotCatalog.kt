@@ -23,8 +23,8 @@ package bakery.i18n.chrome
  * Pure function: classpath resource in, `name -> anchor` out. No Gradle, no I/O
  * beyond the resource stream, no LLM.
  */
-object ChromeSlotCatalog {
-    fun load(resourcePath: String): List<Pair<String, Regex>> {
+public object ChromeSlotCatalog {
+    public fun load(resourcePath: String): List<Pair<String, Regex>> {
         val stream =
             ChromeSlotCatalog::class.java.getResourceAsStream("/$resourcePath")
                 ?: error("Missing chrome slot resource: $resourcePath")
@@ -32,7 +32,7 @@ object ChromeSlotCatalog {
         return parse(text, resourcePath)
     }
 
-    fun parse(
+    public fun parse(
         text: String,
         source: String = "chrome slots",
     ): List<Pair<String, Regex>> {

@@ -52,24 +52,24 @@ import org.gradle.work.DisableCachingByDefault
  * - Suggestions (newsletter, analytics)
  */
 @DisableCachingByDefault(because = "Validation Firebase — résultat dépendant de la config")
-abstract class ValidateFirebaseConfigTask : DefaultTask() {
+public abstract class ValidateFirebaseConfigTask : DefaultTask() {
     /** Service LLM injectable (null = validation mécanique seule). */
     @get:Internal
-    var llmService: LlmService? = null
+    public var llmService: LlmService? = null
 
     /** Active la validation IA en plus de la validation mécanique. */
     @get:Input
     @get:Optional
     @get:Option(option = "firebaseValidateWithIa", description = "Active la validation IA (true/false)")
-    abstract val validateWithIa: Property<String>
+    public abstract val validateWithIa: Property<String>
 
     /** Config Firebase Auth résolue (injection interne). */
     @get:Internal
-    var resolvedAuthConfig: FirebaseAuthConfig? = null
+    public var resolvedAuthConfig: FirebaseAuthConfig? = null
 
     /** Config Firebase Contact résolue (injection interne). */
     @get:Internal
-    var resolvedContactConfig: bakery.FirebaseContactFormConfig? = null
+    public var resolvedContactConfig: bakery.FirebaseContactFormConfig? = null
 
     init {
         group = "validate"
@@ -78,7 +78,7 @@ abstract class ValidateFirebaseConfigTask : DefaultTask() {
     }
 
     @TaskAction
-    fun validate() {
+    public fun validate() {
         logger.lifecycle("[validateFirebaseConfig] Début de la validation Firebase")
 
         // 1. Validation mécanique (toujours exécutée)

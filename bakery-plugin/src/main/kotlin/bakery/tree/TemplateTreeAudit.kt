@@ -21,19 +21,19 @@ import java.io.File
  *
  * Pure domain: reads the filesystem, no Gradle, no LLM, no network.
  */
-enum class TemplateTranslationStatus {
+public enum class TemplateTranslationStatus {
     MISSING,
     UNTRANSLATED,
     TRANSLATED,
 }
 
-data class TemplateNode(
+public data class TemplateNode(
     val language: String,
     val template: String,
     val status: TemplateTranslationStatus,
 )
 
-data class TemplateTree(
+public data class TemplateTree(
     val referenceLanguage: String,
     val nodes: List<TemplateNode>,
 ) {
@@ -41,12 +41,12 @@ data class TemplateTree(
 
     val isConverged: Boolean get() = unconverged.isEmpty()
 
-    fun forLanguage(language: String): List<TemplateNode> = nodes.filter { it.language == language }
+    public fun forLanguage(language: String): List<TemplateNode> = nodes.filter { it.language == language }
 
-    fun count(status: TemplateTranslationStatus): Int = nodes.count { it.status == status }
+    public fun count(status: TemplateTranslationStatus): Int = nodes.count { it.status == status }
 
     /** Deterministic AsciiDoc rendering (ink economy: no timestamp). */
-    fun render(): String =
+    public fun render(): String =
         buildString {
             appendLine("= Template tree — templates branch")
             appendLine()
@@ -65,11 +65,11 @@ data class TemplateTree(
         }
 }
 
-object TemplateTreeAudit {
+public object TemplateTreeAudit {
     /** File extensions JBake renders as templates (mirrors VariantDeployability). */
     private val TEMPLATE_EXTENSIONS = setOf("thyme", "ftl", "html")
 
-    fun of(
+    public fun of(
         referenceTemplates: File,
         variantTemplates: Map<String, File>,
         referenceLanguage: String = "fr",

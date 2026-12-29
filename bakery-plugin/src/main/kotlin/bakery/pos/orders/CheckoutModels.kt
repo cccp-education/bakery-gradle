@@ -8,20 +8,20 @@ package bakery.pos.orders
  * carries a price nor a status — the server recomputes both from
  * [PriceCatalog].
  */
-data class CheckoutItem(
+public data class CheckoutItem(
     val trainingId: String,
     val type: String,
     val moduleIds: List<String>,
     val quantity: Int = 1,
 )
 
-data class CheckoutContact(
+public data class CheckoutContact(
     val fullName: String = "",
     val email: String = "",
     val phone: String = "",
 )
 
-data class CheckoutRequest(
+public data class CheckoutRequest(
     val items: List<CheckoutItem>,
     val contact: CheckoutContact,
 )
@@ -31,7 +31,7 @@ data class CheckoutRequest(
  * persisted mock domain), it keeps the module selection even for a bloc: the
  * audit trail of what the learner actually bought.
  */
-data class CheckoutOrderItem(
+public data class CheckoutOrderItem(
     val trainingId: String,
     val trainingName: String,
     val type: String,
@@ -40,7 +40,7 @@ data class CheckoutOrderItem(
     val quantity: Int,
     val unitPrice: Int,
 ) {
-    fun totalPrice(): Int = unitPrice * quantity
+    public fun totalPrice(): Int = unitPrice * quantity
 }
 
 /**
@@ -48,7 +48,7 @@ data class CheckoutOrderItem(
  * client. Its `total` and `status` are decided by the server, never by the
  * browser (D6).
  */
-data class CheckoutOrder(
+public data class CheckoutOrder(
     val id: String,
     val createdAt: java.time.Instant,
     val items: List<CheckoutOrderItem>,

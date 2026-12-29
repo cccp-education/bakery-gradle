@@ -8,8 +8,8 @@ import org.gradle.api.Project
  * (fails on drift). Configuration (`-P`) : `bakeDir` (défaut `build/bake`),
  * `bakedStructureGolden` (golden manifest path).
  */
-object BakedStructureTaskRegistrar {
-    fun Project.registerBakedStructureTasks() {
+public object BakedStructureTaskRegistrar {
+    public fun Project.registerBakedStructureTasks() {
         val bakeRoot = providers.gradleProperty("bakeDir").orNull ?: "build/bake"
         tasks.register("captureBakedStructure", CaptureBakedStructureTask::class.java) { task ->
             task.group = "verification"

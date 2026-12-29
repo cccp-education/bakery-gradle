@@ -11,7 +11,7 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties
  * Absent section (null) means: no contact form scaffold at all (backward compat).
  */
 @JsonIgnoreProperties(ignoreUnknown = true)
-data class ContactSecConfig(
+public data class ContactSecConfig(
     val enabled: Boolean = false,
     val endpointUrl: String = "",
     val firestoreCollection: String = "contacts",
@@ -23,12 +23,12 @@ data class ContactSecConfig(
 )
 
 @JsonIgnoreProperties(ignoreUnknown = true)
-data class TurnstileConfig(
+public data class TurnstileConfig(
     val siteKey: String = "",
 )
 
 @JsonIgnoreProperties(ignoreUnknown = true)
-data class RateLimitConfig(
+public data class RateLimitConfig(
     val perHour: Int = 3,
     val perDay: Int = 30,
 )

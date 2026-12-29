@@ -10,8 +10,8 @@ package bakery.i18n.variant
  *
  * Pure domain: no I/O, no Gradle, no JBake.
  */
-object VariantBakePlan {
-    fun languagesToBake(
+public object VariantBakePlan {
+    public fun languagesToBake(
         layout: VariantLayout,
         supportedLanguages: List<String>,
         referenceLanguage: String,

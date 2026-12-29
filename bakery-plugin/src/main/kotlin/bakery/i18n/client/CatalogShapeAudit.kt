@@ -5,7 +5,7 @@ package bakery.i18n.client
  * the reference shape (`missing-catalogue-language`, a missing training, a
  * missing scalar field, a list of the wrong size, a module without `title`/`desc`).
  */
-data class MissingCatalogEntry(
+public data class MissingCatalogEntry(
     val language: String,
     val issue: String,
 )
@@ -25,13 +25,13 @@ data class MissingCatalogEntry(
  *
  * Pure function: source text in, violations out. No I/O, no Gradle, no LLM.
  */
-object CatalogShapeAudit {
-    const val MISSING_CATALOGUE = "<catalogue-block-missing>"
-    const val MISSING_REFERENCE = "<reference-language-missing>"
-    const val MISSING_LANGUAGE = "missing-catalogue-language"
-    const val MISSING_TRAINING = "missing-training"
+public object CatalogShapeAudit {
+    public const val MISSING_CATALOGUE: String = "<catalogue-block-missing>"
+    public const val MISSING_REFERENCE: String = "<reference-language-missing>"
+    public const val MISSING_LANGUAGE: String = "missing-catalogue-language"
+    public const val MISSING_TRAINING: String = "missing-training"
 
-    fun audit(
+    public fun audit(
         source: String,
         supportedLanguages: List<String>,
         referenceLanguage: String,

@@ -5,8 +5,8 @@ package bakery.dns
  *
  * Carries the HTTP status and body when known. Never contains credentials.
  */
-class OvhDnsException(
+public class OvhDnsException(
     message: String,
-    val status: Int? = null,
-    val body: String? = null,
+    public val status: Int? = null,
+    public val body: String? = null,
 ) : RuntimeException(message)

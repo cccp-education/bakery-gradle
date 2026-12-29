@@ -31,9 +31,9 @@ import java.nio.file.attribute.BasicFileAttributes
  *
  * Pure filesystem domain: no Gradle, no JGit, no network.
  */
-object CiMirrorPayload {
+public object CiMirrorPayload {
     /** Directory names pruned at any depth (governance, secrets, build artifacts). */
-    val EXCLUDED_DIR_NAMES: Set<String> =
+    public val EXCLUDED_DIR_NAMES: Set<String> =
         setOf(
             ".agents",
             ".git",
@@ -47,7 +47,7 @@ object CiMirrorPayload {
         )
 
     /** File names excluded at any depth (secrets, local state). */
-    val EXCLUDED_FILE_NAMES: Set<String> =
+    public val EXCLUDED_FILE_NAMES: Set<String> =
         setOf(
             "site.yml",
             "site.yml.bak",
@@ -56,16 +56,16 @@ object CiMirrorPayload {
             ".bakery-checksums.properties",
         )
 
-    const val SITES_DIR = "sites"
+    public const val SITES_DIR: String = "sites"
 
-    data class Summary(
+    public data class Summary(
         val siteName: String,
         val payloadRoot: String,
         val siteFiles: Int,
         val overlayFiles: Int,
     )
 
-    fun isExcluded(relativePath: String): Boolean {
+    public fun isExcluded(relativePath: String): Boolean {
         val segments = relativePath.replace('\\', '/').split('/').filter { it.isNotEmpty() }
         if (segments.isEmpty()) return false
         if (segments.any { it in EXCLUDED_DIR_NAMES }) return true
@@ -83,7 +83,7 @@ object CiMirrorPayload {
      *
      * @return the copy summary, or a human-readable error.
      */
-    fun assemble(
+    public fun assemble(
         siteDir: File,
         payloadDir: File,
         overlayDir: File,

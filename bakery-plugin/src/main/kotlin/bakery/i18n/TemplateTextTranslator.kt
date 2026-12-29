@@ -20,16 +20,16 @@ import contracts.i18n.TranslationService
  * Ink economy: a segment already translated (identical to its target) is not
  * re-sent; a failed segment keeps its source text (never a corrupted template).
  */
-class TemplateTextTranslator(
+public class TemplateTextTranslator(
     private val translationService: TranslationService,
 ) {
-    data class Result(
+    public data class Result(
         val content: String,
         val translatedSegments: Int,
         val failedSegments: Int,
     )
 
-    fun translate(
+    public fun translate(
         templateContent: String,
         sourceLanguage: String,
         targetLanguage: String,
@@ -65,7 +65,7 @@ class TemplateTextTranslator(
      * single translation loop — one concurrency-free unit of work, one failure
      * policy (a failed value keeps its source text and is counted).
      */
-    fun translateValues(
+    public fun translateValues(
         values: List<String>,
         sourceLanguage: String,
         targetLanguage: String,
@@ -87,7 +87,7 @@ class TemplateTextTranslator(
         return ValueTranslations(replacements, translated, failed)
     }
 
-    data class ValueTranslations(
+    public data class ValueTranslations(
         val replacements: Map<String, String>,
         val translated: Int,
         val failed: Int,

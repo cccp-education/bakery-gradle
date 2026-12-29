@@ -13,8 +13,8 @@ import java.io.File
  * - templates en trop dans la fixture (absents du site réel, présents dans la fixture)
  * - templates communs avec contenu différent
  */
-class FixtureAlignmentAuditor {
-    data class AlignmentReport(
+public class FixtureAlignmentAuditor {
+    public data class AlignmentReport(
         val fixtureDir: File,
         val realSiteDir: File,
         val missingInFixture: List<String>,
@@ -25,13 +25,13 @@ class FixtureAlignmentAuditor {
             get() = missingInFixture.isEmpty() && extraInFixture.isEmpty() && mismatchedContent.isEmpty()
     }
 
-    data class TemplateMismatch(
+    public data class TemplateMismatch(
         val templateName: String,
         val fixtureSha256: String,
         val realSiteSha256: String,
     )
 
-    fun audit(
+    public fun audit(
         fixtureTemplatesDir: File,
         realSiteTemplatesDir: File,
     ): AlignmentReport {

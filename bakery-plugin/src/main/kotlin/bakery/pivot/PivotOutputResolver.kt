@@ -11,7 +11,7 @@ package bakery.pivot
  * Convention cohérente avec les autres tâches bakery : chemin relatif au
  * projet, préservation du répertoire de l'entrée, extension `.pivot.yaml`.
  */
-object PivotOutputResolver {
+public object PivotOutputResolver {
     /**
      * Calcule le chemin de sortie par défaut depuis le chemin d'entrée.
      *
@@ -21,7 +21,7 @@ object PivotOutputResolver {
      * - Préserve le répertoire de l'entrée (`site/content/article.adoc`
      *   → `site/content/article.pivot.yaml`).
      */
-    fun resolveDefaultOutput(input: String): String {
+    public fun resolveDefaultOutput(input: String): String {
         val stem = input.substringBeforeLast('.')
         val safeStem = if (stem.isEmpty()) "pivot" else stem
         return "$safeStem.pivot.yaml"
@@ -32,7 +32,7 @@ object PivotOutputResolver {
      * 1. [explicitOutput] non-blank → valeur explicite (CLI/DSL).
      * 2. sinon → [resolveDefaultOutput] calculé depuis [input].
      */
-    fun resolveOutput(
+    public fun resolveOutput(
         input: String,
         explicitOutput: String?,
     ): String =

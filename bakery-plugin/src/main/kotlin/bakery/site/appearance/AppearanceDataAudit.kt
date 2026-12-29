@@ -19,8 +19,8 @@ import java.util.Properties
  *
  * Pure read-only domain over the site tree: no Gradle, no LLM.
  */
-object AppearanceDataAudit {
-    fun audit(
+public object AppearanceDataAudit {
+    public fun audit(
         model: SiteStructureModel,
         siteRoot: File,
     ): List<String> {
@@ -127,7 +127,7 @@ object AppearanceDataAudit {
     }
 
     /** The native toc-title labels of the model languages, when declared. */
-    fun tocTitleLabelFindings(
+    public fun tocTitleLabelFindings(
         model: SiteStructureModel,
         siteRoot: File,
     ): List<String> {

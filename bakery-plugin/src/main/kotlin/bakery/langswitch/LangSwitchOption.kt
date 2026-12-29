@@ -11,7 +11,7 @@ package bakery.langswitch
  * English `aria-label` inside a `lang="zh"` page (WCAG 3.1.1) and could never be
  * repaired by the translation delta. No Gradle, no network.
  */
-data class LangSwitchOption(
+public data class LangSwitchOption(
     val code: String,
     val nativeName: String,
     val flag: String,

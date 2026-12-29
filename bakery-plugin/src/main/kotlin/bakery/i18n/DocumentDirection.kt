@@ -14,11 +14,11 @@ package bakery.i18n
  *
  * Pure value object: no I/O, no Gradle.
  */
-object DocumentDirection {
+public object DocumentDirection {
     /** The right-to-left languages of the workspace catalog. */
-    val RTL_LANGUAGES: Set<String> = setOf("ar", "fa", "ur")
+    public val RTL_LANGUAGES: Set<String> = setOf("ar", "fa", "ur")
 
-    fun isRtl(language: String): Boolean {
+    public fun isRtl(language: String): Boolean {
         require(language.isNotBlank()) { "language must not be blank" }
         return language in RTL_LANGUAGES
     }
@@ -31,7 +31,7 @@ object DocumentDirection {
      * A head without an `<html>` tag is returned unchanged (the template is not a
      * document root — nothing to declare).
      */
-    fun apply(
+    public fun apply(
         header: String,
         language: String,
     ): String {

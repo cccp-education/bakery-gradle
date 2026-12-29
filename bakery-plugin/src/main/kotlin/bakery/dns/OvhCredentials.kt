@@ -9,7 +9,7 @@ import bakery.maskSecret
  * Pure DDD domain type. Secrets are never exposed: toString masks every
  * field via [maskSecret], mirroring [bakery.RepositoryCredentials].
  */
-data class OvhCredentials(
+public data class OvhCredentials(
     /** OVH application key (consumer API). */
     val applicationKey: String = "",
     /** OVH application secret (consumer API). */

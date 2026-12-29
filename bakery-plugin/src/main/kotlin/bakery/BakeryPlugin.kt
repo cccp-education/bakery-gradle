@@ -64,7 +64,7 @@ internal fun Project.registerVerifyConfigurationMappingTask(configPath: String) 
     }
 }
 
-class BakeryPlugin : Plugin<Project> {
+public class BakeryPlugin : Plugin<Project> {
     override fun apply(project: Project) {
         project.pluginManager.apply("com.github.node-gradle.node")
         val jbakeRuntime = project.createJBakeRuntimeConfiguration()

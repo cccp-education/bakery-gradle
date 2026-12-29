@@ -18,7 +18,7 @@ package bakery.i18n
  *
  * Domain-pure: string in, string out. No I/O, no LLM, no Gradle.
  */
-object LangSwitcherContainerMask {
+public object LangSwitcherContainerMask {
     private const val MARKER = "lang-switcher-container"
 
     /** Matches the container div and any nested divs up to the matching close. */
@@ -28,7 +28,7 @@ object LangSwitcherContainerMask {
             RegexOption.MULTILINE,
         )
 
-    fun strip(template: String): String {
+    public fun strip(template: String): String {
         if (!template.contains(MARKER)) return template
         return CONTAINER_PATTERN.replace(template) { match ->
             val openingTag = match.groupValues[1]

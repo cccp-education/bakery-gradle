@@ -13,9 +13,9 @@ package bakery.verify
  *
  * Pure domain: text in, verdict out. The caller owns the resource/file.
  */
-object BakedDiagramBaseline {
+public object BakedDiagramBaseline {
     /** Parses a baseline file: one `lang/path.html` per line, `#` starts a comment. */
-    fun entries(text: String): Set<String> =
+    public fun entries(text: String): Set<String> =
         text
             .lineSequence()
             .map { it.substringBefore('#').trim() }
@@ -23,7 +23,7 @@ object BakedDiagramBaseline {
             .toSet()
 
     /** The findings that are not already documented in [baseline], order preserved. */
-    fun newFindings(
+    public fun newFindings(
         findings: List<String>,
         baseline: Set<String>,
     ): List<String> = findings.filterNot { it in baseline }

@@ -30,7 +30,7 @@ package bakery.i18n.repair
  *
  * Pure function: text in, text out. No I/O, no Gradle, no LLM.
  */
-object PlantumlLabelJoiner {
+public object PlantumlLabelJoiner {
     /** A `[plantuml]` / `[plantuml,name,svg]` block attribute header. */
     private val HEADER = Regex("""^\s*\[plantuml(\s*[,\]].*)?$""")
 
@@ -40,7 +40,7 @@ object PlantumlLabelJoiner {
      */
     private val FENCE = Regex("""^\s*[-.]{4,}\s*$""")
 
-    fun join(asciiDoc: String): String {
+    public fun join(asciiDoc: String): String {
         val lines = asciiDoc.lines()
         val output = ArrayList<String>(lines.size)
         var armed = false

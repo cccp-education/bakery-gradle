@@ -20,7 +20,7 @@ import kotlinx.coroutines.runBlocking
  * pilot enables parse repair (`ia.parseRepairEnabled`), so no LLM call happens on
  * the default path.
  */
-class GemmaParseRepairAdapter(
+public class GemmaParseRepairAdapter(
     private val llm: LlmService,
 ) : ParseRepairPort {
     override fun propose(

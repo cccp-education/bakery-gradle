@@ -7,12 +7,12 @@ package bakery.pos.forms
  * faked by in-memory [FormChannel] mocks — the [OrderFormSubmissionService]
  * mirrors [FormSubmissionService] for the sales-tunnel payload.
  */
-class OrderFormSubmissionService(
+public class OrderFormSubmissionService(
     private val validator: OrderFormValidator = OrderFormValidator,
     private val emailSender: FormChannel<OrderSubmission>,
     private val orderStore: FormChannel<OrderSubmission>,
 ) {
-    fun submit(submission: OrderSubmission): SubmissionResult {
+    public fun submit(submission: OrderSubmission): SubmissionResult {
         if (submission.honeypot.isNotBlank()) {
             return SubmissionResult.HoneypotFake
         }

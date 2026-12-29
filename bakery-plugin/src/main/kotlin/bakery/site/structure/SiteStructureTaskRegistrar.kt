@@ -7,8 +7,8 @@ import org.gradle.api.Project
  * (they do not require `site.yml`): `captureSiteStructure` and
  * `verifySiteStructure`.
  */
-object SiteStructureTaskRegistrar {
-    fun Project.registerSiteStructureTasks() {
+public object SiteStructureTaskRegistrar {
+    public fun Project.registerSiteStructureTasks() {
         tasks.register("captureSiteStructure", CaptureSiteStructureTask::class.java) { task ->
             task.siteRoot.convention(layout.projectDirectory)
             task.mode.convention("")

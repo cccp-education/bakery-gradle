@@ -31,21 +31,21 @@ package bakery
  * }
  * ```
  */
-open class ThemeDsl(
-    var mode: String = "auto",
-    var primaryColor: String = "#0d6efd",
-    var secondaryColor: String = "#6c757d",
-    var fontFamily: String = "",
-    var logoUrl: String = "",
-    var faviconUrl: String = "",
+public open class ThemeDsl(
+    public var mode: String = "auto",
+    public var primaryColor: String = "#0d6efd",
+    public var secondaryColor: String = "#6c757d",
+    public var fontFamily: String = "",
+    public var logoUrl: String = "",
+    public var faviconUrl: String = "",
     /** Variante de catalogue pour le theme IA — BKY-IA-2 */
-    var variant: String = "",
+    public var variant: String = "",
     /** Couleur d'accent pour le theme — BKY-IA-2 */
-    var accentColor: String = "",
+    public var accentColor: String = "",
     /** Couleur de fond pour le theme — BKY-IA-2 */
-    var backgroundColor: String = "",
+    public var backgroundColor: String = "",
     /** Couleur de texte pour le theme — BKY-IA-2 */
-    var textColor: String = "",
+    public var textColor: String = "",
     /** Police des titres pour le theme — BKY-IA-2 */
-    var headingFont: String = "",
+    public var headingFont: String = "",
 )

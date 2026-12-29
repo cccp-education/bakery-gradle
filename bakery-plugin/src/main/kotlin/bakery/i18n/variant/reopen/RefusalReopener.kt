@@ -25,11 +25,11 @@ import education.cccp.document.translation.AsciiDocParser
  * Selection is at file granularity (Ink Economy): only the measured articles are
  * evicted; the healthy corpus keeps its work state untouched.
  */
-class RefusalReopener(
+public class RefusalReopener(
     private val layout: VariantLayout,
 ) {
     /** Reference-relative paths of [language] whose variant carries a refusal, sorted. */
-    fun scan(language: String): List<String> {
+    public fun scan(language: String): List<String> {
         val referenceDir = layout.referenceContent
         val variantDir = layout.content(language)
         if (!referenceDir.isDirectory || !variantDir.isDirectory) return emptyList()
@@ -56,7 +56,7 @@ class RefusalReopener(
      * align with the source article the delta hashed, so a single refusal costs a
      * **block** re-translation, never the whole article.
      */
-    fun scanBlocks(language: String): Map<String, Set<Int>> {
+    public fun scanBlocks(language: String): Map<String, Set<Int>> {
         val referenceDir = layout.referenceContent
         val variantDir = layout.content(language)
         if (!referenceDir.isDirectory || !variantDir.isDirectory) return emptyMap()
@@ -90,7 +90,7 @@ class RefusalReopener(
      * paths, sorted. Block-level when the article structure aligns (the rule), whole
      * article when it does not (a corrupted variant must still be retried).
      */
-    fun reopen(language: String): List<String> {
+    public fun reopen(language: String): List<String> {
         val refusing = scan(language)
         if (refusing.isEmpty()) return emptyList()
 

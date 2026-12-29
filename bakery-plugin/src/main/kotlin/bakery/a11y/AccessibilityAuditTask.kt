@@ -42,28 +42,28 @@ import java.io.File
  * ```
  */
 @DisableCachingByDefault(because = "Audit accessibilité — dépend du HTML baké, non-cacheable")
-abstract class AccessibilityAuditTask : DefaultTask() {
+public abstract class AccessibilityAuditTask : DefaultTask() {
     /** Répertoire contenant les fichiers HTML à auditer (input). */
     @get:InputDirectory
     @get:Optional
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val auditDir: DirectoryProperty
+    public abstract val auditDir: DirectoryProperty
 
     /** Chemin du fichier de rapport JSON (output). */
     @get:Input
     @get:Optional
     @get:Option(option = "reportPath", description = "Chemin du rapport JSON d'accessibilité")
-    abstract val reportPath: Property<String>
+    public abstract val reportPath: Property<String>
 
     /** Seuil de conformité : "AA" (défaut) ou "AAA". */
     @get:Input
     @get:Optional
     @get:Option(option = "conformanceLevel", description = "Niveau de conformité WCAG : AA ou AAA")
-    abstract val conformanceLevel: Property<String>
+    public abstract val conformanceLevel: Property<String>
 
     /** Si vrai, la tâche échoue (lève une exception) quand le site n'est pas compliant. */
     @get:Input
-    abstract val failOnNonCompliant: Property<Boolean>
+    public abstract val failOnNonCompliant: Property<Boolean>
 
     init {
         group = BakeryConstants.AUDIT_GROUP
@@ -74,7 +74,7 @@ abstract class AccessibilityAuditTask : DefaultTask() {
     }
 
     @TaskAction
-    fun executeAudit() {
+    public fun executeAudit() {
         val htmlDir = resolveAuditDir()
         if (!htmlDir.exists() || !htmlDir.isDirectory) {
             throw IllegalStateException("Audit directory does not exist: ${htmlDir.absolutePath}")

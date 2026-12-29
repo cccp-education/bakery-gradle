@@ -16,7 +16,7 @@ import org.gradle.api.Project
  * La convention du chemin de sortie (défaut `{stem}.pivot.yaml`) est gérée par
  * [PivotOutputResolver] dans la tâche elle-même, au moment de l'exécution.
  */
-object PivotTaskRegistrar {
+public object PivotTaskRegistrar {
     internal fun Project.registerGeneratePivotYamlTask() {
         tasks.register("generatePivotYaml", GeneratePivotYamlTask::class.java) { task ->
             task.group = BakeryConstants.GENERATE_GROUP

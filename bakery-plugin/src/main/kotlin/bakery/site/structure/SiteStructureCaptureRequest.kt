@@ -11,7 +11,7 @@ import java.io.File
  * `offer`). [forbiddenTerms] is typically the private brand of the source site;
  * the captured model is scanned before being accepted.
  */
-data class SiteStructureCaptureRequest(
+public data class SiteStructureCaptureRequest(
     val siteRoot: File,
     val mode: SiteStructureMode,
     val sourceLanguage: String = "fr",
@@ -27,13 +27,13 @@ data class SiteStructureCaptureRequest(
  * notes (e.g. "content bodies were not read"). [Rejected] carries accumulated
  * findings: a capture never returns a partial/unsafe model.
  */
-sealed interface SiteStructureCaptureResult {
-    data class Captured(
+public sealed interface SiteStructureCaptureResult {
+    public data class Captured(
         val model: SiteStructureModel,
         val notes: List<String>,
     ) : SiteStructureCaptureResult
 
-    data class Rejected(
+    public data class Rejected(
         val findings: List<String>,
         val notes: List<String> = emptyList(),
     ) : SiteStructureCaptureResult {

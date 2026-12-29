@@ -17,8 +17,8 @@ import java.io.File
  * are tracked separately; a promise that is wrong in French cannot be right in
  * Urdu.
  */
-class FulfillmentGuard {
-    fun verify(projectDir: File): FulfillmentReport {
+public class FulfillmentGuard {
+    public fun verify(projectDir: File): FulfillmentReport {
         if (!projectDir.exists() || !projectDir.isDirectory) {
             return FulfillmentReport(listOf(FulfillmentViolation(MISSING_PROJECT_DIRECTORY, MISSING_PROJECT_DIRECTORY)))
         }
@@ -69,7 +69,7 @@ class FulfillmentGuard {
         return kept.toString()
     }
 
-    companion object {
+    public companion object {
         private val REFERENCE_LOCALES = setOf("fr", "en")
         private val FORBIDDEN =
             listOf(
@@ -92,19 +92,19 @@ class FulfillmentGuard {
             )
         private val LOCALE_HEADER = Regex("""^ {4}([a-z]{2}): \{$""")
 
-        const val I18N_DICTIONARY = "maquette/js/i18n.js"
-        const val MISSING_PROJECT_DIRECTORY = "<project-directory-missing>"
-        const val MISSING_FILE = "missing-fulfillment-file"
-        const val FALSE_PROMISE = "false-delivery-promise"
+        public const val I18N_DICTIONARY: String = "maquette/js/i18n.js"
+        public const val MISSING_PROJECT_DIRECTORY: String = "<project-directory-missing>"
+        public const val MISSING_FILE: String = "missing-fulfillment-file"
+        public const val FALSE_PROMISE: String = "false-delivery-promise"
     }
 }
 
-data class FulfillmentViolation(
+public data class FulfillmentViolation(
     val kind: String,
     val detail: String,
 )
 
-data class FulfillmentReport(
+public data class FulfillmentReport(
     val violations: List<FulfillmentViolation>,
 ) {
     val isSuccess: Boolean get() = violations.isEmpty()

@@ -10,6 +10,6 @@ package bakery.llm
  * Les adaptateurs concrets ([OllamaLlmService]) implémentent ce contrat sans que
  * les consommateurs (DSL, tâches Gradle) ne connaissent LangChain4j.
  */
-fun interface LlmService {
-    suspend fun complete(prompt: String): String
+public fun interface LlmService {
+    public suspend fun complete(prompt: String): String
 }

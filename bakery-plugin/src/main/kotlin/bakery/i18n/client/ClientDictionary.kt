@@ -20,13 +20,13 @@ import bakery.i18n.js.I18nJsDictionary
  *
  * Pure functions: strings in, values out. No I/O, no Gradle, no LLM.
  */
-object ClientDictionary {
-    const val HTML_VARIANT_SUFFIX = ".html"
+public object ClientDictionary {
+    public const val HTML_VARIANT_SUFFIX: String = ".html"
 
     private val I18N_ATTRIBUTE = Regex("""data-i18n(?:-ph)?="([^"]*)"""")
 
     /** The i18n keys a baked page emits, deduplicated in document order. */
-    fun attributeKeys(html: String): List<String> =
+    public fun attributeKeys(html: String): List<String> =
         I18N_ATTRIBUTE
             .findAll(html)
             .map { it.groupValues[1] }
@@ -35,7 +35,7 @@ object ClientDictionary {
             .toList()
 
     /** The key set owned by each language of the given source(s), merged in order. */
-    fun keys(vararg sources: String): Map<String, Set<String>> =
+    public fun keys(vararg sources: String): Map<String, Set<String>> =
         I18nJsDictionary
             .parse(*sources)
             .mapValues { (_, entries) -> entries.keys.toCollection(LinkedHashSet()) }
@@ -45,7 +45,7 @@ object ClientDictionary {
      * merged (site guard `I18nKeyGuard` semantics: a baked key is defined when
      * *any* reference language owns it).
      */
-    fun referenceKeys(
+    public fun referenceKeys(
         sources: List<String>,
         languages: List<String>,
     ): Set<String> {
@@ -54,7 +54,7 @@ object ClientDictionary {
     }
 
     /** The reference language's required floor, markup variants excluded. */
-    fun floor(
+    public fun floor(
         sources: List<String>,
         referenceLanguage: String,
     ): List<String> =

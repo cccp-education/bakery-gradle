@@ -2,12 +2,12 @@ package bakery.pos.deploy
 
 import java.io.File
 
-data class ContactFunctionViolation(
+public data class ContactFunctionViolation(
     val kind: String,
     val detail: String,
 )
 
-data class ContactFunctionReport(
+public data class ContactFunctionReport(
     val violations: List<ContactFunctionViolation>,
 ) {
     val isSuccess: Boolean get() = violations.isEmpty()
@@ -31,8 +31,8 @@ data class ContactFunctionReport(
  * Hermetic: it parses the files, it never runs node, npm, the Firebase CLI or an
  * emulator. The real deployment and the E2E run (US-7) stay pilot actions.
  */
-class ContactFunctionGuard {
-    fun verify(projectDir: File): ContactFunctionReport {
+public class ContactFunctionGuard {
+    public fun verify(projectDir: File): ContactFunctionReport {
         if (!projectDir.exists() || !projectDir.isDirectory) {
             return ContactFunctionReport(
                 listOf(ContactFunctionViolation(MISSING_PROJECT_DIRECTORY, MISSING_PROJECT_DIRECTORY)),
@@ -131,32 +131,32 @@ class ContactFunctionGuard {
             null
         }
 
-    companion object {
-        const val BUILDER_MODULE = "functions/lib/contact.js"
-        const val ENTRY_POINT = "functions/index.js"
-        const val PACKAGE_JSON = "functions/package.json"
-        const val CONTACT_COLLECTION = "contact_messages"
-        const val CONTACT_TRIGGER = "onContactMessage"
-        const val MAIL_TRANSPORT = "nodemailer"
-        const val MAIL_DEPENDENCY = "nodemailer"
+    public companion object {
+        public const val BUILDER_MODULE: String = "functions/lib/contact.js"
+        public const val ENTRY_POINT: String = "functions/index.js"
+        public const val PACKAGE_JSON: String = "functions/package.json"
+        public const val CONTACT_COLLECTION: String = "contact_messages"
+        public const val CONTACT_TRIGGER: String = "onContactMessage"
+        public const val MAIL_TRANSPORT: String = "nodemailer"
+        public const val MAIL_DEPENDENCY: String = "nodemailer"
 
-        const val MISSING_PROJECT_DIRECTORY = "<project-directory-missing>"
-        const val MISSING_BUILDER_MODULE = "missing-notification-builder"
-        const val MISSING_ENTRY_POINT = "missing-function-entry-point"
-        const val MISSING_PACKAGE = "missing-functions-package"
-        const val INVALID_JSON = "invalid-json"
-        const val BUILDER_SURFACE_INCOMPLETE = "notification-surface-incomplete"
-        const val TRIGGER_NOT_REGISTERED = "trigger-not-registered"
-        const val DOCUMENT_NOT_WATCHED = "document-not-watched"
-        const val MAIL_TRANSPORT_MISSING = "mail-transport-missing"
-        const val MISSING_MAIL_DEPENDENCY = "missing-mail-dependency"
-        const val LEAKED_SECRET = "leaked-secret"
+        public const val MISSING_PROJECT_DIRECTORY: String = "<project-directory-missing>"
+        public const val MISSING_BUILDER_MODULE: String = "missing-notification-builder"
+        public const val MISSING_ENTRY_POINT: String = "missing-function-entry-point"
+        public const val MISSING_PACKAGE: String = "missing-functions-package"
+        public const val INVALID_JSON: String = "invalid-json"
+        public const val BUILDER_SURFACE_INCOMPLETE: String = "notification-surface-incomplete"
+        public const val TRIGGER_NOT_REGISTERED: String = "trigger-not-registered"
+        public const val DOCUMENT_NOT_WATCHED: String = "document-not-watched"
+        public const val MAIL_TRANSPORT_MISSING: String = "mail-transport-missing"
+        public const val MISSING_MAIL_DEPENDENCY: String = "missing-mail-dependency"
+        public const val LEAKED_SECRET: String = "leaked-secret"
 
         /**
          * The primitives the notification builder must expose: the builder and
          * the anonymous fallback the subject relies on.
          */
-        val BUILDER_SURFACE =
+        public val BUILDER_SURFACE: List<String> =
             listOf(
                 "buildNotification",
                 "ANONYMOUS",

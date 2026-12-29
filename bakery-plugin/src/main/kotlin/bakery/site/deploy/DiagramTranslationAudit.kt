@@ -17,11 +17,11 @@ import bakery.i18n.variant.reopen.IncompleteDiagramReopener
  * This is a **measurement**, not a deployment gate: it feeds the translation tree
  * report, never the blocking verdict.
  */
-object DiagramTranslationAudit {
-    const val DIAGRAM_UNTRANSLATED = "diagram-untranslated"
-    const val DIAGRAM_STRUCTURAL_DIVERGENCE = "diagram-structural-divergence"
+public object DiagramTranslationAudit {
+    public const val DIAGRAM_UNTRANSLATED: String = "diagram-untranslated"
+    public const val DIAGRAM_STRUCTURAL_DIVERGENCE: String = "diagram-structural-divergence"
 
-    fun violations(
+    public fun violations(
         layout: VariantLayout,
         languages: List<String>,
         referenceLanguage: String,

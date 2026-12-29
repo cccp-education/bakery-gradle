@@ -10,25 +10,25 @@ package bakery.theme
  *
  * BKY-IA-2 — Theme IA parametrique.
  */
-open class ThemeIntentionDsl {
-    var description: String = ""
-    var variant: String = "minimal"
-    var primaryColor: String? = null
-    var secondaryColor: String? = null
-    var accentColor: String? = null
-    var backgroundColor: String? = null
-    var textColor: String? = null
-    var fontFamily: String? = null
-    var headingFont: String? = null
-    var logoUrl: String? = null
-    var faviconUrl: String? = null
+public open class ThemeIntentionDsl {
+    public var description: String = ""
+    public var variant: String = "minimal"
+    public var primaryColor: String? = null
+    public var secondaryColor: String? = null
+    public var accentColor: String? = null
+    public var backgroundColor: String? = null
+    public var textColor: String? = null
+    public var fontFamily: String? = null
+    public var headingFont: String? = null
+    public var logoUrl: String? = null
+    public var faviconUrl: String? = null
 
     /**
      * Convertit la DSL en modele domaine valide.
      *
      * @throws IllegalArgumentException si la description est vide
      */
-    fun toIntention(): ThemeIntention =
+    public fun toIntention(): ThemeIntention =
         ThemeIntention(
             description = description,
             variant = ThemeVariant.fromStringOrDefault(variant),

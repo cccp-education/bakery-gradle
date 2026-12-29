@@ -10,8 +10,8 @@ import org.gradle.api.Project
  * `siteStructureRoot` (default `.`) and `siteStructureModel` (default
  * `<root>/site.model.yml`).
  */
-object VerifyDeployedSiteTaskRegistrar {
-    fun Project.registerVerifyDeployedSiteTask() {
+public object VerifyDeployedSiteTaskRegistrar {
+    public fun Project.registerVerifyDeployedSiteTask() {
         tasks.register("verifyDeployedSite", VerifyDeployedSiteTask::class.java) { task ->
             val structureRoot = providers.gradleProperty("siteStructureRoot").getOrElse(".")
             val modelProperty = providers.gradleProperty("siteStructureModel")
@@ -22,7 +22,7 @@ object VerifyDeployedSiteTaskRegistrar {
         registerReportDeployedSiteTask()
     }
 
-    fun Project.registerReportDeployedSiteTask() {
+    public fun Project.registerReportDeployedSiteTask() {
         tasks.register("reportDeployedSite", ReportDeployedSiteTask::class.java) { task ->
             val structureRoot = providers.gradleProperty("siteStructureRoot").getOrElse(".")
             val modelProperty = providers.gradleProperty("siteStructureModel")

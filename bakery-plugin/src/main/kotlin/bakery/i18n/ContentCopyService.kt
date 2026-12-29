@@ -2,8 +2,8 @@ package bakery.i18n
 
 import java.io.File
 
-class ContentCopyService {
-    fun copy(
+public class ContentCopyService {
+    public fun copy(
         sourceDir: File,
         outputBaseDir: File,
         targetLanguages: List<String>,
@@ -52,7 +52,7 @@ class ContentCopyService {
     }
 }
 
-data class ContentCopyResult(
+public data class ContentCopyResult(
     val filesCopied: List<String>,
     val filesSkipped: List<String>,
 ) {

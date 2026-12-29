@@ -13,8 +13,8 @@ package bakery.seo
  * Site-agnostic: the host, the language list and the reference language are
  * caller data (never hardcoded). Pure string builder: no I/O, no Gradle.
  */
-object RobotsTxt {
-    fun render(
+public object RobotsTxt {
+    public fun render(
         siteHost: String,
         languages: List<String>,
         defaultLanguage: String,

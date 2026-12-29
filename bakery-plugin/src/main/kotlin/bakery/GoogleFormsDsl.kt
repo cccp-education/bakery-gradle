@@ -8,9 +8,9 @@ package bakery
  * bakery { googleForms { formId = "1ABCDEF-x1234567890" } }
  * ```
  */
-open class GoogleFormsDsl(
-    var formId: String = "",
-    var width: String = "640",
-    var height: String = "800",
-    var allowMultiple: Boolean = false,
+public open class GoogleFormsDsl(
+    public var formId: String = "",
+    public var width: String = "640",
+    public var height: String = "800",
+    public var allowMultiple: Boolean = false,
 )

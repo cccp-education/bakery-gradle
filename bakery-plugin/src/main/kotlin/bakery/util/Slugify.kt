@@ -1,6 +1,6 @@
 package bakery.util
 
-fun String.slugify(): String =
+public fun String.slugify(): String =
     this
         .lowercase()
         .replace(Regex("[éèêë]"), "e")

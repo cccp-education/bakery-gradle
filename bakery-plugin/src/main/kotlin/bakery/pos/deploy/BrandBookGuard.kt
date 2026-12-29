@@ -4,12 +4,12 @@ import bakery.pos.PosSpec
 import bakery.pos.loadPosSpec
 import java.io.File
 
-data class BrandBookViolation(
+public data class BrandBookViolation(
     val kind: String,
     val detail: String,
 )
 
-data class BrandBookReport(
+public data class BrandBookReport(
     val violations: List<BrandBookViolation>,
 ) {
     val isSuccess: Boolean get() = violations.isEmpty()
@@ -42,12 +42,12 @@ data class BrandBookReport(
  * [MaquetteParityGuard] and [JbakeDesignSystemGuard]; this guard reads the
  * documented claims, never the published bytes.
  */
-class BrandBookGuard(
+public class BrandBookGuard(
     private val spec: PosSpec = loadPosSpec(File(System.getProperty("site.projectDir", "."))),
 ) {
     private val brand = spec.brand
 
-    fun verify(projectDir: File): BrandBookReport {
+    public fun verify(projectDir: File): BrandBookReport {
         if (!projectDir.exists() || !projectDir.isDirectory) {
             return BrandBookReport(listOf(violation(MISSING_DIRECTORY, MISSING_DIRECTORY)))
         }
@@ -169,20 +169,20 @@ class BrandBookGuard(
         detail: String,
     ) = BrandBookViolation(kind, detail)
 
-    companion object {
-        const val MISSING_DIRECTORY = "<project-directory-missing>"
-        const val MISSING_BRAND_BOOK = "missing-brand-book"
-        const val MISSING_DOC_ANCHOR = "missing-doc-anchor"
-        const val AGENT_NOT_REFERENCING = "agent-not-referencing"
-        const val PALETTE_VALUE_DRIFT = "palette-value-drift"
-        const val PALETTE_NOT_DOCUMENTED = "palette-not-documented"
-        const val MISSING_DERIVATION_TOOL = "missing-derivation-tool"
-        const val MISSING_GEOMETRY_INVARIANT = "missing-geometry-invariant"
-        const val MISSING_GEOMETRY_TOKEN = "missing-geometry-token"
-        const val MISSING_TOOL_PALETTE_VALUE = "missing-tool-palette-value"
-        const val MISSING_SOURCE_OF_TRUTH = "missing-source-of-truth"
-        const val C2PA_IN_SERVED_ASSET = "c2pa-in-served-asset"
-        const val GUARD_NOT_DOCUMENTED = "guard-not-documented"
+    public companion object {
+        public const val MISSING_DIRECTORY: String = "<project-directory-missing>"
+        public const val MISSING_BRAND_BOOK: String = "missing-brand-book"
+        public const val MISSING_DOC_ANCHOR: String = "missing-doc-anchor"
+        public const val AGENT_NOT_REFERENCING: String = "agent-not-referencing"
+        public const val PALETTE_VALUE_DRIFT: String = "palette-value-drift"
+        public const val PALETTE_NOT_DOCUMENTED: String = "palette-not-documented"
+        public const val MISSING_DERIVATION_TOOL: String = "missing-derivation-tool"
+        public const val MISSING_GEOMETRY_INVARIANT: String = "missing-geometry-invariant"
+        public const val MISSING_GEOMETRY_TOKEN: String = "missing-geometry-token"
+        public const val MISSING_TOOL_PALETTE_VALUE: String = "missing-tool-palette-value"
+        public const val MISSING_SOURCE_OF_TRUTH: String = "missing-source-of-truth"
+        public const val C2PA_IN_SERVED_ASSET: String = "c2pa-in-served-asset"
+        public const val GUARD_NOT_DOCUMENTED: String = "guard-not-documented"
 
         private val C2PA_MARKER = "c2pa"
     }

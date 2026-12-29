@@ -27,21 +27,21 @@ import org.gradle.api.Project
  * Inspired by plantuml-gradle ConfigMerger, simplified with Map-based approach
  * for testability and idiomatie Kotlin.
  */
-object ConfigResolver {
+public object ConfigResolver {
     @Deprecated("Use BakeryConstants.SUPPORTED_LANGS instead", ReplaceWith("BakeryConstants.SUPPORTED_LANGS"))
-    val SUPPORTED_LANGS = BakeryConstants.SUPPORTED_LANGS
+    public val SUPPORTED_LANGS: Set<String> = BakeryConstants.SUPPORTED_LANGS
 
     /**
      * Loads all bakery-related properties from the Gradle project.
      * Merges CLI -P params and gradle.properties into a single map.
      * Gradle properties include both sources.
      */
-    fun loadProperties(project: Project): Map<String, String> = project.providers.gradlePropertiesPrefixedBy("bakery.").get()
+    public fun loadProperties(project: Project): Map<String, String> = project.providers.gradlePropertiesPrefixedBy("bakery.").get()
 
     /**
      * Loads properties from a map (for testing or direct usage).
      */
-    fun loadPropertiesFromMap(props: Map<String, String>): Map<String, String> = props.filterKeys { it.startsWith("bakery.") }
+    public fun loadPropertiesFromMap(props: Map<String, String>): Map<String, String> = props.filterKeys { it.startsWith("bakery.") }
 
     private fun <T> resolve(
         props: Map<String, String>,
@@ -70,7 +70,7 @@ object ConfigResolver {
     /**
      * Resolves a String property through the 4-layer cascade.
      */
-    fun resolveString(
+    public fun resolveString(
         props: Map<String, String>,
         prefix: String,
         key: String,
@@ -93,7 +93,7 @@ object ConfigResolver {
     /**
      * Resolves an Int property through the 4-layer cascade.
      */
-    fun resolveInt(
+    public fun resolveInt(
         props: Map<String, String>,
         prefix: String,
         key: String,
@@ -116,7 +116,7 @@ object ConfigResolver {
     /**
      * Resolves a Boolean property through the 4-layer cascade.
      */
-    fun resolveBoolean(
+    public fun resolveBoolean(
         props: Map<String, String>,
         prefix: String,
         key: String,
@@ -179,7 +179,7 @@ object ConfigResolver {
      * Resolves a GoogleFormsConfig through the 4-layer cascade.
      * Each field follows CLI > gradle.properties > DSL > YAML > defaults.
      */
-    fun resolveGoogleFormsConfig(
+    public fun resolveGoogleFormsConfig(
         props: Map<String, String>,
         dsl: GoogleFormsDsl,
         yaml: GoogleFormsConfig?,
@@ -197,7 +197,7 @@ object ConfigResolver {
     /**
      * Resolves an AnalyticsConfig through the 4-layer cascade.
      */
-    fun resolveAnalyticsConfig(
+    public fun resolveAnalyticsConfig(
         props: Map<String, String>,
         dsl: AnalyticsDsl,
         yaml: AnalyticsConfig?,
@@ -214,7 +214,7 @@ object ConfigResolver {
     /**
      * Resolves a FirebaseAuthConfig through the 4-layer cascade.
      */
-    fun resolveFirebaseAuthConfig(
+    public fun resolveFirebaseAuthConfig(
         props: Map<String, String>,
         dsl: FirebaseAuthDsl,
         yaml: FirebaseAuthConfig?,
@@ -231,7 +231,7 @@ object ConfigResolver {
     /**
      * Resolves a CommentsConfig through the 4-layer cascade.
      */
-    fun resolveCommentsConfig(
+    public fun resolveCommentsConfig(
         props: Map<String, String>,
         dsl: CommentsDsl,
         yaml: CommentsConfig?,
@@ -247,7 +247,7 @@ object ConfigResolver {
     /**
      * Resolves a NewsletterConfig through the 4-layer cascade.
      */
-    fun resolveNewsletterConfig(
+    public fun resolveNewsletterConfig(
         props: Map<String, String>,
         dsl: NewsletterDsl,
         yaml: NewsletterConfig?,
@@ -266,7 +266,7 @@ object ConfigResolver {
      * BKY-IA-2: supports variant selection — when variant is set, preset values
      * serve as YAML-layer defaults before individual overrides are applied.
      */
-    fun resolveThemeConfig(
+    public fun resolveThemeConfig(
         props: Map<String, String>,
         dsl: ThemeDsl,
         yaml: ThemeConfig?,
@@ -312,7 +312,7 @@ object ConfigResolver {
     /**
      * Resolves a LayoutConfig through the 4-layer cascade.
      */
-    fun resolveLayoutConfig(
+    public fun resolveLayoutConfig(
         props: Map<String, String>,
         dsl: LayoutDsl,
         yaml: LayoutConfig?,
@@ -328,7 +328,7 @@ object ConfigResolver {
      * Resolves Firebase contact form config (apiKey, projectId) through the 4-layer cascade.
      * Note: Firebase contact form has no DSL class (uses nested config in site.yml only).
      */
-    fun resolveFirebaseConfig(
+    public fun resolveFirebaseConfig(
         props: Map<String, String>,
         yaml: FirebaseContactFormConfig?,
         default: FirebaseProjectInfo = FirebaseProjectInfo(projectId = "", apiKey = ""),
@@ -344,7 +344,7 @@ object ConfigResolver {
     /**
      * Resolves an Enum property through the 4-layer cascade.
      */
-    inline fun <reified E : Enum<E>> resolveEnum(
+    public inline fun <reified E : Enum<E>> resolveEnum(
         props: Map<String, String>,
         prefix: String,
         key: String,
@@ -376,13 +376,13 @@ object ConfigResolver {
         return default
     }
 
-    fun resolveAll(
+    public fun resolveAll(
         props: Map<String, String>,
         extension: BakeryExtension,
         site: SiteConfiguration,
     ): Pair<ResolvedConfigs, List<ConfigResolutionError>> = resolveAllDataDriven(props, extension, site)
 
-    fun resolveAllDataDriven(
+    public fun resolveAllDataDriven(
         props: Map<String, String>,
         extension: BakeryExtension,
         site: SiteConfiguration,
@@ -481,7 +481,7 @@ object ConfigResolver {
         ) to errors
     }
 
-    fun resolveLanguage(
+    public fun resolveLanguage(
         props: Map<String, String>,
         extension: BakeryExtension,
         site: SiteConfiguration,
@@ -494,7 +494,7 @@ object ConfigResolver {
         return if (resolved in BakeryConstants.SUPPORTED_LANGS) resolved else default
     }
 
-    fun resolveSupportedLanguages(
+    public fun resolveSupportedLanguages(
         props: Map<String, String>,
         extension: BakeryExtension,
         site: SiteConfiguration,

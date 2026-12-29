@@ -12,13 +12,13 @@ import com.fasterxml.jackson.annotation.JsonTypeName
     JsonSubTypes.Type(value = SiteNodeDto.SectionDto::class, name = "section"),
     JsonSubTypes.Type(value = SiteNodeDto.ArticleDto::class, name = "article"),
 )
-sealed interface SiteNodeDto {
-    val path: String
-    val metadata: NodeMetadata?
-    val outputConfig: OutputConfig?
+public sealed interface SiteNodeDto {
+    public val path: String
+    public val metadata: NodeMetadata?
+    public val outputConfig: OutputConfig?
 
     @JsonTypeName("site")
-    data class SiteDto(
+    public data class SiteDto(
         override val path: String,
         val sections: List<SectionDto> = emptyList(),
         override val metadata: NodeMetadata? = null,
@@ -26,7 +26,7 @@ sealed interface SiteNodeDto {
     ) : SiteNodeDto
 
     @JsonTypeName("section")
-    data class SectionDto(
+    public data class SectionDto(
         override val path: String,
         val articles: List<ArticleDto> = emptyList(),
         override val metadata: NodeMetadata? = null,
@@ -34,14 +34,14 @@ sealed interface SiteNodeDto {
     ) : SiteNodeDto
 
     @JsonTypeName("article")
-    data class ArticleDto(
+    public data class ArticleDto(
         override val path: String,
         override val metadata: NodeMetadata? = null,
         override val outputConfig: OutputConfig? = null,
     ) : SiteNodeDto
 }
 
-fun SiteNode.toDto(): SiteNodeDto =
+public fun SiteNode.toDto(): SiteNodeDto =
     when (this) {
         is SiteNode.Site ->
             SiteNodeDto.SiteDto(
@@ -65,7 +65,7 @@ fun SiteNode.toDto(): SiteNodeDto =
             )
     }
 
-fun SiteNodeDto.toDomain(): SiteNode =
+public fun SiteNodeDto.toDomain(): SiteNode =
     when (this) {
         is SiteNodeDto.SiteDto ->
             SiteNode.Site(

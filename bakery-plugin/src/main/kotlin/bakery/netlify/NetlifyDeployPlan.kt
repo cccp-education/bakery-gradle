@@ -9,7 +9,7 @@ import bakery.deploy.PayloadFile
  * The digest is the only thing the next run needs to decide a skip; the rest is
  * reporting (deploy id, URL) and must never contain a credential.
  */
-data class NetlifyDeploymentRecord(
+public data class NetlifyDeploymentRecord(
     val siteId: String,
     val digest: String,
     val deployId: String = "",
@@ -23,7 +23,7 @@ data class NetlifyDeploymentRecord(
  * A plan is `Skipped` when the payload digest matches the last successful
  * deployment for the same site (Ink Economy, D7), unless `force` is set.
  */
-data class NetlifyDeployPlan(
+public data class NetlifyDeployPlan(
     val siteId: String,
     val digest: String,
     val fileCount: Int,
@@ -35,20 +35,20 @@ data class NetlifyDeployPlan(
     val shouldUpload: Boolean get() = decision is NetlifyDecision.Deploy && !dryRun
 }
 
-sealed interface NetlifyDecision {
-    data object Deploy : NetlifyDecision
+public sealed interface NetlifyDecision {
+    public data object Deploy : NetlifyDecision
 
-    data class Skip(
+    public data class Skip(
         val reason: String,
     ) : NetlifyDecision
 
-    data class Fail(
+    public data class Fail(
         val message: String,
     ) : NetlifyDecision
 }
 
-object NetlifyPlanner {
-    fun plan(
+public object NetlifyPlanner {
+    public fun plan(
         siteId: String,
         files: List<PayloadFile>,
         previous: NetlifyDeploymentRecord?,

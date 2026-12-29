@@ -3,7 +3,7 @@ package bakery.pos.orders
 /**
  * Service for processing an order checkout.
  */
-class OrderCheckoutService(
+public class OrderCheckoutService(
     private val paymentGateway: PaymentGateway,
     private val orderStore: OrderStore,
 ) {
@@ -12,7 +12,7 @@ class OrderCheckoutService(
      * @param order the order to process
      * @return the processed order with payment status updated and persisted
      */
-    fun processCheckout(order: Order): Order {
+    public fun processCheckout(order: Order): Order {
         // Process payment
         val paymentSuccessful = paymentGateway.processPayment(order.total)
         if (!paymentSuccessful) {

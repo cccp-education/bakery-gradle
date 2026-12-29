@@ -16,7 +16,7 @@ import java.io.File
  *
  * Pure domain: reads the reference `.adoc` and the baked HTML, no Gradle, no LLM.
  */
-object BakedDiagramOutput {
+public object BakedDiagramOutput {
     /** A real PlantUML block (`[plantuml…]`), never a `[source,plantuml]` example. */
     private val PLANTUML_BLOCK = Regex("(?m)^\\[plantuml\\b")
 
@@ -27,7 +27,7 @@ object BakedDiagramOutput {
      * The baked pages of [language] that still show a PlantUML source marker while
      * their reference has a `[plantuml]` block, sorted (relative to `{lang}/`).
      */
-    fun degradedPages(
+    public fun degradedPages(
         bakeRoot: File,
         language: String,
         referenceContent: File,
@@ -49,5 +49,5 @@ object BakedDiagramOutput {
     }
 
     /** The rendered text still carries the raw `@startuml` marker. */
-    fun isUnconvertedBlock(renderedText: String): Boolean = UNCONVERTED_MARKER.containsMatchIn(renderedText)
+    public fun isUnconvertedBlock(renderedText: String): Boolean = UNCONVERTED_MARKER.containsMatchIn(renderedText)
 }

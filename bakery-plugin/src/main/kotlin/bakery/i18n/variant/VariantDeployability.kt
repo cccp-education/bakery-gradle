@@ -19,7 +19,7 @@ import java.io.File
  *
  * Pure filesystem domain: no Gradle, no LLM, no network.
  */
-object VariantDeployability {
+public object VariantDeployability {
     /** File extensions JBake renders as templates. */
     private val TEMPLATE_EXTENSIONS = setOf("thyme", "ftl", "html")
 
@@ -29,7 +29,7 @@ object VariantDeployability {
      * The reference template names absent from the variant. Empty = the variant
      * is deployable. Sorted, for a deterministic report.
      */
-    fun undeployableTemplates(
+    public fun undeployableTemplates(
         referenceTemplates: File,
         variantTemplates: File,
     ): List<String> {
@@ -52,7 +52,7 @@ object VariantDeployability {
      * Languages whose variant exists but is incomplete. A language without any
      * variant tree is never reported — it is simply not part of the corpus.
      */
-    fun undeployableVariants(
+    public fun undeployableVariants(
         layout: VariantLayout,
         supportedLanguages: List<String>,
         referenceLanguage: String,

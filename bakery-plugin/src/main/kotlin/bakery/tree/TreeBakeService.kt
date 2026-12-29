@@ -8,12 +8,12 @@ import com.fasterxml.jackson.module.kotlin.registerKotlinModule
 import java.io.File
 import kotlin.text.Charsets.UTF_8
 
-object TreeBakeService {
+public object TreeBakeService {
     private val jsonMapper: ObjectMapper by lazy {
         ObjectMapper().registerKotlinModule()
     }
 
-    fun injectTreeConfig(
+    public fun injectTreeConfig(
         tree: SiteNodeDto,
         srcDir: File,
         themeOverrides: Map<String, ThemeConfig> = emptyMap(),

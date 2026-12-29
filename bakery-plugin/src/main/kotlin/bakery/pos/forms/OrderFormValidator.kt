@@ -8,10 +8,10 @@ package bakery.pos.forms
  * or an E.164 number (dial-code selector output). Honeypot content is ignored
  * here — the [OrderFormSubmissionService] handles it separately.
  */
-object OrderFormValidator {
+public object OrderFormValidator {
     private val EMAIL_PATTERN = Regex("^\\S+@\\S+\\.\\S+$")
 
-    fun errors(submission: OrderSubmission): List<FormError> {
+    public fun errors(submission: OrderSubmission): List<FormError> {
         val errors = mutableListOf<FormError>()
 
         if (submission.fullName.isBlank()) {
@@ -33,5 +33,5 @@ object OrderFormValidator {
         return errors
     }
 
-    fun isValid(submission: OrderSubmission): Boolean = errors(submission).isEmpty()
+    public fun isValid(submission: OrderSubmission): Boolean = errors(submission).isEmpty()
 }

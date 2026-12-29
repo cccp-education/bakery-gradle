@@ -13,7 +13,7 @@ import com.fasterxml.jackson.annotation.JsonInclude
  * templates, slots, guards) are the contract the bakery tasks consume.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
-data class SiteStructureModel(
+public data class SiteStructureModel(
     val schemaVersion: Int = SCHEMA_VERSION,
     val mode: SiteStructureMode,
     val subsite: SubSiteSpec? = null,
@@ -42,8 +42,8 @@ data class SiteStructureModel(
      */
     val pos: bakery.pos.PosSpec? = null,
 ) {
-    companion object {
-        const val SCHEMA_VERSION: Int = 1
+    public companion object {
+        public const val SCHEMA_VERSION: Int = 1
     }
 }
 
@@ -55,7 +55,7 @@ data class SiteStructureModel(
  * `VariantDeploymentAudit` + `ArtifactIntegrityScanner` and fails on any new
  * defect. `artifactBaseline` is a path relative to the site root.
  */
-data class DeploymentSpec(
+public data class DeploymentSpec(
     val excludePrefixes: List<String> = listOf("draft", ".well-known"),
     val neutralAttributes: Set<String> = emptySet(),
     val neutralSegments: Set<String> = emptySet(),
@@ -81,7 +81,7 @@ data class DeploymentSpec(
     /** Menu template carrying the language switcher (`data-lang`). */
     val menuTemplate: String = "menu.thyme",
 ) {
-    fun toPolicy(
+    public fun toPolicy(
         languages: List<String>,
         referenceLanguage: String,
     ): bakery.i18n.deploy.DeploymentPolicy =
@@ -103,7 +103,7 @@ data class DeploymentSpec(
  * A sub-site is an **instance overlay** of a mode (D10), not a new mode:
  * magic-stick is mounted under `/magic-stick/` on the `software-lib` host.
  */
-data class SubSiteSpec(
+public data class SubSiteSpec(
     val id: String,
     val mount: String,
     val parent: SiteStructureMode = SiteStructureMode.SOFTWARE_LIB,
@@ -113,7 +113,7 @@ data class SubSiteSpec(
  * Identity fields are placeholders in the versioned model; their concrete
  * values live in the gitignored `site.yml`.
  */
-data class IdentitySpec(
+public data class IdentitySpec(
     val name: String,
     val host: String,
     val defaultLocale: String,
@@ -123,7 +123,7 @@ data class IdentitySpec(
  * The multilingual strategy of the instance, reusing bakery's [I18nMode]
  * vocabulary (`auto` resolves from the layout).
  */
-data class I18nSpec(
+public data class I18nSpec(
     val mode: I18nMode = I18nMode.AUTO,
     val source: String = "fr",
     val languages: List<String> = emptyList(),
@@ -134,7 +134,7 @@ data class I18nSpec(
  * Project-relative directories of the JBake project (JBake supports custom
  * `asset.folder`, `content.folder`, `template.folder`).
  */
-data class StructureDirectories(
+public data class StructureDirectories(
     val bakeRoot: String = "jbake",
     val content: String = "content",
     val templates: String = "templates",
@@ -149,7 +149,7 @@ data class StructureDirectories(
  * One rendered section of the site. [content] is null for generated indexes
  * (e.g. the blog listing), otherwise it is the source path under `content`.
  */
-data class SectionSpec(
+public data class SectionSpec(
     val id: String,
     val path: String,
     val type: String,
@@ -162,7 +162,7 @@ data class SectionSpec(
  * template engine extension (`.thyme`), which is checked against the tree by
  * `verifySiteStructure`.
  */
-data class TemplateSpec(
+public data class TemplateSpec(
     val required: List<String>,
     val fragments: List<String> = emptyList(),
 )
@@ -170,11 +170,11 @@ data class TemplateSpec(
 /**
  * Chrome slots and the i18n keys each slot must resolve.
  */
-data class ChromeSpec(
+public data class ChromeSpec(
     val slots: Map<String, ChromeSlot> = emptyMap(),
 )
 
-data class ChromeSlot(
+public data class ChromeSlot(
     val keys: List<String> = emptyList(),
 )
 
@@ -182,7 +182,7 @@ data class ChromeSlot(
  * Guards the host enables for this instance. The mode decides which guards are
  * applicable; `verifySiteStructure` refuses inconsistent combinations.
  */
-data class GuardSpec(
+public data class GuardSpec(
     val artifactIntegrity: Boolean = false,
     val languageCoverage: Boolean = false,
     val referenceLanguage: Boolean = false,

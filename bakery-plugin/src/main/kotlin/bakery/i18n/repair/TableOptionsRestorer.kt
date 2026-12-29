@@ -30,9 +30,9 @@ package bakery.i18n.repair
  *
  * Pure value object: no I/O, no Gradle, no LLM.
  */
-object TableOptionsRestorer {
+public object TableOptionsRestorer {
     /** The restored text and whether the article diverged structurally. */
-    data class Restoration(
+    public data class Restoration(
         val text: String,
         val divergent: Boolean,
     )
@@ -41,7 +41,7 @@ object TableOptionsRestorer {
      * Restore the reference table attributes onto [variant], table by table.
      * Returns the input untouched when no reference table lost an attribute.
      */
-    fun restore(
+    public fun restore(
         reference: String,
         variant: String,
     ): Restoration {
