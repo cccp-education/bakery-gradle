@@ -5,6 +5,20 @@
 :icons: font
 :sectnums:
 
+== ✅ S-360 — CNV-21-2 rollout conventions `0.0.56` (maintenance build, hors EPIC)
+
+* Commit de rollout poussé **`87dab7db`** : pins des 4 plugins
+  `education.cccp.build.{gradle-plugin,publishing,lint,kover}` `0.0.32 → 0.0.56` ;
+  suppression du bloc manuel `org.gradle.testkit.dir` (`~/.gradle-testkit`) et
+  de 4 `useJUnitPlatform()` redondants ; 3 `failOnNoDiscoveredTests = false`
+  conservés (aucune convention Cucumber appliquée).
+* `compileKotlin`/`compileTestKotlin`, `ktlintCheck`, `validatePlugins` VERTS ;
+  aucun test local (Local = Build, Tests = CI).
+* **Aucun bump** (dernière publiée `0.0.85`, catalogue `0.0.251`), aucune
+  publication/tag ; **surface consommateur non modifiée**.
+* Aucun changement de statut d'EPIC/US dans ce backlog.
+* Rapport `.agents/sessions/360-cnv-21-2-rollout-conventions-0.0.56.adoc`.
+
 == ✅ S-358 — Marqueurs de refus espagnols mesurés (chevauchement S-146 cheroliv.com)
 
 *Constat* : la retraduction `es` de cheroliv.com (S-146, `deepseek-v4.1-flash`)

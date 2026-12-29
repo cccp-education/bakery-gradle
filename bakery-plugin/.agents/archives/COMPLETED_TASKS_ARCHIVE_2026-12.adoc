@@ -1,5 +1,21 @@
 = Archive des tâches complétées — Décembre 2026
 
+== Session 360 — 2026-12-29 — CNV-21-2 rollout conventions `0.0.56`
+
+=== Fait
+* Pins des 4 plugins `education.cccp.build.{gradle-plugin,publishing,lint,kover}`
+  `0.0.32 → 0.0.56` (commit `87dab7db`).
+* Suppression du bloc manuel de home TestKit (`org.gradle.testkit.dir`) et de
+  4 `useJUnitPlatform()` redondants ; 3 `failOnNoDiscoveredTests` conservés
+  (aucune convention Cucumber appliquée).
+* `compileKotlin`/`compileTestKotlin`, `ktlintCheck`, `validatePlugins` VERTS ;
+  aucun test local, aucune CI déclenchée par la clôture.
+* Zéro bump, zéro publication, zéro tag ; surface consommateur non modifiée.
+* Rapport `.agents/sessions/360-cnv-21-2-rollout-conventions-0.0.56.adoc`.
+
+=== Prochaine session
+* S-361 — `BKY-N8N-1` : domaine pur `bakery.automation`.
+
 == Session 359 — 2026-12-28 — Alignement document `0.1.0` + workspace `0.0.265`
 
 === Fait

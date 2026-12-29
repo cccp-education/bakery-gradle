@@ -1,0 +1,46 @@
+= Session 360 — CNV-21-2 : rollout conventions `0.0.56`
+
+*Date* : 2026-12-29
+*Borough* : Bushwick — bakery-gradle (N2)
+*Type* : maintenance build (rollout conventions) — zéro bump, zéro publication
+
+== Contexte
+
+Rollout de la convention CNV-21-2 sur le build du plugin : alignement des
+pins `education.cccp.build.*` sur `0.0.56` et suppression des blocs de test
+devenus redondants avec la convention. Commit de rollout déjà poussé :
+**`87dab7db`** — `refactor(bakery): adopt conventions 0.0.56 and remove redundant test blocks (CNV-21, S-097)`.
+
+== Livré (commit `87dab7db`)
+
+* `bakery-plugin/build.gradle.kts` : pins des **4 plugins** `education.cccp.build.*`
+  `0.0.32 → 0.0.56` (`gradle-plugin`, `publishing`, `lint`, `kover`).
+* Suppression du bloc manuel de home Gradle TestKit
+  (`systemProperty("org.gradle.testkit.dir", … ~/.gradle-testkit …)`) dans
+  `tasks.withType<Test>` — configuration portée par la convention.
+* Suppression de **4 `useJUnitPlatform()` redondants** : `functionalTestTask`,
+  `e2eTestTask`, `posTestTask`, `registerFunctionalShard`.
+* Conservation des **3 `failOnNoDiscoveredTests = false`** personnalisés
+  (`functionalTestTask`, `e2eTestTask`, `registerFunctionalShard`) — aucune
+  convention Cucumber appliquée, comportement des shards inchangé.
+* Bilan du diff : 1 fichier, +4 / −23 lignes.
+
+== Preuves
+
+* `compileKotlin` / `compileTestKotlin` VERTS.
+* `ktlintCheck` VERT.
+* `validatePlugins` VERT.
+* Aucun test local exécuté (Local = Build, Tests = CI).
+* Aucune CI déclenchée par cette clôture (documentation seule).
+
+== Surface consommateur / release
+
+* Surface consommateur **non modifiée** (`src/main` et ressources publiées
+  inchangés ; seul le build change).
+* **Aucun bump** (dernière publiée `0.0.85`, catalogue MEMPHIS `0.0.251`).
+* **Aucune publication, aucun tag, aucun train.**
+
+== Suivi
+
+* Prochaine mission planifiée : `BKY-N8N-1` — domaine pur `bakery.automation`.
+* Convention active : `education.cccp.build.* 0.0.56`.

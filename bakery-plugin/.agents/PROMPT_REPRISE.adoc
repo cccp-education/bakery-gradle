@@ -1,24 +1,29 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin
-:session: 359
-:date: 2026-12-28
-:etat: ✅ S-359 — **Alignement document `0.1.0` + workspace `0.0.265`** : imports `education.cccp.document.*` (37 fichiers, 112 imports), pins `0.0.265`, ktlint préexistant corrigé ; CI `52405423750` verte ; zéro bump.
-:rapport: .agents/sessions/359-document-0-1-0-workspace-0-0-265.adoc
+:session: 360
+:date: 2026-12-29
+:etat: ✅ S-360 — **CNV-21-2 : rollout conventions `0.0.56`** — 4 plugins `education.cccp.build.*` `0.0.32 → 0.0.56`, bloc manuel TestKit home supprimé, 4 `useJUnitPlatform()` redondants retirés, 3 `failOnNoDiscoveredTests` conservés ; commit `87dab7db`, zéro bump/publication, surface consommateur non modifiée.
+:rapport: .agents/sessions/360-cnv-21-2-rollout-conventions-0.0.56.adoc
 :epic_actif: `BKY-N8N` 🟡 CADRÉ (7 US ~19 pts)
 :epic_suivant: `BKY-N8N-1` (domaine pur `bakery.automation`)
 
-== Session 359 (CLÔTURÉE) — Alignement document 0.1.0 + workspace 0.0.265
+== Session 360 (CLÔTURÉE) — CNV-21-2 rollout conventions 0.0.56
 
-* `gradle.properties` : `workspaceCatalogVersion`/`workspaceBomVersion`
-  `0.0.251 → 0.0.264 → 0.0.265` ; migration breaking des imports
-  `document.*` → `education.cccp.document.*` (37 fichiers, 112 imports +
-  références qualifiées) ; commits `760161dd`, `1c1d0830`.
-* ktlint préexistant (`RefusalCatalog`, `FulfillmentGuard`, `LegalPagesGuard`)
-  + wrap du test migré corrigés (`5ef2524b`) pour débloquer `Unit Tests`.
-* Preuve CI : `test.yml` run `52405423750` **verte** (re-run ciblé flake 429
-  `Functional · C`). Aucun test local exécuté.
-* Rapport : `.agents/sessions/359-document-0-1-0-workspace-0-0-265.adoc`.
+* Commit de rollout déjà poussé **`87dab7db`** : `refactor(bakery): adopt
+  conventions 0.0.56 and remove redundant test blocks (CNV-21, S-097)`.
+* Pins `education.cccp.build.{gradle-plugin,publishing,lint,kover}`
+  `0.0.32 → 0.0.56`.
+* Suppression du bloc manuel `org.gradle.testkit.dir` (`~/.gradle-testkit`) et
+  de 4 `useJUnitPlatform()` redondants (`functionalTestTask`, `e2eTestTask`,
+  `posTestTask`, `registerFunctionalShard`).
+* 3 `failOnNoDiscoveredTests = false` conservés (aucune convention Cucumber
+  appliquée).
+* `compileKotlin`/`compileTestKotlin`, `ktlintCheck`, `validatePlugins` VERTS ;
+  aucun test local (Local = Build, Tests = CI).
+* **Aucun bump** (dernière publiée `0.0.85`, catalogue `0.0.251`), aucune
+  publication/tag. **Surface consommateur non modifiée**.
+* Rapport : `.agents/sessions/360-cnv-21-2-rollout-conventions-0.0.56.adoc`.
 
-== Mission S-358
+== Mission S-361
 
 . **BKY-N8N-1** — domaine pur `bakery.automation` : `AutomationOperation`
    (`PUBLISH`, `VERIFY`), `AutomationStatus` (`SUCCESS`, `FAILED`, `SKIPPED`,
@@ -34,21 +39,22 @@
 
 == État vérifié (ne pas refaire)
 
+* **Conventions** : `education.cccp.build.*` **`0.0.56`** (S-360).
 * **BKY-N8N** : cadré S-357 — doc `.agents/CADRAGE_EPIC_BKY_N8N.adoc`,
-  BACKLOG § BKY-N8N, INDEX. Décisions : n8n = consommateur externe (hors OSS,
+  BACKLOG § BKY-N8N, INDEX. n8n = consommateur externe (hors OSS,
   `office/ops` ou runner N3) ; contrat = tâches Gradle + rapport JSON + exit
-  code ; façade mince `automationPublish`/`automationVerify` composant
-  `publishSite*`/`verify*` ; rapport écrit même en échec (`finalizedBy`) ;
-  liste blanche sans secret ; écriture atomique ; `UNCHANGED`/`SKIPPED`
-  idempotent ; config `automation:` en cascade ; gates et `CiContractGuard`
-  intacts ; backward compat ; zéro nouvelle dépendance d'exécution.
+  code ; façade mince `automationPublish`/`automationVerify` ; rapport écrit
+  même en échec (`finalizedBy`) ; liste blanche sans secret ; écriture
+  atomique ; `UNCHANGED`/`SKIPPED` idempotent ; config `automation:` en
+  cascade ; gates et `CiContractGuard` intacts ; backward compat ; zéro
+  nouvelle dépendance d'exécution.
 * **BKY-NETLIFY** : **9/9 US ✅** — US-1→7 S-282 ; US-8 dogfooding réel talaria
   S-109 (`talaria.school` Netlify, deploy `6b2e8959ad495af8423d0456`, smoke 200).
 * **CI** : `office` est **explicite uniquement** (S-356 : `workflow_dispatch`,
   `push`/`pull_request` interdits) ; `CiContractGuard` + tests/BDD alignés
   (commit `f709839b`) ; `compilePosTestKotlin` + `ktlintPosTestSourceSetCheck` VERTS.
 * **Versions publiées** : bakery **`0.0.85`** (Central + Portal), catalogue
-  MEMPHIS **`0.0.251`** ; conventions `0.0.49`.
+  MEMPHIS **`0.0.251`**.
 * **`posTest`** (talaria) : source set séparé, hors `check` ; workflow site
   `-PsiteProjectDir=<site>` ; CI `office` bloquée (facturation, 0 step).
 
@@ -64,8 +70,8 @@
 == Références
 
 * `.agents/CADRAGE_EPIC_BKY_N8N.adoc`
+* `.agents/sessions/360-cnv-21-2-rollout-conventions-0.0.56.adoc`
+* `.agents/sessions/359-document-0-1-0-workspace-0-0-265.adoc`
 * `.agents/sessions/357-cadrage-epic-bky-n8n.adoc`
-* `.agents/sessions/356-manual-only-validate-workflow-guard.adoc`
-* `.agents/sessions/355-netlify-config-consumption-tests.adoc`
 * `.agents/CADRAGE_EPIC_BKY_NETLIFY.adoc`
 * `.agents/CADRAGE_EPIC_BKY_SITE_STRUCTURES.adoc`
