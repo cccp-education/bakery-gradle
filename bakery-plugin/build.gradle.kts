@@ -27,10 +27,10 @@ plugins {
     alias(libs.plugins.publish)
     alias(libs.plugins.kover)
     alias(libs.plugins.node.gradle)
-    id("education.cccp.build.gradle-plugin") version "0.0.32"
-    id("education.cccp.build.publishing") version "0.0.32"
-    id("education.cccp.build.lint") version "0.0.32"
-    id("education.cccp.build.kover") version "0.0.32"
+    id("education.cccp.build.gradle-plugin") version "0.0.56"
+    id("education.cccp.build.publishing") version "0.0.56"
+    id("education.cccp.build.lint") version "0.0.56"
+    id("education.cccp.build.kover") version "0.0.56"
 }
 
 group = "education.cccp"
@@ -182,18 +182,6 @@ tasks.withType<Test> {
     // `2024-07-24` in Europe/Paris but `2024-07-23` under the runner's UTC.
     // A fixed zone keeps assertions deterministic across environments.
     systemProperty("user.timezone", "Europe/Paris")
-
-    // XB-FP-7 — Gradle TestKit home OUTSIDE `build/` so it can be restored from
-    // the cross-borough dependency cache. Default is `build/tmp/<task>/work/
-    // .gradle-test-kit` (953 MB to 2.5 GB locally), recreated per job and
-    // re-resolving 118 jars for each of the 179 nested builds. One shared home
-    // per worker JVM keeps the nested-build resolution out of every shard.
-    // (Per-fork isolation via `org.gradle.test.worker` is a later step: first
-    // measure the shared home, which is what the cache can actually persist.)
-    systemProperty(
-        "org.gradle.testkit.dir",
-        File(System.getProperty("user.home"), ".gradle-testkit").absolutePath,
-    )
 }
 
 // ────────────────────────────────────────────────────────────
@@ -370,8 +358,6 @@ val functionalTestTask =
         testClassesDirs = functionalTest.output.classesDirs
         classpath = configurations[functionalTest.runtimeClasspathConfigurationName] + functionalTest.output + sharedTest.output
 
-        useJUnitPlatform()
-
         failOnNoDiscoveredTests = false
 
         systemProperty("test.timeout.multiplier", "2")
@@ -429,8 +415,6 @@ val e2eTestTask =
         group = "verification"
         testClassesDirs = e2eTest.output.classesDirs
         classpath = configurations[e2eTest.runtimeClasspathConfigurationName] + e2eTest.output
-
-        useJUnitPlatform()
 
         failOnNoDiscoveredTests = false
 
@@ -544,7 +528,6 @@ val posTestTask =
         description = "Runs the POS-mode site guards, business tests and BDD (needs -PsiteProjectDir)."
         testClassesDirs = posTest.output.classesDirs
         classpath = posTest.runtimeClasspath
-        useJUnitPlatform()
         systemProperty("site.projectDir", providers.gradleProperty("siteProjectDir").getOrElse(""))
         filter {
             // The fixture BDD runner is the office-independent proof; keep the
@@ -771,8 +754,6 @@ fun registerFunctionalShard(
 
         testClassesDirs = functionalTest.output.classesDirs
         classpath = configurations[functionalTest.runtimeClasspathConfigurationName] + functionalTest.output + sharedTest.output
-
-        useJUnitPlatform()
 
         failOnNoDiscoveredTests = false
 
