@@ -66,8 +66,12 @@ BUILD SUCCESSFUL
 
 == CI
 
-Workflow `workflow_dispatch` `.github/workflows/test.yml` (input `note`) —
-résultat consigné ci-après après clôture et push.
+Workflow `workflow_dispatch` `.github/workflows/test.yml` (input `note`) déclenché
+le 2026-12-29 :
+`gh workflow run test.yml --repo cccp-education/bakery-gradle -f note="CNV-21-4 quality adoption"`.
+Run **`52478892754`** sur `4cc0eedb` (branche `main`) : ✅ **success** —
+19/19 jobs verts (Unit Tests, POS fixture, Functional · A→F, BDD ×8, Node
+Tests, E2E Playwright, Coverage merged).
 
 == Blocages
 
