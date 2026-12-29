@@ -31,3 +31,8 @@
   par node-gradle au niveau projet est ignoré → `org.nodejs:node:26.13.1`
   introuvable (job E2E). Déclaré dans `dependencyResolutionManagement.repositories`
   de `settings.gradle.kts` (donnée du dépôt) ; `./gradlew nodeSetup` VERT.
+
+== Preuve CI
+
+* `gh workflow run test.yml --repo cccp-education/bakery-gradle` → run `52456384375`
+  **verte** (commit `1e5d3b1b`, après correctif dépôt Ivy Node.js).
