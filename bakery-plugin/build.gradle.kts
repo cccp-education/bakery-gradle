@@ -23,14 +23,14 @@ val centralChannel = publicationChannel == "central"
 
 plugins {
     `java-library`
-    alias(libs.plugins.kotlin.jvm)
+    id("org.jetbrains.kotlin.jvm")
     alias(libs.plugins.publish)
-    alias(libs.plugins.kover)
+    id("org.jetbrains.kotlinx.kover")
     alias(libs.plugins.node.gradle)
-    id("education.cccp.build.gradle-plugin") version "0.0.56"
-    id("education.cccp.build.publishing") version "0.0.56"
-    id("education.cccp.build.lint") version "0.0.56"
-    id("education.cccp.build.kover") version "0.0.56"
+    id("education.cccp.build.gradle-plugin")
+    id("education.cccp.build.publishing")
+    id("education.cccp.build.lint")
+    id("education.cccp.build.kover")
 }
 
 group = "education.cccp"

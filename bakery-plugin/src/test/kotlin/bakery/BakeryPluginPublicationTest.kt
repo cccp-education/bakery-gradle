@@ -73,7 +73,14 @@ class BakeryPluginPublicationTest {
         // Neither settings nor build may carry a literal (the S-083 bug class).
         assertThat(properties).contains("workspaceCatalogVersion=v$wsBomVersion")
         assertThat(properties).contains("workspaceBomVersion=$platformBomVersion")
-        assertThat(settingsScript).contains("workspace-catalog:\$workspaceCatalogVersion")
+        // CNV-21-4 — the catalogue projection (central/jitpack) lives in the shared
+        // settings plugin `education.cccp.build.workspace`; settings only supplies the
+        // data (`catalogVersion` / `jitpackCatalogVersion`).
+        assertThat(settingsScript)
+            .contains("education.cccp.build.workspace")
+            .contains("workspaceConventions")
+            .contains("catalogVersion =")
+            .contains("jitpackCatalogVersion =")
         assertThat(buildScript).contains("workspace-bom:\$workspaceBomVersion")
 
         val literals =

@@ -1,7 +1,18 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin
-:session: 361
+:session: 362
 :date: 2026-12-29
-:etat: ✅ S-361 — **CNV-21-3 : `verifyPublishedPin` adopté + catalogue/BOM `0.0.267`** ; CI `52439966790` verte ; zéro bump/publication, surface consommateur non modifiée.
+:etat: ✅ S-362 — **CNV-21-4 : settings plugin `build.workspace` (conventions 0.0.57, catalogue/BOM 0.0.268)** ; compiles + ktlint + validatePlugins + verifyPublishedPin VERTS ; zéro bump/publication.
+
+== Session 362 (CLÔTURÉE) — CNV-21-4 rollout settings plugin `build.workspace`
+
+* Settings plugin 0.0.57 + `workspaceConventions` (`gradle.properties`
+  `v0.0.268`/`0.0.268`) ; plugins kotlin/kover/conventions sans version.
+* Garde `BakeryPluginPublicationTest` alignée (settings plugin + données
+  `catalogVersion`/`jitpackCatalogVersion`).
+* Vérifs locales : compileKotlin + compileTestKotlin + ktlintCheck +
+  validatePlugins + verifyPublishedPin VERTS. Aucun bump/publication/tag ;
+  surface consommateur **non**. Rapport
+  `.agents/sessions/362-cnv-21-4-settings-plugin-rollout.adoc`.
 :rapport: .agents/sessions/361-cnv-21-3-adoption-guards.adoc
 :epic_actif: `BKY-N8N` 🟡 CADRÉ (7 US ~19 pts)
 :epic_suivant: `BKY-N8N-1` (domaine pur `bakery.automation`)

@@ -1,0 +1,26 @@
+= Session 362 — CNV-21-4 rollout : settings plugin `build.workspace`
+:session: 362
+:date: 2026-12-29
+:type: rollout conventions 0.0.57 + settings plugin
+
+== Livré
+
+* Settings plugin `education.cccp.build.workspace` (0.0.57) appliqué ;
+  `workspaceConventions { catalogVersion = workspaceCatalogVersion.removePrefix("v");
+  jitpackCatalogVersion = workspaceCatalogVersion; jitpackConventionsVersion =
+  "0.0.19"; projectName = "bakery-plugin" }`. `gradle.properties`
+  `workspaceCatalogVersion=v0.0.268`, `workspaceBomVersion=0.0.268`.
+* Plugins : `id("org.jetbrains.kotlin.jvm")`, `id("org.jetbrains.kotlinx.kover")`
+  et `education.cccp.build.*` (4) déclarés **sans version** (classpath settings) ;
+  `com.gradle.plugin-publish` et `node-gradle` conservent leur alias versionné
+  (absents du classpath conventions).
+* `BakeryPluginPublicationTest` alignée : la garde settings vérifie désormais
+  l'application du settings plugin + les données `catalogVersion` /
+  `jitpackCatalogVersion` (la projection centrale/JitPack vit dans conventions).
+
+== Vérifications locales (Local = Build, aucun test local)
+
+* `compileKotlin` / `compileTestKotlin` / `ktlintCheck` / `validatePlugins` /
+  `verifyPublishedPin` VERTS (warnings préexistants `PosSpecValidator.kt`,
+  `Order.kt`). Zéro secret.
+* Aucun bump/publication/tag. Surface consommateur : **non**.

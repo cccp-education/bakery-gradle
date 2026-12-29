@@ -314,3 +314,7 @@ CI `50519356071` verte (Unit, `pos-fixture`, shards, coverage).
 == Session 361 — CNV-21-3 adoption verifyPublishedPin + catalogue 0.0.267 ✅
 
 * Garde statique conventions ajoutée (`verifyPublishedPin`), aucun test modifié.
+
+== Session 362 — CNV-21-4 rollout settings plugin build.workspace
+
+* Garde `BakeryPluginPublicationTest` adaptée ; aucun autre test modifié.
