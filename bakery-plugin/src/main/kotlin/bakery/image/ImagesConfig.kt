@@ -6,7 +6,7 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties
 data class ImagesConfig(
     val enabled: Boolean = false,
     val provider: String = "auto",
-    val providerOrder: List<String> = listOf("cloudflare-flux", "huggingface", "gemini", "qwen-image", "pollinations"),
+    val providerOrder: List<String> = listOf("pollinations", "huggingface", "qwen-image", "cloudflare-flux", "gemini", "fal"),
     val cloudflareModel: String = "@cf/black-forest-labs/flux-1-schnell",
     val cloudflareSteps: Int = 4,
     val cloudflareAccountIdEnv: String = "CLOUDFLARE_ACCOUNT_ID",

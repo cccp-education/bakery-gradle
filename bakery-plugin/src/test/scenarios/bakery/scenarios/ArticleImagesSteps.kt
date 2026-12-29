@@ -2,13 +2,16 @@ package bakery.scenarios
 
 import bakery.image.ArticleImage
 import bakery.image.ArticleImagePlanner
-import bakery.image.GeneratedImage
 import bakery.image.ImageCacheKey
-import bakery.image.ImageGenerationException
-import bakery.image.ImageGenerationProvider
-import bakery.image.ImageGenerationRequest
-import bakery.image.ImageGenerator
 import bakery.image.ImagePromptBuilder
+import image.ImageAsset
+import image.ImageDimensions
+import image.ImageFormat
+import image.ImageGenerationException
+import image.ImageGenerator
+import image.ImageProvider
+import image.ImagePurpose
+import image.ImageRequest
 import io.cucumber.java.en.Given
 import io.cucumber.java.en.Then
 import io.cucumber.java.en.When
@@ -19,7 +22,9 @@ class ArticleImagesSteps {
     private var selected: List<ArticleImage> = emptyList()
     private var prompt: String = ""
     private var cacheKeys: List<String> = emptyList()
-    private var generated: GeneratedImage? = null
+    private var generated: ImageAsset? = null
+    private lateinit var failing: ImageProvider
+    private lateinit var succeeding: ImageProvider
 
     @Given("ten articles for image planning")
     fun tenArticles() {
@@ -76,29 +81,33 @@ class ArticleImagesSteps {
     @Given("a failing image provider and a succeeding image provider")
     fun providers() {
         failing =
-            object : ImageGenerationProvider {
+            object : ImageProvider {
                 override val id = "failing"
 
-                override fun generate(request: ImageGenerationRequest): GeneratedImage = throw ImageGenerationException("boom")
+                override fun generate(request: ImageRequest): ImageAsset = throw ImageGenerationException("boom")
             }
         succeeding =
-            object : ImageGenerationProvider {
+            object : ImageProvider {
                 override val id = "ok"
 
-                override fun generate(request: ImageGenerationRequest): GeneratedImage = GeneratedImage(byteArrayOf(1), "image/png", id, "m")
+                override fun generate(request: ImageRequest): ImageAsset =
+                    ImageAsset(
+                        ImageFormat.PNG,
+                        ImageDimensions.ogCard(),
+                        byteArrayOf(1),
+                        id,
+                        request.prompt,
+                    )
             }
     }
 
     @When("I generate an image")
     fun generateImage() {
-        generated = ImageGenerator(listOf(failing, succeeding)).generate(ImageGenerationRequest("p"))
+        generated = ImageGenerator(listOf(failing, succeeding)).generate(ImageRequest.forPurpose("p", ImagePurpose.OG_CARD))
     }
 
     @Then("the image comes from the succeeding provider")
     fun imageProvider() {
         assertThat(generated?.provider).isEqualTo("ok")
     }
-
-    private lateinit var failing: ImageGenerationProvider
-    private lateinit var succeeding: ImageGenerationProvider
 }

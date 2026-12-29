@@ -1,0 +1,35 @@
+= Session 363 — IMG-6 : adoption image-plugin par bakery (1er consommateur)
+:session: 363
+:date: 2026-12-29
+:statut: ✅ TERMINÉ — compile ×3 + ktlint + detekt + validatePlugins VERTS (tests = CI)
+:epic: IMG-6 (cross-borough)
+
+== Livré
+
+* `gradle.properties` : `workspaceCatalogVersion=v0.0.269`,
+  `workspaceBomVersion=0.0.269` (catalogue MEMPHIS avec `image-plugin 0.0.2`).
+* `bakery-plugin/build.gradle.kts` : `implementation(ws.image.plugin)` (excludes
+  kotlin-stdlib) — bakery consomme le pool de providers + la normalisation
+  d'`image-gradle` (D2 : bakery garde scan/planner).
+* `GenerateArticleImagesTask` délègue la génération :
+  `image.provider.ImageProviderResolver` + `image.ImageGenerator` +
+  `image.ImageRequest.forPurpose(prompt, OG_CARD, seed)` +
+  `image.ImageNormalizer` (PNG 1200×630) ; écriture directe des octets
+  normalisés ; `modelFor` mappe le modèle par provider ; logs inchangés.
+* `ImagesConfig.providerOrder` par défaut = ordre free-first `image-gradle`
+  (`pollinations`, `huggingface`, `qwen-image`, `cloudflare-flux`, `gemini`,
+  `fal`).
+* Suppression des doublons bakery : `bakery/image/provider/*` (7 fichiers),
+  `ImageGenerator.kt`, `ImageProvidersTest.kt` ; `ImageTypes.kt` réduit à
+  `ArticleImage` + `GeneratedImageAsset` ; `ImageDomainTest` / BDD
+  `ArticleImagesSteps` migrés sur les types `image.*`.
+* `settings.gradle.kts` : `mavenLocal()` ajouté aux dépôts (dev local du
+  catalogue MEMPHIS avant propagation).
+
+== Preuves
+
+* `compileKotlin` + `compileTestKotlin` + `compileFunctionalTestKotlin` VERTS.
+* `ktlintCheck` + `detekt` + `validatePlugins` VERTS.
+* Tests délégués à la CI (Local = Build) ; CI à déclencher après propagation
+  Central 0.0.269.
+* Aucun bump de version (`bakery-plugin` reste `0.0.85`), aucune publication.

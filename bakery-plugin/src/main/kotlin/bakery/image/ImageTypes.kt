@@ -8,31 +8,6 @@ data class ArticleImage(
     val language: String = "fr",
 )
 
-data class ImageGenerationRequest(
-    val prompt: String,
-    val width: Int = 1024,
-    val height: Int = 1024,
-    val seed: Long? = null,
-)
-
-class GeneratedImage(
-    val bytes: ByteArray,
-    val mimeType: String,
-    val provider: String,
-    val model: String,
-)
-
-interface ImageGenerationProvider {
-    val id: String
-
-    fun generate(request: ImageGenerationRequest): GeneratedImage
-}
-
-class ImageGenerationException(
-    message: String,
-    cause: Throwable? = null,
-) : RuntimeException(message, cause)
-
 data class GeneratedImageAsset(
     val uri: String,
     val relativePath: String,

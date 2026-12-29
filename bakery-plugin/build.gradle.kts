@@ -98,6 +98,13 @@ dependencies {
         exclude(group = "org.jetbrains.kotlin", module = "kotlin-stdlib-jdk8")
     }
     implementation(ws.i18n.contracts)
+    // IMG-6 — bakery is the first consumer of the image plugin (shared provider
+    // pool + normalisation); keep bakery's own scan/planner (D2).
+    implementation(ws.image.plugin) {
+        exclude(group = "org.jetbrains.kotlin", module = "kotlin-stdlib")
+        exclude(group = "org.jetbrains.kotlin", module = "kotlin-stdlib-jdk7")
+        exclude(group = "org.jetbrains.kotlin", module = "kotlin-stdlib-jdk8")
+    }
     // MEM-CAT-3 (D5) — document-plugin version comes from the `ws` catalogue.
     // PLT-DIAGRAM-OWNERSHIP US-5 (S-221) — CHE-DIAGRAM D1 (white diagrams):
     // document-plugin drags `org.w3c:epubcheck:5.2.1` which drags

@@ -33,6 +33,7 @@ nmcpSettings {
 
 dependencyResolutionManagement {
     repositories {
+        mavenLocal()
         google()
         // node-gradle adds this repository at project level; PREFER_SETTINGS ignores
         // project repositories, so the Node.js distribution repo is declared here too.

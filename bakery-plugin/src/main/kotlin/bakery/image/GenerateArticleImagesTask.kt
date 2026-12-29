@@ -1,17 +1,17 @@
 package bakery.image
 
-import bakery.image.provider.ImageHttp
-import bakery.image.provider.ImageProviderResolver
-import bakery.image.provider.JavaImageHttp
+import image.ImageGenerator
+import image.ImageNormalizer
+import image.ImagePurpose
+import image.ImageRequest
+import image.provider.ImageProviderResolver
+import image.provider.ImageProvidersConfig
+import image.provider.JavaImageHttp
 import org.gradle.api.DefaultTask
 import org.gradle.api.tasks.Internal
 import org.gradle.api.tasks.TaskAction
 import org.gradle.work.DisableCachingByDefault
-import java.awt.RenderingHints
-import java.awt.image.BufferedImage
-import java.io.ByteArrayInputStream
 import java.io.File
-import javax.imageio.ImageIO
 
 @DisableCachingByDefault(because = "External AI image generation; delta handled by the manifest")
 abstract class GenerateArticleImagesTask : DefaultTask() {
@@ -32,12 +32,6 @@ abstract class GenerateArticleImagesTask : DefaultTask() {
 
     @get:Internal
     var envReader: (String) -> String? = { System.getenv(it) }
-
-    @get:Internal
-    var http: ImageHttp? = null
-
-    @get:Internal
-    var generator: ImageGenerator? = null
 
     init {
         outputs.upToDateWhen { false }
@@ -60,14 +54,13 @@ abstract class GenerateArticleImagesTask : DefaultTask() {
         val selected = ArticleImagePlanner.select(articles, config.scope, config.maxPerRun)
         val current = ImageManifestStore.read(manifest)
         val entries = current.entries.toMutableMap()
-        val imageGenerator =
-            generator ?: ImageGenerator(
-                ImageProviderResolver.resolve(
-                    config,
-                    envReader,
-                    http ?: JavaImageHttp(config.timeoutSeconds.toLong()),
-                ),
+        val providers =
+            ImageProviderResolver.resolve(
+                imageProvidersConfig(config),
+                envReader,
+                JavaImageHttp(config.timeoutSeconds.toLong()),
             )
+        val imageGenerator = ImageGenerator(providers)
         var generated = 0
         var skipped = 0
         var fallback = 0
@@ -87,16 +80,19 @@ abstract class GenerateArticleImagesTask : DefaultTask() {
                 continue
             }
             try {
-                val image = imageGenerator.generate(ImageGenerationRequest(prompt, config.width, config.height, seed))
-                writePng(image.bytes, output, config.width, config.width * 9 / 16)
+                val request = ImageRequest.forPurpose(prompt, ImagePurpose.OG_CARD, seed)
+                val asset = imageGenerator.generate(request)
+                val normalized = ImageNormalizer.normalize(asset.bytes, request.dimensions, request.format)
+                output.parentFile?.mkdirs()
+                output.writeBytes(normalized)
                 entries[article.uri] =
                     GeneratedImageAsset(
                         uri = article.uri,
                         relativePath = relative,
                         promptHash = cacheKey,
                         seed = seed,
-                        provider = image.provider,
-                        model = image.model,
+                        provider = asset.provider,
+                        model = modelFor(asset.provider, config),
                         bytes = output.length(),
                     )
                 generated++
@@ -111,6 +107,41 @@ abstract class GenerateArticleImagesTask : DefaultTask() {
         )
     }
 
+    private fun imageProvidersConfig(config: ImagesConfig): ImageProvidersConfig =
+        ImageProvidersConfig(
+            provider = config.provider,
+            providerOrder = config.providerOrder,
+            cloudflareAccountIdEnv = config.cloudflareAccountIdEnv,
+            cloudflareTokenEnv = config.cloudflareTokenEnv,
+            cloudflareModel = config.cloudflareModel,
+            cloudflareSteps = config.cloudflareSteps,
+            cloudflareBaseUrl = config.cloudflareBaseUrl,
+            huggingFaceTokenEnv = config.huggingFaceTokenEnv,
+            huggingFaceModel = config.huggingFaceModel,
+            huggingFaceBaseUrl = config.huggingFaceBaseUrl,
+            qwenApiKeyEnv = config.qwenApiKeyEnv,
+            qwenModel = config.qwenModel,
+            qwenBaseUrl = config.qwenBaseUrl,
+            geminiApiKeyEnv = config.geminiApiKeyEnv,
+            geminiModel = config.geminiModel,
+            geminiBaseUrl = config.geminiBaseUrl,
+            pollinationsModel = config.pollinationsModel,
+            pollinationsBaseUrl = config.pollinationsBaseUrl,
+        )
+
+    private fun modelFor(
+        provider: String,
+        config: ImagesConfig,
+    ): String =
+        when (provider) {
+            "cloudflare-flux" -> config.cloudflareModel
+            "huggingface" -> config.huggingFaceModel
+            "qwen-image" -> config.qwenModel
+            "gemini" -> config.geminiModel
+            "pollinations" -> config.pollinationsModel
+            else -> provider
+        }
+
     private fun seedFor(
         uri: String,
         prompt: String,
@@ -122,39 +153,5 @@ abstract class GenerateArticleImagesTask : DefaultTask() {
     ): String {
         val clean = uri.removePrefix("/").removeSuffix(".html")
         return "og-images/$lang/$clean.png"
-    }
-
-    private fun writePng(
-        bytes: ByteArray,
-        output: File,
-        targetWidth: Int,
-        targetHeight: Int,
-    ) {
-        val source =
-            ImageIO.read(ByteArrayInputStream(bytes))
-                ?: throw ImageGenerationException("provider returned an undecodable image")
-        val targetRatio = targetWidth.toDouble() / targetHeight
-        val sourceRatio = source.width.toDouble() / source.height
-        val cropWidth = if (sourceRatio > targetRatio) (source.height * targetRatio).toInt() else source.width
-        val cropHeight = if (sourceRatio > targetRatio) source.height else (source.width / targetRatio).toInt()
-        val cropped =
-            source.getSubimage(
-                (source.width - cropWidth) / 2,
-                (source.height - cropHeight) / 2,
-                cropWidth,
-                cropHeight,
-            )
-        val scaled = BufferedImage(targetWidth, targetHeight, BufferedImage.TYPE_INT_RGB)
-        val graphics = scaled.createGraphics()
-        try {
-            graphics.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR)
-            graphics.drawImage(cropped, 0, 0, targetWidth, targetHeight, null)
-        } finally {
-            graphics.dispose()
-        }
-        output.parentFile?.mkdirs()
-        if (!ImageIO.write(scaled, "png", output)) {
-            throw ImageGenerationException("PNG writer unavailable")
-        }
     }
 }
