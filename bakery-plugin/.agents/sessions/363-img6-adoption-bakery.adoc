@@ -33,3 +33,5 @@
 * Tests délégués à la CI (Local = Build) ; CI à déclencher après propagation
   Central 0.0.269.
 * Aucun bump de version (`bakery-plugin` reste `0.0.85`), aucune publication.
+
+* **CI bakery verte `52462648090`** (adoption image-plugin, commit `c83644ad`).
