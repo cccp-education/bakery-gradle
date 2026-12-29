@@ -1,0 +1,59 @@
+= Cadrage CNV-21-4 — Adoption de la convention gelée `education.cccp.build.quality`
+:date: 2026-12-29
+:statut: 🟡 EN COURS (S-364)
+:epic: CNV-21 (conventions over configuration) — vague 2
+:borough: bakery-gradle (Bushwick)
+:plugin: bakery-plugin
+:pilotes: document-gradle (session 347), bureau-gradle (session 009), slider-gradle (session 174)
+
+== Contexte
+
+Le borough `bakery-gradle` a adopté en session 362 le settings plugin
+`education.cccp.build.workspace` (conventions `0.0.57`, catalogue `0.0.268`,
+puis `0.0.269` en session 363) et déclare ses plugins conventions sans version.
+La convention gelée `education.cccp.build.quality` (CNV-21-4, conventions
+`0.0.57`) n'est pas encore appliquée : le build ne porte ni
+`allWarningsAsErrors`, ni explicit API strict, ni validation ABI, ni dependency
+locking.
+
+Les pilotes `bureau-gradle` (session 009), `document-gradle` (session 347),
+`slider-gradle` (session 174) et `graphify-gradle` (session 045) ont livré le
+patron : ajout de `id("education.cccp.build.quality")` dans `plugins {}`,
+correction de l'explicit API, génération de `api/*.api` (`updateKotlinAbi`) et
+des lockfiles (`dependencies --write-locks` + `settings-gradle.lockfile`).
+
+== Objectif
+
+. Ajouter `id("education.cccp.build.quality")` dans
+  `bakery-plugin/build.gradle.kts` (`plugins {}`) — la convention s'active sur
+  `org.jetbrains.kotlin.jvm` et `java`, tous deux présents.
+. Corriger l'explicit API strict sur `compileKotlin` (`src/main/kotlin`, 419
+  fichiers `bakery.*`) : visibilité `public` explicite et types de retour /
+  types de propriété explicites. Comportement identique.
+. Corriger tous les warnings (`allWarningsAsErrors` sur toutes les compilations
+  Kotlin : `main`, `test`, `functionalTest`, `sharedTest`, `e2eTest`, `posTest`).
+. Générer `api/bakery-plugin.api` via `./gradlew updateKotlinAbi` et le commiter.
+. Générer `gradle.lockfile` et `settings-gradle.lockfile` via
+  `./gradlew dependencies --write-locks` (et `help --write-locks` si nécessaire).
+. Préserver les gardes locales (versions injectées par Gradle) et le dépôt Ivy
+  Node.js de `settings.gradle.kts` (workaround PREFER_SETTINGS).
+. Vérifs locales (Local = Build, AUCUN test local) : `compileKotlin`,
+  `compileTestKotlin`, `compileFunctionalTestKotlin`, `compileSharedTestKotlin`,
+  `compileE2eTestKotlin`, `compilePosTestKotlin`, `ktlintCheck`,
+  `validatePlugins`, `checkKotlinAbi` VERTS.
+. Déclencher la CI manuelle `test.yml` (`workflow_dispatch`, input `note`) et
+  consigner le run.
+. Clôture session 364 (8 étapes) : rapport
+  `.agents/sessions/364-cnv-21-4-quality-adoption.adoc`, `PROMPT_REPRISE.adoc`,
+  `.agents/INDEX.adoc`, `.agents/SESSIONS_HISTORY.adoc`,
+  `.agents/TEST_COVERAGE_ANALYSIS.adoc`, archive mensuelle, backlog synchronisé,
+  ligne « Surface consommateur modifiée ? non ».
+. Commit/push conventionnel autorisé (repo public) ; aucun bump/publication/tag.
+
+== Critères d'acceptation
+
+* `education.cccp.build.quality` appliquée, compiles + ktlint + `validatePlugins`
+  + `checkKotlinAbi` VERTS.
+* `api/bakery-plugin.api`, `gradle.lockfile`, `settings-gradle.lockfile` commités.
+* Aucun test local exécuté ; zéro secret ; aucun bump/publication/tag.
+* CI manuelle verte, arbre propre.

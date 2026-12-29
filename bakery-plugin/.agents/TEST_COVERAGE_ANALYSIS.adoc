@@ -328,3 +328,16 @@ CI `50519356071` verte (Unit, `pos-fixture`, shards, coverage).
   `ImageGenerator`.
 * `GenerateArticleImagesFunctionalTest` inchangé (stub HTTP loopback) ; validé
   par **CI `52462648090` verte** (commit `c83644ad`).
+
+== Session 364 — CNV-21-4 adoption convention `quality`
+
+* Aucun test ajouté ni modifié sur le fond ; seule la compilation sous
+  `allWarningsAsErrors` a imposé 2 retouches : `Order.kt` (retrait d'un
+  `require(contact != null)` toujours vrai, contrat de type non-null) et
+  `PosSpecValidator.kt` (`Regex(value).let { }`, retour consommé).
+* `posTest` : 2 `!!` redondants retirés (`SalesTunnelSteps.kt`), 31
+  dépréciations `Oven` jbake-core 2.7.0 couvertes par
+  `@Suppress("DEPRECATION")` sur `PosSiteBakesFunctionalTest` +
+  `SiteDeploymentSteps` (comportement de bake inchangé).
+* `api/bakery-plugin.api` initial (9 064 lignes) généré par `updateKotlinAbi` ;
+  `gradle.lockfile` + `settings-gradle.lockfile` générés.

@@ -1,0 +1,74 @@
+= Session 364 — CNV-21-4 : adoption de la convention gelée `education.cccp.build.quality`
+
+:session: 364
+:date: 2026-12-29
+:statut: ✅ TERMINÉ — build-only, aucun test local, aucun bump, aucune publication
+:epic: CNV-21-4 (conventions over configuration) — bakery-gradle (Bushwick)
+:pilotes: document-gradle (S-347), bureau-gradle (S-009), slider-gradle (S-174), graphify-gradle (S-045)
+
+== Mission
+
+Exécuter le cadrage `.agents/CADRAGE_CNV_21_4_QUALITY.adoc` : appliquer la
+convention gelée `education.cccp.build.quality` (conventions `0.0.57`) dans
+`bakery-plugin/build.gradle.kts`, corriger l'explicit API strict sur
+`src/main/kotlin` (419 fichiers `bakery.*`), corriger les warnings
+(`allWarningsAsErrors`) sur toutes les compilations Kotlin, générer
+`api/bakery-plugin.api` et les lockfiles, puis clôturer la session.
+
+== Livré
+
+* `bakery-plugin/build.gradle.kts` : ajout de
+  `id("education.cccp.build.quality")` dans `plugins {}` (aucun autre changement).
+  La convention active `allWarningsAsErrors` (toutes compilations),
+  `-Xexplicit-api=strict` sur `compileKotlin`, `abiValidation()` et
+  `dependencyLocking.lockAllConfigurations()`.
+* Explicit API strict (`src/main/kotlin`) : **2 615 déclarations** rendues
+  explicites sur **408 fichiers** `bakery.*` — **2 233** visibilités `public`
+  explicites (insertions exactes à la position rapportée par le compilateur) et
+  **382** types explicites (**379** `const val`/propriétés publiques : `String`,
+  `Int`, `Double`, `Boolean`, `List<String>`, `Set<String>`, `I18nCatalogPlan` ;
+  **3** `override fun ...: Unit` dans `NoOpDnsProvider`). Aucun changement de
+  comportement.
+* Warnings de compilation Kotlin (`allWarningsAsErrors`) : **35 warnings
+  corrigés** — `main` (**2**) : `Unused return value of 'Regex'`
+  (`PosSpecValidator.kt` → `Regex(value).let { }`) et `Condition is always
+  'true'` (`Order.kt` → `require(contact != null)` retiré, type non-null
+  garanti) ; `posTest` (**33**) : 31 dépréciations du constructeur
+  `Oven(File, File, Boolean)` de jbake-core 2.7.0 (`@Suppress("DEPRECATION")`
+  au niveau des 2 classes de test, API tierce épinglée) et 2 assertions `!!`
+  redondantes (`SalesTunnelSteps.kt`). Les compilations `test`,
+  `functionalTest`, `sharedTest`, `e2eTest` passent sous `allWarningsAsErrors`
+  sans warning.
+* ktlint : **1 violation** corrigée (`I18nMigrationService.kt:151`, ligne > 160
+  après insertion de `public` → corps d'expression replié).
+* `api/bakery-plugin.api` généré par `./gradlew updateKotlinAbi` (9 064 lignes)
+  et commité.
+* `gradle.lockfile` (778 lignes) et `settings-gradle.lockfile` (5 lignes)
+  générés par `./gradlew dependencies --write-locks` (aucun `help --write-locks`
+  nécessaire) ; `workspace-bom`/`workspace-catalog` verrouillés à `0.0.269`.
+* Gardes locales préservées (versions injectées par Gradle) et dépôt Ivy
+  Node.js de `settings.gradle.kts` inchangé (workaround `PREFER_SETTINGS`).
+
+== Preuves locales (Local = Build, aucun test local)
+
+----
+./gradlew compileKotlin compileTestKotlin compileFunctionalTestKotlin \
+  compileSharedTestKotlin compileE2eTestKotlin compilePosTestKotlin \
+  ktlintCheck validatePlugins checkKotlinAbi --console=plain
+BUILD SUCCESSFUL
+----
+
+* Aucun `test`/`check`/`build`/`nodeTest`/`e2eTest` local, aucune publication,
+  aucun tag, aucun bump (`bakery-plugin` reste `0.0.85`).
+* `Surface consommateur modifiée ? **non**` (aucune surface API retirée ou
+  modifiée : seules visibilités/types explicites, `api/*.api` initial, lockfiles
+  et politique qualité sont ajoutés).
+
+== CI
+
+Workflow `workflow_dispatch` `.github/workflows/test.yml` (input `note`) —
+résultat consigné ci-après après clôture et push.
+
+== Blocages
+
+Aucun.

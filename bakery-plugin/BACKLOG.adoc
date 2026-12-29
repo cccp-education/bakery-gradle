@@ -4159,3 +4159,21 @@ double compte)._
 
 * `settings.gradle.kts` factorisé, conventions 0.0.57, catalogue/BOM 0.268.
   Rapport `.agents/sessions/362-cnv-21-4-settings-plugin-rollout.adoc`.
+
+== ✅ S-364 — CNV-21-4 adoption convention gelée `quality` (explicit API, ABI, locking) (2026-12-29)
+
+*Source* : cadrage `.agents/CADRAGE_CNV_21_4_QUALITY.adoc` (patron pilotes
+bureau S-009, document S-347, slider S-174, graphify S-045).
+* ✅ TERMINÉ (S-364) : `id("education.cccp.build.quality")` dans
+  `bakery-plugin/build.gradle.kts` (conventions 0.0.57) —
+  `allWarningsAsErrors`, `-Xexplicit-api=strict` sur `compileKotlin`,
+  `abiValidation()`, `dependencyLocking.lockAllConfigurations()`.
+* Explicit API strict : 2 615 déclarations rendues explicites sur 408 fichiers
+  `src/main/kotlin` (2 233 visibilités `public`, 382 types) ; 35 warnings
+  corrigés (2 main + 33 posTest) ; 1 violation ktlint corrigée.
+* `api/bakery-plugin.api` (9 064 lignes), `gradle.lockfile` (778 lignes),
+  `settings-gradle.lockfile` (5 lignes) générés et commités.
+* Gates locales : compiles ×6 + `ktlintCheck` + `validatePlugins` +
+  `checkKotlinAbi` VERTS ; aucun test local ; aucun bump/publication/tag ;
+  surface consommateur non modifiée.
+* Rapport `.agents/sessions/364-cnv-21-4-quality-adoption.adoc`.
