@@ -916,6 +916,11 @@ publishingConventions {
     publicationType = "PLUGIN"
     pomName = gradlePlugin.plugins.getByName("bakery").displayName
     pomDescription = gradlePlugin.plugins.getByName("bakery").description
+    // CNV-21-3 / CNV-20 — published-pin guard from conventions 0.0.56; the
+    // expected version is injected from the published workspace catalogue.
+    publishedPinArtifact = "bakery-plugin"
+    publishedPinExpectedVersion = catalogVersion
+    publishedPinPluginId = "education.cccp.bakery"
 }
 
 publishing {

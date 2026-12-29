@@ -651,3 +651,9 @@ firebase/firestore/phone/contact, maquette.
   activation Stripe test → US-7 E2E → prod ; preuve CI `T-CONFIG-SECRETS` sur
   demande explicite.
 * Aucun bump sans surface consommateur.
+
+== Session 361 (2026-12-29) — CNV-21-3 adoption verifyPublishedPin + catalogue 0.0.267
+
+* Catalogue/BOM 0.0.267, `verifyPublishedPin` adopté (PUBLISHED PIN OK 0.0.85).
+* Aucun bump/publication/tag ; surface consommateur non modifiée.
+* Rapport `.agents/sessions/361-cnv-21-3-adoption-guards.adoc`.

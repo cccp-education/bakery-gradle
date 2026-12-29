@@ -1,10 +1,25 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin
-:session: 360
+:session: 361
 :date: 2026-12-29
-:etat: ✅ S-360 — **CNV-21-2 : rollout conventions `0.0.56`** — 4 plugins `education.cccp.build.*` `0.0.32 → 0.0.56`, bloc manuel TestKit home supprimé, 4 `useJUnitPlatform()` redondants retirés, 3 `failOnNoDiscoveredTests` conservés ; commit `87dab7db`, zéro bump/publication, surface consommateur non modifiée.
-:rapport: .agents/sessions/360-cnv-21-2-rollout-conventions-0.0.56.adoc
+:etat: ✅ S-361 — **CNV-21-3 : `verifyPublishedPin` adopté + catalogue/BOM `0.0.267`** ; zéro bump/publication, surface consommateur non modifiée.
+:rapport: .agents/sessions/361-cnv-21-3-adoption-guards.adoc
 :epic_actif: `BKY-N8N` 🟡 CADRÉ (7 US ~19 pts)
 :epic_suivant: `BKY-N8N-1` (domaine pur `bakery.automation`)
+
+== Session 361 (CLÔTURÉE) — CNV-21-3 adoption `verifyPublishedPin` + catalogue 0.0.267
+
+* `gradle.properties` : catalogue/BOM `0.0.265 → 0.0.267`.
+* `publishingConventions` : `publishedPinArtifact = "bakery-plugin"`,
+  `publishedPinExpectedVersion = catalogVersion`,
+  `publishedPinPluginId = "education.cccp.bakery"` ; preuve locale
+  `PUBLISHED PIN OK: bakery-plugin == 0.0.85`.
+* `verifyPublishedPom` non activé (issue #5) ; `verifyShardCoverage` non
+  activé (pas de convention `.cucumber`, shards locaux) ; gardes locales
+  conservées (invariants non couverts).
+* Vérifs locales : compiles ×3 + ktlintCheck + validatePlugins +
+  verifyPublishedPin VERTS. Aucun test local, zéro secret.
+* Aucun bump, aucune publication, aucun tag. Surface consommateur : **non**.
+  Rapport `.agents/sessions/361-cnv-21-3-adoption-guards.adoc`.
 
 == Session 360 (CLÔTURÉE) — CNV-21-2 rollout conventions 0.0.56
 

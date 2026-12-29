@@ -310,3 +310,7 @@ runner talaria) ; `PosFixtureCucumberRunner` (`@forms`/`@orders`/tunnel,
 `PosFixtureCiContractTest` (2 tests) verrouille le câblage CI. Preuve locale
 `posFixtureTest` : 123 tests + 19 scénarios, 0 échec (52 `@deployment` skippés) ;
 CI `50519356071` verte (Unit, `pos-fixture`, shards, coverage).
+
+== Session 361 — CNV-21-3 adoption verifyPublishedPin + catalogue 0.0.267 ✅
+
+* Garde statique conventions ajoutée (`verifyPublishedPin`), aucun test modifié.

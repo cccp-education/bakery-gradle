@@ -5,6 +5,21 @@
 :icons: font
 :sectnums:
 
+== ✅ S-361 — CNV-21-3 adoption `verifyPublishedPin` + catalogue 0.0.267 (maintenance build, hors EPIC)
+
+* `gradle.properties` : `workspaceCatalogVersion=v0.0.267`,
+  `workspaceBomVersion=0.0.267`.
+* `publishingConventions` : `publishedPinArtifact = "bakery-plugin"`,
+  `publishedPinExpectedVersion = catalogVersion`,
+  `publishedPinPluginId = "education.cccp.bakery"` ; `verifyPublishedPin` VERT
+  (`PUBLISHED PIN OK: bakery-plugin == 0.0.85`).
+* `verifyPublishedPom` non activé (issue #5) ; `verifyShardCoverage` non activé
+  (CucumberTaskSpec local hors convention `.cucumber`). Gardes locales
+  conservées (invariants non couverts).
+* Compiles ×3 + ktlint + validatePlugins + verifyPublishedPin VERTS (Local =
+  Build). Aucun bump/publication/tag ; surface consommateur non modifiée.
+  Rapport `.agents/sessions/361-cnv-21-3-adoption-guards.adoc`.
+
 == ✅ S-360 — CNV-21-2 rollout conventions `0.0.56` (maintenance build, hors EPIC)
 
 * Commit de rollout poussé **`87dab7db`** : pins des 4 plugins
