@@ -34,6 +34,21 @@ nmcpSettings {
 dependencyResolutionManagement {
     repositories {
         google()
+        // node-gradle adds this repository at project level; PREFER_SETTINGS ignores
+        // project repositories, so the Node.js distribution repo is declared here too.
+        ivy {
+            name = "Node.js"
+            url = uri("https://nodejs.org/dist/")
+            patternLayout {
+                artifact("v[revision]/[artifact](-v[revision]-[classifier]).[ext]")
+            }
+            metadataSources {
+                artifact()
+            }
+            content {
+                includeModule("org.nodejs", "node")
+            }
+        }
     }
 }
 

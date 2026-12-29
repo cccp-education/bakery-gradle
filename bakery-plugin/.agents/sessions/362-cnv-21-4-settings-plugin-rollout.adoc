@@ -24,3 +24,10 @@
   `verifyPublishedPin` VERTS (warnings préexistants `PosSpecValidator.kt`,
   `Order.kt`). Zéro secret.
 * Aucun bump/publication/tag. Surface consommateur : **non**.
+
+== Correctif CI (PREFER_SETTINGS + node-gradle)
+
+* Le settings plugin impose `PREFER_SETTINGS` ; le dépôt Ivy `Node.js` ajouté
+  par node-gradle au niveau projet est ignoré → `org.nodejs:node:26.13.1`
+  introuvable (job E2E). Déclaré dans `dependencyResolutionManagement.repositories`
+  de `settings.gradle.kts` (donnée du dépôt) ; `./gradlew nodeSetup` VERT.
