@@ -26,7 +26,7 @@
 
 == CI
 
-* CI manuelle `test.yml` (à consigner dans le rapport après run).
+* CI manuelle `test.yml` run `52542754306` **verte** sur `c2d49449`.
 
 == Rapport
 
