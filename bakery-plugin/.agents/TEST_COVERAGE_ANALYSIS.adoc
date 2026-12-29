@@ -318,3 +318,13 @@ CI `50519356071` verte (Unit, `pos-fixture`, shards, coverage).
 == Session 362 — CNV-21-4 rollout settings plugin build.workspace
 
 * Garde `BakeryPluginPublicationTest` adaptée ; aucun autre test modifié.
+
+== Session 363 — IMG-6 adoption image-plugin
+
+* `ImageProvidersTest` supprimé (les tests providers/domaine vivent désormais
+  dans image-gradle : 102+ tests).
+* `ImageDomainTest` conservé (planner/prompt/cache/manifest) ; scénarios BDD
+  `ArticleImagesSteps` migrés sur `image.ImageProvider`/`ImageAsset`/
+  `ImageGenerator`.
+* `GenerateArticleImagesFunctionalTest` inchangé (stub HTTP loopback) ; validé
+  par **CI `52462648090` verte** (commit `c83644ad`).

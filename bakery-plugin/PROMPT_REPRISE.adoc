@@ -1,27 +1,24 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin (résumé)
-:session: 360
+:session: 363
 :date: 2026-12-29
-:etat: ✅ S-360 — **CNV-21-2 : rollout conventions `0.0.56`** (4 plugins `education.cccp.build.*` `0.0.32 → 0.0.56`, bloc manuel TestKit home supprimé, 4 `useJUnitPlatform()` redondants retirés, 3 `failOnNoDiscoveredTests` conservés ; commit `87dab7db` ; zéro bump/publication ; surface consommateur non modifiée).
+:etat: ✅ S-363 — **IMG-6 adoption image-plugin 0.0.2** (catalogue/BOM 0.0.269, délégation `GenerateArticleImagesTask`, doublons supprimés) ; CI `52462648090` verte ; aucun bump/publication.
 
 Ce fichier est un **pointeur**. Document opératoire :
-**`.agents/PROMPT_REPRISE.adoc`** (session 360, mis à jour à chaque clôture).
+**`.agents/PROMPT_REPRISE.adoc`** (session 363, mis à jour à chaque clôture).
 
-== Résumé S-360
+== Résumé S-363
 
-* Commit de rollout poussé **`87dab7db`** : `refactor(bakery): adopt
-  conventions 0.0.56 and remove redundant test blocks (CNV-21, S-097)`.
-* Pins `education.cccp.build.{gradle-plugin,publishing,lint,kover}`
-  `0.0.32 → 0.0.56`.
-* Suppression du bloc manuel `org.gradle.testkit.dir` et de 4
-  `useJUnitPlatform()` redondants ; les 3 `failOnNoDiscoveredTests = false`
-  personnalisés sont conservés (aucune convention Cucumber appliquée).
-* `compileKotlin`/`compileTestKotlin`, `ktlintCheck`, `validatePlugins` VERTS ;
-  aucun test local (Local = Build, Tests = CI).
-* Aucun bump, aucune publication, aucun tag ; rapport
-  `.agents/sessions/360-cnv-21-2-rollout-conventions-0.0.56.adoc`.
+* Commit `c83644ad` : `feat(bakery): adopt image-plugin 0.0.2 for article
+  images (IMG-6)` ; docs `bb250b6e`.
+* `GenerateArticleImagesTask` utilise `ImageProviderResolver`, `ImageGenerator`,
+  `ImageRequest.forPurpose(OG_CARD)` et `ImageNormalizer` (PNG 1200×630).
+* Doublons `bakery/image/provider/*` + `ImageGenerator` + `ImageProvidersTest`
+  supprimés ; tests/BDD migrés sur `image.*`.
+* Compiles ×3 + ktlint + detekt + validatePlugins VERTS ; CI
+  `52462648090` **verte** ; aucun bump, aucune publication.
 
-== Prochaine session (361)
+== Prochaine session (364)
 
 **BKY-N8N-1** — domaine pur `bakery.automation` (`AutomationReport`,
-`AutomationReportJson`, `schemaVersion: 1`, tests unitaires, zéro I/O).
+`AutomationReportJson`, `schemaVersion: 1`, zéro I/O).
 Détail : `.agents/PROMPT_REPRISE.adoc` + `.agents/CADRAGE_EPIC_BKY_N8N.adoc`.
