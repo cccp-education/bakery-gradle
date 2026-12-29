@@ -32,3 +32,8 @@
 * `ktlintCheck` + `validatePlugins` + `verifyPublishedPin` VERTS.
 * Zéro secret, zéro bump, zéro publication, zéro tag.
 * Surface consommateur : **non**.
+
+== Preuve CI
+
+* `gh workflow run test.yml --repo cccp-education/bakery-gradle` → run
+  `52439966790` **verte** (commit `83a654e0`).
