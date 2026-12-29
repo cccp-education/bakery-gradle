@@ -672,3 +672,9 @@ firebase/firestore/phone/contact, maquette.
 * `api/bakery-plugin.api`, `gradle.lockfile`, `settings-gradle.lockfile`.
 * Aucun bump/publication ; surface consommateur non modifiée.
 * Rapport `.agents/sessions/364-cnv-21-4-quality-adoption.adoc`.
+
+== Session 365 (2026-12-29) — CNV-21-6 v2.1 pilote `extraRepositories`
+
+* Settings plugin 0.0.59 ; bloc DRM local supprimé, données dans `workspaceConventions` (`useMavenLocal`, Google, Ivy Node.js via v2.1).
+* Gates locales VERTS ; aucun bump/publication ; surface consommateur non modifiée.
+* Rapport `.agents/sessions/365-cnv-21-6-v2-1-extra-repositories.adoc`.

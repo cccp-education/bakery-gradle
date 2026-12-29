@@ -1,0 +1,33 @@
+= Session 365 — CNV-21-6 v2.1 : pilote `extraRepositories` (Ivy `Node.js`)
+:session: 365
+:date: 2026-12-29
+:borough: Bushwick — bakery-gradle (N2)
+:type: adoption settings plugin v2.1
+
+== Livré
+
+* `bakery-plugin/settings.gradle.kts` : settings plugin
+  `education.cccp.build.workspace` `0.0.57 → 0.0.59` ; bloc local
+  `dependencyResolutionManagement { repositories { ... } }` supprimé ; données
+  déplacées dans `workspaceConventions` :
+  * `useMavenLocal = true` (mavenLocal)
+  * `extraRepository(name = "Google", url = "https://dl.google.com/dl/android/maven2/", kind = "maven")`
+  * `extraRepository(name = "Node.js", url = "https://nodejs.org/dist/", kind = "ivy", artifactPattern = "v[revision]/[artifact](-v[revision]-[classifier]).[ext]", metadataSourcesArtifact = true, includeModule = "org.nodejs:node")`
+* `pluginManagement` conservé au dépôt (bootstrap + `google()` plugin
+  management) ; `catalogVersion` / `jitpackCatalogVersion` /
+  `projectName` inchangés (`gradle.properties` v0.0.269).
+* Garde `BakeryPluginPublicationTest` inchangée (contrat settings respecté).
+
+== Vérifications locales (Local = Build, aucun test local)
+
+* `compileKotlin compileTestKotlin compileFunctionalTestKotlin ktlintCheck
+  validatePlugins checkKotlinAbi` VERTS.
+* Aucun bump/publication/tag ; surface consommateur **non** modifiée.
+
+== CI
+
+* CI manuelle `test.yml` (à consigner dans le rapport après run).
+
+== Rapport
+
+* `.agents/sessions/365-cnv-21-6-v2-1-extra-repositories.adoc`.

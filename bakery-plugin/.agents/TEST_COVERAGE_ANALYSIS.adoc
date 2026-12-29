@@ -341,3 +341,8 @@ CI `50519356071` verte (Unit, `pos-fixture`, shards, coverage).
   `SiteDeploymentSteps` (comportement de bake inchangé).
 * `api/bakery-plugin.api` initial (9 064 lignes) généré par `updateKotlinAbi` ;
   `gradle.lockfile` + `settings-gradle.lockfile` générés.
+
+== Session 365 — CNV-21-6 v2.1 `extraRepositories`
+
+* Aucun test modifié ni ajouté (migration settings.gradle.kts).
+* Garde `BakeryPluginPublicationTest` inchangée.

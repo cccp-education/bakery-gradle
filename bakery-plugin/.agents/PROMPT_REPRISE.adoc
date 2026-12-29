@@ -1,10 +1,19 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin
-:session: 364
+:session: 365
 :date: 2026-12-29
-:etat: ✅ S-364 — **CNV-21-4 adoption convention gelée `quality`** (`education.cccp.build.quality`, explicit API, warnings-as-errors, ABI, locking) ; gates locales VERTS ; aucun bump/publication.
-:rapport: .agents/sessions/364-cnv-21-4-quality-adoption.adoc
-:epic_actif: `CNV-21-4` ✅ ; `BKY-N8N` 🟡 CADRÉ
+:etat: ✅ S-365 — **CNV-21-6 v2.1 pilote `extraRepositories`** (settings plugin 0.0.59, dépôt Ivy `Node.js` + Google + mavenLocal via `workspaceConventions`) ; gates locales VERTS ; aucun bump/publication.
+:rapport: .agents/sessions/365-cnv-21-6-v2-1-extra-repositories.adoc
+:epic_actif: `CNV-21-6 v2.1` ✅ ; `BKY-N8N` 🟡 CADRÉ
 :epic_suivant: `BKY-N8N-1` (domaine pur `bakery.automation`)
+
+== Session 365 (CLÔTURÉE) — CNV-21-6 v2.1 `extraRepositories`
+
+* Settings plugin `0.0.59` ; `dependencyResolutionManagement` local supprimé ;
+  `workspaceConventions { useMavenLocal = true; extraRepository("Google", …);
+  extraRepository("Node.js", ivy, artifactPattern, metadataSourcesArtifact,
+  includeModule = "org.nodejs:node") }`.
+* Gates locales VERTS ; aucun bump/publication ; surface consommateur non
+  modifiée. Rapport `.agents/sessions/365-cnv-21-6-v2-1-extra-repositories.adoc`.
 
 == Session 364 (CLÔTURÉE) — CNV-21-4 adoption convention `quality`
 

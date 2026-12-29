@@ -1,0 +1,33 @@
+= Cadrage CNV-21-6 v2.1 — Pilote bakery : `extraRepositories` (Ivy `Node.js`)
+:session: 365
+:date: 2026-12-29
+:borough: Bushwick — bakery-gradle (N2)
+:statut: 🟡 CADRÉ → exécution session 365
+
+== Mission
+
+Migrer le bloc local `dependencyResolutionManagement { repositories { ... } }`
+de `bakery-plugin/settings.gradle.kts` vers le settings plugin
+`education.cccp.build.workspace` **0.0.59** (`extraRepositories` v2.1),
+adoption pilote après publication de `conventions-plugin 0.0.59` (train
+MEMPHIS `0.0.271`).
+
+== Données du dépôt (à déplacer dans `workspaceConventions`)
+
+* `mavenLocal()` → `useMavenLocal = true`.
+* `google()` → `extraRepository(name = "Google", url = "https://dl.google.com/dl/android/maven2/", kind = "maven")`.
+* Dépôt Ivy `Node.js` → `extraRepository(name = "Node.js", url = "https://nodejs.org/dist/", kind = "ivy", artifactPattern = "v[revision]/[artifact](-v[revision]-[classifier]).[ext]", metadataSourcesArtifact = true, includeModule = "org.nodejs:node")`.
+* `workspaceConventions.catalogVersion` / `jitpackCatalogVersion` / `projectName` conservés (source `gradle.properties`).
+
+== Décision
+
+* `pluginManagement` reste au dépôt (amorçage + `google()` plugin management).
+* `settings.gradle.kts` ne garde que bootstrap + `nmcpSettings` + données
+  `workspaceConventions` (plus de bloc DRM local).
+* Surface consommateur non modifiée (configuration de résolution seulement).
+
+== Gates (Local = Build)
+
+`compileKotlin` / `compileTestKotlin` / `compileFunctionalTestKotlin`,
+`ktlintCheck`, `validatePlugins`, `checkKotlinAbi` VERTS ; CI manuelle
+`test.yml` verte. Aucun bump/publication/tag.

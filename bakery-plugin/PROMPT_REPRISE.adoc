@@ -1,10 +1,10 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin (résumé)
-:session: 364
+:session: 365
 :date: 2026-12-29
-:etat: ✅ S-364 — **CNV-21-4 adoption convention `quality`** (explicit API strict, warnings-as-errors, ABI, lockfiles) ; gates locales VERTS ; aucun bump/publication.
+:etat: ✅ S-365 — **CNV-21-6 v2.1 pilote `extraRepositories`** (settings plugin 0.0.59, Ivy `Node.js` + Google + mavenLocal dans `workspaceConventions`) ; gates locales VERTS ; aucun bump/publication.
 
 Ce fichier est un **pointeur**. Document opératoire :
-**`.agents/PROMPT_REPRISE.adoc`** (session 364, mis à jour à chaque clôture).
+**`.agents/PROMPT_REPRISE.adoc`** (session 365, mis à jour à chaque clôture).
 
 == Résumé S-364
 
