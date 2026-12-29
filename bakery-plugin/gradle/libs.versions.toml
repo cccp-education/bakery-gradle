@@ -1,7 +1,7 @@
 [versions]
 graphify = "0.0.5"
 bakery = "0.0.85"
-commons-io = "2.13.0"
+commons-io = "2.22.0"
 jgit = "7.8.0.202609011348-r"
 slf4j = "2.0.17"
 jbake-gradle-plugin = "5.5.0"
@@ -22,13 +22,13 @@ codebase = "0.0.18"
 codebase-contracts = "0.0.2"
 codebase-plugin = "0.0.18"
 i18n-contracts = "0.0.4"
-thymeleaf = "3.0.14.RELEASE"
+thymeleaf = "3.1.8.RELEASE"
 rome = "2.1.0"
 # GBL-014 — the `jitpack` channel has no `platform(...)` (the JitPack BOM POM is
 # not a platform), so every alias used by the build carries its own version.
 # Values mirror the published workspace catalogue (`ws`, the single source of
 # versions); on the `central` channel they are also the BOM-constrained values.
-jackson = "2.21.2"
+jackson = "2.21.10"
 cucumber = "7.34.3"
 junit-platform = "1.14.3"
 logback = "1.5.32"

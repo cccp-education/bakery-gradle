@@ -1,10 +1,25 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin
-:session: 365
+:session: 366
 :date: 2026-12-29
-:etat: ✅ S-365 — **CNV-21-6 v2.1 pilote `extraRepositories`** (settings plugin 0.0.59, dépôt Ivy `Node.js` + Google + mavenLocal via `workspaceConventions`) ; gates locales VERTS ; aucun bump/publication.
-:rapport: .agents/sessions/365-cnv-21-6-v2-1-extra-repositories.adoc
-:epic_actif: `CNV-21-6 v2.1` ✅ ; `BKY-N8N` 🟡 CADRÉ
+:etat: ✅ S-366 — **GBL-030 remédiation CVE** : bump `commons-io 2.13.0 → 2.22.0`, `thymeleaf 3.0.14.RELEASE → 3.1.8.RELEASE`, `jackson 2.21.2 → 2.21.10` ; lockfile mis à jour ; gates locales VERTS ; aucun bump/publication.
+:rapport: .agents/sessions/366-gbl-030-cve-bump-commons-io-thymeleaf-jackson.adoc
+:epic_actif: `GBL-030` ✅ (remédiation CVE) ; `BKY-N8N` 🟡 CADRÉ
 :epic_suivant: `BKY-N8N-1` (domaine pur `bakery.automation`)
+
+== Session 366 (CLÔTURÉE) — GBL-030 remédiation CVE
+
+* `bakery-plugin/gradle/libs.versions.toml` : `commons-io = "2.22.0"`
+  (CVE-2024-47554 / GHSA-78wr-2p64-hpwj), `thymeleaf = "3.1.8.RELEASE"`
+  (3 advisories CRITICAL), `jackson = "2.21.10"` (16 advisories).
+* `gradle.lockfile` régénéré (`dependencies --write-locks`) : commons-io 2.22.0,
+  thymeleaf 3.1.8.RELEASE (attoparser 2.0.10, unbescape 1.1.8, ognl 3.4.18,
+  javassist retiré). `functionalTest` reste verrouillé commons-io 2.20.0
+  (hors CVE) ; jackson résolu 2.22.1 par la plateforme `workspace-bom`.
+* Aucun code modifié (compatibilité totale), aucun littéral en dur.
+* Gates locales : compiles ×6 + `ktlintCheck` + `validatePlugins` +
+  `checkKotlinAbi` VERTS ; aucun test local ; aucun bump/publication/tag.
+* Surface consommateur modifiée ? **oui (POM)** → candidat release + train MEMPHIS.
+* Rapport `.agents/sessions/366-gbl-030-cve-bump-commons-io-thymeleaf-jackson.adoc`.
 
 == Session 365 (CLÔTURÉE) — CNV-21-6 v2.1 `extraRepositories`
 
@@ -15,42 +30,17 @@
 * Gates locales VERTS ; aucun bump/publication ; surface consommateur non
   modifiée. Rapport `.agents/sessions/365-cnv-21-6-v2-1-extra-repositories.adoc`.
 
-== Session 364 (CLÔTURÉE) — CNV-21-4 adoption convention `quality`
-
-* `bakery-plugin/build.gradle.kts` : `id("education.cccp.build.quality")`
-  (conventions 0.0.57) — `allWarningsAsErrors` toutes compilations,
-  `-Xexplicit-api=strict` sur `compileKotlin`, `abiValidation()`,
-  `dependencyLocking.lockAllConfigurations()`.
-* Explicit API strict (`src/main/kotlin`, 419 fichiers `bakery.*`) :
-  **2 615 déclarations** explicites sur **408 fichiers** (2 233 visibilités
-  `public`, 382 types : 379 `const val`/propriétés, 3 `override fun ...: Unit`) ;
-  comportement identique.
-* Warnings corrigés (`allWarningsAsErrors`, **35**) : `main` 2
-  (`PosSpecValidator.kt` `Regex` retour ignoré → `.let { }` ; `Order.kt`
-  `require(contact != null)` toujours vrai retiré) ; `posTest` 33 (31
-  dépréciations `Oven(File, File, Boolean)` jbake-core 2.7.0 →
-  `@Suppress("DEPRECATION")` sur `PosSiteBakesFunctionalTest` et
-  `SiteDeploymentSteps` ; 2 `!!` redondants `SalesTunnelSteps.kt`).
-* ktlint : 1 violation corrigée (`I18nMigrationService.kt` ligne 151 repliée).
-* Générés et commités : `api/bakery-plugin.api` (9 064 lignes via
-  `updateKotlinAbi`), `gradle.lockfile` (778 lignes),
-  `settings-gradle.lockfile` (5 lignes) via `dependencies --write-locks`.
-* Gardes locales préservées ; dépôt Ivy Node.js de `settings.gradle.kts`
-  inchangé.
-* Preuves : `compileKotlin`, `compileTestKotlin`, `compileFunctionalTestKotlin`,
-  `compileSharedTestKotlin`, `compileE2eTestKotlin`, `compilePosTestKotlin`,
-  `ktlintCheck`, `validatePlugins`, `checkKotlinAbi` VERTS (Local = Build) ;
-  aucun test local ; **surface consommateur modifiée ? non** ; aucun bump
-  (`bakery-plugin` reste `0.0.85`), aucune publication/tag.
-
 == Sessions précédentes (résumé)
 
+* **S-364** — CNV-21-4 adoption convention `quality` (explicit API, ABI, locking).
 * **S-363** — IMG-6 adoption image-plugin 0.0.2 (catalogue 0.0.269), CI `52462648090` verte.
 * **S-362** — CNV-21-4 settings plugin `build.workspace` (0.0.57, catalogue 0.0.268).
-* **S-361** — CNV-21-3 `verifyPublishedPin` + catalogue 0.0.267.
 
-== Prochaine mission (session 365)
+== Prochaine mission (session 367)
 
-. **BKY-N8N-1** — domaine pur `bakery.automation` (`AutomationReport`,
-   `AutomationReportJson`, `schemaVersion: 1`, zéro I/O).
-   Détail : `.agents/CADRAGE_EPIC_BKY_N8N.adoc`.
+. **Release `bakery-plugin`** (bump de version + publication Central/Portal) puis
+   **train MEMPHIS** (catalogue/BOM) — sur décision pilote, conséquence de la
+   surface consommateur modifiée (POM, GBL-030).
+. Ou **BKY-N8N-1** — domaine pur `bakery.automation` (`AutomationReport`,
+   `AutomationReportJson`, `schemaVersion: 1`, zéro I/O) ;
+   détail `.agents/CADRAGE_EPIC_BKY_N8N.adoc`.

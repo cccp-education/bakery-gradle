@@ -678,3 +678,14 @@ firebase/firestore/phone/contact, maquette.
 * Settings plugin 0.0.59 ; bloc DRM local supprimé, données dans `workspaceConventions` (`useMavenLocal`, Google, Ivy Node.js via v2.1).
 * Gates locales VERTS ; aucun bump/publication ; surface consommateur non modifiée.
 * Rapport `.agents/sessions/365-cnv-21-6-v2-1-extra-repositories.adoc`.
+
+== Session 366 (2026-12-29) — GBL-030 remédiation CVE (commons-io, thymeleaf, jackson)
+
+* `gradle/libs.versions.toml` : `commons-io 2.13.0 → 2.22.0` (CVE-2024-47554 /
+  GHSA-78wr-2p64-hpwj), `thymeleaf 3.0.14.RELEASE → 3.1.8.RELEASE`, `jackson
+  2.21.2 → 2.21.10` ; `gradle.lockfile` régénéré (commons-io 2.22.0, thymeleaf
+  3.1.8.RELEASE + transitifs).
+* Aucun code modifié ; compiles ×6 + ktlint + validatePlugins + checkKotlinAbi
+  VERTS ; aucun test local ; aucun bump/publication/tag.
+* Surface consommateur modifiée (POM) → candidat release + train MEMPHIS.
+* Rapport `.agents/sessions/366-gbl-030-cve-bump-commons-io-thymeleaf-jackson.adoc`.
