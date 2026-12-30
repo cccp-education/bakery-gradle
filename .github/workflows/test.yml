@@ -53,7 +53,7 @@ jobs:
 
   # ── Deliverable smoke (GBL-019 US-6) ──────────────────────────────────────────
   # The reduced JBake fixture (with an ignored dirty draft) goes through the
-  # production plugin (TestKit, offline): real JBake/Thymeleaf bake, then usage
+  # production plugin (TestKit): real JBake/Thymeleaf bake, then usage
   # assertions (pages, zero dead internal link, target article, OG image). Kept
   # out of `check`; manual + explicit smoke job only.
   smoke:

@@ -236,6 +236,7 @@ val nodeTest =
 // This prevents double execution (~5min wasted). Cucumber tests are in bakery.scenarios package.
 tasks.named<Test>("test") {
     classpath += files(tasks.named("jar"))
+    classpath += files(tasks.named("pluginUnderTestMetadata"))
 
     systemProperty("gradle.plugin.repository", project.rootDir.resolve("build/libs").absolutePath)
 
@@ -589,7 +590,8 @@ val cucumberTest =
         classpath = configurations.testRuntimeClasspath.get() +
             sourceSets.test.get().output +
             sourceSets.main.get().output +
-            files(tasks.jar.get().archiveFile)
+            files(tasks.jar.get().archiveFile) +
+            files(tasks.named("pluginUnderTestMetadata"))
 
         dependsOn(tasks.classes)
 
@@ -670,7 +672,8 @@ fun registerCucumberTask(spec: CucumberTaskSpec): TaskProvider<Test> =
             configurations.testRuntimeClasspath.get() +
             sourceSets.test.get().output +
             sourceSets.main.get().output +
-            files(tasks.jar.get().archiveFile)
+            files(tasks.jar.get().archiveFile) +
+            files(tasks.named("pluginUnderTestMetadata"))
 
         dependsOn(tasks.classes)
 

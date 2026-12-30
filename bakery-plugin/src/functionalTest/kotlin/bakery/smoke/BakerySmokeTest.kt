@@ -92,7 +92,7 @@ class BakerySmokeTest {
                     .create()
                     .withProjectDir(projectDir)
                     .withPluginClasspath()
-                    .withArguments("bake", "--offline", "--console=plain")
+                    .withArguments("bake", "--console=plain")
                     .build()
             } catch (e: UnexpectedBuildFailure) {
                 checks += Check(id = "bake-succeeded", passed = false, detail = oneLine(outputTail(e.buildResult.output)))
@@ -190,7 +190,7 @@ class BakerySmokeTest {
 
     private fun outputTail(output: String): String {
         val lines = output.lineSequence().filter { it.isNotBlank() }.toList()
-        return lines.takeLast(3).joinToString(" | ")
+        return lines.takeLast(12).joinToString(" | ").take(800)
     }
 
     private fun oneLine(value: String): String = value.replace(Regex("\\s+"), " ").replace("\t", " ").trim()
