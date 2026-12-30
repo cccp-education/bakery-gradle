@@ -158,7 +158,7 @@ class BakerySmokeTest {
                 detail = "draft page and its dead link excluded from the baked tree (jbakeignore)",
             )
 
-        val ogImage = outputDir.resolve("assets/og-images/fr/blog/2025/0000_smoke_post.png")
+        val ogImage = outputDir.resolve("og-images/fr/blog/2025/0000_smoke_post.png")
         val ogImageReadable =
             ogImage.isFile &&
                 runCatching { ImageIO.read(ogImage) }.getOrNull()?.let { image ->
@@ -166,7 +166,7 @@ class BakerySmokeTest {
                 } == true
         val ogReferenced =
             postHtml.contains("og:image") &&
-                postHtml.contains("/assets/og-images/fr/blog/2025/0000_smoke_post.png")
+                postHtml.contains("/og-images/fr/blog/2025/0000_smoke_post.png")
         checks +=
             Check(
                 id = "og-image-present",

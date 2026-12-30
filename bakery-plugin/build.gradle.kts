@@ -904,6 +904,9 @@ plugins.withId("org.jetbrains.kotlinx.kover") {
                     // The POS mode is proven by the dedicated `posTest` run against
                     // a real site tree; it is not part of bakery's own coverage.
                     classes("bakery.pos.*")
+                    // GBL-019 — the smoke test class is excluded from functionalTest
+                    // and runs only via the non-instrumented `smokeTest` task.
+                    classes("bakery.smoke.*")
                 }
             }
         }
