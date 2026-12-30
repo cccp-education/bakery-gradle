@@ -5,6 +5,21 @@
 :icons: font
 :sectnums:
 
+== ✅ S-370 — GBL-010 G-5 : faux positifs `HEADING` de `ArtifactIntegrity` (maintenance cross-borough)
+
+* `ArtifactIntegrity.HEADING` : `(?m)^=+\s+\S` → `(?m)^=+[ \t]+\S` — `\s`
+  incluait le saut de ligne, comptant les délimiteurs `====` de bloc d'exemple
+  comme titres (121/304 faux positifs `section-count-drift` cheroliv.com
+  S-146/S-147).
+* `ArtifactIntegrityTest` +2 : délimiteur `====` jamais compté, titre niveau 4
+  toujours compté.
+* `compileKotlin compileTestKotlin ktlintCheck` VERTS ; aucun test local ;
+  aucun bump/publication/tag. Surface consommateur : comportement du gate
+  d'artefact modifié (sans signature) → candidat release + train MEMPHIS.
+* `document` non modifié (arbre sale concurrent, WIP non écrasé) ; P2
+  `PreserveRule` bakery déjà clos hors périmètre (`BKY-OUT-4`, S-290).
+* Rapport `.agents/sessions/370-g5-bakery-heading-false-positive.adoc`.
+
 == ✅ S-366/367 — GBL-030 remédiation CVE (commons-io, thymeleaf, jackson) — release 0.0.86 + train 0.276
 
 * `bakery-plugin/gradle/libs.versions.toml` : `commons-io = "2.13.0"` →

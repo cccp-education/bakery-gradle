@@ -164,7 +164,11 @@ public object ArtifactIntegrity {
     private val TOC_MACRO = Regex("""\btoc::\[\]""")
     private val TABLE_OPTIONS = Regex("""options\s*=\s*"header"""")
     private val IMAGE_MACRO = Regex("""\bimage::""")
-    private val HEADING = Regex("""(?m)^=+\s+\S""")
+    // Horizontal whitespace only: `\s` also matches the newline, which made an
+    // example-block delimiter `====` count as a heading when a following line
+    // started with a non-space character (121/304 false section-count-drift).
+
+    private val HEADING = Regex("""(?m)^=+[ \t]+\S""")
     private val PLANTUML_BLOCK = Regex("""(?m)^\[plantuml\b""")
     private val DIAGRAM_ID = Regex("""(?m)^\[plantuml,\s*([^,\]\s]+)""")
     private val SENTINEL = Regex("""__PLT\d+__""")

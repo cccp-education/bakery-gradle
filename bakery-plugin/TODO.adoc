@@ -1,6 +1,8 @@
 = TODO — Bakery Plugin
 :description: Pense-bête informel — idées, pas un plan. Voir BACKLOG.adoc pour les priorités.
 
+_Dernière mise à jour : 2026-12-30 — Session 370 (GBL-010 G-5 : `ArtifactIntegrity.HEADING` `\s` → `[ \t]`, 2 UT ; compiles + ktlint VERTS ; aucun bump/publication ; `document` bloqué par arbre sale concurrent)._
+
 _Dernière mise à jour : 2026-12-29 — Session 366 (GBL-030 remédiation CVE : `commons-io 2.22.0`, `thymeleaf 3.1.8.RELEASE`, `jackson 2.21.10` ; lockfile régénéré ; compiles + ktlint + validatePlugins + checkKotlinAbi VERTS ; aucun bump/publication)._
 
 _Dernière mise à jour : 2026-12-25 — Session 357 (EPIC BKY-N8N cadré : interface bakery → n8n — contrat machine tâches + rapport JSON `schemaVersion: 1` + exit code, adaptateur n8n hors OSS, zéro dépendance n8n dans bakery ; 7 US ~19 pts ; aucun code, aucun bump)._

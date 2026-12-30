@@ -695,3 +695,9 @@ firebase/firestore/phone/contact, maquette.
 * `bakery-plugin 0.0.86` : tag `v0.0.86`, Central `d304a0b4` + Portal, propagation 200.
 * Train MEMPHIS `0.0.276` (BOM/catalogue `a30c1dc2`, lock `4efbef4`).
 * Rapport `.agents/sessions/367-release-0.0.86-train-0.0.276.adoc`.
+
+== Session 370 (2026-12-30) — GBL-010 G-5 faux positifs `HEADING`
+
+* `ArtifactIntegrity.HEADING` `\s` → `[ \t]` ; `ArtifactIntegrityTest` +2.
+* Compiles + ktlint VERTS ; aucun bump/publication/tag.
+* Rapport `.agents/sessions/370-g5-bakery-heading-false-positive.adoc`.

@@ -72,6 +72,43 @@ class ArtifactIntegrityTest {
     }
 
     @Test
+    fun `an example block delimiter is never counted as a heading`() {
+        val full =
+            """
+            = An article
+
+            == Section
+
+            [NOTE]
+            ====
+            Some note.
+            ====
+
+            Some prose.
+            """.trimIndent()
+        val withoutNote =
+            """
+            = An article
+
+            == Section
+
+            Some prose.
+            """.trimIndent()
+
+        assertThat(ArtifactIntegrity.inspect(full, withoutNote, "en"))
+            .doesNotContain(ArtifactDefect.SECTION_COUNT_DRIFT)
+    }
+
+    @Test
+    fun `a level-4 heading still counts as a section`() {
+        val withHeading = "= An article\n\n==== Sub section\n\nBody.\n"
+        val withoutHeading = "= An article\n\nBody.\n"
+
+        assertThat(ArtifactIntegrity.inspect(withHeading, withoutHeading, "en"))
+            .contains(ArtifactDefect.SECTION_COUNT_DRIFT)
+    }
+
+    @Test
     fun `a renamed diagram id is proven`() {
         val variant = reference.replace("plantuml, flow", "plantuml, flux")
 

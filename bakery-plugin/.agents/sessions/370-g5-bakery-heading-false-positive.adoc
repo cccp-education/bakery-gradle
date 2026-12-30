@@ -1,0 +1,56 @@
+= Session 370 — GBL-010 G-5 : faux positifs `HEADING` de `ArtifactIntegrity` (bakery)
+:session: 370
+:date: 2026-12-30
+:borough: Bushwick — bakery-gradle (N2)
+:type: correctif cross-borough (GBL-010 G-5, contrat d'artefact)
+:statut: ✅ TERMINÉ
+
+== Mission
+
+Reprise de GBL-010 G-5 laissée ouverte par cheroliv.com S-147. Le lot
+prioritaire (6 `table-options-lost` divergents) est structurel : chaque
+variante a perdu ou écrasé une table (table entière absente pour `bn/0106`,
+lignes concaténées sur une seule ligne pour `ja/0108`/`sr/0108`, 2 tables
+manquantes pour `fa/0108`/`bn/0108`, 2 tables pour `ar/0105`) — la réparation
+déterministe est hors contrat `TableOptionsRestorer`, un rebuild structurel
+exige une retraduction LLM (accord pilote) ou une édition manuelle (interdite).
+Lot borné retenu : le faux positif `HEADING` de `ArtifactIntegrity` (bakery).
+
+== Livré
+
+* `ArtifactIntegrity.HEADING` : `(?m)^=+\s+\S` → `(?m)^=+[ \t]+\S`.
+  `\s` inclut le saut de ligne : un délimiteur de bloc d'exemple `====` suivi
+  d'une ligne non vide comptait comme un titre (121/304 entrées
+  `section-count-drift` faux positifs côté cheroliv.com S-146/S-147).
+* Tests unitaires `ArtifactIntegrityTest` (+2) :
+  - `an example block delimiter is never counted as a heading` (un bloc
+    `[NOTE]` `====` retiré de la variante ne produit plus de
+    `SECTION_COUNT_DRIFT`) ;
+  - `a level-4 heading still counts as a section` (un vrai titre `==== Section`
+    reste compté : la garde n'est pas affaiblie).
+
+== Vérifications locales (Local = Build, aucun test local)
+
+* `./gradlew compileKotlin compileTestKotlin ktlintCheck` : **BUILD SUCCESSFUL**
+  (1ʳᵉ passe ktlint : espacement déclaration/commentaire corrigé).
+* Zéro bump, zéro publication, zéro tag. Surface consommateur : comportement
+  du gate d'artefact modifié (aucune signature publique changée) → candidat
+  release + train MEMPHIS à la demande pilote.
+
+== Constats cross-borough
+
+* `document` (parseur `parseJbakeHeader` + fence Markdown après `[source,*]`) :
+  **non modifié** — l'arbre de travail de `foundry/public/document-gradle` est
+  devenu sale pendant la session (session concurrente active : `structure/`,
+  `DiagnoseDocumentStructureTask`, `ReaderDsl`, modifs `build.gradle.kts`).
+  Nos éditions locales sur `AsciiDocParser.kt`/`AsciiDocParserTest.kt` ont été
+  retirées (`git checkout --`) pour ne pas écraser le WIP ; lot à reprendre
+  quand l'arbre sera propre.
+* P2 `PreserveRule` : le volet bakery est déjà clos comme hors périmètre
+  (`BKY-OUT-4`, S-290 — bakery n'a aucun token à protéger) ; le reste
+  cross-borough `PreserveRule` ne concerne pas bakery.
+
+== Preuve CI
+
+* À compléter après dispatch manuel (`gh workflow run test.yml --repo
+  cccp-education/bakery-gradle -f scope=unit`).

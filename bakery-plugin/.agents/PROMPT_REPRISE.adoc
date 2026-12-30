@@ -1,8 +1,20 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin
-:session: 369
+:session: 370
 :date: 2026-12-30
-:etat: ✅ S-369 — GBL-021-4 CI scopée : entrée `scope` (`all` défaut / `unit`) sur `test.yml` (`96826d6f`), CI `52740063088` success (`scope=unit`, 7 jobs skippés) ; workflow only, aucun bump/publication/tag.
-:rapport: .agents/sessions/369-gbl-021-4-scope-workflow.adoc
+:etat: ✅ S-370 — GBL-010 G-5 cross-borough : faux positifs `HEADING` de `ArtifactIntegrity` corrigés (`^=+[ \t]+\S`), 2 tests unitaires ; compiles + ktlint VERTS ; aucun bump/publication.
+:rapport: .agents/sessions/370-g5-bakery-heading-false-positive.adoc
+
+== Session 370 — GBL-010 G-5 faux positifs `HEADING` (2026-12-30)
+
+* `ArtifactIntegrity.HEADING` : `\s` → `[ \t]` (les délimiteurs `====` d'un
+  bloc d'exemple ne comptent plus comme titres ; 121/304 faux positifs
+  `section-count-drift`).
+* `ArtifactIntegrityTest` +2 (délimiteur `====` ignoré, titre niveau 4 compté).
+* `compileKotlin compileTestKotlin ktlintCheck` VERTS ; aucun test local ;
+  aucun bump/publication/tag. Candidat release + train MEMPHIS.
+* Cross-borough `document` non touché : arbre de travail devenu sale par une
+  session concurrente (WIP non écrasé). Rapport
+  `.agents/sessions/370-g5-bakery-heading-false-positive.adoc`.
 
 == Session 369 — GBL-021-4 entrées `scope` (2026-12-30)
 
