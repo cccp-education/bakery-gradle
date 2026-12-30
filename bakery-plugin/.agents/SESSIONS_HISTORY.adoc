@@ -1,5 +1,10 @@
 = Historique des Sessions — Bakery Gradle Plugin
 
+== Session 369 — 2026-12-30
+
+Titre:: GBL-021-4 entrées `scope` des workflows manuels (CI scopée)
+Commit `96826d6f` ; `test.yml` accepte `scope` (`all` défaut / `unit`) et skippe smoke/pos/functional/BDD/node/E2E/coverage en `unit` ; CI `52740063088` **success** (`scope=unit`, 7 jobs skippés) ; workflow only, aucun bump/publication/tag. Rapport `.agents/sessions/369-gbl-021-4-scope-workflow.adoc`.
+
 == Session 368 — 2026-12-30
 
 Titre:: GBL-019-6 rollout smoke bakery

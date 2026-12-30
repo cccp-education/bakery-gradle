@@ -1,0 +1,37 @@
+= Session 369 — GBL-021-4 : entrées `scope` des workflows manuels (bakery)
+:session: 369
+:date: 2026-12-30
+:borough: Bushwick — bakery-gradle (N2)
+:type: CI governance (GBL-021-4, CI scopée)
+:statut: ✅ TERMINÉ
+
+== Mission
+
+Clôture documentaire de **GBL-021-4** côté `bakery-gradle` : les workflows
+manuels acceptent désormais une entrée `scope` pour ne lancer que la boucle
+courte (`unit`) ou la matrice complète (`all`, défaut).
+
+== Livré (commit)
+
+* `96826d6f` — `ci: add scope input to manual workflows (GBL-021-4)`.
+* `.github/workflows/test.yml` : entrée `workflow_dispatch.inputs.scope`
+  (`choice`, requis, défaut `all`, options `all` / `unit`).
+* Les jobs `smoke`, `pos-fixture`, `functional-shard`, `bdd-shard`, `node`,
+  `e2e` et `coverage` portent `if: ${{ github.event.inputs.scope != 'unit' }}` ;
+  le job `unit` reste exécuté dans les deux scopes (`ci/run.sh test` =
+  `test ktlintCheck verifyChannel`).
+* Aucun code produit, aucun test local, aucun bump/publication/tag.
+
+== Preuve CI
+
+* Run **`52740063088`** — **success**, dispatch `scope=unit` (7 jobs skippés,
+  seuls `unit` et ses dépendances exécutés).
+
+== Limites
+
+* **Workflow only** : la garde de budget de CI reste hors périmètre de ce lot.
+* `all` reste le **défaut** : un dispatch manuel sans choix conserve la matrice
+  complète (comportement antérieur inchangé).
+* Ne pas confondre avec les sections `scope` métier (`bakery.search`, images) :
+  il s'agit ici du `scope` de dispatch CI.
+* Aucun statut de publication modifié.

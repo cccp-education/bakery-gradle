@@ -1,8 +1,18 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin
-:session: 368
+:session: 369
 :date: 2026-12-30
-:etat: ✅ S-368 — GBL-019-6 rollout smoke `bakery` : commits `d5d6f5f3`→`64e373ca` ; CI `52719184915` success 21/21, `report.json` PASS (bake réel, 4 pages, 0 lien cassé, OG PNG, `lockSha=64e373ca`) ; aucun bump/publication/tag.
-:rapport: .agents/sessions/368-gbl-019-6-smoke-bakery.adoc
+:etat: ✅ S-369 — GBL-021-4 CI scopée : entrée `scope` (`all` défaut / `unit`) sur `test.yml` (`96826d6f`), CI `52740063088` success (`scope=unit`, 7 jobs skippés) ; workflow only, aucun bump/publication/tag.
+:rapport: .agents/sessions/369-gbl-021-4-scope-workflow.adoc
+
+== Session 369 — GBL-021-4 entrées `scope` (2026-12-30)
+
+* Commit `96826d6f` (`ci: add scope input to manual workflows (GBL-021-4)`).
+* `.github/workflows/test.yml` : `workflow_dispatch.inputs.scope`
+  (`all|unit`, requis, défaut `all`) ; jobs `smoke`, `pos-fixture`,
+  `functional-shard`, `bdd-shard`, `node`, `e2e`, `coverage` ignorés en `unit`.
+* CI run `52740063088` **success** (`scope=unit`, 7 jobs skippés).
+* Limite : workflow only, `all` reste le défaut. Rapport
+  `.agents/sessions/369-gbl-021-4-scope-workflow.adoc`.
 
 == Session 368 — GBL-019-6 rollout smoke bakery (2026-12-30)
 
@@ -55,11 +65,9 @@
 * **S-363** — IMG-6 adoption image-plugin 0.0.2 (catalogue 0.0.269), CI `52462648090` verte.
 * **S-362** — CNV-21-4 settings plugin `build.workspace` (0.0.57, catalogue 0.0.268).
 
-== Prochaine mission (session 367)
+== Prochaine mission (session 370)
 
-. **Release `bakery-plugin`** (bump de version + publication Central/Portal) puis
-   **train MEMPHIS** (catalogue/BOM) — sur décision pilote, conséquence de la
-   surface consommateur modifiée (POM, GBL-030).
-. Ou **BKY-N8N-1** — domaine pur `bakery.automation` (`AutomationReport`,
+. **BKY-N8N-1** — domaine pur `bakery.automation` (`AutomationReport`,
    `AutomationReportJson`, `schemaVersion: 1`, zéro I/O) ;
    détail `.agents/CADRAGE_EPIC_BKY_N8N.adoc`.
+. Ou maintenance / veille (catalogue/BOM, conventions) sur demande.
