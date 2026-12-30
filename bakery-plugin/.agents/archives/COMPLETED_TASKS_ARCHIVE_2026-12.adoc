@@ -699,5 +699,6 @@ firebase/firestore/phone/contact, maquette.
 == Session 370 (2026-12-30) — GBL-010 G-5 faux positifs `HEADING`
 
 * `ArtifactIntegrity.HEADING` `\s` → `[ \t]` ; `ArtifactIntegrityTest` +2.
-* Compiles + ktlint VERTS ; aucun bump/publication/tag.
+* Compiles + ktlint VERTS ; CI `52777057859` verte (`scope=unit`) ;
+  aucun bump/publication/tag.
 * Rapport `.agents/sessions/370-g5-bakery-heading-false-positive.adoc`.

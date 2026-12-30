@@ -52,5 +52,7 @@ Lot borné retenu : le faux positif `HEADING` de `ArtifactIntegrity` (bakery).
 
 == Preuve CI
 
-* À compléter après dispatch manuel (`gh workflow run test.yml --repo
-  cccp-education/bakery-gradle -f scope=unit`).
+* Dispatch manuel `gh workflow run test.yml --repo cccp-education/bakery-gradle
+  -f scope=unit -f note="S-370 GBL-010 G-5 HEADING false positive"` → run
+  **`52777057859`** (commit `db3f0f45`) : **success**, job `Unit Tests` vert
+  2m16s (test unitaire + ktlint), 7 jobs hors périmètre skippés par `scope=unit`.

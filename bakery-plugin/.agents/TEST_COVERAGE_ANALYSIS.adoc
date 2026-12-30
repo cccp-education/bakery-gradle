@@ -357,5 +357,5 @@ Aucun test modifié. CI `Test` run `52684549377` verte ; gates locales compile �
 
 * `ArtifactIntegrityTest` +2 : `an example block delimiter is never counted as
   a heading`, `a level-4 heading still counts as a section`.
-* Aucun autre test modifié ; CI manuelle `scope=unit` à consigner dans le
-  rapport de session.
+* Aucun autre test modifié ; CI `Test` run `52777057859` **success**
+  (`scope=unit`, commit `db3f0f45`).

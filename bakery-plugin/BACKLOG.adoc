@@ -14,6 +14,7 @@
 * `ArtifactIntegrityTest` +2 : délimiteur `====` jamais compté, titre niveau 4
   toujours compté.
 * `compileKotlin compileTestKotlin ktlintCheck` VERTS ; aucun test local ;
+  CI `Test` `52777057859` **success** (`scope=unit`, commit `db3f0f45`) ;
   aucun bump/publication/tag. Surface consommateur : comportement du gate
   d'artefact modifié (sans signature) → candidat release + train MEMPHIS.
 * `document` non modifié (arbre sale concurrent, WIP non écrasé) ; P2
