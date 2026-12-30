@@ -1,5 +1,10 @@
 = Historique des Sessions — Bakery Gradle Plugin
 
+== Session 368 — 2026-12-30
+
+Titre:: GBL-019-6 rollout smoke bakery
+Commits `d5d6f5f3`→`64e373ca` ; CI `52719184915` **success 21/21** ; `report.json` PASS (bake réel, 4 pages, 0 lien cassé, OG PNG, `lockSha=64e373ca`) ; aucun bump/publication/tag. Rapport `.agents/sessions/368-gbl-019-6-smoke-bakery.adoc`.
+
 == Session 348 — 2026-12-19
 
 Titre:: GBL-024 US-5 — scaffold `site-pos` (POS-FAIL-CLOSED)

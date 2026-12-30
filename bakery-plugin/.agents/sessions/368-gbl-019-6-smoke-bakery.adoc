@@ -1,0 +1,41 @@
+= Session 368 — GBL-019-6 : smoke de livrable `bakery`
+:session: 368
+:date: 2026-12-30
+:borough: Bushwick — bakery-gradle (N2)
+:type: rollout smoke GBL-019 (US-6)
+:statut: ✅ TERMINÉ
+
+== Mission
+
+Rollout **GBL-019 US-6** pour `bakery` : smoke de livrable conforme à la
+convention N0 `education.cccp.build.smoke`, exclu de `check`, prouvant qu'un
+site réellement baké est **utilisable** (pages, liens, OG PNG, SHA du lock).
+
+== Livré (commits)
+
+* `d5d6f5f3` — `feat(smoke): add bakery deliverable smoke (GBL-019-6)` :
+  convention `education.cccp.build.smoke`, `smoke { deliverable = "site" }`,
+  `BakerySmokeTest` `@Tag("smoke")` sur fixture réduite, job CI `smoke` dans
+  `test.yml`, `report.json` uploadé.
+* `dc592dca` — `fix(smoke): keep plugin metadata on test classpaths and let the
+  nested bake resolve its tool`.
+* `56f76cae` — `fix(smoke): align OG image path with JBake asset root and
+  exclude smoke test from kover`.
+* `64e373ca` — `fix(smoke): use a valid readable 8x8 PNG fixture for the OG
+  image`.
+
+== Propriétés d'usage vérifiées
+
+* Bake réel : **4 pages** générées, **0 lien cassé**, image **OG PNG** produite.
+* `report.json` verdict PASS, `lockSha=64e373ca`.
+
+== Preuves CI
+
+* CI run **`52719184915`** : **success 21/21**.
+* `report.json` : PASS.
+
+== Limites / suite
+
+* `GBL-019-7` (promotion de `smoke.yml` en requis sur `main` après 2 semaines
+  vertes) reste 🟡.
+* Aucun bump, aucune publication, aucun tag, aucun test local, zéro secret.

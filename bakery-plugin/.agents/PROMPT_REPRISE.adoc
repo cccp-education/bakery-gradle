@@ -1,8 +1,19 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin
-:session: 367
+:session: 368
 :date: 2026-12-30
-:etat: ✅ S-367 — release `bakery-plugin 0.0.86` (GBL-030) + train MEMPHIS `0.0.276` ; alignement catalog/BOM 0.0.276 + lockfiles ; gates VERTS.
-:rapport: .agents/sessions/367-release-0.0.86-train-0.0.276.adoc
+:etat: ✅ S-368 — GBL-019-6 rollout smoke `bakery` : commits `d5d6f5f3`→`64e373ca` ; CI `52719184915` success 21/21, `report.json` PASS (bake réel, 4 pages, 0 lien cassé, OG PNG, `lockSha=64e373ca`) ; aucun bump/publication/tag.
+:rapport: .agents/sessions/368-gbl-019-6-smoke-bakery.adoc
+
+== Session 368 — GBL-019-6 rollout smoke bakery (2026-12-30)
+
+* Commits `d5d6f5f3` (`feat(smoke): add bakery deliverable smoke (GBL-019-6)`),
+  `dc592dca`, `56f76cae`, `64e373ca` (4 correctifs fixture/classpath/OG/kover).
+* Convention `education.cccp.build.smoke`, `smoke { deliverable = "site" }`,
+  `BakerySmokeTest` `@Tag("smoke")`, job CI `smoke` dans `test.yml`.
+* CI run `52719184915` **success 21/21** ; `report.json` PASS : bake réel,
+  4 pages, 0 lien cassé, OG PNG, `lockSha=64e373ca`.
+* Aucun bump, aucune publication, aucun tag. Rapport
+  `.agents/sessions/368-gbl-019-6-smoke-bakery.adoc`.
 
 == Session 367 — Release 0.0.86 + train 0.276 (2026-12-30)
 
