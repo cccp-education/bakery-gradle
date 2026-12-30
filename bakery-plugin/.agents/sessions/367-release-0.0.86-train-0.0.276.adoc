@@ -1,0 +1,30 @@
+= Session 367 — Release `bakery-plugin 0.0.86` (GBL-030 commons-io/thymeleaf/jackson) + train MEMPHIS `0.0.276`
+:session: 367
+:date: 2026-12-30
+:borough: BUSHWICK — bakery-gradle (N2)
+:type: release / train / alignement consommateur
+
+== Release `bakery-plugin 0.0.86`
+
+* Alignement catalogue/BOM `0.0.269 → 0.0.276` (`gradle.properties`, `bakery-plugin`), toml local + racine `bakery 0.0.85 → 0.0.86`, commit `17dda795`.
+* Lockfiles régénérés (`dependencies --write-locks`) : `workspace-bom 0.0.276` tous scopes, `plantuml-plugin 0.0.25` (la BOM 0.0.276 contraint `plantuml 0.0.25` ; bakery compile après publication/propagation de plantuml 0.0.25).
+* Gates locales VERTS (`compileKotlin compileTestKotlin compileFunctionalTestKotlin compileSharedTestKotlin compileE2eTestKotlin compilePosTestKotlin ktlintCheck validatePlugins checkKotlinAbi`).
+* CI pré-publication **verte** : `Test` run `52684549377` sur `17dda795`.
+* Incident transitoire : le workflow push `Publish website` run `52684549867` a échoué car le consommateur racine déclarait `education.cccp.bakery` `0.0.86` avant publication (plugin introuvable) → **rerun après publication** (à confirmer vert).
+* Tag annoté **`v0.0.86`** sur `17dda795` poussé.
+* **Maven Central** (nmcp AUTOMATIC) : bundle `d304a0b4-621b-476e-818d-6613d3c0cc41` (`education.cccp:bakery-plugin:0.0.86` + marker) ; propagation repo1 **200**.
+* **Gradle Plugin Portal** : `publishPlugins` **BUILD SUCCESSFUL**.
+
+== Train MEMPHIS `0.0.276` (session 470)
+
+* `workspaceBump` (`bakery-plugin 0.0.85→0.0.86`, `plantuml-plugin 0.0.24→0.0.25`, `slider-plugin 0.0.29→0.0.30`, `workspace-bom 0.0.275→0.0.276`) : commit `c6f94ee`, tag `v0.0.276` ; Central BOM+catalogue `0.0.276` (bundle `a30c1dc2-4647-4273-ab01-94e904cdf7ed`), propagation repo1 **200**.
+* Train lock `0.0.276` (commit `4efbef4`) : 29 artefacts, `bakery-plugin` `v0.0.86` / ref `17dda795` ; gardes vertes.
+
+== Bilan
+
+* Surface consommateur modifiée : **oui (POM commons-io/thymeleaf/jackson)** → publiée `0.0.86` et train `0.276` exécuté.
+* Zéro secret, zéro Python, aucun test local.
+
+== Rapport
+
+* `.agents/sessions/367-release-0.0.86-train-0.0.276.adoc`.

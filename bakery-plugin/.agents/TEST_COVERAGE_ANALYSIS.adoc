@@ -348,3 +348,7 @@ CI `50519356071` verte (Unit, `pos-fixture`, shards, coverage).
 
 * Aucun test modifié ni ajouté (migration settings.gradle.kts).
 * Garde `BakeryPluginPublicationTest` inchangée.
+
+== Session 367 (2026-12-30) — Release bakery-plugin 0.0.86
+
+Aucun test modifié. CI `Test` run `52684549377` verte ; gates locales compile ×6/ktlint/validatePlugins/checkKotlinAbi vertes.

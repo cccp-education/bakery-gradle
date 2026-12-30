@@ -5,7 +5,7 @@
 :icons: font
 :sectnums:
 
-== ✅ S-366 — GBL-030 remédiation CVE (commons-io, thymeleaf, jackson)
+== ✅ S-366/367 — GBL-030 remédiation CVE (commons-io, thymeleaf, jackson) — release 0.0.86 + train 0.276
 
 * `bakery-plugin/gradle/libs.versions.toml` : `commons-io = "2.13.0"` →
   `"2.22.0"` (CVE-2024-47554 / GHSA-78wr-2p64-hpwj), `thymeleaf =

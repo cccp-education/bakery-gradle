@@ -689,3 +689,9 @@ firebase/firestore/phone/contact, maquette.
   VERTS ; aucun test local ; aucun bump/publication/tag.
 * Surface consommateur modifiée (POM) → candidat release + train MEMPHIS.
 * Rapport `.agents/sessions/366-gbl-030-cve-bump-commons-io-thymeleaf-jackson.adoc`.
+
+== Session 367 (2026-12-30) — Release 0.0.86 + train 0.276
+
+* `bakery-plugin 0.0.86` : tag `v0.0.86`, Central `d304a0b4` + Portal, propagation 200.
+* Train MEMPHIS `0.0.276` (BOM/catalogue `a30c1dc2`, lock `4efbef4`).
+* Rapport `.agents/sessions/367-release-0.0.86-train-0.0.276.adoc`.

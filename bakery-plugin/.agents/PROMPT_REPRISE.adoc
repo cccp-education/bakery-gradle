@@ -1,8 +1,16 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin
-:session: 366
-:date: 2026-12-29
-:etat: ✅ S-366 — **GBL-030 remédiation CVE** : bump `commons-io 2.13.0 → 2.22.0`, `thymeleaf 3.0.14.RELEASE → 3.1.8.RELEASE`, `jackson 2.21.2 → 2.21.10` ; lockfile mis à jour ; gates locales VERTS ; aucun bump/publication.
-:rapport: .agents/sessions/366-gbl-030-cve-bump-commons-io-thymeleaf-jackson.adoc
+:session: 367
+:date: 2026-12-30
+:etat: ✅ S-367 — release `bakery-plugin 0.0.86` (GBL-030) + train MEMPHIS `0.0.276` ; alignement catalog/BOM 0.0.276 + lockfiles ; gates VERTS.
+:rapport: .agents/sessions/367-release-0.0.86-train-0.0.276.adoc
+
+== Session 367 — Release 0.0.86 + train 0.276 (2026-12-30)
+
+* Alignement catalog/BOM 0.0.276 (`gradle.properties`, toml/racine `0.0.86`, `17dda795`), lockfiles (`workspace-bom 0.0.276`, `plantuml-plugin 0.0.25`), gates ×6 + ktlint + validatePlugins + checkKotlinAbi VERTS.
+* CI `Test` `52684549377` verte ; `Publish website` `52684549867` rouge avant publication (plugin 0.0.86 introuvable au root) → rerun après propagation.
+* Tag `v0.0.86`, Central `d304a0b4-621b-476e-818d-6613d3c0cc41` (AUTOMATIC) + Portal, propagation 200 ; train `0.276` (BOM/catalogue `a30c1dc2`, lock `4efbef4`).
+
+== Session 366 — GBL-030 remédiation CVE (acquis, 2026-12-29)
 :epic_actif: `GBL-030` ✅ (remédiation CVE) ; `BKY-N8N` 🟡 CADRÉ
 :epic_suivant: `BKY-N8N-1` (domaine pur `bakery.automation`)
 
