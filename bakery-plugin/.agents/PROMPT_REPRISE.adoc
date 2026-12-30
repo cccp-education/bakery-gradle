@@ -1,8 +1,22 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin
-:session: 370
+:session: 371
 :date: 2026-12-30
-:etat: ✅ S-370 — GBL-010 G-5 cross-borough : faux positifs `HEADING` de `ArtifactIntegrity` corrigés (`^=+[ \t]+\S`), 2 tests unitaires ; CI `52777057859` verte (`scope=unit`) ; aucun bump/publication.
-:rapport: .agents/sessions/370-g5-bakery-heading-false-positive.adoc
+:etat: ✅ S-371 — CNV-25 : Central Portal / nmcp centralisé (conventions 0.0.61) ; gates locales VERTS ; CI `52799472105` verte (`scope=unit`) ; aucun bump/publication.
+:rapport: .agents/sessions/371-nmcp-centralized-rollout.adoc
+
+== Session 371 — CNV-25 : Central Portal / nmcp centralisé (2026-12-30)
+
+* `settings.gradle.kts` : retrait plugin `com.gradleup.nmcp.settings`, bloc
+  `globalProps`, bloc `nmcpSettings` ; bump `education.cccp.build.workspace`
+  `0.0.59 → 0.0.61` ; `workspaceConventions` conservé (catalogue `0.0.276`,
+  JitPack, `useMavenLocal`, `extraRepository` Google/Node.js).
+* `gradle.lockfile` : `workspace-bom:0.0.276` sur `compile`/`e2eTest`/`sharedTest`,
+  `workspace-bom:0.0.278` sur `functionalTest*`/`posTest*`/`test*`.
+* Gates : compiles ×6 + `ktlintCheck` + `validatePlugins` + `checkKotlinAbi`
+  VERTS ; `verifyCentralPortalCentralized` → `CENTRAL PORTAL CENTRALIZATION OK: 1 settings file(s) analyzed`.
+* CI `52799472105` **success** (`scope=unit`, commit `5083e8bc`).
+* Aucun bump/publication/tag ; surface consommateur : **non**.
+* Rapport : `.agents/sessions/371-nmcp-centralized-rollout.adoc`.
 
 == Session 370 — GBL-010 G-5 faux positifs `HEADING` (2026-12-30)
 

@@ -4216,3 +4216,15 @@ bureau S-009, document S-347, slider S-174, graphify S-045).
 * `settings.gradle.kts` : settings plugin `0.0.59` ; bloc DRM local supprimé, données déplacées dans `workspaceConventions` (`useMavenLocal = true`, `extraRepository("Google", maven)`, `extraRepository("Node.js", ivy, artifactPattern, metadataSourcesArtifact, includeModule)`).
 * Gates statiques VERTS ; CI manuelle `test.yml` ; aucun bump/publication/tag ; surface consommateur **non** modifiée.
 * Rapport : `.agents/sessions/365-cnv-21-6-v2-1-extra-repositories.adoc`.
+
+== ✅ CNV-25 — Central Portal / nmcp centralisé (TERMINÉ session 371 — 2026-12-30)
+
+* `settings.gradle.kts` : retrait plugin `com.gradleup.nmcp.settings`, `globalProps`,
+  `nmcpSettings` ; `education.cccp.build.workspace` `0.0.59 → 0.0.61` ;
+  `workspaceConventions` conservé (catalogue `0.0.276`, JitPack, `useMavenLocal`,
+  `extraRepository` Google/Node.js).
+* `gradle.lockfile` : `workspace-bom:0.0.276` sur `compile`/`e2eTest`/`sharedTest`,
+  `workspace-bom:0.0.278` sur `functionalTest*`/`posTest*`/`test*`.
+* Gates statiques + `verifyCentralPortalCentralized` VERTS ; CI `52799472105`
+  **success** (`scope=unit`) ; aucun bump/publication/tag ; surface consommateur **non**.
+* Rapport : `.agents/sessions/371-nmcp-centralized-rollout.adoc`.

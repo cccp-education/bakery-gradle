@@ -702,3 +702,12 @@ firebase/firestore/phone/contact, maquette.
 * Compiles + ktlint VERTS ; CI `52777057859` verte (`scope=unit`) ;
   aucun bump/publication/tag.
 * Rapport `.agents/sessions/370-g5-bakery-heading-false-positive.adoc`.
+
+== Session 371 (2026-12-30) — CNV-25 Central Portal / nmcp centralisé (conventions 0.0.61)
+
+* `settings.gradle.kts` : retrait plugin nmcp, `globalProps`, `nmcpSettings` ;
+  `education.cccp.build.workspace` `0.0.59 → 0.0.61`.
+* `gradle.lockfile` : `workspace-bom:0.0.278` sur `functionalTest*`/`posTest*`/`test*`.
+* Gates locales VERTS ; CI `52799472105` **success** (`scope=unit`) ;
+  aucun bump/publication/tag ; surface consommateur **non** modifiée.
+* Rapport `.agents/sessions/371-nmcp-centralized-rollout.adoc`.
