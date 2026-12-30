@@ -10,6 +10,16 @@ on:
         description: "Why this validation run (visible in the run)"
         required: false
         default: "manual validation"
+      # GBL-021-4 — scoped dispatch: `unit` keeps the fast unit + lint gate only
+      # (smoke/pos/functional/BDD/node/E2E/coverage are skipped).
+      scope:
+        description: "all = full matrix; unit = unit + lint + verifyChannel only"
+        required: true
+        default: "all"
+        type: choice
+        options:
+          - all
+          - unit
 
 # GitHub Actions already exports CI=true; pin it explicitly because the shard
 # tasks are `onlyIf { System.getenv("CI") != null }` (Local = Build, Tests = CI).
@@ -58,6 +68,7 @@ jobs:
   # out of `check`; manual + explicit smoke job only.
   smoke:
     name: Smoke (deliverable site)
+    if: ${{ github.event.inputs.scope != 'unit' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     defaults:
@@ -112,6 +123,7 @@ jobs:
   # in `posTest` (site workflow).
   pos-fixture:
     name: POS · contract + business (site-pos fixture)
+    if: ${{ github.event.inputs.scope != 'unit' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     defaults:
@@ -140,6 +152,7 @@ jobs:
   # `bakery.ci.BakeryCucumberShardCoverageTest`.
   functional-shard:
     name: Functional · ${{ matrix.name }}
+    if: ${{ github.event.inputs.scope != 'unit' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:
@@ -202,6 +215,7 @@ jobs:
   # `bakery.ci.BakeryCucumberShardCoverageTest`.
   bdd-shard:
     name: BDD · ${{ matrix.name }}
+    if: ${{ github.event.inputs.scope != 'unit' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:
@@ -262,6 +276,7 @@ jobs:
   # ── Node.js host tests (language switcher) ───────────────────────────────────
   node:
     name: Node Tests
+    if: ${{ github.event.inputs.scope != 'unit' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     defaults:
@@ -293,6 +308,7 @@ jobs:
   # ── E2E (Playwright) ─────────────────────────────────────────────────────────
   e2e:
     name: E2E (Playwright)
+    if: ${{ github.event.inputs.scope != 'unit' }}
     # S-264 — `ubuntu-latest` migrated to 26.04 (2026-10) and the Playwright
     # version pinned in the catalog has no Chromium build for it:
     # "ERROR: Playwright does not support chromium on ubuntu26.04-x64". The E2E
@@ -355,6 +371,7 @@ jobs:
   # still aggregates the binary reports already present on disk).
   coverage:
     name: Coverage (merged)
+    if: ${{ github.event.inputs.scope != 'unit' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     needs: [unit, functional-shard, bdd-shard, e2e]
