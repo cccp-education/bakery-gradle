@@ -1,0 +1,5 @@
+= Dirty Draft
+:jbake-status: draft
+:jbake-type: page
+
+[ILLISIBLE] draft paragraph referencing xref:missing-target.adoc[missing target].

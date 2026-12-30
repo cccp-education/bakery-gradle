@@ -31,6 +31,8 @@ plugins {
     id("education.cccp.build.publishing")
     id("education.cccp.build.lint")
     id("education.cccp.build.kover")
+    // GBL-019 US-6 — deliverable smoke (usable baked site, @Tag("smoke"), never in check).
+    id("education.cccp.build.smoke")
     // CNV-21-4 — frozen quality policy (warnings-as-errors, explicit API, ABI, locking).
     id("education.cccp.build.quality")
 }
@@ -152,6 +154,7 @@ dependencies {
 
     testImplementation(kotlin("test-junit5"))
     testImplementation(libs.junit.platform.launcher)
+    testImplementation(gradleTestKit())
     testImplementation(libs.slf4j.api)
     testRuntimeOnly(libs.logback.classic)
 
@@ -311,13 +314,13 @@ val sharedTest: SourceSet by sourceSets.creating {
     java { srcDirs("src/sharedTest/kotlin") }
 }
 
-// 1. Créer le SourceSet functionalTest
-val functionalTest: SourceSet by sourceSets.creating {
-    java { srcDirs("src/functionalTest/kotlin") }
-    resources { srcDirs("src/functionalTest/resources") }
-}
+// 1. The functionalTest source set is created by the smoke convention (which
+// applies `education.cccp.build.functional-test`); retrieve it to keep the
+// custom classpath (sharedTest, main output) and dependencies.
+val functionalTest: SourceSet = sourceSets.getByName("functionalTest")
 
-// 2. Ajouter GradleTestKit à functionalTest (SANS hériter de testImplementation)
+// 2. Keep the explicit functionalTest dependencies (TestKit, JUnit, AssertJ,
+// coroutines, jgit) plus the sharedTest and main outputs on the classpath.
 dependencies {
     // GBL-014 — Central BOM platform only on the `central` channel (see main deps).
     if (centralChannel) {
@@ -359,20 +362,20 @@ dependencies {
     add(functionalTest.implementationConfigurationName, sourceSets.main.get().output)
 }
 
-// 3. Tâche pour les tests fonctionnels
-val functionalTestTask =
-    tasks.register<Test>("functionalTest") {
-        description = "Runs functional tests."
-        group = "verification"
-        testClassesDirs = functionalTest.output.classesDirs
-        classpath = configurations[functionalTest.runtimeClasspathConfigurationName] + functionalTest.output + sharedTest.output
+// 3. Functional test task — registered by the `functional-test` convention
+// (applied by `smoke`), configured here with the custom classpath.
+tasks.withType<Test>().matching { it.name == "functionalTest" }.configureEach {
+    description = "Runs functional tests."
+    group = "verification"
+    testClassesDirs = functionalTest.output.classesDirs
+    classpath = configurations[functionalTest.runtimeClasspathConfigurationName] + functionalTest.output + sharedTest.output
 
-        failOnNoDiscoveredTests = false
+    failOnNoDiscoveredTests = false
 
-        systemProperty("test.timeout.multiplier", "2")
+    systemProperty("test.timeout.multiplier", "2")
 
-        maxParallelForks = 3
-    }
+    maxParallelForks = 3
+}
 
 // CORRECTION: Gérer les duplications de ressources pour functionalTest
 tasks.named<ProcessResources>(functionalTest.processResourcesTaskName) { duplicatesStrategy = EXCLUDE }
@@ -475,16 +478,10 @@ sourceSets {
     }
 }
 
-// 5. Faire hériter testImplementation de functionalTest (pas l'inverse !)
-configurations.named("testImplementation").configure {
-    extendsFrom(configurations.named(functionalTest.implementationConfigurationName).get())
-}
+// 5. The `functional-test` convention makes functionalTest inherit from
+// testImplementation (JUnit/TestKit/AssertJ); custom dependencies stay above.
 
-configurations.named("testRuntimeOnly").configure {
-    extendsFrom(configurations.named(functionalTest.runtimeOnlyConfigurationName).get())
-}
-
-// 6. Ajouter les classes compilées de functionalTest au classpath de test
+// 6. Add the compiled sharedTest classes to the test classpath.
 dependencies { testImplementation(sharedTest.output) }
 
 configurations {
@@ -875,7 +872,6 @@ tasks.register("functionalShards") {
 }
 
 tasks.check {
-    dependsOn(functionalTestTask)
     dependsOn(cucumberTest)
     dependsOn(nodeTest)
 }
@@ -891,6 +887,14 @@ koverConventions {
 // generic plugin still proves its own 85 % and the POS-mode proof stays explicit.
 plugins.withId("org.jetbrains.kotlinx.kover") {
     kover {
+        currentProject {
+            instrumentation {
+                // GBL-019 US-6 — kover aggregates every Test task into its total
+                // report, which would drag `smokeTest` back into `check` (the smoke
+                // convention forbids it).
+                disabledForTestTasks.add("smokeTest")
+            }
+        }
         reports {
             filters {
                 excludes {
@@ -901,6 +905,15 @@ plugins.withId("org.jetbrains.kotlinx.kover") {
             }
         }
     }
+}
+
+// GBL-019 US-6 — the deliverable is a *usable* baked site (N pages, zero dead
+// internal link, target article readable, OG image present, injected draft
+// defect excluded), proven by the @Tag("smoke") BakerySmokeTest. Declaring the
+// deliverable enables `verifySmokeCoverage` on `check`; `smokeTest` stays out
+// of `check`.
+smoke {
+    deliverable = "site"
 }
 
 gradlePlugin {

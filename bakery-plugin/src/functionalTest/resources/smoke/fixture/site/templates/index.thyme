@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <title th:text="${content.title}">Smoke</title>
+</head>
+<body>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="blog/2025/0000_smoke_post.html">Article</a>
+  </nav>
+  <h1 th:text="${content.title}">Title</h1>
+  <div th:utext="${content.body}">Body</div>
+</body>
+</html>

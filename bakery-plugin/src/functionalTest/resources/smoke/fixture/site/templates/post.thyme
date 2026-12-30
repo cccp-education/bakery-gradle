@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <meta property="og:image" content="/assets/og-images/fr/blog/2025/0000_smoke_post.png"/>
+  <title th:text="${content.title}">Smoke</title>
+</head>
+<body>
+  <article>
+    <h1 th:text="${content.title}">Title</h1>
+    <div th:utext="${content.body}">Body</div>
+  </article>
+</body>
+</html>

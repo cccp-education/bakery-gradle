@@ -69,8 +69,13 @@ class BakeryCucumberShardCoverageTest {
     private fun allFunctionalClasses(): Set<String> =
         functionalDir
             .walkTopDown()
-            .filter { it.isFile && it.name.endsWith(".kt") && it.readText().contains("@Test") }
-            .map { it.nameWithoutExtension }
+            .filter { it.isFile && it.name.endsWith(".kt") }
+            .filter { file ->
+                val text = file.readText()
+                // GBL-019 — the deliverable smoke is tagged `smoke` and excluded
+                // from functionalTest/check; it runs via `smokeTest`, not a shard.
+                text.contains("@Test") && !text.contains("@Tag(\"smoke\")")
+            }.map { it.nameWithoutExtension }
             .toSet()
 
     private fun buildFunctionalClasses(): List<String> =

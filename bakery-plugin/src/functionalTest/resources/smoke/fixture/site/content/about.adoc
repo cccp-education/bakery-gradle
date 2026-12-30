@@ -1,0 +1,7 @@
+= About Smoke
+:jbake-status: published
+:jbake-type: page
+
+About page of the deliverable smoke.
+
+Return to xref:index.adoc[home].

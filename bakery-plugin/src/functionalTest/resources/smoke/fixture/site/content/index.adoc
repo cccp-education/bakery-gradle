@@ -1,0 +1,7 @@
+= Smoke Home
+:jbake-status: published
+:jbake-type: page
+
+Deliverable smoke home page.
+
+See xref:about.adoc[About] and xref:blog/2025/0000_smoke_post.adoc[Smoke target article].

@@ -1,0 +1,6 @@
+= Smoke Target Article
+:jbake-date: 2025-01-15
+:jbake-status: published
+:jbake-type: post
+
+Deliverable smoke target article body.
