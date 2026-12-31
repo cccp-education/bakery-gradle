@@ -13,6 +13,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (CNV-27 rollout): `gradle-plugin`, `publishing`, `quality`, `lint`, `kover`
   and `hygiene` are composed through a single plugin id; `smoke` remains an
   explicit opt-in.
+- Aligned the workspace catalogue and BOM pins on `0.0.279`, refreshed the
+  dependency locks, and durably activated `verifyWorkspaceBomPin` and
+  `verifyCentralPortalCentralized` in `gradle.properties`.
 
 ### Added
 
