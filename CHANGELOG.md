@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- CNV-20.7 guard deduplication: removed the local `BakeryPluginPublicationTest`
+  copy in favour of the convention `verifyPublishedPin` guard configured in
+  `publishingConventions`; the shard-coverage copy remains pending
+  `verifyShardCoverage` compatibility.
 - Adoption of the `education.cccp.build.borough.plugin` convention facade
   (CNV-27 rollout): `gradle-plugin`, `publishing`, `quality`, `lint`, `kover`
   and `hygiene` are composed through a single plugin id; `smoke` remains an
