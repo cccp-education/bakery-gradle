@@ -1,0 +1,28 @@
+# Changelog
+
+All notable changes to `bakery-gradle` are documented in this file.
+
+The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Changed
+
+- Adoption of the `education.cccp.build.borough.plugin` convention facade
+  (CNV-27 rollout): `gradle-plugin`, `publishing`, `quality`, `lint`, `kover`
+  and `hygiene` are composed through a single plugin id; `smoke` remains an
+  explicit opt-in.
+
+### Added
+
+- Adoption of the `education.cccp.build.hygiene` convention (CNV-HYG-3 rollout)
+  via conditional `includeBuild` source substitution, `CHANGELOG.md` validation
+  and SHA-pinned GitHub Actions across workflows.
+- Composite action `.github/actions/checkout-conventions-source`.
+
+### Validation
+
+- Local gates: `compileKotlin compileTestKotlin validatePlugins --offline` and
+  `verifyActionsPinned verifyChangelogEntry verifyEvals --offline` green.
+- CI proof: manual `test.yml` run documented in the session report.

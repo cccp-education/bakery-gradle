@@ -27,14 +27,34 @@ plugins {
     alias(libs.plugins.publish)
     id("org.jetbrains.kotlinx.kover")
     alias(libs.plugins.node.gradle)
-    id("education.cccp.build.gradle-plugin")
-    id("education.cccp.build.publishing")
-    id("education.cccp.build.lint")
-    id("education.cccp.build.kover")
+    // CNV-27 — ergonomic borough facade: gradle-plugin, publishing, quality,
+    // lint, kover and hygiene composed from the conventions source tree.
+    id("education.cccp.build.borough.plugin")
     // GBL-019 US-6 — deliverable smoke (usable baked site, @Tag("smoke"), never in check).
     id("education.cccp.build.smoke")
-    // CNV-21-4 — frozen quality policy (warnings-as-errors, explicit API, ABI, locking).
-    id("education.cccp.build.quality")
+}
+
+// CNV-HYG-3 — the plugin is built either autonomously (root = bakery-plugin)
+// or from the repository root (`include(":bakery-plugin")`); the `.github/`
+// tree and `CHANGELOG.md` live at the repository root.
+val repositoryRoot: File =
+    if (rootProject.projectDir.name == "bakery-plugin") {
+        rootProject.projectDir.parentFile
+    } else {
+        rootProject.projectDir
+    }
+hygieneConventions {
+    actionsPinned {
+        enabled = true
+        rootDir = repositoryRoot
+    }
+    changelog {
+        enabled = true
+        file = "../CHANGELOG.md"
+    }
+    evals {
+        enabled = true
+    }
 }
 
 group = "education.cccp"

@@ -19,14 +19,18 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
 
+      # CNV-HYG-3 — source substitution for the hygiene convention.
+      - name: Checkout conventions source
+        uses: ./.github/actions/checkout-conventions-source
+
       - name: Verify Gradle wrapper version
-        uses: cccp-education/conventions-gradle/.github/actions/verify-gradle-wrapper@main
+        uses: cccp-education/conventions-gradle/.github/actions/verify-gradle-wrapper@040c6a2662445bd04590ca893eb9ddb3b06c99c9 # v0.0.61
       - name: Set up JDK 25
-        uses: actions/setup-java@v6
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
         with:
           java-version: '25'
           distribution: 'temurin'
