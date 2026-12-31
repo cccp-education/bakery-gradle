@@ -1,0 +1,54 @@
+= Session 372 — Rollout catalogue/BOM workspace 0.0.281, settings plugin 0.0.62 et fix E2E kotlin-stdlib shims (bakery-gradle)
+:date: 2026-12-31
+:session: 372
+:us: Rollout catalogue/BOM 0.0.281 + conventions 0.0.62 + correctif E2E
+:borough: bakery-gradle (Bushwick)
+
+== Mission
+
+Re-pinner le catalogue/BOM workspace à `0.0.281` et le settings plugin
+`education.cccp.build.workspace` à `0.0.62`, rafraîchir les locks, vérifier les
+gardes statiques et corriger le classpath runtime `e2eTest` (shims
+`kotlin-stdlib-jdk7`/`jdk8`), sans bump de version du plugin, sans publication
+ni tag. Les adoptions hygienne/façade antérieures sont déjà consignées dans les
+sessions précédentes.
+
+== Livré
+
+* `bakery-plugin/settings.gradle.kts` : settings plugin
+  `education.cccp.build.workspace` `0.0.61 → 0.0.62`.
+* `bakery-plugin/gradle.properties` : `workspaceCatalogVersion` et
+  `workspaceBomVersion` `v0.0.279`/`0.0.279 → v0.0.281`/`0.0.281`.
+* `bakery-plugin/gradle.lockfile` + `settings-gradle.lockfile` rafraîchis
+  (`workspace-bom` `0.0.279 → 0.0.281` sur tous les classpaths).
+* `CHANGELOG.md` mis à jour (entrée rollout + correctif E2E).
+* **Correctif E2E** (`88b1980c`) : `bakery-plugin/build.gradle.kts` exclut
+  `org.jetbrains.kotlin:kotlin-stdlib-jdk7` et `kotlin-stdlib-jdk8` du
+  classpath `e2eTest` implementation (shims vides depuis Kotlin 1.8, dépendances
+  transitives cross-borough) ; entrées `2.5.0` retirées du lockfile.
+* Commits : `41254207` (rollout), `0b41715b` + `88b1980c` (E2E).
+
+== Vérifications (aucun test local)
+
+[cols="3,2", options="header"]
+|===
+| Garde / commande | Résultat
+| `verifyWorkspaceBomPin` | ✅ `expected '0.0.281'`
+| `verifyCentralPortalCentralized` | ✅ VERT
+| `verifyNoGuardDuplication` | ✅ VERT
+| `compileKotlin compileTestKotlin` | ✅ VERT
+| CI `test.yml` | ✅ run `53007828741` success (après `88b1980c`)
+|===
+
+== Gouvernance
+
+* `.agents/PROMPT_REPRISE.adoc` (S-372 → 373), `PROMPT_REPRISE.adoc` pointeur
+  racine, `.agents/INDEX.adoc`, `.agents/SESSIONS_HISTORY.adoc`,
+  `.agents/BACKLOG.adoc`, `.agents/TODO.adoc`,
+  `.agents/archives/COMPLETED_TASKS_ARCHIVE_2026-12.adoc` synchronisés.
+* Ce rapport : `.agents/sessions/372-rollout-bom-0.0.281.adoc`.
+
+== Bilan
+
+* Aucun bump/publication/tag/train, zéro secret, zéro Python.
+* Surface consommateur modifiée ? **non**.

@@ -1,10 +1,16 @@
 = PROMPT_REPRISE — Bakery Gradle Plugin (résumé)
-:session: 365
-:date: 2026-12-29
-:etat: ✅ S-365 — **CNV-21-6 v2.1 pilote `extraRepositories`** (settings plugin 0.0.59, Ivy `Node.js` + Google + mavenLocal dans `workspaceConventions`) ; gates locales VERTS ; aucun bump/publication.
+:session: 372
+:date: 2026-12-31
+:etat: ✅ S-372 — Rollout catalogue/BOM workspace 0.0.281 + settings plugin 0.0.62 + fix E2E (`kotlin-stdlib-jdk7/jdk8` exclus de `e2eTest`) ; gardes VERTES ; CI `53007828741` verte ; aucun bump/publication.
 
 Ce fichier est un **pointeur**. Document opératoire :
-**`.agents/PROMPT_REPRISE.adoc`** (session 365, mis à jour à chaque clôture).
+**`.agents/PROMPT_REPRISE.adoc`** (session 372, mis à jour à chaque clôture).
+
+== Résumé S-372
+
+* Settings plugin `0.0.61 → 0.0.62`, catalogue/BOM `0.0.279 → 0.0.281`, locks rafraîchis, `CHANGELOG.md` mis à jour.
+* Fix E2E : exclusion des shims `kotlin-stdlib-jdk7`/`jdk8` du classpath `e2eTest` (commit `88b1980c`) ; CI `53007828741` verte.
+* Aucun bump/publication/tag/train ; surface consommateur **non**. Rapport `.agents/sessions/372-rollout-bom-0.0.281.adoc`.
 
 == Résumé S-364
 
@@ -19,7 +25,7 @@ Ce fichier est un **pointeur**. Document opératoire :
 * Gates : compiles ×6 + ktlintCheck + validatePlugins + checkKotlinAbi VERTS ;
   aucun test local ; aucun bump, aucune publication.
 
-== Prochaine session (365)
+== Prochaine session (373)
 
 **BKY-N8N-1** — domaine pur `bakery.automation` (`AutomationReport`,
 `AutomationReportJson`, `schemaVersion: 1`, zéro I/O).

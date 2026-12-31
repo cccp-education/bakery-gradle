@@ -4228,3 +4228,9 @@ bureau S-009, document S-347, slider S-174, graphify S-045).
 * Gates statiques + `verifyCentralPortalCentralized` VERTS ; CI `52799472105`
   **success** (`scope=unit`) ; aucun bump/publication/tag ; surface consommateur **non**.
 * Rapport : `.agents/sessions/371-nmcp-centralized-rollout.adoc`.
+
+== ✅ Rollout catalogue/BOM `0.0.281` + settings plugin `0.0.62` + fix E2E (TERMINÉ session 372 — 2026-12-31)
+
+* `settings.gradle.kts` : settings plugin `education.cccp.build.workspace` `0.0.61 → 0.0.62` ; `gradle.properties` : `workspaceCatalogVersion`/`workspaceBomVersion` `0.0.279 → 0.0.281` ; locks rafraîchis (`workspace-bom` `0.0.281`) ; `CHANGELOG.md` mis à jour (commit `41254207`).
+* Correctif E2E (`88b1980c`) : exclusion `org.jetbrains.kotlin:kotlin-stdlib-jdk7`/`jdk8` du classpath `e2eTest` implementation ; entrées `2.5.0` retirées du lockfile ; CI `53007828741` **success**.
+* Gardes `verifyWorkspaceBomPin` (`expected '0.0.281'`), `verifyCentralPortalCentralized`, `verifyNoGuardDuplication` VERTES ; `compileKotlin compileTestKotlin` VERTS ; aucun bump/publication/tag/train ; surface consommateur **non**. Rapport `.agents/sessions/372-rollout-bom-0.0.281.adoc`.

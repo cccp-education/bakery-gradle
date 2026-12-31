@@ -711,3 +711,10 @@ firebase/firestore/phone/contact, maquette.
 * Gates locales VERTS ; CI `52799472105` **success** (`scope=unit`) ;
   aucun bump/publication/tag ; surface consommateur **non** modifiée.
 * Rapport `.agents/sessions/371-nmcp-centralized-rollout.adoc`.
+
+== Session 372 (2026-12-31) — Rollout BOM 0.0.281 + settings plugin 0.0.62 + fix E2E
+
+* `settings.gradle.kts` : settings plugin `education.cccp.build.workspace` `0.0.61 → 0.0.62` ; `gradle.properties` : `workspaceCatalogVersion`/`workspaceBomVersion` `0.0.279 → 0.0.281` ; locks rafraîchis (`workspace-bom` `0.0.281`) ; `CHANGELOG.md` mis à jour. Commit `41254207`.
+* Correctif E2E (`88b1980c`) : exclusion des shims `kotlin-stdlib-jdk7`/`jdk8` du classpath `e2eTest` implementation (shims vides depuis Kotlin 1.8, transitifs cross-borough) ; entrées `2.5.0` retirées du lockfile.
+* Gardes `verifyWorkspaceBomPin` (`expected '0.0.281'`), `verifyCentralPortalCentralized`, `verifyNoGuardDuplication` VERTES ; `compileKotlin compileTestKotlin` VERTS ; CI `Test` run `53007828741` **success** ; aucun bump/publication/tag/train ; surface consommateur **non**.
+* Rapport `.agents/sessions/372-rollout-bom-0.0.281.adoc`.
