@@ -468,6 +468,13 @@ dependencies {
     add(e2eTest.runtimeOnlyConfigurationName, libs.junit.platform.launcher)
 }
 
+// Issue #5 — the kotlin-stdlib-jdk7/jdk8 shims are empty since Kotlin 1.8 and
+// must not leak into the E2E runtime classpath (transitive cross-borough deps).
+configurations[e2eTest.implementationConfigurationName].apply {
+    exclude(group = "org.jetbrains.kotlin", module = "kotlin-stdlib-jdk7")
+    exclude(group = "org.jetbrains.kotlin", module = "kotlin-stdlib-jdk8")
+}
+
 // 3. Tâche e2eTest — Playwright browser tests (séparés de check)
 val e2eTestTask =
     tasks.register<Test>("e2eTest") {
