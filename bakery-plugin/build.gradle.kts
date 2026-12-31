@@ -32,6 +32,8 @@ plugins {
     id("education.cccp.build.borough.plugin")
     // GBL-019 US-6 — deliverable smoke (usable baked site, @Tag("smoke"), never in check).
     id("education.cccp.build.smoke")
+    // CNV-20.7 — shard coverage guard (only the guard is used: custom cucumber tasks).
+    id("education.cccp.build.cucumber")
 }
 
 // CNV-HYG-3 — the plugin is built either autonomously (root = bakery-plugin)
@@ -43,6 +45,31 @@ val repositoryRoot: File =
     } else {
         rootProject.projectDir
     }
+cucumberConventions {
+    configureSourceSets = false
+    configureTestDependencies = false
+    registerBaseTask = false
+    featuresDir = "src/test/features"
+    shardCoverageEnabled = true
+    shardRunnersDir = "src/test/kotlin/bakery/ci/shards"
+    shardRunnerPrefix = "CucumberShard"
+    shardRunnerSuffix = "Runner.kt"
+    shardRequiredExclusions = listOf("@personal")
+    shardMinCount = 8
+    shardBuildScript = "build.gradle.kts"
+    shardCiWorkflow = "../.github/workflows/test.yml"
+    shardCiContract = "../ci/run.sh"
+    shardUnitWorkflowCommand = "ci/run.sh test"
+    shardCiContractCommand = "./gradlew test"
+    shardKtlintBaseline = "config/ktlint/baseline.xml"
+    functionalShardCoverageEnabled = true
+    functionalTestDir = "src/functionalTest/kotlin"
+    functionalShardSelector = "build-include-tests"
+    functionalExcludeSmokeTag = true
+    functionalShardTaskPattern = "functionalTestShard[A-Z]"
+    functionalShardMinCount = 6
+}
+
 hygieneConventions {
     actionsPinned {
         enabled = true
