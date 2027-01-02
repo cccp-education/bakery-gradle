@@ -228,7 +228,7 @@ DDD pur — zéro I/O dans le domaine — avec un transport injectable.
 
 **Taches livrees** :
 - Domaine `bakery.dns` enrichi (7 fichiers prod purs) :
-  `OvhSignature` (object pur `sign(AS, CK, method, url, body, ts)` → `$1$` +
+  `OvhSignature` (object pur `sign(AS, CK, method, url, body, ts)` → `1` +
   sha1 minuscule), `OvhEndpoint` (BASE_URL `https://eu.api.ovh.com/1.0` + path
   builders), `OvhRecord` (wire, id `@JsonInclude(NON_NULL)` jamais en body,
   mapping ↔ `DnsRecord` apex `@` ↔ `subDomain=""`), `OvhHttp` (port `call` →
@@ -316,7 +316,7 @@ environnementaux (Fixtures i18n vs sites réels `office/sites/*` — prouvé par
 Zéro secret commité.
 
 **Prochaine session (197)** : BKY-DNS-2 — `OvhDnsClient` : signature HMAC
-SHA-1 OVH (`$1$` + AS+CK+method+url+body+ts), endpoints
+SHA-1 OVH (`1` + AS+CK+method+url+body+ts), endpoints
 list/get/create/update/delete/refresh (`eu.api.ovh.com/1.0`), http client
 injectable (fake en test), zéro I/O réseau dans le domaine pur (~8 pts).
 

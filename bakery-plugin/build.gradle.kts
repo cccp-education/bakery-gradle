@@ -27,9 +27,9 @@ plugins {
     alias(libs.plugins.publish)
     id("org.jetbrains.kotlinx.kover")
     alias(libs.plugins.node.gradle)
-    // CNV-27 — ergonomic borough facade: gradle-plugin, publishing, quality,
+    // CNV-27 — ergonomic components facade: gradle-plugin, publishing, quality,
     // lint, kover and hygiene composed from the conventions source tree.
-    id("education.cccp.build.borough.plugin")
+    id("education.cccp.build.components.plugin")
     // GBL-019 US-6 — deliverable smoke (usable baked site, @Tag("smoke"), never in check).
     id("education.cccp.build.smoke")
     // CNV-20.7 — shard coverage guard (only the guard is used: custom cucumber tasks).

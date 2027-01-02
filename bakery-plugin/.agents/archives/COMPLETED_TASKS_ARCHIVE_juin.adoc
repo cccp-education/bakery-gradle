@@ -265,3 +265,7 @@
 | Cucumber | inchangé (BDD reportée) |
 | Functional | 64/75 PASS (11 échecs préexistants) |
 | Build | ✅ Zéro warning |
+
+== Session 373 — Renommage façade conventions components (2027-01-02)
+
+Plugin id `education.cccp.build.components.plugin`/`.components.library` dans `build.gradle.kts`, `CHANGELOG.md` aligné ; aucun bump/publication/tag ; rapport `.agents/sessions/373-components-facade-rename.adoc`.

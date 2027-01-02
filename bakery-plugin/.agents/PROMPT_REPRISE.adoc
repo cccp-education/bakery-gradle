@@ -1,108 +1,18 @@
-= PROMPT_REPRISE — Bakery Gradle Plugin
-:session: 372
-:date: 2026-12-31
-:etat: ✅ S-372 — Rollout catalogue/BOM workspace 0.0.281 + settings plugin 0.0.62 + fix E2E (`kotlin-stdlib-jdk7/jdk8` exclus de `e2eTest`) ; gardes `verifyWorkspaceBomPin` (expected 0.281), `verifyCentralPortalCentralized`, `verifyNoGuardDuplication` VERTES ; compiles VERTS ; CI `53007828741` verte ; aucun bump/publication.
-:rapport: .agents/sessions/372-rollout-bom-0.0.281.adoc
+= PROMPT_REPRISE — bakery-plugin — Session 373 (close) → 374
+:session: 373
+:date: 2027-01-02
+:etat: ✅ S-373 — Renommage façade conventions `borough` → `components` : `education.cccp.build.components.plugin` / `.components.library` dans `build.gradle.kts` ; `CHANGELOG.md` aligné ; aucun bump/publication/tag ; surface artefact **non**
+:epic_actif: aucun
+:epic_suivant: instruction pilote
 
-== Session 372 — Rollout BOM 0.0.281 + settings plugin 0.0.62 + fix E2E (2026-12-31)
+== Session 373 — Renommage façade components (2027-01-02)
 
-* `settings.gradle.kts` : settings plugin `education.cccp.build.workspace` `0.0.61 → 0.0.62` ; `gradle.properties` : `workspaceCatalogVersion`/`workspaceBomVersion` `0.0.279 → 0.0.281`.
-* `gradle.lockfile` + `settings-gradle.lockfile` rafraîchis (`workspace-bom` `0.0.281` sur tous les classpaths) ; `CHANGELOG.md` mis à jour. Commit `41254207`.
-* **Fix E2E** (`88b1980c`, `0b41715b`) : exclusion `org.jetbrains.kotlin:kotlin-stdlib-jdk7` / `jdk8` du classpath `e2eTest` implementation (shims vides depuis Kotlin 1.8, transitifs cross-borough) ; entrées `2.5.0` retirées du lockfile ; CI `53007828741` **success**.
-* Gardes `verifyWorkspaceBomPin` (`expected '0.0.281'`), `verifyCentralPortalCentralized`, `verifyNoGuardDuplication` VERTES ; `compileKotlin compileTestKotlin` VERTS ; aucun bump/publication/tag ; surface consommateur **non**. Rapport `.agents/sessions/372-rollout-bom-0.0.281.adoc`.
+* `build.gradle.kts` : `education.cccp.build.components.plugin` / `.components.library` (ex-`borough.*`), commentaires alignés.
+* `CHANGELOG.md` : référence plugin id alignée.
+* Aucun code métier ni test modifié ; aucun test local ; aucun bump/publication/tag ; surface artefact **non**.
+* Rapport `.agents/sessions/373-components-facade-rename.adoc`.
 
-== Session 371 — CNV-25 : Central Portal / nmcp centralisé (2026-12-30)
+== Rappels
 
-* `settings.gradle.kts` : retrait plugin `com.gradleup.nmcp.settings`, bloc
-  `globalProps`, bloc `nmcpSettings` ; bump `education.cccp.build.workspace`
-  `0.0.59 → 0.0.61` ; `workspaceConventions` conservé (catalogue `0.0.276`,
-  JitPack, `useMavenLocal`, `extraRepository` Google/Node.js).
-* `gradle.lockfile` : `workspace-bom:0.0.276` sur `compile`/`e2eTest`/`sharedTest`,
-  `workspace-bom:0.0.278` sur `functionalTest*`/`posTest*`/`test*`.
-* Gates : compiles ×6 + `ktlintCheck` + `validatePlugins` + `checkKotlinAbi`
-  VERTS ; `verifyCentralPortalCentralized` → `CENTRAL PORTAL CENTRALIZATION OK: 1 settings file(s) analyzed`.
-* CI `52799472105` **success** (`scope=unit`, commit `5083e8bc`).
-* Aucun bump/publication/tag ; surface consommateur : **non**.
-* Rapport : `.agents/sessions/371-nmcp-centralized-rollout.adoc`.
-
-== Session 370 — GBL-010 G-5 faux positifs `HEADING` (2026-12-30)
-
-* `ArtifactIntegrity.HEADING` : `\s` → `[ \t]` (les délimiteurs `====` d'un
-  bloc d'exemple ne comptent plus comme titres ; 121/304 faux positifs
-  `section-count-drift`).
-* `ArtifactIntegrityTest` +2 (délimiteur `====` ignoré, titre niveau 4 compté).
-* `compileKotlin compileTestKotlin ktlintCheck` VERTS ; aucun test local ;
-  aucun bump/publication/tag. Candidat release + train MEMPHIS.
-* CI `Test` run **`52777057859`** **success** (`scope=unit`, commit `db3f0f45`,
-  job `Unit Tests` 2m16s) ; 7 jobs skippés.
-* Cross-borough `document` non touché : arbre de travail devenu sale par une
-  session concurrente (WIP non écrasé). Rapport
-  `.agents/sessions/370-g5-bakery-heading-false-positive.adoc`.
-
-== Session 369 — GBL-021-4 entrées `scope` (2026-12-30)
-
-* Commit `96826d6f` (`ci: add scope input to manual workflows (GBL-021-4)`).
-* `.github/workflows/test.yml` : `workflow_dispatch.inputs.scope`
-  (`all|unit`, requis, défaut `all`) ; jobs `smoke`, `pos-fixture`,
-  `functional-shard`, `bdd-shard`, `node`, `e2e`, `coverage` ignorés en `unit`.
-* CI run `52740063088` **success** (`scope=unit`, 7 jobs skippés).
-* Limite : workflow only, `all` reste le défaut. Rapport
-  `.agents/sessions/369-gbl-021-4-scope-workflow.adoc`.
-
-== Session 368 — GBL-019-6 rollout smoke bakery (2026-12-30)
-
-* Commits `d5d6f5f3` (`feat(smoke): add bakery deliverable smoke (GBL-019-6)`),
-  `dc592dca`, `56f76cae`, `64e373ca` (4 correctifs fixture/classpath/OG/kover).
-* Convention `education.cccp.build.smoke`, `smoke { deliverable = "site" }`,
-  `BakerySmokeTest` `@Tag("smoke")`, job CI `smoke` dans `test.yml`.
-* CI run `52719184915` **success 21/21** ; `report.json` PASS : bake réel,
-  4 pages, 0 lien cassé, OG PNG, `lockSha=64e373ca`.
-* Aucun bump, aucune publication, aucun tag. Rapport
-  `.agents/sessions/368-gbl-019-6-smoke-bakery.adoc`.
-
-== Session 367 — Release 0.0.86 + train 0.276 (2026-12-30)
-
-* Alignement catalog/BOM 0.0.276 (`gradle.properties`, toml/racine `0.0.86`, `17dda795`), lockfiles (`workspace-bom 0.0.276`, `plantuml-plugin 0.0.25`), gates ×6 + ktlint + validatePlugins + checkKotlinAbi VERTS.
-* CI `Test` `52684549377` verte ; `Publish website` `52684549867` rouge avant publication (plugin 0.0.86 introuvable au root) → rerun après propagation.
-* Tag `v0.0.86`, Central `d304a0b4-621b-476e-818d-6613d3c0cc41` (AUTOMATIC) + Portal, propagation 200 ; train `0.276` (BOM/catalogue `a30c1dc2`, lock `4efbef4`).
-
-== Session 366 — GBL-030 remédiation CVE (acquis, 2026-12-29)
-:epic_actif: `GBL-030` ✅ (remédiation CVE) ; `BKY-N8N` 🟡 CADRÉ
-:epic_suivant: `BKY-N8N-1` (domaine pur `bakery.automation`)
-
-== Session 366 (CLÔTURÉE) — GBL-030 remédiation CVE
-
-* `bakery-plugin/gradle/libs.versions.toml` : `commons-io = "2.22.0"`
-  (CVE-2024-47554 / GHSA-78wr-2p64-hpwj), `thymeleaf = "3.1.8.RELEASE"`
-  (3 advisories CRITICAL), `jackson = "2.21.10"` (16 advisories).
-* `gradle.lockfile` régénéré (`dependencies --write-locks`) : commons-io 2.22.0,
-  thymeleaf 3.1.8.RELEASE (attoparser 2.0.10, unbescape 1.1.8, ognl 3.4.18,
-  javassist retiré). `functionalTest` reste verrouillé commons-io 2.20.0
-  (hors CVE) ; jackson résolu 2.22.1 par la plateforme `workspace-bom`.
-* Aucun code modifié (compatibilité totale), aucun littéral en dur.
-* Gates locales : compiles ×6 + `ktlintCheck` + `validatePlugins` +
-  `checkKotlinAbi` VERTS ; aucun test local ; aucun bump/publication/tag.
-* Surface consommateur modifiée ? **oui (POM)** → candidat release + train MEMPHIS.
-* Rapport `.agents/sessions/366-gbl-030-cve-bump-commons-io-thymeleaf-jackson.adoc`.
-
-== Session 365 (CLÔTURÉE) — CNV-21-6 v2.1 `extraRepositories`
-
-* Settings plugin `0.0.59` ; `dependencyResolutionManagement` local supprimé ;
-  `workspaceConventions { useMavenLocal = true; extraRepository("Google", …);
-  extraRepository("Node.js", ivy, artifactPattern, metadataSourcesArtifact,
-  includeModule = "org.nodejs:node") }`.
-* Gates locales VERTS ; aucun bump/publication ; surface consommateur non
-  modifiée. Rapport `.agents/sessions/365-cnv-21-6-v2-1-extra-repositories.adoc`.
-
-== Sessions précédentes (résumé)
-
-* **S-364** — CNV-21-4 adoption convention `quality` (explicit API, ABI, locking).
-* **S-363** — IMG-6 adoption image-plugin 0.0.2 (catalogue 0.0.269), CI `52462648090` verte.
-* **S-362** — CNV-21-4 settings plugin `build.workspace` (0.0.57, catalogue 0.0.268).
-
-== Prochaine mission (session 370)
-
-. **BKY-N8N-1** — domaine pur `bakery.automation` (`AutomationReport`,
-   `AutomationReportJson`, `schemaVersion: 1`, zéro I/O) ;
-   détail `.agents/CADRAGE_EPIC_BKY_N8N.adoc`.
-. Ou maintenance / veille (catalogue/BOM, conventions) sur demande.
+- Local = Build, Tests = CI ; zéro secret.
+- GBL-022 D22.7 : aucune publication/bump/tag sans instruction pilote.
