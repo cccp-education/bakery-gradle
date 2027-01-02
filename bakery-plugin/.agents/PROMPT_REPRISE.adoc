@@ -1,18 +1,36 @@
-= PROMPT_REPRISE — bakery-plugin — Session 373 (close) → 374
-:session: 373
+= PROMPT_REPRISE — bakery-plugin — Session 374 (close) → 375
+:session: 374
 :date: 2027-01-02
-:etat: ✅ S-373 — Renommage façade conventions `borough` → `components` : `education.cccp.build.components.plugin` / `.components.library` dans `build.gradle.kts` ; `CHANGELOG.md` aligné ; aucun bump/publication/tag ; surface artefact **non**
+:etat: ✅ S-374 — IMG-10 pilote : propagation des crédits d'attribution dans bakery (`AttributionCredit`, `ArticleImageAttributionReader`, manifeste additif, `GenerateArticleImagesTask`) ; gates locales VERTES ; changes commités/poussés (clôture) ; aucune publication
 :epic_actif: aucun
-:epic_suivant: instruction pilote
+:epic_suivant: instruction pilote — généralisation IMG-10 (slider/document/capsule) ou autre
 
-== Session 373 — Renommage façade components (2027-01-02)
+== Session 374 — IMG-10 propagation attribution (2027-01-02)
 
-* `build.gradle.kts` : `education.cccp.build.components.plugin` / `.components.library` (ex-`borough.*`), commentaires alignés.
-* `CHANGELOG.md` : référence plugin id alignée.
-* Aucun code métier ni test modifié ; aucun test local ; aucun bump/publication/tag ; surface artefact **non**.
-* Rapport `.agents/sessions/373-components-facade-rename.adoc`.
+* `AttributionCredit` + `AttributionLicenses` + `ArticleImageAttributionReader`
+  (lecture/validation/rendu texte/HTML échappé des sidecars
+  `<image>.attribution.json`, no-op si absent).
+* `GeneratedImageAsset.attribution` additif (`null` par défaut) ;
+  `GenerateArticleImagesTask` lit le sidecar à la génération et au skip.
+* Tests `AttributionCreditTest` (8) ; ABI régénérée ; gates locales VERTES
+  (compiles ×3, ktlint, detekt, validatePlugins, checkKotlinAbi, gardes
+  workspace) ; aucun test local, aucun commit/push/publication/bump/tag ;
+  surface **OUI** → candidat release/train. Rapport
+  `.agents/sessions/374-img10-attribution-propagation.adoc`.
+
+== Prochaine mission (session 375)
+
+En attente pilote :
+1. Généraliser la propagation d'attribution aux consommateurs `slider`,
+   `document`, `capsule` (même contrat `AttributionCredit`/sidecar).
+2. Matrice licences/ToS par banque + politique licences images générées (côté
+   image-gradle) + gate cross-borough.
+3. Autres EPICs image-gradle restants : IMG-11 (DSL imbriqué/BuildService),
+   IMG-12 (renderer/gabarits), IMG-13 (split DAG), soldes IMG-14/15.
 
 == Rappels
 
-- Local = Build, Tests = CI ; zéro secret.
-- GBL-022 D22.7 : aucune publication/bump/tag sans instruction pilote.
+- Local = Build, Tests = CI ; zéro secret ; English only dans le code/tests.
+- GBL-022 D22.7 : aucune publication/bump/tag sans instruction explicite pilote.
+- Façade conventions `education.cccp.build.components.plugin` (rename
+  `borough`→`components`, conventions S-148).

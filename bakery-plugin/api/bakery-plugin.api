@@ -3407,6 +3407,14 @@ public final class bakery/image/ArticleImage {
 	public fun toString ()Ljava/lang/String;
 }
 
+public final class bakery/image/ArticleImageAttributionReader {
+	public static final field INSTANCE Lbakery/image/ArticleImageAttributionReader;
+	public final fun parse (Ljava/lang/String;)Lbakery/image/AttributionCredit;
+	public final fun read (Ljava/io/File;)Lbakery/image/AttributionCredit;
+	public final fun sidecarFileFor (Ljava/io/File;)Ljava/io/File;
+	public final fun validate (Lbakery/image/AttributionCredit;)Ljava/util/List;
+}
+
 public final class bakery/image/ArticleImagePlanner {
 	public static final field INSTANCE Lbakery/image/ArticleImagePlanner;
 	public final fun select (Ljava/util/List;Ljava/lang/String;I)Ljava/util/List;
@@ -3415,6 +3423,39 @@ public final class bakery/image/ArticleImagePlanner {
 public final class bakery/image/ArticleScanner {
 	public static final field INSTANCE Lbakery/image/ArticleScanner;
 	public final fun scan (Ljava/io/File;Ljava/lang/String;)Ljava/util/List;
+}
+
+public final class bakery/image/AttributionCredit {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component10 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun component7 ()Ljava/lang/String;
+	public final fun component8 ()Ljava/lang/String;
+	public final fun component9 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lbakery/image/AttributionCredit;
+	public static synthetic fun copy$default (Lbakery/image/AttributionCredit;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lbakery/image/AttributionCredit;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAuthor ()Ljava/lang/String;
+	public final fun getAuthorProfileUrl ()Ljava/lang/String;
+	public final fun getBank ()Ljava/lang/String;
+	public final fun getCandidateId ()Ljava/lang/String;
+	public final fun getDownloadLocationUrl ()Ljava/lang/String;
+	public final fun getDownloadUrl ()Ljava/lang/String;
+	public final fun getLicense ()Ljava/lang/String;
+	public final fun getLicenseUrl ()Ljava/lang/String;
+	public final fun getSourcePageUrl ()Ljava/lang/String;
+	public final fun getTitle ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun html ()Ljava/lang/String;
+	public final fun line ()Ljava/lang/String;
+	public final fun requiresAttribution ()Z
+	public fun toString ()Ljava/lang/String;
 }
 
 public abstract class bakery/image/GenerateArticleImagesTask : org/gradle/api/DefaultTask {
@@ -3435,8 +3476,8 @@ public abstract class bakery/image/GenerateArticleImagesTask : org/gradle/api/De
 }
 
 public final class bakery/image/GeneratedImageAsset {
-	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JLjava/lang/String;Ljava/lang/String;JZ)V
-	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JLjava/lang/String;Ljava/lang/String;JZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JLjava/lang/String;Ljava/lang/String;JZLbakery/image/AttributionCredit;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JLjava/lang/String;Ljava/lang/String;JZLbakery/image/AttributionCredit;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Ljava/lang/String;
 	public final fun component2 ()Ljava/lang/String;
 	public final fun component3 ()Ljava/lang/String;
@@ -3445,9 +3486,11 @@ public final class bakery/image/GeneratedImageAsset {
 	public final fun component6 ()Ljava/lang/String;
 	public final fun component7 ()J
 	public final fun component8 ()Z
-	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JLjava/lang/String;Ljava/lang/String;JZ)Lbakery/image/GeneratedImageAsset;
-	public static synthetic fun copy$default (Lbakery/image/GeneratedImageAsset;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JLjava/lang/String;Ljava/lang/String;JZILjava/lang/Object;)Lbakery/image/GeneratedImageAsset;
+	public final fun component9 ()Lbakery/image/AttributionCredit;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JLjava/lang/String;Ljava/lang/String;JZLbakery/image/AttributionCredit;)Lbakery/image/GeneratedImageAsset;
+	public static synthetic fun copy$default (Lbakery/image/GeneratedImageAsset;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JLjava/lang/String;Ljava/lang/String;JZLbakery/image/AttributionCredit;ILjava/lang/Object;)Lbakery/image/GeneratedImageAsset;
 	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAttribution ()Lbakery/image/AttributionCredit;
 	public final fun getBytes ()J
 	public final fun getFallback ()Z
 	public final fun getModel ()Ljava/lang/String;

@@ -72,6 +72,7 @@ public abstract class GenerateArticleImagesTask : DefaultTask() {
             val output = File(assets, relative)
             val existing = entries[article.uri]
             if (!config.force && existing?.promptHash == cacheKey && output.isFile) {
+                entries[article.uri] = existing.copy(attribution = ArticleImageAttributionReader.read(output))
                 skipped++
                 continue
             }
@@ -94,6 +95,7 @@ public abstract class GenerateArticleImagesTask : DefaultTask() {
                         provider = asset.provider,
                         model = modelFor(asset.provider, config),
                         bytes = output.length(),
+                        attribution = ArticleImageAttributionReader.read(output),
                     )
                 generated++
             } catch (e: Exception) {

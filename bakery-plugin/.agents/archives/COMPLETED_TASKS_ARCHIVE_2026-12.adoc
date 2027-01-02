@@ -718,3 +718,10 @@ firebase/firestore/phone/contact, maquette.
 * Correctif E2E (`88b1980c`) : exclusion des shims `kotlin-stdlib-jdk7`/`jdk8` du classpath `e2eTest` implementation (shims vides depuis Kotlin 1.8, transitifs cross-borough) ; entrées `2.5.0` retirées du lockfile.
 * Gardes `verifyWorkspaceBomPin` (`expected '0.0.281'`), `verifyCentralPortalCentralized`, `verifyNoGuardDuplication` VERTES ; `compileKotlin compileTestKotlin` VERTS ; CI `Test` run `53007828741` **success** ; aucun bump/publication/tag/train ; surface consommateur **non**.
 * Rapport `.agents/sessions/372-rollout-bom-0.0.281.adoc`.
+
+== Session 374 — IMG-10 pilote propagation attribution (2027-01-02)
+
+`AttributionCredit`, `ArticleImageAttributionReader`, `GeneratedImageAsset.attribution`
+additif, `GenerateArticleImagesTask` lit les sidecars (génération + skip), tests
+(8), ABI ; gates locales VERTES ; candidat release/train ; rapport
+`.agents/sessions/374-img10-attribution-propagation.adoc`.

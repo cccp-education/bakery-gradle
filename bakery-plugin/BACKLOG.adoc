@@ -5,6 +5,16 @@
 :icons: font
 :sectnums:
 
+== ✅ S-374 — IMG-10 pilote : propagation attribution (2027-01-02)
+
+* `AttributionCredit` + `ArticleImageAttributionReader` +
+  `GeneratedImageAsset.attribution` additif ; `GenerateArticleImagesTask` lit
+  les sidecars `<image>.attribution.json` (génération + skip) ; tests
+  `AttributionCreditTest` (8) ; ABI régénérée ; gates locales VERTES ; aucun
+  test local, aucun commit/push/publication/bump/tag ; surface **OUI** →
+  candidat release/train. Rapport
+  `.agents/sessions/374-img10-attribution-propagation.adoc`.
+
 == ✅ S-370 — GBL-010 G-5 : faux positifs `HEADING` de `ArtifactIntegrity` (maintenance cross-borough)
 
 * `ArtifactIntegrity.HEADING` : `(?m)^=+\s+\S` → `(?m)^=+[ \t]+\S` — `\s`

@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- IMG-10 attribution propagation (pilot): `AttributionCredit`,
+  `ArticleImageAttributionReader` (read/validate/render text+escaped HTML of
+  image-gradle `<image>.attribution.json` sidecars, no-op when absent) and an
+  additive nullable `GeneratedImageAsset.attribution` carried into the image
+  manifest (`GenerateArticleImagesTask` reads sidecars on generation and skip).
+
 ### Changed
 
 - Re-pinned workspace catalogue to 0.0.281 and conventions workspace plugin to 0.0.62; locks refreshed.

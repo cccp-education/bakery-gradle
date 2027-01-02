@@ -17,4 +17,5 @@ public data class GeneratedImageAsset(
     val model: String,
     val bytes: Long,
     val fallback: Boolean = false,
+    val attribution: AttributionCredit? = null,
 )

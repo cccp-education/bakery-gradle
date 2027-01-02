@@ -1,0 +1,58 @@
+= Session 374 — IMG-10 pilote : propagation des crédits d'attribution dans bakery
+:session: 374
+:date: 2027-01-02
+:statut: ✅ TERMINÉ (code + gouvernance) — aucun test local, aucune publication
+:epic: IMG-10 (pilote consommateur bakery)
+
+== Objet
+
+Premier consommateur de la propagation des sidecars d'attribution produits par
+`image-gradle` (`<image>.attribution.json`) : lecture/validation/rendu des
+crédits dans bakery, de façon additive et rétrocompatible (absence de sidecar
+= no-op).
+
+== Livré
+
+* `bakery.image.AttributionCredit` : modèle de crédit (bank, candidateId, title,
+  author, license, licenseUrl, sourcePageUrl, downloadUrl, authorProfileUrl,
+  downloadLocationUrl) + `requiresAttribution()`, `line()` texte, `html()`
+  échappé (liens `rel="noopener"`).
+* `AttributionLicenses` (objet interne) : licences connues + règle
+  d'attribution obligatoire (CC0/PUBLIC_DOMAIN/ROYALTY_FREE exemptées).
+* `ArticleImageAttributionReader` : `sidecarFileFor`, `read` (fichier voisin,
+  no-op si absent), `parse` (JSON Jackson, licence inconnue/JSON invalide →
+  null), `validate` (champs requis + author/licenseUrl si attribution requise).
+* `ImageTypes.GeneratedImageAsset` : champ additif `attribution:
+  AttributionCredit? = null` (sérialisation manifeste compatible legacy).
+* `GenerateArticleImagesTask` : lit le sidecar voisin lors d'une génération
+  (`attribution = reader.read(output)`) et lors d'un skip (`existing.copy(...)`)
+  → le manifeste porte le crédit.
+* Tests ajoutés : `AttributionCreditTest` (8 : lecture/validation CC BY,
+  no-op sans sidecar, lecture fichier, JSON/licence invalide, champs manquants,
+  licence libre, rendu texte/HTML échappé, round-trip manifeste additif).
+* ABI régénérée (`api/bakery-plugin.api`).
+
+== Gates locales (Local = Build, aucun test local)
+
+* `compileKotlin`, `compileTestKotlin`, `compileFunctionalTestKotlin` VERTES.
+* `ktlintCheck`, `detekt`, `validatePlugins`, `checkKotlinAbi`,
+  `verifyNoDeprecatedBuildScripts`, `verifyWorkspaceBomPin`,
+  `verifyCentralPortalCentralized`, `verifyNoGuardDuplication` VERTS.
+* Aucun `test`/`check`/`assemble`/`publish*` local ; aucun commit/push ; CI non
+  déclenchée.
+
+== Reste IMG-10
+
+Généralisation aux autres consommateurs (`slider`, `document`, `capsule`),
+matrice licences/ToS par banque, politique de licence des images générées
+(au-delà de `synthetic=true` côté image-gradle), gate de publication
+cross-borough. Côté image-gradle : session 028 (env/pagination banques).
+
+== Bilan
+
+* Surface consommateur bakery **modifiée** (ABI : `AttributionCredit`,
+  `ArticleImageAttributionReader`, champ `GeneratedImageAsset.attribution`) →
+  candidat release/train (non exécuté, GBL-022 D22.7).
+* Zéro secret, aucun fichier gitignoré lu, English only dans le code/tests.
+* Rapport : ce fichier ; gouvernance synchronisée (PROMPT_REPRISE S-374 → 375,
+  INDEX, SESSIONS_HISTORY, BACKLOG, TEST_COVERAGE_ANALYSIS, archive).

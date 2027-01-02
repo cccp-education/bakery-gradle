@@ -359,3 +359,13 @@ Aucun test modifié. CI `Test` run `52684549377` verte ; gates locales compile �
   a heading`, `a level-4 heading still counts as a section`.
 * Aucun autre test modifié ; CI `Test` run `52777057859` **success**
   (`scope=unit`, commit `db3f0f45`).
+
+== Session 374 — IMG-10 propagation attribution (pilote bakery)
+
+* Tests ajoutés (aucun test local exécuté, Local = Build) :
+  `AttributionCreditTest` (8) — lecture/validation CC BY, no-op sans sidecar,
+  lecture fichier, JSON/licence invalide, champs manquants, licence libre,
+  rendu texte/HTML échappé, round-trip manifeste additif.
+* Gates statiques VERTS : compiles ×3, ktlint, detekt, validatePlugins,
+  checkKotlinAbi, verifyNoDeprecatedBuildScripts, gardes workspace ; ABI
+  régénérée ; couverture CI attendue après push.
