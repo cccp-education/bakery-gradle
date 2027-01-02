@@ -34,7 +34,7 @@ plugins {
     // CNV-20.6 / CNV-21-4 / CNV-25 — channel, repositories, workspace catalogue
     // `ws`, JitPack shim and Central Portal (nmcp) settings are supplied by the
     // shared settings plugin (data below).
-    id("education.cccp.build.workspace") version "0.0.62"
+    id("education.cccp.build.workspace") version "0.0.63"
 }
 
 // MEM-CAT-3 — single data source in `gradle.properties` (`workspaceCatalogVersion` /
